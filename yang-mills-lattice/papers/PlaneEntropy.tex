@@ -1,0 +1,1753 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1.05in,footskip=.5in,headheight=14pt]{geometry}
+\usepackage{xcolor,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{142B44}
+\definecolor{teal}{HTML}{00625E}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ pdftitle={Conditional independence at an infinite slice}]{hyperref}
+\usepackage{bookmark}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Transfer operators}}
+\fancyhead[R]{\small\color{ink}Conditional independence at an infinite slice}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1.5em}
+\setlist{nosep,leftmargin=2.0em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\lla}{\langle}
+\newcommand{\rra}{\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\su}{\mathrm{SU}(2)}
+\newcommand{\Tt}{\mathbb T}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ad}{\operatorname{Ad}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Ent}{\mathrm{S}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathsf T}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\QQ}{\mathsf Q}
+\newcommand{\ZZ}{\mathsf Z}
+\newcommand{\ww}{\mathsf w}
+\newcommand{\wh}{\widehat}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\db}{\mathbf d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\logg}{\log}
+\newcommand{\FI}{\mathcal F}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\Lh}{\mathcal H}
+\newcommand{\calJ}{\mathcal J}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Eps}{\mathsf e}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsf{PREPRINT \quad / \quad DECEMBER 13, 2026}}
+\par\medskip
+
+\noindent{\color{ink}\LARGE\bfseries
+Conditional independence at an infinite slice\\[3pt]
+in Wilson lattice gauge theory\par}
+\medskip
+\noindent{\normalsize\color{ink}Anish Gupta\par}\medskip
+\noindent\color{teal}\rule{\linewidth}{.6pt}\color{black}
+
+\begin{abstract}
+In every translation-invariant Gibbs law of Wilson
+lattice gauge theory, the two entire half-spaces are
+independent given the tangential links on their common
+coordinate slice. We give a stronger characterization.
+Keep the two half-space laws and their common slice, and
+allow any coupling stationary parallel to the slice. If
+the conditional mutual information per slice site vanishes
+on all finite widths, the coupling is forced. Consequently
+any finite-valued observation whose translates along the
+slice have zero conditional entropy per site given a
+half-space is already measurable on that half-space.
+Given that half-space, the extra mutual information
+the entire exterior of a large box gives about a
+fixed local measurement decays at least as a positive
+power of the side length. One can give only the
+part of the common slice inside that box, allowing
+even logarithmically many missing links near the
+origin. In particular the full
+lattice tail equals the invariant field of every
+nonzero translation in the unbounded coordinates.
+We prove the results at each positive
+Wilson coupling for compact matrix groups and faithful
+representations. The proof uses entropy of finite slabs,
+an action of local operators at their central slice, and
+the local polynomial range of the kinetic kernel.
+\end{abstract}
+
+\section{Results}
+
+Take $\Z^d$ with $d\ge2$. Additional directions of
+any fixed finite periods may be included and grouped into
+each cell. On positive bonds put variables in a compact
+matrix group $G$, with normalized Haar reference and
+with inverse on reversal. Let $\rho$ be a faithful
+finite-dimensional unitary representation. The plaquette
+weight on the ordered boundary product $g$ is
+\begin{equation}\label{eq:weight}
+ w(g)=\exp\big\{u(\chi_\rho(g)+\overline{\chi_\rho(g)})\big\},
+                        \qquad u>0 .
+\end{equation}
+A Gibbs law has the indicated conditional law on each
+finite set of variables, using the incident plaquettes.
+In particular the four-dimensional fundamental
+$\su$ weight $\exp(-\beta(1-\tfrac12\Tr g))$ occurs up
+to a constant with $u=\beta/4$.
+
+The assertions also hold for spins in a finite alphabet
+on $\Z^d$ with positive site weights, and with a real
+symmetric invertible matrix of strictly positive bond
+weights in each direction. Use a probability reference
+positive on all letters. Matrix positive definiteness
+can be imposed, but invertibility will suffice.
+
+Take a translation-invariant Gibbs law $\mu$ and choose
+one unbounded coordinate. Write $Z$ for its zero slice,
+consisting of all tangential links there, or all its
+spins. The closed negative and positive half-spaces
+$\cA,\cB$ include $Z$, with each remaining bond assigned
+to the side containing it. We use the same letters for
+families of variables and the completed sigma fields
+they generate. Let $\cA_m,\cB_m$ denote their restrictions
+to width $m$, including the outer endpoint slices.
+The parallel translations form $\Z^p$, $p=d-1$.
+
+A coupling $\eta$ of the two half-space marginals is
+taken on the full lattice, so the copies of $Z$ agree.
+Assume invariance under the parallel translations.
+For the two strips put
+\begin{equation}\label{eq:cost}
+ d_m(\eta)=\lim_{L\to\infty}|D_L|^{-1}
+    I_\eta\big((\cA_m)_{D_L}\,;\,(\cB_m)_{D_L}\mid Z\big),
+ \qquad D_L=[1,L]^p\cap\Z^p ,
+\end{equation}
+assigning links by origin in parallel coordinates.
+Conditioning here is on the \emph{entire} common slice.
+We show the limit exists, allowing infinity.
+Logarithms are natural.
+
+\begin{theorem}[A coupling at a slice]\label{th:coupling}
+The half-spaces $\cA,\cB$ are conditionally independent
+given $Z$ under $\mu$. Among the stated couplings of
+the half-space laws, $\mu$ is the only one with
+$d_m(\eta)=0$ at every finite $m$.
+
+More quantitatively, for each real continuous local test
+$A$ and $\eps>0$ there are $m,C<\infty$ with
+\begin{equation}\label{eq:quant}
+             |\E_\eta A-\E_\mu A|
+                   \le \eps+C\sqrt{d_m(\eta)}
+\end{equation}
+uniformly in $\mu,\eta$ for the fixed interaction.
+The law $\mu$ is invariant under reflection at the
+slice, and is determined among translation-invariant
+Gibbs laws by the distribution of $Z$.
+\end{theorem}
+
+The finite Gibbs property alone concerns conditioning
+outside a finite region. Passing to an infinite cut can
+raise a separate question of conditional independence.
+For the general global Markov problem and examples of
+its failure see \cite{Kessler,Israel}. The theorem here
+concerns coordinate cuts. Its entropy assertion tests
+arbitrary couplings, including ones with no Gibbs
+property imposed.
+
+\paragraph{Earlier work.}
+Kuik \cite{Kuik} proves the coordinate Markov
+property for the finite-spin models with invertible
+transfer considered here. His transfer argument
+determines a Gibbs law from two adjacent planes.
+Goldstein, Kuik and Schlijper \cite{GKS} use
+Markovization and entropy of strips for general
+finite-state interactions on faces of a cube.
+In particular, the entropy step behind our slab
+calculation and the idea of moving observables
+through the transfer are classical. See also
+Fredenhagen \cite{Fredenhagen} for the relation
+of transfer invertibility to lattice gauge theory.
+In the Wilson case the finite-set convolution
+operator can already have unbounded inverse.
+We use approximate local moves with controlled
+error and an entropy cost for arbitrary couplings.
+The quantitative conclusion in
+Theorem~\ref{th:power} below additionally requires
+a comparison between cuts in several directions.
+For the finite spins \cite[Theorem 3]{Kuik} gives
+clustering and \cite[Corollary 3]{GKS} gives an
+alternative between Gibbs extremality and a nonatomic
+decomposition under the hypotheses there.
+Theorem~\ref{th:turn} below rules out the second
+case for the invertible interactions specified here.
+
+For a finite-valued random variable $F$ measurable on
+the entire field, write $F_i$ for its translates by
+$i\in\Z^p$ and set
+\[
+ h_\parallel(F\mid\cA)=
+       \lim_{L\to\infty}|D_L|^{-1}H_\mu((F_i)_{i\in D_L}\mid\cA).
+\]
+Here $H$ is ordinary discrete entropy.
+
+\begin{theorem}[Conditional entropy]\label{th:zero}
+For every such $F$,
+\begin{equation}\label{eq:criterion}
+               h_\parallel(F\mid\cA)=0
+           \quad\Longleftrightarrow\quad
+                         F\text{ is }\cA\text{-measurable}.
+\end{equation}
+For real continuous local $B$ on $\cB$ and $\eps>0$,
+\begin{equation}\label{eq:prediction}
+ \E_\mu\left|\E_\mu[B\mid\cA,(F_i)_i]
+                  -\E_\mu[B\mid Z]\right|^2
+             \le\eps+C_{\eps,B}\sqrt{h_\parallel(F\mid\cA)} .
+\end{equation}
+The constant is uniform in the observation, its
+alphabet, and the law at fixed interaction.
+\end{theorem}
+
+Use the half-space $\cA$ for $y\le0$ and let
+$\cR_k$ consist of the variables outside the open
+box $(-k,k)^d$ in the unbounded coordinates. Include
+any bond having at least one endpoint outside that box.
+
+\begin{theorem}[Information outside a box]\label{th:power}
+For every fixed finite set $J$ of variables outside
+$\cA$, there are constants $a,C>0$ depending only on
+$J$ and the model, uniform over the Gibbs laws above,
+such that at every sufficiently large $k$,
+\begin{equation}\label{eq:power}
+             I_\mu(U_J\,;\,\cR_k\mid\cA)\le Ck^{-a}.
+\end{equation}
+Here $U_J$ denotes the full data on $J$. For the
+finite alphabet model one may take $a=1/2$.
+\end{theorem}
+
+In particular \eqref{eq:power} applies to arbitrary
+measurable readings of the variables in $J$. The
+conditioning in this theorem matters. The remote
+exterior alone can carry information on a phase
+even at arbitrarily large separations.
+
+For an integer $k$ write $Z[k]=Z\setminus\cR_k$.
+Thus only the portion of the common slice within
+the open box is retained.
+
+\begin{theorem}[A finite piece of the slice]\label{th:patch}
+For a fixed finite set $J$ disjoint from $Z$, on
+either or both sides, there are $C_J,a_J>0$ with
+\begin{equation}\label{eq:patch}
+                  I_\mu(U_J\,;\,\cR_k\mid Z[k])
+                         \le C_J k^{-a_J}
+\end{equation}
+for all sufficiently large $k$. In the spin case
+one may again take $a_J=1/2$.
+
+For an integer $r\ge2$ take any nonempty $S\subseteq Z[r]$.
+For $k\ge C r$,
+\begin{equation}\label{eq:patchhole}
+     I_\mu(U_S\,;\,\cR_k\mid Z[k]\setminus S)
+                  \le \exp(C|S|)\,r^{p/2}\, k^{-1/2}.
+\end{equation}
+Constants are uniform in $\mu$. In \eqref{eq:patchhole}
+for Wilson fields the exponent may be taken
+$C_0(1+u)|S|$, with $C_0$ independent of $u>0$.
+\end{theorem}
+
+For instance at fixed coupling and $r\le k^{1/(2p)}$,
+\eqref{eq:patchhole} still gives a power bound when
+$|S|\le c\log k$ for sufficiently small fixed $c>0$.
+By the chain rule both estimates can be added to
+control the joint reading $U_{S\cup J}$ given
+$Z[k]\setminus S$. Any extra conditioning data from
+$\cR_k$ may be included in either estimate by the
+same chain rule.
+
+\begin{theorem}[Tails and invariant events]\label{th:turn}
+With completed sigma fields one has
+\begin{equation}\label{eq:commute}
+       \bigcap_{k\ge1}(\cA\vee\cR_k)=\cA.
+\end{equation}
+In particular let $\calP\subseteq\cA$. Then
+\begin{equation}\label{eq:sharp}
+  (\calP\vee\cB)\ \cap\
+     \bigcap_{k\ge1}(\calP\vee\cR_k)
+                    \ \subseteq\ \calP\vee Z .
+\end{equation}
+For Wilson fields the tail $\bigcap_k\cR_k$ equals
+the invariant field of the translation by any fixed
+nonzero vector in $\Z^d$. Thus every translation-ergodic
+Gibbs law is extremal among \emph{all} Gibbs laws.
+For the spin models the same equality holds for each
+nonzero vector in $2\Z^d$, and ergodicity for that
+subgroup suffices for extremality.
+\end{theorem}
+
+In general an intersection need not pass through a
+join, even in a stationary process \cite{VH}. For
+example take another unbounded coordinate $t$ and
+let $\calP$ be the portion of the slice $t=0$ in
+$y\le0$. A reading of that time slice recoverable
+from $\calP$ and arbitrarily late times can be
+recovered from $\calP$ and just the perpendicular
+slice $y=0$ by \eqref{eq:sharp}. No conclusion here
+removes the latter slice from this recovery.
+
+\paragraph{Strategy.}
+For a finite slab its pressure loss controls ordinary
+Gibbs resampling in the interior. A coupling of small
+cost has small such loss. In the exact Gibbs case a
+test on one half of the slab can be approximated by
+a local operator acting at the common slice. For a
+pair of these operators, moving one to the other side
+by resampling the slice shows that their expectation
+is fixed by one half-space marginal. We keep the
+resampling errors to get \eqref{eq:quant}. Joining
+two copies with a shared observation gives
+\eqref{eq:prediction}. For the quantitative exterior
+estimate we share a periodic grid of walls and a
+distant parallel half-space between the two copies.
+Independent Gibbs updates on the walls keep their
+information cost finite even for continuous variables.
+We control this cost by summing entropy increments
+and control local operator inversion by truncating
+in representation degree. The tail identification
+then follows from the Markov property at a slice.
+A Gaussian factorization supplies positivity of the
+one-step transition for arbitrary stationary Wilson
+Gibbs laws.
+
+All statements refer to the specified microscopic
+lattice theories. There is no assumption of a
+spectral gap, no conclusion of uniqueness of the
+Gibbs law at a coupling and no claim of a positive
+continuum mass.
+
+
+
+\section{Entropy loss in finite slabs}\label{sec:loss}
+
+We give the entropy facts used for general couplings.
+For fields indexed by $\Z^p$, use $h$ for entropy per
+site relative to product probability reference measure,
+so the finite-set entropy is minus relative entropy.
+For finite alphabets this differs from Shannon entropy
+by the usual reference term. In expressions for the
+entropy of a finite-valued observation alone or given
+other variables use counting measure, hence ordinary
+Shannon entropy. All differences below use consistent
+references.
+
+\subsection{Rates and conditioning}
+
+For a stationary field $C$ and any jointly stationary
+field $D$, allow conditioning on the entire $D$ and put
+\[
+ h(C\mid D)=
+ \lim_{L\to\infty}|D_L|^{-1}H(C_{D_L}\mid D)
+       =H(C_0\mid C_i,\ i\prec0,\ D),
+\]
+where $\prec$ is lexicographic order. Conditional entropy
+includes expectation. The same limit holds with $D$
+restricted to $D_L$ in the middle expression. Indeed
+finite conditional entropy is the negative relative
+entropy to the product of the predicted reference and
+the conditioning marginal. Increasing the conditioning
+sets to their union gives the decreasing limit by
+approximation of finite measurable partitions in the
+relative entropy formula. Apply the chain rule in the
+box. Each term is bounded below by the right side
+after translation, and all but a vanishing fraction are
+bounded above by the answer with any fixed finite
+selection of the conditioning sites. This proves both
+claims, including a possible value $-\infty$. All
+spaces used are standard Borel before completion.
+
+Use the same argument for finite strips as fields of
+cells. Conditional entropy rates add across a pair of
+fields which are conditionally independent given the
+whole conditioning field. The chain rule with an
+extra field $D$ in the conditioning reads
+\[
+         h(C,E\mid D)=h(C\mid D)+h(E\mid C,D).
+\]
+In fact compute the conditional rate by first conditioning
+on all of $D$ and apply the finite chain rule in each
+box, using the same upper and lower estimates in the
+second term. In particular the mutual information rate
+given $D$ is the corresponding difference of rates
+when the first rate is finite. This proves existence in
+\eqref{eq:cost}, since the two individual conditional
+rates are finite by the Gibbs density bounds of
+the corresponding marginals. In this calculation omit
+the repeated slice $Z$ from each predicted strip.
+
+\subsection{The pressure inequality}
+
+In the direction normal to the chosen slice, let $U_i$
+be the tangential slice at $i$ and $V_i$ the links
+crossing from $i$ to $i+1$, or a singleton mark for
+spins. Let $\phi$ be a bounded local step log weight,
+summed over translates in the $p$ parallel directions.
+For the gauge theory take the mixed plaquettes of the
+step, with half the within-slice plaquettes at either
+end. For spins split the end weights in the same
+way. The step sum is symmetric under reversal, which
+inverts the crossing links.
+
+Write $P$ for the infinite-volume log pressure per
+site. For clarity, deleting interactions at boundaries
+changes log partition functions by at most a constant
+times the boundary size. Tiling by fixed boxes and
+increasing the tile sizes therefore gives the limit
+with free or periodic boundaries. For any stationary
+law the sum of its entropy density and the mean step
+log weight is at most $P$, by the relative entropy
+inequality in boxes. This is an equality for a
+stationary Gibbs law. Indeed its box marginal has
+density ratio to the free box law bounded in both
+directions by the exponential of a boundary cost,
+by conditioning on the exterior. Hence its relative
+entropy per site to the free law tends to zero.
+
+For $m\ge1$ let
+$W_{0:m}=(U_0,V_0,\ldots,V_{m-1},U_m)$. For a law
+$\lambda$ stationary in the $p$ parallel directions
+whose two endpoint slices have the same marginal law
+as entire fields, define
+\begin{equation}\label{eq:loss}
+ L_m(\lambda)=mP-\sum_{j=0}^{m-1}\E_\lambda\phi_j
+                      -h_\lambda(W_{0:m}\mid U_0).
+\end{equation}
+As in the preceding calculation the predicted variables
+omit $U_0$. We consider finite endpoint rates.
+
+\begin{lemma}\label{lem:loss}
+The loss is nonnegative. It vanishes on every such
+segment of a stationary Gibbs law.
+\end{lemma}
+\begin{proof}
+Concatenate segments, drawing each from its conditional
+law given the entire initial slice, then averaging over
+the $m$ choices of time origin. Equality of the endpoint
+marginals gives a stationary process. The entropy per
+parallel site of $r$ whole consecutive segments before
+averaging is
+\[
+              h(U_0)+r h_\lambda(W_{0:m}\mid U_0)
+\]
+by conditional independence across each joining slice.
+The spacetime entropy density is
+$h_\lambda(W_{0:m}\mid U_0)/m$. Indeed incomplete runs
+are bounded between the adjacent complete ones in the
+relative entropy convention, and averaging over origins
+costs at most $\log m$ in the entropy of a full finite
+box. The density can be computed with the parallel
+limits first by ordinary subadditivity in each box
+length. Apply the pressure inequality to obtain
+$L_m\ge0$.
+
+For a stationary Gibbs law the increments
+$h(W_{0:j})-h(W_{0:j-1})$ decrease in $j$ by the
+chain rule and stationarity, with $W_{0:0}=U_0$.
+Their mean tends to $P-\E\phi$ by the same entropy
+density formula, and the first is at most this number
+by $L_1\ge0$. Hence all are equal to it.
+\end{proof}
+
+In particular the two adjacent halves of width $m$
+under $\mu$ have zero conditional mutual information
+\emph{rate} given their common slice, by subtraction
+of the three entropy identities. Changing their
+coupling to $\eta$ changes neither the endpoint
+marginals nor any step weights in expectation. Thus
+\begin{equation}\label{eq:costloss}
+                L_{2m}(\eta|_{W_{-m:m}})=d_m(\eta).
+\end{equation}
+This formula holds also for a coupling of two copies
+of one half marginal, reflecting the second half into
+position. Indeed a reversed segment with equal endpoint
+laws has the same loss, by the symmetry of the weights
+and the equality of the endpoint entropy rates.
+
+\subsection{Finite resampling}
+
+Fix a finite set $S$ of interior variables of a segment,
+excluding both endpoint slices. Write $\gamma_S$ for
+its Gibbs kernel. If $D$ is any bounded local function
+on this segment, there is a constant $c$ depending on
+the supports such that
+\begin{equation}\label{eq:replace}
+       \left|\E_\lambda D-\E_\lambda\gamma_S D\right|
+             \le c\|D\|_\infty\sqrt{L_m(\lambda)} .
+\end{equation}
+To verify this, place translates of $S$ on a grid
+$r\Z^p$ so no interaction touches two translates and
+the support of $D$ avoids every other translate.
+Let $E$ denote the variables outside their union.
+Replace all copies independently given $E$ by their
+Gibbs kernels. With a parallel cell of $r^p$ sites
+as the unit, the old conditional entropy rate of
+the replaced variables is at most their one-cell
+conditional entropy given $E$. The new rate equals
+the one-cell value for the replacement distribution.
+The change in the entropy of $E$ is zero, and the
+change in energy is the sum of changes in the terms
+meeting each copy. The gain in entropy plus expected
+log weight per cell is thus at least
+\[
+             \E D_{\rm KL}\big(\lambda(S\mid E)
+                              \,\|\,\gamma_S(\cdot\mid E)\big).
+\]
+The law after replacement is stationary for the
+larger cells, has the same endpoints, and the pressure
+inequality for segments applies with pressure $r^pP$.
+The gain cannot exceed $r^p L_m(\lambda)$. Use
+Pinsker's inequality to get \eqref{eq:replace}.
+In particular zero loss gives all interior Gibbs
+conditionals by testing on arbitrary finite supports.
+
+
+
+\section{Local operators and the law on a cut}
+
+We explain the local step calculation using the usual
+transfer variables \cite{Luscher,OS}. All operator
+identities involving full spatial weights can first be
+read on sufficiently large finite parallel tori. We
+specify why the identities used locally are valid with
+arbitrary exterior data.
+
+On a path of $q$ steps out from the common slice,
+choose axial gauge, keeping that slice in its original
+frame and setting normal links to identity successively.
+Only finite strings of normal links enter a fixed local
+test. A within-slice configuration is written $X$.
+With $M$ multiplication by the square root of its weight,
+the step kernel in these coordinates is
+\begin{equation}\label{eq:K}
+        S=MKM,\qquad K(X,Y)=\prod_e w(X_eY_e^{-1}).
+\end{equation}
+In the spin case $K$ is the product of the normal bond
+matrices, with the site reference for integration. When a
+half-space is reflected, the step has the same kernel.
+No projection occurs in the local calculation, since the
+normal links are held fixed for the integrations.
+
+\subsection{Transport of local tests}
+
+By a local operator we mean an integral operator on a
+fixed finite set of slice variables with continuous
+kernel there, tensored with the identity elsewhere, or
+a finite sum of products of such operators and continuous
+local multipliers. On a finite support its kernel is
+a sum of continuous coefficients times identity deltas
+in variables that are not integrated. Adjoint and
+composition preserve this description, since all
+references are probabilities and all spaces compact.
+We use real kernels. A local operator acts on a
+continuous local half-path test by
+\begin{equation}\label{eq:star}
+  (C\star A)(X_0,X_1,\ldots)=
+     \int C(X_0,\dd X'_0)
+       \frac{S(X'_0,X_1)}{S(X_0,X_1)}
+                    A(X'_0,X_1,\ldots).
+\end{equation}
+In the ratio retain only factors incident to changed
+variables. Thus the result is again continuous and
+local. The action preserves products by cancellation
+of the two ratios.
+
+\begin{lemma}\label{lem:move}
+Given $q\ge1$, a continuous local function $A$ of
+$X_0,\ldots,X_q$ and $\delta>0$, there are a continuous
+local function $\wh A$ with
+$\|\wh A-A\|_\infty\le\delta$ and a local operator $C$
+such that $\wh A$ and $C\star1$ have identical integrals
+upon Gibbs resampling of a fixed finite set of interior
+slice variables at levels $1,\ldots,q-1$. All other
+variables are fixed. The supports can be chosen
+independently of $\delta$.
+\end{lemma}
+\begin{proof}
+We need the local range of $K$. On each finite set
+$I$, every polynomial in matrix entries of the
+faithful representation and their conjugates is in
+the range of $K_I$, with continuous preimage.
+Indeed it is a finite sum of matrix coefficients
+of irreducible constituents of tensor powers of
+$\rho\oplus\bar\rho$, using also tensor products
+over $I$. On each occurring representation convolution
+with $w$ acts by a strictly positive scalar. This
+follows from the character expansion
+\[
+                w=\sum_{m\ge0}
+                        \frac{u^m}{m!}\chi_{(\rho\oplus\bar\rho)^{\otimes m}}
+\]
+and Schur orthogonality. The polynomials are uniformly
+dense by faithfulness and Stone--Weierstrass. For
+spins use the invertible bond matrix, absorbing the
+positive reference into the operator.
+
+If $D$ is a local operator, we may write
+\begin{equation}\label{eq:move}
+           SD=C'S+S(X,Y)e(X,Y),\qquad
+                         \|e\|_\infty\le\eps ,
+\end{equation}
+where $\eps>0$ is arbitrary, $C'$ is local and $e$
+is a continuous local kernel ratio. In fact
+$SD=MKD'M$, $D'=MDM^{-1}$. Only factors of $M$
+incident to the support of $D$ are needed. On an
+enlarged finite set $I$ supporting $D'$, $K_I D'$
+has a continuous kernel. Approximate it to within
+$\eps\min K_I$ by finite sums of continuous functions
+of the output times polynomials in the input.
+By symmetry and the range assertion these sums can
+be written $C''K_I$ for a finite-rank continuous-kernel
+operator $C''$. Tensor by the untouched factors and
+use $C'=MC''M^{-1}$. This proves \eqref{eq:move}.
+
+Approximate $A$ first by a sum of products
+$\prod_{j=0}^q a_j(X_j)$ on its original variables.
+In each term start at the right end of the kernel
+\[
+                  a_0 S a_1 S\cdots S a_q .
+\]
+Move the last multiplier through one $S$ by
+\eqref{eq:move}, multiply by the next multiplier on
+its left and continue. In a move through the $j$th
+step the suffix to the right is already $S^{q-j}$,
+so the error corresponds exactly to insertion of
+the path test
+\[
+               \left(\prod_{i<j}a_i(X_i)\right)
+                                      e(X_{j-1},X_j).
+\]
+Subtract these errors to give the modified test.
+Their prefactors are only the original multipliers,
+so the final uniform error can be made arbitrarily
+small. This gives the integrated kernel $CS^q$,
+which is also the kernel for $C\star1$ by
+\eqref{eq:star}.
+
+For the local statement put a finite tube of slice
+variables around the supports in these operations
+so every altered variable has its adjacent factors
+in the tube. The $q$ moves have enlarged supports
+by only a bounded number of layers per move.
+Hold all variables outside fixed and also the
+normal links used to fix axial gauge. On each
+interior slice integrate over the variables of
+the tube. All factors outside those needed in
+\eqref{eq:move} commute with the operators in that
+move. The kinetic kernel factors by variable, and
+conjugation by $M$ uses only incident factors.
+Thus the same calculation gives equality for these
+integrals with the exterior held fixed, including
+when the within-slice weights near the tube boundary
+use fixed exterior values. The axial change preserves
+the reference. The normalizing divisor for conditional
+integration is common. This proves the claim, with
+an empty resampling set when $q=1$.
+\end{proof}
+
+\subsection{The two sides}
+
+Write $a_C^+$ for $C\star1$ on the positive side and
+$a_C^-$ for the reflected reading. For two local
+operators $C,D$ one has, for a Gibbs law,
+\begin{equation}\label{eq:collapse}
+             \E a_C^- a_D^+=\E a_{C^*D}^+ .
+\end{equation}
+Indeed only the variables on the common slice in a
+fixed finite set are resampled. Include the supports
+of $C,D$ and their adjacent factors. Up to common
+unchanged factors the conditional density there is
+$S(X_0,X_{-1})S(X_0,X_1)$. Applying
+\eqref{eq:star} to this product and integrating in
+$X_0$ composes $C^*$ and $D$. This proves
+\eqref{eq:collapse}. In particular for any coupling
+of the two prescribed halves, at any width $m$
+large enough,
+\begin{equation}\label{eq:approxcollapse}
+     \big|\E_\eta a_C^- a_D^+-\E_\eta a_{C^*D}^+\big|
+                           \le C_0\sqrt{d_m(\eta)}
+\end{equation}
+by \eqref{eq:replace} and \eqref{eq:costloss}.
+Here and below constants attached to marked operators
+may depend freely on them.
+
+\begin{proof}[Proof of the coupling assertions in
+Theorem~\ref{th:coupling}]
+It suffices by uniform approximation to compare
+products of real continuous local tests on the two
+closed sides. In the gauge case average each test
+over gauge changes at its off-slice vertices. This
+does not affect a Gibbs expectation, since the two
+sets of vertices are disjoint. For the coupling
+$\eta$ the error is at most a constant times
+$\sqrt{d_m(\eta)}$. To see this, take $m$ so large
+that all the links affected by the changes are
+interior, and resample these links by
+\eqref{eq:replace}. The resampling kernel is gauge
+invariant for these changes and hence gives the same
+integral for the original and averaged tests.
+The averaged tests can now be evaluated in axial
+gauge since the changes of frame away from the slice
+leave them invariant.
+
+Use Lemma~\ref{lem:move} on each of the two tests.
+The uniform errors can be made arbitrarily small
+in their product. With the resulting operators
+fixed, resampling the interior variables in each
+of the two tubes permits replacement of the modified
+tests by $a_C^-,a_D^+$, again up to a constant times
+$\sqrt{d_m(\eta)}$. One may do this consecutively
+since the other test is on the opposite closed side.
+All these replacements are exact after the indicated
+uniform approximations under $\mu$. Now use
+\eqref{eq:approxcollapse} and the equality of the
+positive-side marginals. This proves \eqref{eq:quant}.
+
+The law obtained by coupling the two given halves
+independently given $Z$ has zero cost. It therefore
+equals $\mu$. Uniqueness of this coupling among
+all zero-cost couplings follows from the same
+comparison.
+\end{proof}
+
+
+\subsection{Reading a half-space from the slice distribution}
+
+We finish Theorem~\ref{th:coupling}. Take two copies
+of the positive half marginal, conditionally independent
+given $Z$, and place one on the negative side by
+reflection. The resulting law has zero loss on
+every symmetric segment by \eqref{eq:costloss} for
+reflected halves. Hence it has the Gibbs property by
+\eqref{eq:replace} on arbitrarily large segments.
+
+Write $Z=(v,x)$, with $v$ the variables in a finite
+set $I$ and $x$ the rest of the slice. Let $p_x(v)$
+be the conditional density on $I$ given $x$. It is
+bounded above and below by strictly positive constants
+at fixed $I$ by the Gibbs bounds. Define
+\[
+       b(v,x;v')=\E\left[
+          \frac{S((v',x),X_1)}{S((v,x),X_1)}
+                                    \,\middle|\, Z=(v,x)\right]
+\]
+with axial gauge from $Z$. For almost every $x,v,v'$,
+\begin{equation}\label{eq:root}
+                  b(v,x;v')=\sqrt{p_x(v')/p_x(v)} .
+\end{equation}
+Indeed the conditional density ratio on replacing $v$
+by $v'$ in the whole field is the product of the
+two corresponding step ratios. Averaging that ratio
+given $Z$ gives $p_x(v')/p_x(v)$ by disintegration,
+since the old conditional density cancels the
+denominator. Conditional independence of the two
+identically distributed sides makes this average
+$b(v,x;v')^2$. Use strict positivity.
+
+It follows for a continuous-kernel $C$ on $I$ that
+\[
+           \E a_C^+=\int \langle\sqrt{p_x},C\sqrt{p_x}\rangle
+                                                \,\mu_{\rm out}(dx),
+\]
+where $\mu_{\rm out}$ is the law of $x$. Identity
+deltas on some variables are allowed by approximation.
+For instance replace each delta by a continuous
+approximate identity on the compact group. On the
+left, uniform continuity of the incident weights gives
+convergence under the expectation. On the right use
+strong convergence on $L^2$ and uniform boundedness
+of the operators. These facts follow for nonnegative
+normalized convolution approximants supported near
+identity by density of continuous functions. In the
+finite alphabet case no approximation is needed.
+
+Thus $\E a_C^+$ is determined by the slice marginal
+alone. Gauge averaging and Lemma~\ref{lem:move} show
+the same for every continuous local test of the
+positive half-space. The reflected negative marginal
+obeys exactly the same formula by using two copies
+of that marginal. Hence the two half-space marginals
+agree after reflection, and the conditional independence
+already proved determines the whole law. This completes
+Theorem~\ref{th:coupling}.
+
+\section{Two replicas with a shared observation}
+
+\begin{proof}[Proof of Theorem~\ref{th:zero}]
+Write $\cU=(F_i)_i$. Sample $\cA,\cU$ with their
+joint law, then draw two copies of $\cB$ independently
+given $\cA,\cU$. The copies agree on $Z$.
+Reflect the first copy to the opposite side. The
+result is a coupling $\eta$ of the prescribed halves
+by Theorem~\ref{th:coupling}. It is stationary parallel
+to the cut by stationarity of the joint law and
+uniqueness of conditional probabilities up to null sets.
+
+Put $b=h_\parallel(F\mid\cA)$. For every width $m$,
+\begin{equation}\label{eq:info}
+                         d_m(\eta)\le b .
+\end{equation}
+Indeed the mutual information in \eqref{eq:cost}
+between pieces of the replicas given $Z$ is at most
+that between the corresponding positive piece and
+$(\cA,\cU)$ given $Z$. Here we use conditional
+independence of the replicas and data processing.
+The latter information equals the mutual information
+with $\cU$ given $\cA$, by the conditional independence
+of the original halves given $Z$. Divide by volume
+and use the rate chain rule. Explicitly the limit is
+\[
+        h_\parallel(F\mid\cA)
+               -h_\parallel(F\mid\cA,\cB_m)\le b .
+\]
+The conditioning on entire fields even before the
+volume limit is permitted by Section~\ref{sec:loss}.
+This proves \eqref{eq:info}.
+
+For a real continuous local $B$ on the positive
+half-space the left hand side of \eqref{eq:prediction}
+is
+\[
+                 \E_\eta B\,\theta B-\E_\mu B\,\theta B,
+\]
+where $\theta$ is reflection at the cut. Apply
+\eqref{eq:quant} and \eqref{eq:info}. If $b=0$ we
+obtain
+\[
+             \E_\mu[B\mid\cA,\cU]=\E_\mu[B\mid\cA].
+\]
+By density and bounded convergence this holds for
+all bounded $\cB$-measurable $B$. Therefore $\cU$
+and $\cB$ are conditionally independent given $\cA$.
+Since $\cU$ is itself measurable on $\cA\vee\cB$,
+it is measurable on $\cA$, which proves the forward
+implication. The reverse follows directly by
+parallel translation.
+\end{proof}
+
+\section{The amount of information at a distance}
+
+We first estimate the cost of sharing a set of walls.
+Work in the original coordinates, with $y$ normal to
+the common slice $Z$. For an integer $\ell\ge2$ and
+each of the $p$ remaining unbounded coordinates take
+the planes on which that coordinate is a multiple
+of $\ell$. Let $\cD$ consist of all tangential links
+on any of these planes, or all spins on them. We
+also use parallel translates of this grid. Let
+$\cH_\ell$ be the closed half-space $y\ge\ell$,
+including also the incoming bonds from $y=\ell-1$.
+
+\subsection{Independent updates on the shared walls}
+
+Given $(\cA,\cD,\cH_\ell)$, draw two independent
+copies of $\cB$ from their conditional law. Update all
+variables in $\cD\setminus\cA$ in each copy by single-variable
+Gibbs updates, using independent randomness for the two
+copies. Use a fixed periodic coloring with finitely many
+colors such that no interaction meets two variables of
+one color. Such a coloring is obtained using coordinate
+residues, direction and position in the finite periodic
+factor. Complete each color before starting the next.
+Within a color update independently given the remainder.
+This update preserves $\mu$ on each copy together with
+$\cA$. Indeed the Gibbs law on any finite family of
+variables of this color given all others is the product
+of the individual kernels which only use the remaining
+colors, or variables left fixed. This gives the claimed
+conditional product on the entire updated color by
+testing finite families. Moreover given all original
+variables, the updated values on any $b$ specified
+updated variables have density at most $\exp(Cb)$
+relative to product reference. At each color this
+bound holds conditionally on all earlier updates, with
+$b$ replaced by the number specified at that color.
+Integration from the last color backwards proves the
+bound.
+
+Reflect the first updated copy across $Z$ and average
+over the finitely many parallel translates of the
+grid and color pattern. Denote the resulting coupling
+by $\eta_\ell$. It is stationary parallel to $Z$ with
+the prescribed marginals, by Theorem~\ref{th:coupling}.
+
+\begin{lemma}\label{lem:costplanes}
+For all $m\ge1$ and $\ell\ge 2m$,
+\begin{equation}\label{eq:costplanes}
+                     d_m(\eta_\ell)\le Cm/\ell .
+\end{equation}
+The constant depends only on the model.
+\end{lemma}
+\begin{proof}
+For the information of finite pieces of the copies
+given $Z$ we may bound by the average over the choices
+of pattern of the conditional information at that choice.
+Indeed the first marginal given $Z$ is independent
+of the choice and we can add the choice to the second
+argument of the information. Fix a pattern. Let $V$
+denote a piece of one updated copy in $\cB_m\setminus Z$
+with parallel coordinates in $D_L$. As in
+\eqref{eq:info}, the information with the other copy
+given $Z$ is at most
+\[
+  I(V\,;\,\cA,\cD,\cH_\ell\mid Z)
+                      =I(V\,;\,\cD,\cH_\ell\mid\cA).
+\]
+The equality uses the unchanged joint marginal with
+$\cA$ and Theorem~\ref{th:coupling}. On the right the
+conditioning uses the original half-space and the
+additional data are the \emph{original} grid and distant half-space values.
+
+Write $V=(V_0,V_1)$ for the unchanged and updated
+variables, respectively. The term
+$I(V_1\,;\,\cD,\cH_\ell\mid\cA,V_0)$ costs at most $C$ times
+the number of variables of $V_1$. Indeed the density
+bound holds even conditional on the initial variables,
+which include $\cD,\cA,\cH_\ell,V_0$. Compare to product
+reference and use convexity of relative entropy.
+After division by $|D_L|$ this gives at most $Cm/\ell$
+in the limit.
+
+To treat $V_0$, assign the crossing links in the
+$y$ direction to their \emph{upper} endpoint. Write
+$X,Y$ for the fields of all variables off and on
+the selected planes. Thus $\cA=(X_{\le0},Y_{\le0})$
+and $\cD=Y$, where the subscripts refer to $y$.
+First treat the information with $\cD$. In parallel
+entropy rates use cells of period $\ell$ in all $p$
+directions, dividing rates by $\ell^p$ to express them
+per actual parallel site. The chain rule gives
+\begin{align*}
+ \lim_{L\to\infty}|D_L|^{-1} I(V_0\,;\,\cD\mid\cA)
+   &= h(X_{1:m}\mid X_{\le0},Y_{\le0})
+                         -h(X_{1:m}\mid X_{\le0},Y)\\
+   &\le h(X_{1:m}\mid X_{\le0})-h(X_{1:m}\mid X_{\le0},Y)\\
+   &=m\,[h_{\rm full}(X)-h_{\rm full}(X\mid Y)] .
+\end{align*}
+Here $h_{\rm full}$ is per actual spacetime site. The
+last equality follows by ordering first in $y$ and
+then lexicographically within each parallel plane,
+using the entropy formula in Section~\ref{sec:loss}.
+Partial cells at the edges do not affect the limit by
+the Gibbs bounds.
+
+The difference in brackets is at most $C/\ell$.
+Indeed for the off-plane variables in a large box,
+condition on $Y$ and the other off-plane variables
+outside the box. Compare this conditional law to
+the one with all terms meeting $Y$ or crossing the
+boundary deleted. The reference no longer depends on
+the conditioning data. The log density ratio is bounded
+by $C$ times the number of selected plane sites in
+the box plus $C$ times its boundary size. The mean
+relative entropy to any fixed reference bounds the
+mutual information. Take the volume limit.
+
+It remains to bound the information of $V_0$ with
+$\cH_\ell$ given $\cA,\cD$. For $r\ge1$ set
+\[
+ e(r)=\sup_{v,w\ge1}
+       \calI(X_{1-v:0}\,;\,X_{r:r+w-1}\mid Y),
+\]
+where $\calI$ uses entropy rates parallel to $Z$.
+These numbers decrease with $r$ and $e(1)\le C$
+uniformly in $\ell$. Indeed take the left strip of
+fixed width $v$ in a parallel box and condition on
+$Y$ and all other off-grid data. Compare to the
+law retaining all dependence on $Y$ and deleting
+interactions between the off-grid variables inside
+and those outside the finite strip. There are at
+most $C$ such interactions per parallel site at the
+two end faces and a negligible lateral boundary
+in the limit at fixed $v$. The comparison reference
+depends only on $Y$, giving the bound on conditional
+mutual information.
+
+By the rate chain rule and stationarity in $y$,
+\begin{align*}
+ &\lim_{L\to\infty}|D_L|^{-1}
+               I(V_0\,;\,\cH_\ell\mid\cA,\cD)\\
+ &\qquad=h(X_{1:m}\mid X_{\le0},Y)
+                    -h(X_{1:m}\mid X_{\le0},Y,X_{\ge\ell})\\
+ &\qquad=e(\ell-m)-e(\ell).
+\end{align*}
+For the last equality start with finite widths.
+Enlarging the left strip from $1-v:0$ to $1-v:m$
+gives the difference by adding $X_{1:m}$ last.
+Both information rates converge increasingly as
+$v,w\to\infty$ and the conditional entropies on
+the fixed added strip converge by the lexicographic
+formula. The difference is nonincreasing in $\ell$
+when the grid is held fixed and only the distant cut
+is moved. Therefore, with $R=\lfloor(\ell-1)/m\rfloor$,
+\[
+   R\,[e(\ell-m)-e(\ell)]\le e(\ell-Rm)-e(\ell)\le C.
+\]
+As $\ell\ge2m$, this costs at most $Cm/\ell$.
+This proves \eqref{eq:costplanes}.
+\end{proof}
+
+\begin{lemma}\label{lem:costgain}
+Let $B$ be a bounded real local function on $\cB$.
+For $\ell$ sufficiently large depending only on its
+support,
+\begin{equation}\label{eq:costgain}
+ \big\|\E_\mu[B\mid\cA,\cR_{2\ell}]-\E_\mu[B\mid\cA]\big\|_2^2
+       \le 2\big(\E_{\eta_\ell} B\,\theta B-\E_\mu B\,\theta B\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a fixed pattern the difference on the right
+before the factor two is
+\[
+          \big\|\E[B'\mid\cA,\cD,\cH_\ell]-\E_\mu[B\mid\cA]\big\|_2^2,
+\]
+where $B'$ is read on an updated copy. Indeed given
+the initial common data the copies are independent,
+and the joint law of a single copy with $\cA$ is
+unchanged. Thus every pattern contributes nonnegatively.
+
+For at least half the patterns, if $\ell$ is sufficiently
+large, all grid planes miss a fixed box about the
+origin containing the support of $B$, counting both
+bond endpoints. This follows by a union bound over
+the $p$ coordinates. Then $B'=B$. The grid planes
+bounding the cell containing this box together with
+$y=0,\ell$ enclose a finite region. Its interior
+variables, with the tangential boundary variables
+excluded, have no interactions with the exterior
+beyond the common data. This holds for bonds since
+each plaquette spans at most one unit in any coordinate,
+and those entirely on a bounding plane use fixed
+tangential links. Its interior is disjoint from
+$\cR_{2\ell}$. Finite Gibbs resampling therefore gives
+\[
+ \E_\mu[B\mid\cA,\cD,\cH_\ell,\cR_{2\ell}]
+             =\E_\mu[B\mid\cA,\cD,\cH_\ell].
+\]
+Any part of the test on the common slice is fixed.
+Thus by orthogonal projection the gain from revealing
+the grid and distant cut over $\cA$ dominates that from
+$\cR_{2\ell}$. Averaging proves the assertion.
+\end{proof}
+
+In particular \eqref{eq:quant} already proves uniform
+convergence to zero on the left of \eqref{eq:costgain}
+for each continuous local $B$. To obtain the rate
+and control the full local distribution we keep track
+of the regularity needed for moving an operator.
+
+\subsection{Polynomial degree and the price of a move}
+
+For the Wilson theory, let $\cV_n(I)$ denote the
+space of polynomials of total degree at most $n$ in
+the entries of $\rho$ and their conjugates on a fixed
+finite set $I$ of links. Write
+\[
+                         N(n)=n\log(n+2).
+\]
+Constants in this subsection may depend on fixed
+supports and on the model. We give details of the
+growth estimates, since mere density of the range
+of $K$ would give no rate.
+
+First, $\cV_n(I)$ admits an orthonormal basis of
+at most $\exp(Cn)$ functions, each having a polynomial
+expression with sum of absolute coefficients bounded
+by $\exp(Cn)$, for $n\ge1$. In fact use normalized
+matrix entries of the irreducibles occurring in
+the powers up to $n$ of the direct sum of
+$\rho\oplus\bar\rho$ over the factors. Each such
+representation embeds isometrically into one of the
+tensor powers. Expanding the matrix entries and
+bounding the $\ell^1$ norms of the two embedded
+unit vectors by the square root of the dimension
+gives the claimed bound, including the square root
+dimension normalization of the entry. Schur
+orthogonality and decomposition give a basis.
+On this space $K_I^{-1}$ has $L^2$ norm at most
+$\exp(CN(n))$. For a constituent first appearing
+in degree $s\le n$ on one link, its convolution
+eigenvalue is at least $u^s/(s!\dim)$ by the
+character expansion in Lemma~\ref{lem:move}. Multiply
+these estimates over the fixed set of links.
+
+Second, conditional densities on $I$ given any
+subfield of the exterior have $L^2$ distance at
+most $C\exp(-cN(n))$ from $\cV_n(I)$, uniformly
+in the conditioning. Indeed for the entire exterior
+the density is a normalized exponential of a real
+polynomial of bounded degree and bounded coefficient
+sum. The normalizer and its inverse are bounded.
+Taylor expansion of the exponential through order
+$\lfloor n/D\rfloor$, for a fixed degree bound $D\ge1$,
+has uniform error of this size by the factorial
+remainder. Mixtures give the same estimate, using
+convexity of distance to the subspace. This estimate
+also holds for tangential variables in axial gauge
+given the original exterior, since the changes of
+frame are fixed there and preserve Haar measure.
+
+\begin{lemma}\label{lem:degree}
+For each fixed finite support on $\cB$ there are
+$C,c>0$ and $m$ such that the following holds.
+Take a real continuous test $B$ of norm at most one
+on that support. Average off-slice gauges and work in
+the axial coordinates $X_0,\ldots,X_q$ from $Z$.
+Project the resulting test orthogonally onto
+$\cV_n(I)$ in all the indicated off-slice tangential
+variables $I$ at levels $1,\ldots,q$, keeping $X_0$
+as parameter. Call this test $B_n$. Then
+\begin{align}
+ \big|\E_\eta B_n\,\theta B_n-\E_\mu B_n\,\theta B_n\big|
+    &\le C\exp(-cN(n))+C\exp(CN(n))\sqrt{d_m(\eta)}
+                      \label{eq:inversion}
+\end{align}
+for every coupling in Theorem~\ref{th:coupling} and
+$n\ge1$.
+\end{lemma}
+
+\begin{proof}
+The basis estimate above writes $B_n$ as a sum of
+at most $\exp(Cn)$ products $\prod_{j=0}^q a_j(X_j)$.
+Here $a_0$ is continuous with sup norm at most
+$\exp(Cn)$ and the other $a_j$ are monomials of
+degree at most $n$ with sup norm at most one.
+Take real and imaginary parts as needed, at fixed
+$q$, or use the complexified move and then its real
+part. Only the final multiplication uses $a_0$.
+
+Apply the moves in Lemma~\ref{lem:move} to one
+term. We claim each error ratio in \eqref{eq:move}
+can be made at most $\exp(-3N(n))$ with final
+operator coefficients bounded by $\exp(CN(n))$.
+Here each identity delta is counted with its
+coefficient, so the bound controls the total variation
+of each row and column of the kernel. We justify
+the claim inductively. Before a move the kernel of
+the local $D$ is a polynomial of degree $\le C_1 n$
+with absolute coefficient sum $\le\exp(C_1 N(n))$,
+times a bounded number of exponentials of fixed
+bounded-degree polynomials with uniformly bounded
+coefficient sums, allowing identity deltas on
+untouched variables. Initially $D$ is a multiplier.
+In $K_I D'$ as in \eqref{eq:move}, using here $I$
+for the finite active set of that move, the identity
+deltas simply substitute variables. The remaining
+integrals are over a fixed finite product of Haar
+spaces. Their integrands have the stated form with
+possibly larger constants, since the additional
+$M^{\pm1}$ ratios and $K_I$ have exactly the indicated
+exponential form.
+
+Truncate the exponential of the sum of its exponents
+at order $An$ for a fixed sufficiently large integer
+$A$. The unmultiplied error is at most
+$e^B B^{An+1}/(An+1)!$ for a constant $B$, by Taylor's
+formula. Including the polynomial prefactor, choose
+$A$ large enough for uniform error at most
+$(\min K_I)\exp(-3N(n))$ for all $n\ge1$.
+The truncated polynomial, after the integrations,
+has degree $\le C_2 n$ and sum of absolute coefficients
+$\le\exp(C_2 N(n))$. Indeed the absolute coefficient
+sum of a truncated exponential is bounded by the
+exponential of the coefficient sum of its argument,
+and Haar moments of monomials have absolute value
+at most one. Invert $K_I$ on the input variable of
+this polynomial. The basis and inverse estimates above
+produce a kernel for $C''$ of degree $\le C_3 n$
+and coefficient sum $\le\exp(C_3 N(n))$. This may
+also be seen by expanding jointly in the two
+orthonormal bases, multiplying by the inverse
+eigenvalues on the input and returning to monomials.
+Conjugating by $M$ and multiplying by the next
+positive-level $a_j$ preserves the asserted form,
+with enlarged constants. There are only $q$ moves,
+on supports fixed independently of $n$.
+
+Consequently the sum of path errors in
+Lemma~\ref{lem:move}, including the number of terms
+and untouched prefixes, is bounded by
+$\exp(Cn-3N(n))$. The norm of $B_n$ is at most
+$\exp(Cn)$. Thus modifying the two tests in the
+product costs at most $C\exp(-cN(n))$ in total
+uniform error. The final operators have coefficients
+bounded by $\exp(CN(n))$, including all terms and
+the last seam multiplication. Their marked tests,
+and the products used in \eqref{eq:collapse}, obey
+the same type of bound on the fixed supports.
+Apply \eqref{eq:replace} in the two tubes and at the
+common slice as in Theorem~\ref{th:coupling}.
+The constants from the grids are independent of $n$
+since the supports are fixed. This gives
+\eqref{eq:inversion}.
+\end{proof}
+
+For the finite alphabet model the same proof gives
+directly
+\begin{equation}\label{eq:finitespin}
+ \big|\E_\eta B\,\theta B-\E_\mu B\,\theta B\big|
+                 \le C\sqrt{d_m(\eta)}
+\end{equation}
+for norm at most one on a fixed support. Every
+inverse in the finite-dimensional moves is bounded,
+and no truncations are required.
+
+\subsection{From predictions to the entire local distribution}
+
+\begin{proof}[Proof of Theorem~\ref{th:power}]
+Take any real continuous $B$ of sup norm at most
+one on $J$. For the Wilson theory choose $k$ large
+enough that all off-slice changes of gauge used on
+this test preserve both $\cA$ and $\cR_k$ pointwise.
+The conditional expectations given $\cA$ or
+$\cA\vee\cR_k$ therefore agree with those of the
+gauge average, by the finite Gibbs property. In
+projecting this average to $B_n$, each of these
+two conditional expectations changes pointwise by
+at most $C\exp(-cN(n))$, up to null sets.
+Indeed condition first on the exterior of the
+original tangential variables corresponding to $I$.
+This includes both conditioning fields and all links
+used in the axial changes of frame. Take the inner
+product of the projection residual with the conditional
+density. Its absolute value is bounded by the
+$L^2$ error of projecting the density, since the
+norm of the residual test is at most one in $L^2$.
+The estimate preceding Lemma~\ref{lem:degree} applies.
+
+Now use \eqref{eq:costgain} for $B_n$, then
+\eqref{eq:inversion} and \eqref{eq:costplanes}, with
+$\ell=\lfloor k/2\rfloor$, using
+$\cR_k\subseteq\cR_{2\ell}$. The support of $B_n$ including the changes
+of frame remains in a fixed box. We obtain
+\[
+    \big\|\E[B\mid\cA,\cR_k]-\E[B\mid\cA]\big\|_2^2
+      \le C\exp(-cN(n))+C\exp(CN(n))k^{-1/2}.
+\]
+Take $n=\lfloor b\log k/\log\log k\rfloor$ for large
+$k$ and a sufficiently small fixed $b>0$. Since
+$N(n)\sim b\log k$, the right side is at most
+$Ck^{-a_0}$ for some $a_0>0$. In the finite spin case
+use \eqref{eq:finitespin} directly to get $a_0=1/2$.
+The constants are uniform in $B$ on the given support.
+
+Let $p,r$ denote the conditional densities of $U_J$
+given $\cA\vee\cR_k$ and $\cA$, respectively. Both are
+uniformly bounded above and away from zero by the
+Gibbs bounds. With $\nu$ the product reference on $J$,
+\[
+       I(U_J\,;\,\cR_k\mid\cA)
+          =\E D_{\rm KL}(p\|r)
+          \le C\E\int|p-r|^2\dd\nu
+\]
+by $\log x\le x-1$. For finite spins use the
+prediction estimate on the indicators of all local
+configurations. For the Wilson model the squared
+$L^2$ norms of the tails beyond $\cV_n(J)$ are
+bounded by $C\exp(-cN(n))$. Every coefficient of
+$p-r$ up to degree $n$ is a difference of conditional
+predictions of a continuous test of sup norm at most
+$\exp(Cn)$. There are at most $\exp(Cn)$ coefficients.
+Apply the prediction estimate to their real and
+imaginary parts after scaling. This bounds the
+information by
+\[
+            C\exp(-cN(n))+C\exp(Cn) k^{-a_0}.
+\]
+Take $n$ as above and decrease the positive exponent
+if necessary. This proves \eqref{eq:power}.
+\end{proof}
+
+The argument uses the whole lateral half-space in an
+essential way. In particular the replica construction
+bounds the cost of conditioning on all the extra
+walls \emph{after} conditioning on that half-space.
+A bound of the same kind with only a subset of the
+lateral data present does not follow by monotonicity.
+
+\section{Only a finite part of the slice is observed}
+
+We use two comparisons with independently sampled
+half-spaces. The grid construction in the previous
+section gives extra common observations. For the
+opposite comparison we give the two copies less
+common information.
+
+\subsection{Joining in finite blocks}
+
+Partition the parallel coordinates into translates of
+$[1,\ell]^p\cap\Z^p$. Include all variables assigned
+by their parallel origins to a given block $D$.
+In that block draw the restriction $Z_D$ of the
+slice, then two copies of the positive half restricted
+to that block, independently given just $Z_D$.
+Reflect one copy. Use independent such draws in all
+blocks. Average over the $\ell^p$ parallel choices
+of the origin of this partition. Write $\xi_\ell$
+for the resulting law. The two outer slices of every
+symmetric strip have the same marginal as the central
+one under this law, but the marginals need only agree
+locally with those of $\mu$.
+
+For every $m$ the law on the symmetric strip satisfies
+\begin{equation}\label{eq:blockloss}
+ L_{2m}(\xi_\ell)\le C m/\ell,\qquad
+ |\E_{\xi_\ell}A-\E_\mu A|\le C_I\|A\|_\infty/\ell
+\end{equation}
+where $A$ in the second bound is any test on one
+closed side with fixed finite support $I$.
+Indeed a fixed support fits in one block except
+for an $O_I(\ell^{-1})$ fraction of origins. For
+the loss, the change in step energy comes only
+from interactions crossing block boundaries, with
+total cost at most $Cm/\ell$ per parallel site.
+The conditional entropy rate in the loss is
+\[
+             2|D|^{-1}H_\mu((\cB_m\setminus Z)_D\mid Z_D).
+\]
+Here the two halves are independent given $Z$
+at a fixed block origin, the blocks are independent,
+and the initial and central slice entropy rates agree.
+Averaging over finitely many origins has no effect on
+rates. The displayed value is at least
+$2h_\mu(\cB_m\mid Z)$ by subadditivity, with the usual
+omission of the repeated data. This proves
+\eqref{eq:blockloss}.
+
+In both \eqref{eq:blockloss} and \eqref{eq:costplanes},
+the coefficients of $m/\ell$ can be taken at most
+$C(1+u)$ for Wilson theory. In fact the counted log
+weights are bounded by $Cu$, and single-variable
+update densities are bounded by $\exp(Cu)$.
+
+\subsection{The two half-spaces off the common slice}
+
+Take first a real test $B$ supported on one closed
+side on a fixed finite set. At an origin for which its
+support fits in a single block $D$, the difference
+between $\E_\mu B\,\theta B$ and the corresponding
+expectation in the block law is
+\[
+          \|\E_\mu[B\mid Z]-\E_\mu[B\mid Z_D]\|_2^2.
+\]
+If $\ell=\lfloor k/2\rfloor$ and $k$ is sufficiently
+large, $Z_D\subseteq Z[k]$ at such origins. Indeed
+$D$ meets a fixed box. Thus this difference dominates
+the corresponding squared norm with $Z[k]$ in place
+of $Z_D$. The exceptional origins cost at most
+$C\|B\|_\infty^2/\ell$ after averaging.
+
+For spins use \eqref{eq:finitespin} with the following
+minor modification. In the proof of
+\eqref{eq:approxcollapse} and subsequent comparisons
+use the first bound of \eqref{eq:blockloss} in
+\eqref{eq:replace}. The final marked test on one side
+is compared by the second bound of \eqref{eq:blockloss}.
+This gives a bound $Ck^{-1/2}$ on the squared norm
+with $Z[k]$ for all tests of norm at most one.
+
+For Wilson fields use the same modification in
+Lemma~\ref{lem:degree}, with the extra error
+$C\exp(CN(n))/\ell$ in \eqref{eq:inversion}, by
+the bounds on the final marked tests. The exceptional
+origins contribute at most $C\exp(Cn)/\ell$ for
+$B_n$. Thus the same argument as in the proof of
+Theorem~\ref{th:power}, now using the pair of
+conditioning fields $Z$ and $Z[k]$, gives
+\[
+     \|\E[B\mid Z]-\E[B\mid Z[k]]\|_2^2
+                    \le C\exp(-cN(n))+C\exp(CN(n))k^{-1/2}
+\]
+for the original continuous tests of norm at most one.
+The gauge averaging and conditional density estimates
+apply since these conditioning fields use only the
+common slice. Optimize $n$ and use the same finite
+basis and density argument for $J$ off the slice
+on one side, giving
+\[
+                  I(U_J\,;\, Z\mid Z[k])\le C_J k^{-a_J}.
+\]
+
+Suppose the side is positive. Given $Z$, the two
+halves are independent. In particular
+$I(U_J\,;\,\cR_k\mid Z)=I(U_J\,;\,\cR_k\mid\cA)$,
+which we bound by Theorem~\ref{th:power}. Combine
+the two bounds by the chain rule using
+$Z\vee\cR_k=Z[k]\vee\cR_k$. For two sets $J_+,J_-$
+on opposite open sides the corresponding informations
+in \eqref{eq:patch} add as an upper bound, since
+these readings are conditionally independent given
+$Z\vee\cR_k$. This proves \eqref{eq:patch}.
+
+\subsection{Missing values on the slice}
+
+For \eqref{eq:patchhole} we do not need to invert
+the kinetic kernel. Instead we test the exact ratio
+of local weights. Write $v$ for the variables of
+$S$, and $v'$ for proposed replacements. Let
+$R^\pm(v')$ be the ratios of the weights of the
+two adjacent steps with $v'$ in place of $v$, the
+rest unchanged. They include half of the terms
+within the common slice on each side. Put
+\[
+                  D=\int R^+(v')R^-(v')\,d\nu_S(v')
+\]
+using the product probability reference on $S$.
+These variables have support in a parallel box of
+radius $r+C$ and a strip of width one on either side.
+All ratios and their inverses are at most
+$\exp(C|S|)$. Below $C$ in these exponential bounds
+may change from line to line, with dependence at
+most linear in $1+u$ for the Wilson weight.
+
+The product of the two ratios is the full conditional
+Gibbs density ratio. Thus $\gamma_S D=1$. For each
+of $\eta_\ell$ and $\xi_\ell$, with $\ell=\lfloor k/2\rfloor$,
+\eqref{eq:replace} and the strip loss bounds imply
+\begin{equation}\label{eq:testone}
+           \left|\E D-1\right|
+                \le \exp(C|S|) r^{p/2} k^{-1/2}.
+\end{equation}
+Indeed the separation of translates in the proof of
+\eqref{eq:replace} need only be $C r$. For $\mu$
+one has $\E_\mu D=1$ exactly.
+
+For conditioning data $\calG$ containing $v$ and
+the neighboring slice variables used in the ratios,
+write
+\[
+             b^\pm_{\calG}(v')=\E_\mu[R^\pm(v')\mid\calG].
+\]
+Use $L^2$ norms under $\mu$ and $d\nu_S(v')$.
+By reflection and the Markov property at $Z$,
+$\|b_Z^\pm\|_2^2=\E_\mu D=1$.
+We claim
+\begin{equation}\label{eq:bratio}
+       \|b^\pm_{Z\vee\cR_k}-b^\pm_{Z[k]}\|_2^2
+                        \le \exp(C|S|)r^{p/2}k^{-1/2}.
+\end{equation}
+
+For the part between $Z[k]$ and $Z$ use the block
+comparison. At an origin where the entire support fits
+in a single block $D_0$, its expectation of $D$ equals
+$\|b_{Z_{D_0}}^\pm\|_2^2$. Here $Z_{D_0}\subseteq Z[k]$
+for $k\ge Cr$. The deficit from one therefore
+dominates $\|b_Z^\pm-b_{Z[k]}^\pm\|_2^2$.
+The exceptional fraction is at most $C r/k$, and
+its absolute contribution is at most
+$\exp(C|S|)r/k$. Use \eqref{eq:testone} and
+$r/k\le r^{p/2} k^{-1/2}$.
+
+For the part between $Z$ and $Z\vee\cR_k$ use
+$\eta_\ell$. Precisely as in Lemma~\ref{lem:costgain},
+at every fixed grid pattern its expectation of $D$
+minus one is the squared gain for the updated test
+$R^+$ over $\cA$, integrated in $v'$. At least half
+the patterns miss the whole support for $k\ge Cr$.
+For these the squared gain dominates
+$\|b_{\cA\vee\cR_k}^+-b_{\cA}^+\|_2^2$, since the
+grid shields the local support from $\cR_k$.
+The latter norm equals
+$\|b_{Z\vee\cR_k}^+-b_Z^+\|_2^2$ by the Markov
+property at $Z$. Use \eqref{eq:testone} and reflection
+for the minus side. Orthogonality proves
+\eqref{eq:bratio}.
+
+Let $p_1,p_0$ be the conditional densities of $v$
+given $(Z[k]\setminus S)\vee\cR_k$ and $Z[k]\setminus S$,
+respectively. They and their inverses are bounded by
+$\exp(C|S|)$. As in \eqref{eq:root}, by the Gibbs
+ratio identity,
+\[
+      \frac{p_1(v')}{p_1(v)}
+          = \E[R^+(v')R^-(v')\mid Z\vee\cR_k]
+          = b^+_{Z\vee\cR_k}(v') b^-_{Z\vee\cR_k}(v').
+\]
+The second equality uses conditional independence of
+the two sides. The ratio $p_0(v')/p_0(v)$ is the
+orthogonal projection of this product onto the
+readings of $Z[k]$ for each $v'$. Compare it to the
+candidate $b^+_{Z[k]}(v')b^-_{Z[k]}(v')$ there.
+By \eqref{eq:bratio} and the uniform bounds,
+\[
+     \left\|\frac{p_1(v')}{p_1(v)}
+                -\frac{p_0(v')}{p_0(v)}\right\|_2^2
+               \le\exp(C|S|) r^{p/2} k^{-1/2}.
+\]
+Integrating in $v'$ gives the same upper bound on
+$\E|1/p_1(v)-1/p_0(v)|^2$. Since the conditional
+law of $v$ has density $p_1$ under the finer data,
+the bounds on both densities convert this to the
+same type of estimate on
+$\E\int(p_1-p_0)^2/p_0\,d\nu_S$. This bounds the
+desired information and proves
+Theorem~\ref{th:patch}.
+
+\section{The full tail and the translation action}
+
+\begin{proof}[Proof of \eqref{eq:commute} and \eqref{eq:sharp}]
+By Theorem~\ref{th:power} and Pinsker's inequality,
+for each bounded local test $B$ the two conditional
+expectations given $\cA\vee\cR_k$ and given $\cA$
+converge to each other in $L^2$. Include only its
+variables outside $\cA$ in $J$, treating all others
+as parameters. The reverse martingale theorem and
+density of local tests give \eqref{eq:commute}.
+Finally, a bounded function on $\calP\vee\cB$ has
+conditional expectation given $\cA$ measurable on
+$\calP\vee Z$, by Theorem~\ref{th:coupling} applied
+first to products. If also measurable on the intersection
+in \eqref{eq:sharp}, it equals that conditional
+expectation by \eqref{eq:commute}.
+\end{proof}
+
+\subsection{Positivity in every stationary Wilson law}
+
+By Theorem~\ref{th:coupling} the successive slices
+$U_j$ are a stationary reversible Markov chain. Write
+$T$ for its selfadjoint contraction on $L^2$ of the
+slice distribution. The conditionally independent
+halves include the crossing links on their respective
+sides. For Wilson fields we need positivity of $T$
+in any of our stationary laws, without choosing
+particular finite-volume boundaries. We give a direct
+proof.
+
+Let $U,V$ be two successive slices and $h$ the links
+crossing from $U$ to $V$. At each vertex split
+$h=a b$ by choosing $a$ independently Haar and setting
+$b=a^{-1}h$. For a tangential link $e$ with initial
+and terminal vertices $i,j$, put
+\[
+        g_e=a_i^{-1}U_e a_j,\qquad
+        g'_e=b_i V_e b_j^{-1}.
+\]
+The mixed weight on the plaquette is
+$w(g_e(g'_e)^{-1})$. In the real space of complex
+matrices use the scalar product
+$\langle A,B\rangle=\Re\Tr(A^*B)$, put
+$\Phi(g)=\sqrt{2u}\rho(g)$, and let $\gamma$ be the
+standard real Gaussian measure there. With
+\[
+   L(g,z)=\exp\{\langle\Phi(g),z\rangle-\|\Phi(g)\|^2/2\}
+\]
+one has
+\[
+      w(g(g')^{-1})=\int L(g,z)L(g',z)\dd\gamma(z).
+\]
+Draw an auxiliary field $D=(z_e)$ independently
+between links conditional on the split step, with
+densities $L(g_e,z_e)L(g'_e,z_e)/w(g_e(g'_e)^{-1})$
+relative to $\gamma$. The law of the enlarged step
+is invariant under reflection, interchanging $(U,a)$
+and $(V,b^{-1})$, since the original law is reflection
+invariant by Theorem~\ref{th:coupling} and stationarity.
+
+Use product Haar and Gaussian references in the
+enlarged step. Replace each mixed log weight in the
+step energy by $\log L(g_e,z_e)+\log L(g'_e,z_e)$.
+The sum of mean step log weight and parallel entropy
+rate of the whole step is unchanged by the enlargement.
+Indeed the split uses Haar reference and the change
+in mean log weight is exactly the conditional relative
+entropy rate of the auxiliary variables. The chain
+rule in Section~\ref{sec:loss} applies with the
+Gaussian probability reference. All entropies involved
+are finite, since the added variables have uniformly
+bounded conditional relative entropy in the original
+enlargement.
+
+Given the entire $D$, draw the two split halves
+independently with their original conditional laws.
+This keeps all expected log weights and can only
+increase the entropy rate by conditional subadditivity.
+Now project to $(U,h,V)$ by multiplying the halves
+of the crossing links and dropping $D$. With the
+original log weights restored, entropy rate plus
+mean log weight can only increase again. To see this,
+use the reference-preserving coordinates $(a,h)$ in
+place of $(a,b)$. Conditional on the entire projected
+step, the change from original to enlarged log weight
+is the sum of log densities for the kernel that draws
+$a,D$ in the original enlargement. Indeed put $J=(U,h,V)$ and split the
+conditional entropy rate of $(a,D)$ as
+$h(a\mid J)+h(D\mid J,a)$. The first term
+is nonpositive. The second plus the expected log
+density per cell is nonpositive by applying relative
+entropy on every parallel box, conditional on the
+entire $J,a$, against the product of the indicated
+Gaussian laws. In both inequalities equality forces
+the specified product law conditionally. In fact
+the mean relative entropy on boxes against a conditional
+product is superadditive on disjoint sets. By parallel
+stationarity, a positive deficit on any fixed box
+would give a positive deficit per site by tiling.
+Expected log densities
+are finite since the Gaussian first moments are
+unchanged.
+
+The endpoint laws are unchanged. The original step
+has zero loss, and Lemma~\ref{lem:loss} bounds the
+projected step by the same variational value. Hence
+the projected step has zero loss as well. Concatenate
+copies using its conditional law given the initial
+slice. All finite segments have zero loss by the
+chain rule, so \eqref{eq:replace} makes this a
+stationary Gibbs law. It has the original slice
+marginal and therefore equals $\mu$ by
+Theorem~\ref{th:coupling}. All entropy comparisons
+were equalities, so the conditional laws of $a$ given
+$J$ and of $D$ given $J,a$ are also unchanged by the
+independent redrawing. Thus in the \emph{original}
+enlargement the two halves $(U,a),(V,b^{-1})$ are
+independent and identically distributed given $D$.
+In particular
+\[
+           \langle f,T f\rangle
+                  =\E|\E[f(U)\mid D]|^2\ge0.
+\]
+
+\subsection{Ergodicity and extremality}
+
+\begin{proof}[Completion of Theorem~\ref{th:turn}]
+Write $\calT=\bigcap_k\cR_k$. By \eqref{eq:commute}
+in every translate of the cut and with either
+orientation, $\calT$ is contained in each distant
+closed half-space. In one direction write $\cH_r^+$
+for the closed half-space $y\ge r$ without incoming
+crossing links. For a local test $B$ in $y\le j$
+and $r>j$, the Markov property and reversibility give
+\[
+          \E[B\mid\cH_r^+]=(T^{r-j}f)(U_r),
+                    \qquad f(U_j)=\E[B\mid U_j].
+\]
+By the spectral theorem the even powers of $T$
+converge strongly to the projection onto
+$\ker(1-T^2)$. Each projected function $g$ has
+$g(U_{j+2})=g(U_j)$ almost surely by computing
+the squared difference. Thus along even $r-j$
+the displayed conditional expectations converge in
+$L^2$ to a function invariant by translation by two.
+For Wilson fields positivity gives the same result
+with a one-step invariant limit. Use the reverse
+martingale theorem and density of local tests. This
+shows every event measurable in all $\cH_r^+$ has
+the asserted invariance in the chosen direction.
+
+Conversely, any event invariant by a fixed nonzero
+translation in $\Z^d$ belongs to $\calT$. Simply
+approximate it in probability by local events and
+translate the approximations arbitrarily far along
+the given vector. Applying this in all directions
+proves the stated equalities. An ergodic law for
+the indicated group therefore has trivial full tail.
+Such a Gibbs law is extremal among all Gibbs laws.
+Indeed the density of any component in a two-term
+convex decomposition into Gibbs laws is measurable
+outside every finite box, by the common conditional
+Gibbs kernel in the box, so it is constant.
+\end{proof}
+
+\begin{thebibliography}{99}
+\small
+\bibitem{Kuik} R. Kuik.
+\href{https://www.academia.edu/60873007/Markov_and_stability_properties_of_equilibrium_states_for_nearest_neighbor_interactions}{Markov and stability properties of equilibrium states for nearest-neighbor interactions}.
+Communications in Mathematical Physics \textbf{115} (1988), 529--552.
+
+\bibitem{GKS} S. Goldstein, R. Kuik and A. G. Schlijper.
+\href{https://doi.org/10.1007/BF02125696}{Entropy and global Markov properties}.
+Communications in Mathematical Physics \textbf{126} (1990), 469--482.
+
+\bibitem{Fredenhagen} K. Fredenhagen.
+\href{https://doi.org/10.1007/BF01210746}{On the existence of the real time evolution in Euclidean lattice gauge theories}.
+Communications in Mathematical Physics \textbf{101} (1985), 579--587.
+
+\bibitem{Kessler} C. Kessler.
+\href{https://ems.press/content/serial-article-files/42283}{Examples of extremal lattice fields without the global Markov property}.
+Publications of the Research Institute for Mathematical Sciences
+\textbf{21} (1985), 877--888.
+
+\bibitem{Israel} R. B. Israel.
+\href{https://doi.org/10.1007/BF01238938}{Some examples concerning the global Markov property}.
+Communications in Mathematical Physics \textbf{105} (1986), 669--673.
+
+\bibitem{OS} K. Osterwalder and E. Seiler.
+\href{https://doi.org/10.1016/0003-4916(78)90039-8}{Gauge field
+theories on a lattice}. Annals of Physics \textbf{110} (1978).
+
+\bibitem{Luscher} M. L\"uscher.
+\href{https://doi.org/10.1007/BF01614090}{Construction of a
+selfadjoint, strictly positive transfer matrix for Euclidean
+lattice gauge theories}. Communications in Mathematical Physics
+\textbf{54} (1977).
+
+\bibitem{VH} R. van Handel.
+\href{https://arxiv.org/abs/1009.0507}{On the exchange of
+intersection and supremum of $\sigma$-fields in filtering theory}.
+arXiv:1009.0507.
+\end{thebibliography}
+\end{document}

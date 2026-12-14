@@ -1,0 +1,2668 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1.05in,footskip=.5in,headheight=14pt]{geometry}
+\usepackage{xcolor,booktabs,enumitem}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{142B44}
+\definecolor{teal}{HTML}{00625E}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ pdftitle={The Wilson transfer spectrum from a single four-link path}]{hyperref}
+\usepackage{bookmark}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Wilson lattice gauge fields}}
+\fancyhead[R]{\small\color{ink}Path lifting and the transfer spectrum}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1.5em}
+\setlist{nosep,leftmargin=2.0em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\K}{\mathcal K}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\lla}{\langle}
+\newcommand{\rra}{\rangle}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\dd}{\,\mathrm d}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsf{PREPRINT \quad / \quad DECEMBER 13, 2026}}
+\par\medskip
+\noindent{\color{ink}\LARGE\bfseries
+The Wilson transfer spectrum\\[3pt]
+from a single four-link path\par}
+\medskip
+\noindent{\normalsize\color{ink}Anish Gupta\par}\medskip
+\noindent\color{teal}\rule{\linewidth}{.6pt}\color{black}
+\begin{abstract}
+For a compact connected semisimple group, a faithful Wilson action
+and every positive coupling, the full physical transfer spectrum
+on the infinite lattice is visible on one path of four spatial
+links and the two temporal lines through its endpoints. Even a
+fixed finite-valued function of eight links per cell suffices.
+The excess probability of matching two reflected words gives
+a positive moment sequence whose decay rate determines the
+physical lattice gap.
+
+The proof factors the reflection space locally. Analytic
+continuation of a path kernel forces infinitesimal transports
+with coefficients $r/l$ at the internal vertices of a path
+of length $l$. Lie brackets recover every power of these
+coefficients and restore the independent internal gauge actions.
+Spatial plaquettes propagate this result from a small box to
+every finite region.
+
+Exact straight-edge blocking preserves the positive transfer
+spectrum with multiplicities in periodic thermodynamic limits.
+On a spatial torus three based windings suffice. With the
+reflected inner product their conditional covariance recovers
+the excited thermal operator in trace norm with controlled error.
+In ordinary probability norms even the two infinite histories
+can have vanishingly small dependence. The short path itself
+recovers exactly the zero electric flux sector on a torus.
+A comparison of the remaining sectors gives a sufficient
+criterion for the ordered continuum gap from that same local
+alphabet. A positive bound on the required decay rate remains
+open.
+\end{abstract}
+
+\section{Statement and interpretation}\label{sec:main}
+
+Let $G$ be a nontrivial compact connected Lie group whose Lie
+algebra $\mathfrak g$ is perfect, meaning
+$[\mathfrak g,\mathfrak g]=\mathfrak g$. This includes every compact
+connected semisimple group. Let $\rho$ be a faithful unitary
+representation of dimension $m$. The spatial slice is
+\[
+ \Lambda=\Lambda_1\times\Lambda_2\times\Lambda_3,\qquad
+ \Lambda_i=\Z\quad\hbox{or}\quad\Z/n_i\Z,\qquad n_i\ge3
+ \ \hbox{in the periodic case}.
+\]
+Write $V$ for its vertices and $E$ for one orientation of each
+edge. Reverse orientations carry inverse matrices.
+On $\Lambda\times\Z$ take any weak limit of periodic Wilson laws
+with weight
+\begin{equation}\label{eq:weight}
+ \exp\!\left(\frac{\beta}{m}\sum_p\Re\Tr\rho(U_p)\right),
+ \qquad \beta>0 ,
+\end{equation}
+against product Haar on finite tori, with one plaquette per
+geometric elementary square. Time and the designated infinite
+spatial periods tend to infinity. The finite spatial periods
+stay fixed. All Hilbert spaces below use reflection at time zero
+and positive-time tests supported at times at least zero.
+
+Fix any integer temporal sampling interval $b\ge1$. A local
+spatial path $\gamma$ has ordered product $W_\gamma(t)$ on
+slice $t$. For a family of paths observe these group elements
+at $t=kb$, together with the time-link products $D_v(k)$ from
+$(v,kb)$ to $(v,(k+1)b)$ at their endpoints. The observed process
+has its exact marginal law. Its Hilbert space maps isometrically
+by pullback $J$ to the original space. The physical space is the
+strictly positive spectral subspace of the original transfer $T$.
+
+\begin{theorem}\label{thm:main}
+Take the paths to be straight spatial edges of a rectangular
+subgrid, with each infinite direction covered by successive
+finite intervals unbounded in both directions, and each periodic
+direction partitioned into intervals around the circle. A single
+winding edge is allowed. Then
+\begin{equation}\label{eq:main}
+ \ind_{(0,1]}(T)\Hh\ \subseteq\ J\Hh_{\rm obs}.
+\end{equation}
+On the strictly positive spectral part, the observed transfer is
+unitarily equivalent to the $b$th power of the physical one-step
+transfer, with all multiplicities. This applies in particular to
+isotropic straight-edge blocking of every integer size for which
+the grid fits.
+\end{theorem}
+
+In fact on a finite spatial torus only the three coordinate winding
+matrices through one vertex $o$ and the temporal products at $o$
+are needed. For a finite open spatial box, the three coordinate
+paths along its sides from one corner, with temporal products at
+the endpoints including that corner, generate the vectors of all
+gauge-invariant positive-time tests in the box. Such tests may
+use any finite set of times, including unsampled times. Mixed
+periodic and open boxes are allowed.
+
+Explicitly, for $k\ge0$ put $C_v(k)=D_v(0)\cdots D_v(k-1)$,
+with $C_v(0)=1$. For each path from $v$ to $w$ use
+\begin{equation}\label{eq:aligned}
+ C_v(k) W_\gamma(kb) C_w(k)^{-1}.
+\end{equation}
+Bounded functions of finitely many such matrices, invariant under
+the time-zero endpoint rotations, suffice. In the winding case this
+means one simultaneous conjugation. The entire matrices are used,
+and the statement does not reduce the data to three individual
+traces at each time.
+
+
+\subsection*{A fixed local test in infinite space}
+
+The preceding grid can be extremely sparse. On $\Z^3$ even the
+growing box is unnecessary. A single bent path suffices, with
+an especially simple scalar test for the physical decay rate.
+
+\begin{theorem}\label{thm:fixed}
+On $\Z^3$ take the path from the origin with successive steps
+$e_1,e_2,e_3,e_3$. Its group product and the temporal transports
+at its two endpoints generate the entire physical space, at
+every fixed temporal sampling interval $b\ge1$.
+
+There is also a deterministic function of just eight links
+with at most $4m^2+1$ values, independent of $\beta$, giving
+a stationary sequence $Y_j$. It uses the four path links at
+time $2j+1$ and both adjacent temporal links at each endpoint.
+For reflection between cells $-1$ and $0$, the strictly positive
+spectral part of its transfer is unitarily equivalent to the
+square of the entire physical transfer.
+
+Let $\widetilde Y$ be an independent copy. For $n\ge1$ form
+\begin{align}
+ M_n=\sum_{a=1}^\infty 2^{-a}\Big(
+ &\Prb\big((Y_{-1},\ldots,Y_{-a})=(Y_n,\ldots,Y_{n+a-1})\big)
+ \nonumber\\
+ &-\Prb\big((Y_{-1},\ldots,Y_{-a})=
+         (\widetilde Y_n,\ldots,\widetilde Y_{n+a-1})\big)\Big).
+ \label{eq:match}
+\end{align}
+This is the excess probability of agreement for two words,
+read outwards, with a geometric distribution of their length.
+It is positive, each summand is nonnegative, and
+\begin{equation}\label{eq:matchrate}
+ \frac{M_{n+1}}{M_n}\ \uparrow\
+ \lim_{n\to\infty} M_n^{1/n}
+       =\big\|T|_{\Omega^\perp}\big\|^2 .
+\end{equation}
+For each summand the individual word tests may be averaged
+separately over gauge rotations without changing the difference.
+\end{theorem}
+
+In particular exponential decay of this single number with any
+strictly positive rate is equivalent to uniqueness of the
+invariant vector up to scalars and a positive physical lattice
+gap. The proof in Section \ref{sec:four} uses the spatial action
+to grow the initially observed box. No assumption of translation
+analyticity or a continuum limit enters.
+
+On finite spatial tori the same fixed observation has precisely
+the zero electric flux sector as its positive spectral part,
+after time rescaling (Theorem \ref{thm:neutral}). Section
+\ref{sec:flux} gives an ordered continuum criterion using only
+this finite alphabet. Theorem \ref{thm:fixedgap} explains
+why the other sectors do not need a common lowest energy.
+
+
+
+\paragraph{Why this is a spectral question.}
+Raising a positive transfer to a power preserves its positive
+spectral multiplicities. Passing to the cyclic subspace of a
+small collection of observables may discard states. A product
+theory in which only one factor is observed illustrates this even
+for exactly known correlations. Here the cyclic subspace is the
+issue. On a large spatial torus the three products can be nearly
+Haar distributed, and the matrix elements revealing certain states
+can be extremely small. Exact cyclicity alone gives no uniform
+conditioning estimate for the inverse problem.
+
+\section{Temporal gauge and a local transfer factorization}
+\label{sec:transfer}
+
+\subsection{The positive-time space}
+
+We give the argument including the infinite spatial case. For
+background on the positive Wilson transfer see \cite{Luscher,OS}.
+Use
+\[
+ k(g)=\exp\!\left(\frac{\beta}{m}\Re\Tr\rho(g)\right),\qquad
+ K_B(x,y)=\prod_{e\in B} k(x_e^{-1}y_e)
+\]
+on $G^B$ for any finite set $B$ of spatial edges.
+All Haar measures are normalized. A spatial gauge rotation $h\in G^V$
+acts by $(h\cdot x)_{vw}=h_v x_{vw} h_w^{-1}$.
+Reorienting an edge preserves the model by inversion.
+
+As an integral operator on Haar $L^2$, $K_B$ is positive and
+injective. Indeed the Peter--Weyl multiplier of one-link convolution
+is positive on every irreducible representation. Expand the
+exponential using the character of $\rho\oplus\bar\rho$.
+The coefficients are nonnegative, and every irreducible occurs
+in some tensor power of this representation, including power zero.
+For the latter claim the algebra of matrix coefficients and their
+products contains constants after including power zero, is
+closed under conjugation, and separates points by faithfulness.
+Stone--Weierstrass and Peter--Weyl orthogonality give the claim.
+
+Put the original Wilson field in temporal gauge starting at time
+zero. At each vertex $v$ let $A_v(t)$ be the ordered product of
+time links from $0$ to $t$ along the vertical line, using inverse
+links for negative $t$. Transform the original spatial links at
+time $t$ by $A(t)$ and denote the result by $X_t$. Together
+$X$ and the $A_v(t)$ for $t\ne0$ give invertible coordinates.
+Gauge invariance implies that all these $A_v(t)$ are independent
+Haar, independent also of $X$. Indeed a gauge change at any
+nonzero time acts by independent right translations on the
+corresponding $A$ variables and fixes $X$. The remaining rotations
+at time zero act on all $X_t$ simultaneously, leaving their law
+invariant.
+
+The law of $X$ is stationary. Shifting the original field by $j$
+in time gives $A(j)^{-1}\cdot X_{t+j}$ in the new gauge, which
+has the law of $X_{t+j}$ by independence and simultaneous gauge
+invariance. The field $X$ has the finite-region Gibbs equations
+with spatial plaquette weights $k$ and nearest-time factors
+$k(X_{t,e}^{-1}X_{t+1,e})$. Indeed the original local Gibbs
+equations pass to periodic limits by continuity of their bounded
+local kernels. Condition on the time links and change the finite
+set of spatial variables by the prescribed translations. This
+gives precisely the stated equations, independent of the time
+links.
+
+Let $\Theta$ reflect $X$ at time zero and $\tau_j$ translate
+the support of a test forward by $j$. The law of $X$ is
+reflection positive both at sites and across the intervening
+layers. Here is a direct check. On a finite spatial torus write
+$M$ for the half spatial weight, that is, multiplication by
+$\prod_{p\ {\rm spatial}} k(x_p)^{1/2}$. The unnormalized
+temporal-gauge transfer is $M K_E M$, a positive operator
+commuting with simultaneous gauge rotations. For a finite
+time circle set all temporal links to $1$ except at a seam
+outside the tested interval. Integrating that seam inserts the
+commuting projection onto gauge-invariant states. Thus the
+kernel closing the complement of any finite tested interval is
+a power of $M K_E M$ times this projection, again positive.
+Cut a reflection-symmetric interval at the central site or
+central link layer. Pair its two reflected halves using the
+positive closing kernel and, respectively, the shared central
+slice or the positive kernel $M K_E M$ at the central layer.
+The resulting quadratic form is nonnegative. All changes concern
+finite sets of times and pass to the stated limits on continuous
+local tests. Bounded local tests follow by $L^2$ approximation.
+
+Write $\Hh$ for the resulting Hilbert space, with vacuum
+$\Omega=[1]$ and shift $S$ for $X$. Thus
+\begin{equation}\label{eq:os}
+ \lla[F],S^j[G]\rra=\E\,\overline{\Theta F}\,\tau_j G,\qquad
+ \|[F]\|\le\|F\|_2 .
+\end{equation}
+The shift is a positive self-adjoint contraction. Indeed translation
+and reflection give symmetry, link-layer positivity gives the
+nonnegative form, and iterating
+$\|[\tau_1 F]\|^2\le \|[F]\|\|[\tau_2 F]\|$ shows contractivity
+and descent to the quotient. Multiplication by a bounded function
+of $X_0$ on finitely many links acts boundedly with norm at most
+its sup norm. This follows from site positivity applied to $F$
+times the square root of $\|f\|_\infty^2-|f(X_0)|^2$. These
+multipliers form a $*$-algebra. Its products alternating with $S$
+on $\Omega$ span a dense subspace, by approximation of
+positive-time functions on finite supports.
+
+The original Hilbert space identifies isometrically with $\Hh$.
+Indeed time reflection exchanges $A_v(t)$ and $A_v(-t)$, so
+in the reflection inner product one first averages these independent
+variables in the positive and negative halves separately. Every
+local positive-time test of $X$ is itself an original positive-time
+test. Let $P_{\rm g}$ be the projection by averaging simultaneous
+rotations of $X$ over $G^V$. This unitary action is strongly
+continuous by continuity on local tests. Shifting an original
+representative $F(X)$ by one step and averaging $A(1)$ gives
+\begin{equation}\label{eq:T}
+ T=S P_{\rm g}=P_{\rm g}S .
+\end{equation}
+The same identity follows directly for representatives with time
+links by first averaging the shifted independent relative time
+transports. We will show $S$ is injective, so that the physical
+space is exactly $P_{\rm g}\Hh$. No conditional independence of
+the time halves given an infinite slice is being assumed.
+
+\subsection{Removing only the interactions of finitely many links}
+
+For finite $B\subset E$ denote by $M_B$ multiplication by the
+half spatial weight at time zero for the plaquettes touching $B$,
+each plaquette counted once. Both $M_B$ and its inverse are bounded.
+This is the local replacement for the full spatial weight, which
+need not be defined as a multiplier in infinite volume.
+
+\begin{lemma}[Local tensor factorization]\label{lem:factor}
+There is a Hilbert space $\mathcal E_B$ and a unitary
+identification $\Hh=L^2(G^B)\otimes\mathcal E_B$ such that
+multipliers at time zero on $B$ act in the first factor and
+multipliers off $B$ in the second. Simultaneous spatial gauge
+rotations act by the tensor product of the corresponding rotation
+of the first factor and a unitary representation on the second.
+In this identification,
+\begin{equation}\label{eq:factor}
+ M_B^{-1}S M_B^{-1}=K_B\otimes S_B
+\end{equation}
+for a bounded positive operator $S_B$ on $\mathcal E_B$ commuting
+with that gauge action. Both $S$ and $S_B$ are injective.
+\end{lemma}
+\begin{proof}
+Take tests $F$ of nonnegative times which omit the coordinates
+$X_{0,B}$. Write $x_t=X_{t,B}$ and $m_t$ for the value of $M_B$
+on slice $t$. Send a simple tensor $f\otimes F$ to
+\begin{equation}\label{eq:unitary}
+ \left[\frac{f(x_0)F}{m_0 K_B(x_0,x_1)}\right] .
+\end{equation}
+In its reflection inner product with the corresponding image of
+$g\otimes G$, condition on all variables except $x_0$. The
+Gibbs density in $x_0$ is proportional to
+\[
+ m_0^2 K_B(x_{-1},x_0)K_B(x_0,x_1).
+\]
+The denominators cancel these factors exactly. Thus the resulting
+form is $\lla f,g\rra_{L^2(G^B)}$ times a form in $F,G$,
+which is positive by setting $f=g=1$. Take $\mathcal E_B$ to
+be its completion modulo the null space. All local densities
+and denominators here are bounded above and below by positive
+constants for fixed $B$. Finite sums of the products in
+\eqref{eq:unitary} are dense by multiplying back the denominator
+and approximating in ordinary $L^2$ on finite supports. This gives
+the unitary identification, including the multiplier statements.
+Since both factors of the denominator are invariant under the
+simultaneous gauge rotations, these act as stated.
+
+For the matrix element of $M_B^{-1} S M_B^{-1}$ between the
+same two images, the denominators in the expectation are
+\[
+ m_0^2 m_1^2 K_B(x_{-1},x_0) K_B(x_1,x_2).
+\]
+The tests $\overline{\Theta F},\tau_1G$ omit both $x_0,x_1$.
+Their conditional two-slice Gibbs integral in $x_0,x_1$ cancels
+the displayed denominator, leaving $K_B(x_0,x_1)$ as the only
+factor depending on those variables apart from $\bar f(x_0)g(x_1)$.
+The form is $\lla f,K_B g\rra$ times a form on $\mathcal E_B$.
+Taking $f=g=1$ shows the second form is bounded and positive,
+hence gives $S_B$. Invariance of \eqref{eq:factor} and of $K_B$
+implies that $S_B$ commutes with the second gauge action.
+
+Since $K_B$ is injective,
+\[
+ \ker S=M_B^{-1}\big(L^2(G^B)\otimes\ker S_B\big).
+\]
+It follows that $\ker S$ reduces all time-zero multipliers on
+$B$, for every finite $B$. It reduces $S$ and is orthogonal to
+$\Omega$ since $S\Omega=\Omega$. Cyclicity under the multipliers
+and $S$ gives $\ker S=0$. Equation \eqref{eq:factor} now forces
+$\ker S_B=0$.
+\end{proof}
+
+\subsection{The subspace generated by a family of paths}
+
+Let $\mathcal M$ consist of all bounded multiplication operators by
+functions of the products along a finite collection of paths at
+time zero. Products of the aligned observations \eqref{eq:aligned}
+generate the closed span
+\begin{equation}\label{eq:cyclic}
+ \K=\overline{\operatorname{span}}\{
+ M_0 S^b M_1 S^b\cdots S^b M_q\Omega:
+ q\ge0,\ M_i\in\mathcal M\}.
+\end{equation}
+Indeed the aligned observations are exactly the path products of
+$X_{kb}$. The space $\K$ lies in the pullback of the observed space.
+Let $P$ be the orthogonal projection onto $\K$. This space is
+invariant under $\mathcal M$ and $S^b$, hence reducing for both
+since $\mathcal M$ is closed under adjoints. Positivity gives
+$S=(S^b)^{1/b}$. Consequently
+\begin{equation}\label{eq:projection}
+ PS=SP,\qquad [P,\mathcal M]=0,\qquad P\Omega=\Omega.
+\end{equation}
+Rotations at all vertices other than the path endpoints fix
+every vector in $\K$, since they leave the products unchanged.
+
+\section{Lifting the internal vertices of a path}\label{sec:path}
+
+Call a link or path \emph{observed by a projection} if the
+projection commutes with multiplication by every bounded function
+of its group element. This is a statement on the slice Hilbert
+space. Given a set $D$ of vertices, invariance under $D$ means
+invariance under all independent gauge rotations at vertices of $D$.
+
+\begin{theorem}[Path lifting]\label{thm:path}
+Let $P$ be an orthogonal projection commuting with $S$. Let
+$\gamma$ be a path of length $l\ge2$ with distinct edges, and
+distinct internal vertices different from both endpoints.
+The two endpoints may coincide. Assume that $P$ observes the
+path product and its range is invariant pointwise under the
+internal gauge rotations. Then there is an orthogonal projection
+$\widehat P$ commuting with $S$ and observing every individual
+link of $\gamma$. It agrees with $P$ on the subspace invariant
+under the internal rotations. It has two further properties.
+\begin{enumerate}[label=(\roman*)]
+\item Multipliers observed by $P$ which use only edges off the
+path and are invariant under the internal rotations remain
+observed by $\widehat P$.
+\item If the range of $P$ is also pointwise invariant under gauge
+rotations at vertices disjoint from the entire path, this property
+is preserved for $\widehat P$.
+\end{enumerate}
+\end{theorem}
+
+Sections \ref{sec:path}--\ref{sec:bracket} prove Theorem \ref{thm:path}. We first
+write down the kernel relation on the path quotient. We then
+establish a continuation estimate and use its Lie algebra
+consequences to lift the projection. All group representations
+appearing in the continuation calculation are finite dimensional.
+
+\subsection{A projection identity}
+
+Apply Lemma \ref{lem:factor} to the path edges $B$. Write
+$M=M_B$, $\mathcal E=\mathcal E_B$, $K_0=S_B$, and
+$K=K_B\otimes K_0$, so $S=M K M$. Set $R=M^{-1}P M$.
+Orthogonality and $PS=SP$ give
+\begin{equation}\label{eq:R}
+ R^2=R,\qquad R^* M^2=M^2 R,\qquad R K=K R^*.
+\end{equation}
+Conversely these identities for a bounded $R$ imply that
+$M R M^{-1}$ is an orthogonal projection commuting with $S$.
+Also $P$ and $R$ commute with exactly the same multipliers.
+Since $M$ is gauge invariant, the range assumption in Theorem
+\ref{thm:path} and orthogonality allow restriction of
+\eqref{eq:R} to the internal gauge-invariant subspace.
+
+Label the path vertices $v_0,\ldots,v_l$. For the calculation
+orient each path variable $a_r$ from $v_r$ to $v_{r-1}$. Its
+observed forward product is
+\[
+ u=a_1^{-1}\cdots a_l^{-1}.
+\]
+Put $h_r=a_r\cdots a_1$ for $1\le r<l$, and
+$H=G^{l-1}$ for the internal rotation group. The path coordinates
+are
+\begin{equation}\label{eq:coord}
+ a_r=h_r h_{r-1}^{-1}\quad(1\le r<l),\qquad h_0=1,\qquad
+ a_l=u^{-1} h_{l-1}^{-1}.
+\end{equation}
+Their measure is product Haar $\dd h\dd u$ by successive
+translations and inversion. Internal gauge rotations act by
+left multiplication on $h$ and fix $u$. Write $Q$ for their
+representation on $\mathcal E$ in Lemma \ref{lem:factor}.
+In the space of $\mathcal E$-valued functions of $h,u$ this
+means a rotation $g\in H$ acts as
+$\Psi(h,u)\mapsto Q_g\Psi(g^{-1}h,u)$.
+Thus invariant functions are precisely $\Psi(h,u)=Q_h\phi(u)$.
+This identity in $L^2$ follows by passing to the coordinates
+$Q_h^{-1}\Psi(h,u)$, in which the invariance is ordinary
+left invariance in $h$.
+
+In the invariant subspace $K$ has the operator-valued integral
+kernel in $u,v$
+\begin{equation}\label{eq:bridge}
+ \mathcal K(u,v)=A(u v^{-1})K_0,\qquad
+ A(g)=\int_H\prod_{r=1}^l k(h_{r-1}^{-1}h_r)\,Q_h\dd h,
+ \quad h_0=1,\ h_l=g .
+\end{equation}
+Indeed one may compute the first argument at identity internal
+frames and use \eqref{eq:coord} with path product $v$ on the
+integrated side. Equivalently change the integrated frames by the
+inverse of the initial ones. The last path kernel is
+$k(u v^{-1}h_{l-1}^{-1})=k(h_{l-1}^{-1}u v^{-1})$. The preceding
+ones have the form shown by conjugation invariance. The factor
+on $\mathcal E$ is $K_0 Q_h=Q_h K_0$.
+
+Since $R$ commutes with all functions of $u$, it acts on the
+invariant subspace by a bounded measurable operator field $R(u)$
+on $\mathcal E$. For clarity, in a countable orthonormal basis
+of $\mathcal E$ each scalar entry of the operator on $L^2(G)$
+commutes with every multiplier and hence is multiplication by
+its value on the constant function $1$. Testing finite rational
+linear combinations on measurable subsets gives the common
+almost-everywhere operator bound. This proves the decomposition
+being used here.
+
+It is important that $K_0$ may have continuous spectrum. Put
+$F(u)=R(u)K_0$. Since $K_0$ commutes with $A(g)$, the last
+identity in \eqref{eq:R} gives
+\[
+ F(u) A(u v^{-1})=A(u v^{-1})F(v)^* .
+\]
+Decompose the separable space $\mathcal E$ as an orthogonal sum
+of finite-dimensional irreducible $H$-representations, keeping
+multiplicities as distinct summands. Project onto any pair of
+summands $i,j$. Write $Q_i,A_i$ for the restrictions, and
+$F_{ij}$ for the matrix blocks. We obtain
+\begin{equation}\label{eq:intertwine}
+ F_{ij}(u) A_j(u v^{-1})
+   = A_i(u v^{-1}) B_{ij}(v),\qquad B_{ij}(v)=F_{ji}(v)^* .
+\end{equation}
+The equality holds almost everywhere by equality of finite-matrix
+integral kernels. This uses no diagonalization of $K_0$.
+
+Each $A_i(1)$ is positive definite. To see this, take the invariant
+restriction of $K_B\otimes I$ instead of $K$. Formula
+\eqref{eq:bridge} with $K_0$ replaced by the identity gives
+the continuous positive kernel $A_i(u v^{-1})$ on a finite
+summand. Positivity
+of its finite evaluation matrices follows by approximating point
+masses in the integral form. If a vector had zero quadratic form
+at a diagonal block, the corresponding scalar kernel would vanish
+everywhere by Cauchy--Schwarz and constancy of the diagonal.
+A nonzero function taking values in this vector's span would
+then have zero quadratic form under $K_B\otimes I$, contrary to
+injectivity.
+Consequently $A_j(g)$ is invertible near $1$. Fixing a generic
+$v$ in \eqref{eq:intertwine} gives a smooth representative for
+$F_{ij}(u)$ on that neighborhood of $v$. These neighborhoods
+cover $G$, and the representatives agree on overlaps by continuity
+and full Haar support. Applying this to both entries in
+\eqref{eq:intertwine} gives smooth representatives for which the
+identity holds for all $u,v$.
+
+\subsection{The required rigidity}
+
+We will show that \eqref{eq:intertwine} forces, on every block,
+\begin{equation}\label{eq:rigidity}
+ F_{ij}(u)=B_{ij}(u)=F_{ij}^0,\qquad
+ Q_i(h)F_{ij}^0=F_{ij}^0 Q_j(h)\quad(h\in H).
+\end{equation}
+The first equality is an adjoint relation. The second restores
+the independent actions at every internal vertex. The structure
+of the path kernel $A$ supplies the rigidity.
+
+\section{Continuation of the kinetic kernel}\label{sec:continue}
+
+Use $\sigma=\rho\oplus\bar\rho$ and $a=\beta/(2m)>0$, so
+$k(h)=\exp(a\Tr\sigma(h))$. In a maximal torus of $G$ choose
+$X\in\mathfrak g$ with $\exp(2\pi X)=1$ for which every
+nonzero torus weight of $\rho$ is nonzero on $X$. Such elements
+of the integral lattice span the torus Lie algebra since only
+finitely many proper hyperplanes are excluded. We use the
+standard maximal torus and Peter--Weyl theorems for compact
+connected Lie groups \cite{BTD}.
+
+Write $\mathrm i=\sqrt{-1}$. For any finite-dimensional unitary
+representation $Q$ of $H=G^{l-1}$ let $A_Q$ be the integral
+in \eqref{eq:bridge} with $Q$ in place of the off-path action.
+Write $\mathrm d Q_r$ for the differential on factor $r$ and
+put
+\[
+ H_Q(X)=-\mathrm i\sum_{r=1}^{l-1}r\,\mathrm d Q_r(X).
+\]
+This is Hermitian. For real $s$, $A_Q(\exp(l sX))$ extends to
+an entire matrix function of $s$ by the last weight in
+\eqref{eq:bridge}. We use $A_Q[-\mathrm i t]$ to denote the
+value of that continuation at $s=-\mathrm i t$.
+
+\begin{lemma}\label{lem:asympt}
+There is a scalar $c_X(t)$, independent of $Q$ and nonzero for
+all sufficiently large $|t|$, such that
+\begin{equation}\label{eq:asympt}
+ A_Q[-\mathrm i t]
+    =c_X(t)\bigl(I+o(1)\bigr)\exp\bigl(t H_Q(X)\bigr)
+     \qquad(t\to+\infty\ \hbox{or}\ t\to-\infty).
+\end{equation}
+The error is in matrix norm for each fixed representation. The
+order of the factors in this estimate matters.
+\end{lemma}
+
+\begin{proof}
+First make the change $h_r=y_r\exp(r sX)$ for real $s$, with
+$y_0=y_l=1$. By cyclicity of the trace,
+\[
+ \Tr\sigma(h_{r-1}^{-1}h_r)
+   =\Tr\bigl(\exp(s\,\mathrm d\sigma(X))\,
+                   \sigma(y_{r-1})^*\sigma(y_r)\bigr).
+\]
+Moreover $Q(h)=Q(y)\exp(\sum_r r s\,\mathrm d Q_r(X))$.
+Both expressions after integration are entire functions of $s$
+by compactness. Thus the equality obtained with a real change
+of variables continues to $s=-\mathrm i t$. With
+\[
+ D_t=\exp(-\mathrm i t\,\mathrm d\sigma(X)),\qquad Y_r=\sigma(y_r),
+ \qquad
+ \Phi_t(y)=\sum_{r=1}^l\Tr D_t(Y_{r-1}^*Y_r-I),
+\]
+we have the exact formula
+\begin{equation}\label{eq:shift}
+ A_Q[-\mathrm i t]=
+ e^{a l\Tr D_t}\left(\int_H e^{a\Phi_t(y)}Q(y)\dd y\right)
+ e^{tH_Q(X)} .
+\end{equation}
+The matrix $D_t$ is positive Hermitian. The integral need not
+have positive real integrand, so we verify that its leading
+scalar part does not cancel.
+
+Put $U_r=(Y_r-I)D_t^{1/2}$ and use the complex Hilbert--Schmidt
+inner product, linear in the second argument. Expanding the trace
+and using $Y_r^*Y_r=I$ yields
+\begin{align}
+ \Phi_t
+   &=\sum_{r=1}^{l}\lla U_{r-1},U_r\rra
+        -\sum_{r=1}^{l-1}\|U_r\|^2,\label{eq:phi}\\
+ \Re\Phi_t&=-\tfrac12\sum_{r=1}^l\|U_r-U_{r-1}\|^2
+        \le-c_l\sum_{r=1}^{l-1}\|U_r\|^2. \label{eq:phireal}
+\end{align}
+We have used $U_0=U_l=0$ and the finite path Poincar\'e
+inequality. This identity also controls the imaginary part by
+the same weighted norms.
+
+For either sign of $t$, the subspace of $\sigma$ on which $D_t$
+has exponentially increasing eigenvalues has trivial pointwise
+stabilizer in $G$. Indeed, fixing that subspace fixes every nonzero
+torus weight space in $\rho$, using the conjugate representation
+for weights of the other sign. Unitarity leaves the zero weight
+space invariant. Such an element commutes with the maximal torus
+in $\rho$ and hence in $G$ by faithfulness. The centralizer of a
+maximal torus in a compact connected group is that torus, and
+it acts trivially on the zero weight space. The element thus
+acts trivially in $\rho$ and equals $1$.
+In particular, away from any fixed neighborhood of $1$,
+\[
+ \|(\sigma(y)-I)D_t^{1/2}\|^2\ge c e^{c' |t|}
+\]
+by compactness. The corresponding statement for the differential
+holds on the unit sphere of $\mathfrak g$, since a vanishing
+differential on the growing subspace would exponentiate to a
+pointwise stabilizer.
+
+Let $d=\dim G$. Choose a real linear map
+$B_t:\R^d\to\mathfrak g$ making
+\[
+ L_t z=\mathrm d\sigma(B_t z)D_t^{1/2}
+\]
+an isometry from the real Euclidean space into the complex
+Hilbert--Schmidt space with its real norm. The differential bound
+gives $\|B_t\|\le C e^{-c|t|}$. The largest eigenvalue of $D_t$
+grows at most exponentially, so in fixed coordinates
+$|\det B_t|\ge c e^{-C|t|}$. By \eqref{eq:phireal} and the
+stabilizer bound, the part of the integral outside a fixed small
+product chart about the identity is $o(|\det B_t|^{l-1})$.
+
+Inside the chart write $y_r=\exp(B_t z_r)$. We have
+\begin{equation}\label{eq:lin}
+ U_r=L_t z_r+O\bigl(|B_t z_r|\,|z_r|\bigr).
+\end{equation}
+This estimate is uniform despite the differing eigenvalue growth
+rates in $D_t$. In the exponential series factor the remainder
+as a matrix of norm $O(|B_t z_r|)$ multiplying
+$\mathrm d\sigma(B_t z_r)D_t^{1/2}$ on the left.
+Shrinking the fixed chart ensures $\|U_r\|\ge |z_r|/2$ there.
+The Haar Jacobian after extracting $|\det B_t|$ is bounded above
+and tends uniformly on compact $z_r$ sets to a positive constant
+$J_0$.
+
+Replace $U_r$ in \eqref{eq:phi} by $L_t z_r$. The resulting
+quadratic exponent has the form
+\[
+ -\tfrac12 z^\top A z+\mathrm i\,z^\top C_t z ,
+ \qquad z=(z_1,\ldots,z_{l-1}),
+\]
+with a fixed real positive definite $A$ by \eqref{eq:phireal}
+and the isometry, and a real symmetric $C_t$ of uniformly
+bounded norm by Cauchy--Schwarz. On compact sets the difference
+from $\Phi_t$ tends uniformly to zero by \eqref{eq:lin}.
+The real parts give uniformly integrable Gaussian tails on the
+expanding chart domains. Also $Q(y)\to I$ uniformly on compact
+$z$ sets. Consequently
+\begin{equation}\label{eq:gauss}
+ \int_H e^{a\Phi_t(y)}Q(y)\dd y
+  =(J_0|\det B_t|)^{l-1}\bigl(G_t I+o(1)\bigr),
+ \qquad
+ G_t=\int_{\R^{d(l-1)}}e^{-a z^\top A z/2+
+                  \mathrm i a z^\top C_t z}\dd z .
+\end{equation}
+The modulus of $G_t$ is bounded away from zero. In fact after
+diagonalizing $A^{-1/2}C_t A^{-1/2}$ the Gaussian modulus is the
+real Gaussian integral times $\prod_j(1+4\lambda_j^2)^{-1/4}$,
+with uniformly bounded real eigenvalues $\lambda_j$. Equations
+\eqref{eq:shift} and \eqref{eq:gauss} give \eqref{eq:asympt}
+with $c_X(t)=e^{a l\Tr D_t}(J_0|\det B_t|)^{l-1}G_t$.
+\end{proof}
+
+
+\section{Fractional coefficients and the Lie bracket}
+\label{sec:bracket}
+
+We now prove \eqref{eq:rigidity}. Fix a pair of blocks $i,j$.
+For this calculation put $U(v)=F_{ij}(v)$, $B(v)=B_{ij}(v)$ and
+$H_i=H_{Q_i}(X)$, $H_j=H_{Q_j}(X)$. For a fixed $v$ take the
+Fourier coefficients
+\[
+ U_n(v)=\frac1{2\pi}\int_0^{2\pi}e^{-\mathrm i n\tau}
+                 U(\exp(\tau X)v)\dd\tau
+\]
+and likewise $B_n(v)$. In \eqref{eq:intertwine} use the pair
+$\exp(l sX)\exp(\tau X)v,\exp(\tau X)v$. Fourier projection
+in $\tau$ gives, for all real $s$,
+\begin{equation}\label{eq:Fourier}
+ e^{\mathrm i n l s} U_n(v) A_j(\exp(l sX))
+       = A_i(\exp(l sX)) B_n(v).
+\end{equation}
+Only the $A$ matrices and the scalar exponential need analytic
+continuation. Set $s=-\mathrm i t$ and cancel the same nonzero
+scalar from Lemma \ref{lem:asympt} on both sides for large $|t|$.
+
+For a vector $w$ of $H_j$-weight $h$, the result reads
+\begin{equation}\label{eq:weightcompare}
+ e^{t(nl+h)}\big(U_n(v)w+o(1)\big)
+       =(I+o(1))e^{tH_i} B_n(v)w .
+\end{equation}
+If $B_n(v)w$ is nonzero, the largest $H_i$-weight in it must be
+at most $nl+h$ by $t\to+\infty$, and the smallest must be at
+least $nl+h$ by $t\to-\infty$. Here the left factor $I+o(1)$
+on the right has uniformly bounded inverse. Thus this vector is
+of pure weight $nl+h$. Division by the scalar exponential in
+\eqref{eq:weightcompare} gives $U_n(v)w=B_n(v)w$, also when the
+latter is zero. We have proved
+\[
+ U_n(v)=B_n(v),\qquad H_i U_n(v)-U_n(v)H_j=nl U_n(v).
+\]
+Only finitely many $n$ can contribute. Fourier inversion and
+differentiation in $\tau$ at zero give $U(v)=B(v)$ and
+\begin{equation}\label{eq:firstpower}
+ \partial_X U(v)=
+ \sum_{r=1}^{l-1}\frac rl
+ \big(\mathrm d Q_{i,r}(X) U(v)-U(v)\mathrm d Q_{j,r}(X)\big),
+ \qquad
+ \partial_X U(v)=\left.\frac{d}{dt}U(\exp(tX)v)\right|_{t=0}.
+\end{equation}
+This holds for every allowed $X$ and every maximal torus.
+These $X$ span $\mathfrak g$, so it holds for all $X$ by
+linearity.
+
+Write $\mathcal D_r(X)$ for the indicated difference of left
+and right multiplication on the matrix space, and
+$\mathcal D^{(k)}(X)=\sum_r(r/l)^k\mathcal D_r(X)$.
+The commuting factor actions give
+\begin{equation}\label{eq:brackets}
+ [\mathcal D^{(k)}(X),\mathcal D^{(p)}(Y)]
+    =\mathcal D^{(k+p)}([X,Y]).
+\end{equation}
+The fields $\partial_X$ in \eqref{eq:firstpower} are right
+invariant and have bracket $-\partial_{[X,Y]}$. When computing
+$\partial_X\partial_Y U$ from these equations, the constant
+matrix operators occur in reverse order. Thus using
+$\partial_X U=\mathcal D^{(k)}(X)U$ and
+$\partial_Y U=\mathcal D^{(p)}(Y)U$ gives
+\[
+ \partial_{[X,Y]} U=\mathcal D^{(k+p)}([X,Y])U .
+\]
+Starting with $k=p=1$ and using
+$[\mathfrak g,\mathfrak g]=\mathfrak g$ at each induction step,
+we obtain
+\begin{equation}\label{eq:powers}
+ \partial_X U=\mathcal D^{(k)}(X)U
+       \qquad\hbox{for every }X\in\mathfrak g,\quad k=1,2,\ldots .
+\end{equation}
+Since $0<r/l<1$, letting $k\to\infty$ gives $\partial_X U=0$.
+Connectedness makes $U$ constant. The first $l-1$ equations in
+\eqref{eq:powers} are now a Vandermonde system in
+$\mathcal D_r(X)U$, with distinct nonzero nodes $r/l$.
+Thus every $\mathcal D_r(X)U=0$. Exponentiating gives
+\eqref{eq:rigidity}.
+
+\subsection{Completion of the lift}
+
+Return to $R=M^{-1}PM$. The countably many constant blocks in
+\eqref{eq:rigidity} define $F(u)=F_0$ almost everywhere,
+where $F_0$ is self-adjoint and commutes with $Q_h$ for every
+$h$. Since $F(u)=R(u)K_0$ and $K_0$ has dense range, $R(u)$
+is also constant almost everywhere, say $R_0$. Thus
+\begin{equation}\label{eq:rest}
+ R_0 Q_h=Q_h R_0,\qquad R_0 K_0=K_0 R_0^* .
+\end{equation}
+The first identity uses commutation of $K_0$ with the rotations
+and its dense range. The second is self-adjointness of $F_0$.
+
+Extend $R_0$ to $\widehat R=I\otimes R_0$ in the factorization
+of Lemma \ref{lem:factor}. In the coordinates
+$Q_h^{-1}\Psi(h,u)$ of Section \ref{sec:path}, this is the
+same operator $R_0$ on each $h,u$ fiber by \eqref{eq:rest}.
+Also $M$ in these coordinates is an operator-valued multiplier
+depending on $u$ alone. Indeed it is decomposable over the path
+variables and commutes with the internal rotations, which now
+act only by left translations of $h$. Hence
+$\widehat R^2=\widehat R$ and
+$\widehat R^* M^2=M^2\widehat R$ follow from the restricted
+identities in \eqref{eq:R}, repeated on every $h$ fiber.
+In the original factorization $K=K_B\otimes K_0$,
+so \eqref{eq:rest} gives $\widehat R K=K\widehat R^*$.
+
+Set $\widehat P=M\widehat R M^{-1}$. By \eqref{eq:R} this is
+an orthogonal projection commuting with $S$. Its restriction to
+the internal invariant subspace is the original $P$ there. It
+observes each individual path variable, since $\widehat R$ acts
+only on the second factor. An old invariant multiplier off the
+path acts in that factor and commutes with $Q_h$, so its
+commutation passes from the invariant subspace to the extension.
+Rotations at vertices disjoint from the path likewise act on
+the second factor alone, commuting with $Q_h$. Pointwise
+invariance of the range under these rotations passes to every
+$h$ fiber. This proves Theorem \ref{thm:path}.
+\hfill$\square$
+
+\begin{remark}[The midpoint case]
+For $l=2$ one can obtain the coefficient $1/2$ directly. With
+$g=\exp(sX)$ substitute $h=y\exp(sX/2)$ in the single internal
+integral. The two scalar factors become
+$k(y\exp(sX/2))k(y\exp(-sX/2))$, even in $s$. Thus the derivative
+of $A_Q(g)$ at zero comes entirely from $Q(\exp(sX/2))$ on the
+right. Also $A_Q(1)$ is central in this representation since its
+weight is $k(y)^2$. Substitution in \eqref{eq:intertwine} and the
+diagonal identity give \eqref{eq:firstpower}. Bracketing gives
+$1/4$ for the same infinitesimal equation. The continuation
+argument is what permits arbitrarily many internal vertices.
+\end{remark}
+
+
+\section{Propagation across a spatial slice}\label{sec:prop}
+
+The remaining argument uses the spatial action. For a projection
+commuting with $S$, knowledge of two adjacent edges of a
+plaquette suffices to observe the alternate path around that face.
+
+\begin{lemma}\label{lem:square}
+Suppose $P$ is an orthogonal projection commuting with $S$ and
+observing each link of a finite set $O\subset E$. If two adjacent edges
+of a plaquette are in $O$, then $P$ observes the product on the
+remaining two edges in path order. In particular, if three edges
+are observed individually the fourth is observed individually.
+\end{lemma}
+\begin{proof}
+Apply Lemma \ref{lem:factor} to $O$. Write $a$ for its link
+coordinates, $M=M_O$, $K_1=S_O$ and $K=K_O\otimes K_1$.
+Then $R=M^{-1}P M$ is decomposable over $a$, as in Section
+\ref{sec:path}. Since the observed-link factor of the kernel
+of $K$ is a strictly positive scalar, the last identity in
+\eqref{eq:R} implies
+\[
+ R(a)K_1=K_1 R(a')^*
+\]
+for almost every $a,a'$. One may first test on a countable basis
+of the second factor. Dense range of $K_1$ shows that $R(a)$ is
+constant almost everywhere, say $R_1$.
+
+The second identity in \eqref{eq:R} now reads
+$R_1^* M(a,\cdot)^2=M(a,\cdot)^2 R_1$ for every $a$, by continuity
+in the multiplier norm. Hence $R_1$ commutes with the ratios
+$M(a,\cdot)^{-2}M(a',\cdot)^2$ and their logarithms. In the
+spatial log weight vary the two specified observed edges, holding
+all other observed values fixed. Center in each of these two
+variables by subtracting its Haar average. The resulting mixed
+difference is a linear combination or integral of log differences
+of the stated kind, so commutation persists. Every term disappears
+except the single face containing both edges. Such a face is
+unique on this lattice.
+
+With the two edges oriented successively around the face their
+values can be chosen arbitrarily as $g_1,g_2$. Writing $W$ for
+the remaining product in that orientation, the mixed centering
+gives
+\[
+ \frac{\beta}{m}\big(\Re\Tr\rho(g_1 g_2 W)-m_0\big),
+\]
+where $m_0$ is the dimension of the trivial part of $\rho$.
+Indeed $\int\rho(g)\dd g$ projects onto the invariant vectors.
+For arbitrary $g=g_1 g_2$ these functions separate the values
+of $W$. To distinguish $W$ and $W'$ take $g=W^{-1}$ and use
+faithfulness and the strict maximum of $\Re\Tr\rho$ at $1$.
+The resulting real unital algebra is dense in the continuous
+functions of $W$ by Stone--Weierstrass. Bounded measurable
+multipliers follow by the monotone class theorem. This argument
+holds at every fixed assignment of any remaining observed edge.
+It yields commutation with these multipliers on the full space,
+and equally for $P$ because $M$ is multiplication. If one leg
+of $W$ is already observed, use that leg and $W$ to obtain the
+last leg in the same multiplication algebra.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+Choose a finite spatial box, using the full circle in each
+periodic direction and a finite interval in each infinite
+direction. Choose a corner $o$, with a basepoint on each circle.
+Take the three paths in the positive coordinate directions from
+$o$ to the far end of the interval or around the full circle
+as appropriate. We may take intervals of positive length.
+Start with the projection $P$ in \eqref{eq:projection} for
+these paths alone. Apply Theorem \ref{thm:path} successively to
+each of length at least two. Their internal vertex sets meet
+no other path, and rotations at these vertices initially fix the
+range pointwise. The other path multipliers remain observed
+during each lift. The resulting projection observes the individual
+edges along all three axes and has range invariant pointwise under
+rotations at every vertex outside those axes.
+
+Represent the vertices by nonnegative coordinates measured from
+$o$, stopping at $n_i-1$ on a circle. First fill the open box,
+omitting the wrap edges. Process vertices in increasing order of
+$\sum_i x_i$. All incoming open-box edges of an axis vertex are
+already observed. For a vertex $x$ off the axes choose two positive
+coordinates $i,j$. The two edges from $x-e_i-e_j$ to $x-e_i$
+and $x-e_j$ have already been observed. By Lemma \ref{lem:square},
+so is the two-edge path via $x$ between the latter vertices.
+The range is still pointwise invariant under rotations at $x$.
+Apply Theorem \ref{thm:path} to this two-edge path to make both
+incoming edges individually observed. All previously observed
+edges have endpoints among the already processed vertices or
+on the axes, so remain observed. If a third coordinate is positive,
+the square for that direction and $i$ now has three observed
+edges. Lemma \ref{lem:square} supplies the last incoming edge.
+This proves the induction.
+
+For each periodic direction a wrap edge at zero transverse
+position belongs to the initial coordinate loop. Process the
+other wrap edges in order of increasing sum of the transverse
+coordinates. A square with the preceding wrap edge one step back
+in a positive transverse coordinate uses two open-box edges as
+its other sides. Thus the fourth edge is observed by Lemma
+\ref{lem:square}. This recovers all edges in the box.
+
+Every lifted projection still fixes $\Omega$, which is invariant
+under the gauge rotations at each new vertex. The final projection
+commutes with $S$ and every time-zero link multiplier in the box.
+Its range therefore contains all vectors generated by those
+multipliers alternating with $S$ on $\Omega$, including arbitrary
+products at unsampled times. By approximation this includes the
+classes of all positive-time tests of $X$ in the box. Every lift
+agrees with its predecessor on vectors invariant under the newly
+lifted vertices. Thus all such classes invariant under the
+simultaneous spatial gauge rotations belong to the original
+$\K$. An original gauge-invariant test supported in the box
+becomes such a test of $X$ after temporal gauge fixing. Projecting
+\eqref{eq:cyclic} by $P_{\rm g}$ amounts to averaging its endpoint
+rotations in \eqref{eq:aligned}, so gauge-invariant observations
+suffice.
+
+On a finite spatial torus the argument gives, more precisely,
+\begin{equation}\label{eq:exact}
+ \K=\Hh^{\,G^{V\setminus\{o\}}},\qquad P_{\rm g}\K=\Hh_{\rm phys}.
+\end{equation}
+Indeed the final projection fixes the dense cyclic subspace for
+all slice multipliers and $S$, and every added vertex was different
+from $o$. For the general grid in Theorem \ref{thm:main} any given
+finite spatial support fits in a box with endpoints on the grid.
+The three paths are concatenations of observed edges and their
+temporal transports are observed. Hence the pullback contains the
+gauge averages of every local positive-time class, dense in
+$P_{\rm g}\Hh$. Its image is closed. This proves \eqref{eq:main} by
+\eqref{eq:T} and injectivity of $S$. Site reflection and positive
+time are respected by the factor, so its transfer identifies with
+the restriction of $T^b$. This gives the full positive spectral
+equivalence.
+\end{proof}
+
+
+\subsection{Growing a box from four links}\label{sec:four}
+
+We now prove the spatial generation assertion of Theorem
+\ref{thm:fixed}. The space is $\Z^3$. Denote the vertices and
+edges of the path in that theorem by
+\[
+ o=0,\quad v_1=e_1,\quad v_2=e_1+e_2,\quad
+ v_3=v_2+e_3,\quad w=v_3+e_3 .
+\]
+Use $W$ for the path product, and let $\K$ in
+\eqref{eq:cyclic} use this path alone. We will show
+\begin{equation}\label{eq:onepath}
+ \K=\Hh^{\,G^{V\setminus\{o,w\}}}.
+\end{equation}
+
+We need one additional consequence of the spatial action.
+Suppose an observed link has three of its four incident spatial
+plaquettes already known, in the sense that all their links are
+observed individually. Then the projection observes the
+three-link path around the remaining plaquette complementary
+to the given link. To see this, use the first part of the proof
+of Lemma \ref{lem:square} with $O$ equal to the single given
+link. In the spatial log weight vary this link and subtract
+its Haar average. The projection commutes with the resulting
+sum of four centered traces for every value $g$ assigned to the
+link. Here commutation passes from $R$ back to $P$ since these
+are multipliers. Subtract the three already observed contributions.
+The functions $\Re\Tr\rho(gW')$ of the remaining complementary
+path $W'$ separate its values just as in Lemma \ref{lem:square}.
+This proves the assertion.
+
+Start with the projection onto $\K$. After lifting the four-link
+path, the first two individual edges give the other route around
+the unit square in the $e_1,e_2$ plane. Lift its new vertex
+$e_2$. The projection now observes the base square and both
+edges of the vertical path from $v_2$ to $w$.
+
+Here is a general layer extension. Suppose all edges of a
+rectangular face are observed, together with a normal edge from
+one vertex to the next layer. Suppose rotations at the still
+unreached vertices of that new layer fix the range pointwise.
+For a reached vertex $x$ and an adjacent unreached one $y$ in
+the base face, the known edge from $x$ to $y$ together with the
+normal edge at $x$ gives the other two sides of their normal
+square as a path. Its internal vertex is the new vertex above
+$y$. Lift it. This observes both the normal edge at $y$ and the
+corresponding translated edge in the new layer. Continue by
+connectedness. Any missing edge of the new face is now the fourth
+edge of a square with three observed edges. The same proof works
+if several normal edges are available to start, with all their
+upper endpoints already reached. In this description a base vertex
+is called reached when its normal edge is available.
+
+Apply this argument twice in the $e_3$ direction, using the two
+given vertical links in succession. This fills a box with side
+lengths $1,1,2$ in edge units. To increase the first length,
+choose a boundary face perpendicular to $e_1$ and an edge of
+that face parallel to $e_2$ at an interior $e_3$ coordinate.
+Exactly three incident plaquettes are already known. The
+additional consequence proved above observes the complementary
+three-link path on the outside. Its two internal vertices are
+new, so lifting supplies two starting normal edges and the
+layer extension applies. One can increase the second length
+by reversing the roles of $e_1,e_2$. Once the first two lengths
+are at least two the same argument increases the third length.
+Both signs of every normal are allowed. At each step the
+previously observed individual links are off the lifted path
+and avoid the new internal vertices. Theorem \ref{thm:path}
+therefore preserves their observation and the pointwise
+invariance at all still unused vertices.
+
+We can thus reach any prescribed finite box in finitely many
+lifts. The resulting projection fixes $\Omega$, commutes with
+$S$ and observes every link in the box. It fixes the classes
+of all local positive-time tests supported there. The successive
+lifts agree with their predecessors on vectors invariant away
+from $o,w$, which include the averages of local tests over
+rotations off these two vertices. The averages are still local
+and are dense in the right side of \eqref{eq:onepath}. The
+reverse inclusion follows from the definition of $\K$.
+This proves \eqref{eq:onepath}. In particular all physical
+states are obtained, even for arbitrary fixed temporal sampling
+interval $b$ by \eqref{eq:projection}. This expansion argument
+uses the absence of wrap edges. On a finite torus a center twist
+on the wrap edges in one direction can fix the short path and
+change a noncontractible winding.
+
+\subsection{A deterministic finite-valued function of eight links}
+\label{sec:code}
+
+The construction below uses the original Wilson field before
+fixing temporal gauge. At cell $j\in\Z$ take the four-link path
+at time $2j+1$, together with the incoming and outgoing temporal
+links at both endpoints. Denote its spatial product by $W_j$
+and the two pairs of temporal links by $d_j^-,d_j^+\in G^2$,
+each oriented forward in time. These are eight links in all.
+
+On $G^2$ choose the central probability density
+\[
+ \kappa(g,h)=c_a\exp\!\big(a\Re\Tr\rho(g)+a\Re\Tr\rho(h)\big)
+\]
+with a fixed $a>0$ small enough that $\sup\kappa<\sqrt2$.
+This is possible by uniform convergence to one as $a\downarrow0$.
+Let $f_1,\ldots,f_d$ be the real and imaginary parts of all
+matrix entries of $\rho$, with $d=2m^2$. At each cell use
+symbols $(l,\epsilon)$, $1\le l\le d$, $\epsilon\in\{-1,1\}$,
+and a remaining symbol $*$. Assign interval lengths
+\begin{align}
+ p_{l,\epsilon}
+ &=\frac{\kappa(d_j^-)\kappa(d_j^+)}{4d}
+       \big(1+\epsilon f_l(W_j)/2\big),\nonumber\\
+ p_*&=1-\tfrac12\kappa(d_j^-)\kappa(d_j^+).
+ \label{eq:prob}
+\end{align}
+They are positive and sum to one. Subdivide $[0,1]$ in a
+fixed order with these lengths.
+
+To choose a point of the interval deterministically, fix a
+measurable function $\xi:G\to[0,1]$ sending Haar probability to
+Lebesgue measure, possible since Haar is nonatomic on this
+nontrivial connected group. Use $\xi$ of the first spatial link
+of the cell and output the corresponding symbol $Y_j$.
+Endpoint conventions for the intervals are immaterial.
+Indeed a gauge rotation at the first internal vertex can
+right-translate that first link arbitrarily, fixing $W_j$ and
+all the indicated time links. These rotations are independent
+at the different midpoints. Hence all the first links are
+independent Haar given the displayed products and temporal links
+in any finite collection of cells. Formula \eqref{eq:prob}
+is therefore the exact conditional sampling rule, independently
+over the cells. The readout uses only the original eight links
+and its definition is independent of the coupling.
+
+\subsection{The transfer of the finite alphabet}
+
+Use \eqref{eq:onepath} with $b=1$. Let $U_h$ be the unitary
+action of the two endpoint rotations, $h\in G^2$, on $\K$.
+Write $P=\int U_h\dd h=P_{\rm g}|_\K$ and
+\[
+ K=\int\kappa(h)U_h\dd h .
+\]
+The operator $K$ commutes with $S$ and all $U_h$. It is
+positive and injective by the one-link Peter--Weyl argument in
+Section \ref{sec:transfer}, applied on both factors of $G^2$.
+Write $M_f$ for multiplication by $f(W)$ on the time-zero
+temporal-gauge path. Define bounded self-adjoint operators on
+$\K$ by
+\begin{equation}\label{eq:codeops}
+ B_{l,\epsilon}=\frac{1}{4d}
+       S K M_{1+\epsilon f_l/2} K S,\qquad
+ B_*=S P S-\tfrac12 S K^2 S .
+\end{equation}
+Here $B_*$ need not be positive. The sum over all symbols is
+$S P S=T^2|_\K$, which is positive. Their consecutive word
+probabilities are
+\begin{equation}\label{eq:codelaw}
+ \Prb(Y_0=y_1,\ldots,Y_{a-1}=y_a)
+      =\lla\Omega,B_{y_1}\cdots B_{y_a}\Omega\rra .
+\end{equation}
+
+To verify \eqref{eq:codelaw}, return to the independent temporal
+frames of Section \ref{sec:transfer}. At the two endpoints let
+$A(t)\in G^2$ be these frames. Their successive increments
+$A(t)^{-1} A(t+1)$ for $t\ge0$ are independent Haar and
+independent of $X$. At time $2j+1$ the original path product
+is the temporal-gauge product rotated by $A(2j+1)^{-1}$.
+Thus its multiplier is
+$U_{A(2j+1)} M_f U_{A(2j+1)}^{-1}$ for the corresponding
+function $f$. Move the unitaries through the shifts, using
+$U_h\Omega=\Omega$. The two successive increments bracketing
+each midpoint then occur one on either side of its multiplier.
+For a specified symbol $(l,\epsilon)$ they are integrated
+against $\kappa$ by \eqref{eq:prob}, giving the two copies of
+$K$ in \eqref{eq:codeops}. In an unrestricted cell the
+increments are integrated against Haar with identity multiplier,
+giving $S P S$. Subtraction gives the remaining symbol.
+This proves the formula.
+
+The closed span of all vectors $B_{y_1}\cdots B_{y_a}\Omega$,
+including $\Omega$, is all of $\K$. Indeed its orthogonal
+projection $Q$ commutes with every $B_y$ by self-adjointness.
+Summing over the nonstar symbols gives commutation with
+$(S K)^2$, hence with the positive injective $S K$.
+Taking differences in \eqref{eq:codeops} now gives
+\[
+          S K [Q,M_{f_l}] K S=0 .
+\]
+By injectivity and dense range, $Q$ commutes with $M_{f_l}$.
+The coefficients separate $G$ and thus generate all path
+multipliers by Stone--Weierstrass and bounded measurable
+approximation. Moreover $U_h$ conjugates the linear span of
+the $B_y$ to itself, since the real matrix coefficients span
+a space stable under left and right group translations and
+$\kappa$ is central. The word span is therefore invariant under
+the $U_h$ and $Q$ commutes with $K$. It commutes with $S$
+because $[Q,S]K=0$ and $K$ has dense range. Since $Q\Omega=\Omega$,
+the definition of $\K$ gives $Q=I$ there.
+
+Reflect the symbol sequence between cells $-1$ and $0$. By
+self-adjointness, the reflected inner product of the indicators
+of two positive words is exactly the Gram inner product of
+their vectors in \eqref{eq:codelaw}. Thus the reflected space
+of the symbols identifies with $\K$ and its transfer with
+$T^2|_\K$. Equation \eqref{eq:onepath} proves the required
+positive spectral equivalence.
+
+
+\subsection{Matching two words}
+
+For a word $w=(y_1,\ldots,y_a)$ put $u_w=B_{y_1}\cdots B_{y_a}
+\Omega$. The indicators of $w$ read backwards on the left and
+forwards on the right have covariance
+\begin{equation}\label{eq:matchcov}
+ \lla u_w,(T^{2n}-P_\Omega)u_w\rra
+\end{equation}
+when there are $n$ unrestricted cells between them, by
+\eqref{eq:codelaw}. Here $P_\Omega$ is the vacuum projection.
+For $n\ge1$ the two histories use disjoint vertex sets in the
+original spacetime lattice. We can therefore average each
+indicator separately over all local gauge rotations on its
+support without changing the covariance. The symbols themselves
+are gauge dependent. The numbers in \eqref{eq:matchcov} are
+correlations of gauge-invariant functions with the same supports.
+
+For each $a$, $\sum_{|w|=a}\|u_w\|^2\le1$ since this sum is
+the matching probability with no gap. Thus the weighted sum
+of \eqref{eq:matchcov} in \eqref{eq:match} is a moment of a
+finite positive measure on $[0,1]$, namely the sum with these
+weights of the $T^2$ spectral measures of $(I-P_\Omega)u_w$.
+Its support has supremum $\|T|_{\Omega^\perp}\|^2$ because
+the word vectors are total in $\K$ and the physical space
+lies in $\K$. The supremum is positive since a centered
+nonconstant real plaquette trace gives a nonzero physical vector
+and $S$ is injective. The $n$th root of the moment tends to
+the supremum, by restricting to arbitrarily small neighborhoods
+of it for the lower bound. The successive ratios are increasing
+in the weak sense by Cauchy--Schwarz, with the same limit.
+This proves Theorem \ref{thm:fixed}.
+\hfill$\square$
+
+
+
+\section{An obstruction to finite temporal memory}\label{sec:memory}
+
+The conclusion above is compatible with a strong obstruction to
+writing a local action for the retained process. Here we give an
+exact statement about conditional independence. For background
+on when functions of Markov chains have finite memory see
+\cite{GT}.
+
+Let $Z_k$ be the vector of path products on the temporal-gauge
+slice $X_{kb}$ for a finite collection of edge-disjoint paths.
+Use either the three coordinate paths of a box containing a
+plaquette with at least one edge outside those paths, or all
+edges of a blocked grid on a finite spatial torus with a fine
+plaquette having an edge outside the retained chains. In the
+first case arbitrary infinite spatial directions are allowed.
+
+\begin{theorem}\label{thm:memory}
+For every $n\ge2$ the conditional mutual information satisfies
+\begin{equation}\label{eq:memory}
+ I(Z_0:Z_n\mid Z_1,\ldots,Z_{n-1})>0 .
+\end{equation}
+In particular neither $Z$ nor the original process consisting of
+the corresponding spatial products and endpoint time transports
+is a Markov chain of any finite order.
+\end{theorem}
+\begin{proof}
+Every finite word of $Z$ has a continuous strictly positive density
+relative to product Haar. Indeed condition on the complement of
+the finitely many fine links involved. Their density is a positive
+continuous product of finitely many interactions divided by its
+normalization, with uniform positive lower and finite upper bounds
+and uniform continuity in those links. Changing one link per path
+to its product preserves Haar, and integration preserves the
+claimed properties. The process has site and link reflection
+positivity because $S^b$ is positive and the positive-time tests
+pull back as in \eqref{eq:os}.
+
+First suppose independence holds at $n=2$. For any bounded $f$ let
+$g(Z_0)=\E(f(Z_1)\mid Z_0)$. Conditional independence of the two
+neighbors of $Z_0$ and time-reflection symmetry imply
+\[
+ \big\|[f(Z_1)]-[g(Z_0)]\big\|^2
+ =\E\,\overline{(f(Z_{-1})-g(Z_0))}
+                   (f(Z_1)-g(Z_0))=0.
+\]
+Consequently the closed subspace of one-time functions
+$[f(Z_0)]$ is invariant under $S^b$. It is closed because the
+norm here is precisely the one-time $L^2$ norm. It already
+contains the vacuum and is invariant under the observed
+multipliers, so it contains $\K$ of \eqref{eq:cyclic}. By the
+box conclusion of Theorem \ref{thm:main}, this would put the
+real plaquette trace on the indicated face in the one-time
+space. Its conditional variance given $Z_0$ is positive. Indeed
+one unobserved link of that face can be varied at fixed other
+links with an everywhere positive conditional density, and the
+trace is nonconstant by faithfulness. This is a contradiction.
+
+We show that conditional independence at any $n\ge3$ would imply
+it at $n-1$. Write the density of the word from $0$ to $n$ as
+a kernel in the two half-words ordered from the outside in. If
+$n$ is even fix the central variable separately. This kernel
+is positive semidefinite by reflection positivity. For the
+central variable one first tests against arbitrary nonnegative
+weights in that variable, then uses continuity. Positivity
+of finite evaluation matrices follows by approximating point
+masses.
+
+Write the first half-word as $(x,u)$ where $x=Z_0$, and the
+reflected second half-word as $(y,v)$ where $y=Z_n$. Independence
+given the intervening variables says that, for fixed $u,v$ and
+fixed center when present, the kernel as a function of $x,y$
+has rank one. This holds everywhere since its two-by-two minors
+are continuous and vanish almost everywhere. In particular it
+holds for $v=u$. In a Gram representation of the positive kernel
+the vectors indexed by $(x,u)$ for a fixed $u$ must then all
+be collinear. Their factors relative to a fixed one are positive
+by strict positivity. Therefore, for fixed $u$ and center, the
+conditional law of $x$ is independent of the entire second half,
+including its inner variables. Marginalizing out $Z_n$ gives
+the claimed conditional independence at $n-1$, since $Z_{n-1}$
+is in the second half for $n\ge3$. This proves
+\eqref{eq:memory}, using the characterization of vanishing
+conditional mutual information by conditional independence.
+
+Finally consider the original process with each sample containing
+the spatial products and the outgoing time transports to the next
+sampling time. Anchor temporal gauge at the time of the sample
+to be predicted. In these coordinates its spatial products are
+$Z$ at that time. The entire original past is in invertible
+correspondence with the past of $Z$ and independent Haar endpoint
+transports. The same correspondence holds for any final finite
+portion of the past, since the products carrying the alignment
+to the prediction time use only that portion. Thus a finite
+memory bound for the original process would give the same one
+for $Z$ after averaging the independent Haar variables. This
+contradicts \eqref{eq:memory}.
+\end{proof}
+
+The assertion in \eqref{eq:memory} concerns the average conditional
+information. It does not require nonzero dependence at every
+individual fixed intermediate word. Nor does strict positivity
+at arbitrary separation preclude exponential decay.
+
+
+\section{The decay rate of the conditional information}\label{sec:rate}
+
+The preceding obstruction can be made quantitative. The spatial
+size of an observation and the number of intervening times will
+play different roles. First take the long-time rate for the fixed
+observation, however small its signal. Next increase the spatial
+length of the paths.
+
+Use $Z$ for the three coordinate products of a box as above, or
+the three based windings on the spatial torus, and assume $b\ge2$.
+Write $R$ for the shortest of the three lengths. Define
+\begin{align}
+ I_n&=I(Z_0:Z_n\mid Z_1,\ldots,Z_{n-1}),
+ &\gamma(Z)&=\limsup_{n\to\infty}I_n^{1/n}, \label{eq:gamma}\\
+ r&=\big\|S|_{\K\ominus\R\Omega}\big\|,
+ &r_{\rm phys}&=\big\|T|_{\Omega^\perp}\big\|. \label{eq:radii}
+\end{align}
+Here we can use real Hilbert spaces, since the operators preserve
+real functions and the complexifications have the same norms.
+The norm on a zero space is zero. The definition of $r_{\rm phys}$
+detects additional invariant vectors as well as a possible
+accumulation of energies above the vacuum.
+
+\begin{theorem}\label{thm:rate}
+There are constants $c,C>0$ depending only on the group and
+representation such that, with $d=\dim G$,
+\[
+ \delta=C(1+\beta)^{d/2}\exp\!\left(-\frac{cR}{1+\beta}\right),
+ \qquad \theta_\beta=1-\frac{c}{1+\beta},
+\]
+the following hold whenever $\delta\le1/2$.
+\begin{enumerate}[label=(\roman*)]
+\item
+For a numerical $C_0$, uniformly in the box, volume, $b$ and
+coupling,
+\begin{equation}\label{eq:quad}
+ \big|\gamma(Z)-r^{2b}\big|\le C_0\delta^2,\qquad
+ I_n\le C_0\delta^4(r^{2b}+C_0\delta^2)^{n-1}\quad(n\ge2).
+\end{equation}
+On a finite spatial torus the limsup in \eqref{eq:gamma} is
+a limit.
+\item On a finite spatial torus with the three windings,
+\begin{equation}\label{eq:compare}
+ r_{\rm phys}\le r\le\max\{r_{\rm phys},\theta_\beta\}.
+\end{equation}
+On $\Z^3$ take boxes eventually containing each finite subset,
+with their three open coordinate paths from a corner. Then
+\begin{equation}\label{eq:infinite}
+ r_{\rm phys}^{2b}\ \le\ \liminf_{R\to\infty}\gamma(Z)
+ \ \le\ \limsup_{R\to\infty}\gamma(Z)
+ \ \le\ \max\{r_{\rm phys},\theta_\beta\}^{2b}
+\end{equation}
+for each fixed $\beta$ and $b$.
+\end{enumerate}
+\end{theorem}
+
+Thus on $\Z^3$ the upper limiting rate is strictly less than one
+if and only if the physical transfer has a unique invariant vector
+up to scalars and a positive gap. When
+$r_{\rm phys}\ge\theta_\beta$ the limit gives the physical radius
+exactly. The corresponding cutoff statement on cylinders is useful
+for separating the two energy scales.
+
+\begin{corollary}\label{cor:scale}
+Take a sequence of finite spatial tori with infinite time, mesh
+$a\downarrow0$, fixed $b\ge2$, $a(1+\beta)\to0$ and
+$\delta^2=o(a)$. For the three windings one has, in the extended
+nonnegative real numbers,
+\begin{equation}\label{eq:scale}
+ \liminf_{a\downarrow0}\frac{-\log\gamma(Z)}{2ba}
+ =\liminf_{a\downarrow0}\frac{-\log r_{\rm phys}}{a}.
+\end{equation}
+This applies in particular at logarithmic bare coupling with
+spatial periods bounded below in physical units.
+\end{corollary}
+\begin{proof}
+Apply \eqref{eq:quad} and \eqref{eq:compare} to $1-\gamma(Z)$.
+After division by $2ba$ the error vanishes and
+$(1-\theta_\beta^{2b})/(2ba)\to\infty$. Thus the two lower
+limits with $1-\gamma(Z)$ and $1-r_{\rm phys}^{2b}$ in place of
+the negative logarithms of the respective powers agree. Replacing
+these differences by the negative logarithms preserves each lower
+limit by their asymptotic equivalence at one and divergence after
+division by $a$ away from one.
+\end{proof}
+
+The conclusion concerns the transfer with infinite time already
+taken at each mesh. It is not a justification for exchanging
+this limit with a continuum limit on finite spacetime tori.
+
+\subsection{Uniform conditional estimates}\label{sec:uniform}
+
+Here and below we enlarge $C$ and decrease $c$ by fixed factors
+when choosing the constants in the theorem. Equip $G$ with a fixed
+bi-invariant metric. We need a one-link bound uniform in the other
+links. The following proof also explains the different scale for
+charged states. Related perimeter and conditional estimates appear
+in \cite{Perimeter,Chatterjee,Hex}.
+
+\begin{lemma}\label{lem:nearhaar}
+For any straight path of length $R\ge2$ in a spatial slice of
+$X$, conditional on all links outside that path, the product has
+density within
+\[
+ C(1+\beta)^{d/2}e^{-cR/(1+\beta)}
+\]
+of $1$ in sup norm relative to Haar. The same bound holds for a
+straight temporal product in the original Wilson law.
+Consequently the tuple $Z_k$ has density between $1-\delta$ and
+$1+\delta$ conditional on any information from off its three
+chains. Without any restriction on $\delta$ its conditional
+density is between positive finite constants for fixed paths
+and $\beta$.
+\end{lemma}
+\begin{proof}
+No elementary face contains two links of a single straight chain.
+The links on that chain are therefore conditionally independent
+with densities $f\propto e^{-\beta V}$ satisfying
+$\sup\|\Hess V\|\le C$. A ball of radius $c/\sqrt{1+\beta}$ at
+a maximum of $f$ gives $\|f\|_\infty\le C(1+\beta)^{d/2}$.
+Integration by parts gives
+\[
+ \int|\nabla\log f|^2 f=-\int(\Delta\log f)f\le C\beta .
+\]
+Integrating along a shortest translation and using
+Cauchy--Schwarz gives
+$\int|f(g)-f(gu)|\dd g\le C\sqrt\beta\,\dist(u,1)$.
+Hence the densities $f(g),f(gu)$ have common part of mass at
+least $1/2$ for $\dist(u,1)\le c/\sqrt{1+\beta}$.
+
+For a mean-zero unit vector $v\in L^2(G)$ put
+$R_gv(x)=v(xg)$ and $A_fv=\int f(g)R_gv\dd g$. We have
+\[
+ 1-\|A_fv\|^2=\int f(g)\|R_gv-A_fv\|^2\dd g .
+\]
+Compare $R_gv$ and $R_{gu}v$ under the common part of the two
+densities to get
+$\|v-R_uv\|^2\le 8(1-\|A_fv\|^2)$ for each such $u$.
+The Haar average of $\|v-R_zv\|^2$ is $2$. Any $z$ is a product
+of $O(\sqrt{1+\beta})$ such increments by compact connectedness.
+Telescoping for $z$ attaining at least this average gives
+$\|A_f\|_{L^2_0}\le1-c/(1+\beta)$.
+
+For the product density subtract the Haar part at the first and
+last links, use the preceding contraction at all intervening
+links and apply Cauchy--Schwarz. Indeed at a fixed product $x$
+one integrates the first density against successive right
+averages of $g\mapsto f_{\rm last}(g^{-1}x)$. The two endpoint
+$L^2$ norms are at most $C(1+\beta)^{d/4}$. This proves the
+single-chain estimate, which persists on averaging any part of
+the outside data. The chains for a tuple are edge-disjoint.
+Successively conditioning on the other products gives the joint
+bound on increasing $C$. The last assertion also follows
+directly from the finite-region Gibbs equations.
+\end{proof}
+
+There is a severe quantitative cost even for the most elementary
+use of the cyclicity theorem. Suppose $H$ is a centered, unit
+$L^2$ function of the time-zero links off the three paths. For
+any function $F$ of $j$ nonnegative sampled slices,
+\begin{equation}\label{eq:overlap}
+ \big|\lla[H],[F]\rra\big|
+ \le\big((1+16\delta^2)^j-1\big)^{1/2}\|F\|_{L^2(\Prb)} .
+\end{equation}
+Indeed the inner product is the ordinary expectation of $HF$.
+In the density ratio of the observed word given $H$ to its
+unconditional law each successive conditional factor has mean
+one under the unconditional transition at that history and
+differs from one by at most $4\delta$, by Lemma
+\ref{lem:nearhaar}. Iteration bounds the second moment of
+the ratio by $(1+16\delta^2)^j$ at every typical $H$.
+Subtract one from the ratio and apply Cauchy--Schwarz on the
+product of the two marginal laws. In particular a normalized
+centered plaquette trace off the paths inside the box is in
+$\K$, yet approximating it with a fixed number of slices
+requires ordinary $L^2$ norms growing at least exponentially in
+$R$ at fixed coupling.
+
+\subsection{An operator density from alternating slices}
+
+Write $L=S^b|_{\K}$ and $s=\|L|_{\Omega^\perp\cap\K}\|=r^b$.
+The space $\K$ reduces $S$ and the observed multipliers. Let
+$\dd z$ denote product Haar for one tuple. For bounded real $f$
+on the tuple set
+\[
+ B(f)=S^{b/2} M_{f(Z_0)} S^{b/2}\big|_{\K}.
+\]
+The following is a norm estimate, including in infinite space,
+where positivity of the Gibbs kernels alone would not directly
+give a bound in the reflection norm.
+
+\begin{lemma}\label{lem:B}
+There is a weakly measurable bounded field of positive operators
+$B_z$ on $\K$ such that
+\begin{align}
+ B(f)&=\int f(z)B_z\dd z,\qquad
+ \int B_z\dd z=L, &
+ \|B_z-L\|&\le\delta\quad\hbox{almost everywhere}.
+ \label{eq:B}
+\end{align}
+The density $p$ of each finite consecutive word satisfies
+\begin{equation}\label{eq:density}
+ p(z_1,\ldots,z_j)=\lla\Omega,B_{z_1}\cdots B_{z_j}\Omega\rra .
+\end{equation}
+Products of the $B(f)$ acting on $\Omega$ span a dense subspace
+of $\K$.
+\end{lemma}
+\begin{proof}
+For $b=2$ consider the self-adjoint operator
+$D=S(M_{f(Z_0)}-\int f)S$ on the full space.
+For any bounded local positive-time $F$,
+$\lla[F],D^{2k}[F]\rra$ is a reflection expectation with
+$2k$ centered $f$ factors on the odd slices $1,3,\ldots,4k-1$.
+The other tests use times $\le0$ and $\ge4k$. Condition on the
+complement of the observed chains on these odd slices. The
+different slices integrate independently, since there is no
+interaction connecting them directly. Lemma \ref{lem:nearhaar}
+therefore gives
+\[
+ 0\le\lla[F],D^{2k}[F]\rra
+ \le\|F\|_\infty^2\big(\delta\|f\|_{L^1(\dd z)}\big)^{2k}.
+\]
+The spectral theorem and density give
+$\|D\|\le\delta\|f\|_{L^1(\dd z)}$. Sandwiching with
+$S^{(b-2)/2}$ yields
+$\|B(f)-(\int f)L\|\le\delta\|f\|_{L^1(\dd z)}$ for $b\ge2$.
+
+Take the $L^\infty$ densities of the scalar forms of $B(f)$
+on a countable rational dense linear set, using the $L^1$ bound.
+Positivity for $f\ge0$ and the same norm bound hold on that set
+outside a common null set, giving \eqref{eq:B} by extension.
+All the operator integrals here may be read weakly. Vector
+integrals and products are measurable by separability.
+Equation \eqref{eq:density} follows by testing products of
+functions, using $S\Omega=\Omega$ and \eqref{eq:os}. Finally the
+span generated by these products is $S^{b/2}$ applied to the
+span in \eqref{eq:cyclic}. The restriction of $S^{b/2}$ is
+injective with dense range by Lemma \ref{lem:factor}.
+\end{proof}
+
+
+\subsection{Determinants of word densities}
+
+On the second exterior power of $\K$ put
+\[
+ C_z=\bigwedge\nolimits^2 B_z,\qquad
+ C_*=\bigwedge\nolimits^2 L,\qquad
+ \eta_x=B_x\Omega\wedge\Omega .
+\]
+The scalar product on simple wedges is the determinant of the
+two-by-two scalar product matrix. Thus $\|C_*\|=s$ by splitting
+off $\Omega$ and $\|\eta_x\|\le\delta$. Also $C_z$ is positive.
+For an interior word $z=(z_1,\ldots,z_j)$ use
+$C(z)=C_{z_1}\cdots C_{z_j}$. A direct determinant expansion gives
+\begin{equation}\label{eq:det}
+ \lla\eta_x,C(z)\eta_y\rra
+ =p(x,z,y)p(z)-p(x,z)p(z,y).
+\end{equation}
+This is the exact numerator of the conditional density difference.
+In particular, with $\dd z$ now denoting product Haar of the
+appropriate length, set
+\begin{equation}\label{eq:U}
+ U_j=\int p(z)^{-3}\big|\lla\eta_x,C(z)\eta_y\rra\big|^2
+              \dd x\dd z\dd y .
+\end{equation}
+There are numerical constants $0<c_1<C_1$ such that
+\begin{equation}\label{eq:KI}
+ c_1 U_j\le I_{j+1}\le C_1 U_j .
+\end{equation}
+Indeed the conditional densities of the endpoint pair and of the
+product of its conditional marginals both lie between
+$(1-\delta)^2$ and $(1+\delta)^2$, by successive conditioning.
+Their relative entropy is comparable to their squared $L^2$
+distance by Taylor's theorem for $u\log u$. Division in
+\eqref{eq:det} by $p(z)^2$ and integration with weight $p(z)$
+give exactly \eqref{eq:KI}.
+
+Here the norm estimates use a quadratic cancellation.
+For a density $q$ satisfying $|q-1|\le\delta$ we have
+\begin{align}
+ \left\|\int C_z\dd z-C_*\right\|&\le\delta^2,
+ \label{eq:linear}\\
+ \int q(z)^{-3}\|C_z v\|^2\dd z
+     &\le(s^2+C_2\delta^2)\|v\|^2 .
+ \label{eq:quadratic}
+\end{align}
+In these two formulas $z$ is again a single tuple.
+To see this, expand $B_z\otimes B_z$ with
+$B_z=L+E_z$, where $\int E_z\dd z=0$ and $\|E_z\|\le\delta$.
+The terms linear in $E_z$ vanish on integration and the last term
+has norm at most $\delta^2$. Restrict to the antisymmetric space
+to get \eqref{eq:linear}. For \eqref{eq:quadratic} expand also
+$C_z^* C_z$ and $q^{-3}=1-3(q-1)+O(\delta^2)$.
+All terms of degree one again vanish and the rest, apart from
+$C_*^*C_*$, have integral norm bounded by $C_2\delta^2$.
+
+Factor the word density in \eqref{eq:U} into the successive
+conditional densities $q(z_i\mid z_1,\ldots,z_{i-1})$.
+Use $\|\eta_y\|\le\delta$ and integrate $C(z)^*\eta_x$ in
+squared norm starting with $z_j$. At each step
+\eqref{eq:quadratic} applies with the preceding tuples fixed.
+This gives
+\[
+ U_j\le\delta^4(s^2+C_2\delta^2)^j .
+\]
+It proves both upper bounds in \eqref{eq:quad}.
+
+For the lower bound it is essential to allow long endpoint words
+in an intermediate step. There is no assumption that a single
+slice couples well to the slowest mode. Put
+$A=\int C_z\dd z$, a positive operator on the exterior power.
+Given $\varepsilon>0$ and $s>0$, choose a real unit vector $u$
+orthogonal to $\Omega$, obtained from a bounded function of a
+finite word as in Lemma \ref{lem:B}, with
+$\lla u,Lu\rra\ge s-\varepsilon$. This is possible by the
+density in that lemma, padding shorter words on the right with
+the constant function $1$, which inserts $L$ against the vacuum.
+One can subtract the vacuum and normalize in the same span.
+Write the word length as $m$ and its function as $f$. Then
+$w=u\wedge\Omega$ is a unit vector and
+\begin{equation}\label{eq:lower}
+ \lla w,A^j w\rra
+ \ge (s-\varepsilon-\delta^2)_+^j .
+\end{equation}
+Here we used $\lla w,C_* w\rra=\lla u,Lu\rra$,
+\eqref{eq:linear} and the spectral theorem.
+
+Take two words of length $m$ on opposite sides of the $j$
+interior observations. Use $f$ in reverse order on the left and
+in forward order on the right, giving random variables $F,G$.
+By expanding a determinant as in \eqref{eq:det},
+\[
+ \lla w,A^j w\rra
+    =\int p(z)^2\Cov(F,G\mid z)\dd z .
+\]
+By the total variation bound from relative entropy and
+Cauchy--Schwarz, the absolute value is at most
+\begin{equation}\label{eq:chain}
+ C_3\|f\|_\infty^2
+ \left(\int p(z)^3\dd z\right)^{1/2}
+ \left(\sum_{a=0}^{m-1}\sum_{h=0}^{m-1} I_{j+1+a+h}\right)^{1/2}.
+\end{equation}
+Indeed covariance is bounded by twice $\|f\|_\infty^2$ times
+the total variation distance of the conditional joint distribution
+of the words to the product of the conditional laws. Squaring
+and averaging under $p(z)\dd z$ bounds this by a constant times
+$\|f\|_\infty^4$ times the conditional mutual information of the
+two words. Apply the chain rule starting at the inner ends on
+both sides. Each resulting pair is conditioned on exactly its
+intervening observations, giving the sum in \eqref{eq:chain}.
+
+Each successive one-tuple density $q$ satisfies
+$\int q^3\le 1+3\delta^2+\delta^3$ since $\int(q-1)=0$.
+Iteration gives $\int p(z)^3\dd z\le(1+4\delta^2)^j$.
+Take $j$th roots in \eqref{eq:lower}--\eqref{eq:chain} with $m$
+fixed, then let $\varepsilon\downarrow0$. We obtain
+\[
+ \gamma(Z)\ \ge\ \frac{(s-\delta^2)_+^2}{1+4\delta^2}.
+\]
+This proves the lower bound in \eqref{eq:quad}, including the
+trivial case $s=0$. Although the endpoint functions may have
+very large norm, no such norm enters this exponential rate.
+
+
+\subsection{Existence of the rate on a spatial torus}\label{sec:limit}
+
+On a finite spatial torus there is a constant $D\ge1$, allowed
+to depend on the entire system, with
+\begin{equation}\label{eq:submult}
+ p(z,z')\le D p(z)p(z')
+\end{equation}
+for consecutive words of arbitrary lengths. Here is a check.
+The temporal-gauge transfer $M K_E M$ is compact with continuous
+strictly positive kernel. It has a simple leading eigenvalue
+and a strictly positive continuous leading eigenfunction. Indeed
+maximizing the Rayleigh quotient permits replacing a real
+eigenfunction by its absolute value, with a strict improvement
+for a change of sign on sets of positive measure. The eigenvalue
+equation gives continuity and strict positivity, and two
+independent leading vectors would admit a sign-changing
+combination. Gauge rotations preserve the normalized positive
+eigenfunction. Hence the time-circle limit with the distant
+gauge projection used in Section \ref{sec:transfer} gives the
+stationary Markov law with transition density
+\[
+ \frac{(M K_E M)(x,y)\psi(y)}{\lambda\psi(x)}
+\]
+relative to Haar, where $\psi$ is this eigenfunction,
+$\|\psi\|_2=1$, with eigenvalue $\lambda$. This follows by taking
+the long closing power divided by its leading power, which
+converges in trace norm to the rank-one projection since the
+second power is trace class. The transition density relative to
+the stationary slice law $\psi^2\dd y$ is bounded on the compact
+slice product. The same holds for its powers. Conditioning across
+the break between words and projecting onto the observations
+gives \eqref{eq:submult}.
+
+The proof of existence uses \eqref{eq:submult} just to join
+arbitrarily long blocks. On the real tensor square of the
+exterior power put
+\[
+ D_z=C_z\otimes C_z,\quad H=\int D_z\dd z,\quad
+ W=\int\eta_x\otimes\eta_x\dd x,\qquad
+ H_m=\int p(z_1,\ldots,z_m)^{-3}D_{z_1}\cdots D_{z_m}\dd z .
+\]
+The operators $D_z,H$ are positive and bounded. The $H_m$ are
+self-adjoint by reflection symmetry. We have
+$\lla W,H_m W\rra=U_m>0$ for $m\ge1$ by
+\eqref{eq:KI} and Theorem \ref{thm:memory}. In particular $W\ne0$.
+For fixed $m$ there is a finite $K_m$ such that
+\begin{equation}\label{eq:join1}
+ \|H_m v\|^2\le K_m\lla v,Hv\rra .
+\end{equation}
+Indeed $p(z_1,\ldots,z_m)$ is bounded below at fixed $m$.
+Use Cauchy--Schwarz in the integral, bound all factors except
+$D_{z_m}$ in norm and use $D_{z_m}^2\le\|D_{z_m}\|D_{z_m}$.
+
+Set $\alpha_m=U_m/\|W\|^2$. For $v=H_m^k W$, log convexity
+of the moments of $H_m^2$ and Cauchy--Schwarz give
+\[
+ \|H_m v\|\ge\alpha_m\|v\|,\qquad
+ \|v\|\ge\alpha_m^k\|W\| .
+\]
+For $j=2km+h$, $0\le h<2m$, split the integral in $U_j$ into
+$k$ blocks of length $m$, a middle block of length $h$, and
+$k$ more blocks of length $m$. The pointwise scalar integrand
+before density weighting is nonnegative by \eqref{eq:U}.
+Thus \eqref{eq:submult} at the joins, and the upper bound
+$(1+\delta)^h$ on the middle-block density, give
+\begin{align*}
+ U_j
+ &\ge D^{-6k}(1+\delta)^{-3h}\lla v,H^h v\rra\\
+ &\ge D^{-6k}(1+\delta)^{-3h}
+       (\alpha_m^2/K_m)^h\alpha_m^{2k}\|W\|^2 .
+\end{align*}
+In the last line use \eqref{eq:join1} and Jensen's inequality
+for the positive operator $H$, with the identity at $h=0$.
+Keeping $m$ fixed and taking lower limits gives
+$\liminf_j U_j^{1/j}\ge D^{-3/m}\alpha_m^{1/m}$. Taking the
+upper limit over $m$ on the right proves existence of the rate
+by \eqref{eq:KI}. No uniform bound on $D$ or $K_m$ is needed.
+
+\subsection{Removing the charged sectors}
+
+We finally compare $r$ with the physical radius. Let $P_v$
+average simultaneous rotations at a single vertex $v$. Then
+\begin{equation}\label{eq:charge}
+ \big\|S|_{\ker P_v}\big\|\le\theta_\beta .
+\end{equation}
+To see this, take a bounded local positive-time function $F(X)$
+with zero average under the rotations at $v$. Such classes are
+dense in $\ker P_v$ by subtracting the group average. In
+$\lla[F],S^n[F]\rra$ use the original ungauged field to evaluate
+the two tests of $X$. Condition on all original links except
+the $n$ consecutive time links at $v$ from time $0$ to $n$.
+The left test does not use them. In the right test their product
+acts as a common gauge rotation at $v$ on all time slices of
+that test. Hence its Haar integral vanishes. The temporal
+case of Lemma \ref{lem:nearhaar} gives
+\[
+ 0\le\lla[F],S^n[F]\rra
+ \le C\|F\|_\infty^2(1+\beta)^{d/2}\exp(-cn/(1+\beta)) .
+\]
+The spectral theorem, density and a fixed decrease of $c$
+give \eqref{eq:charge}.
+
+The orthogonal complement of $P_{\rm g}\Hh$ is the closed span
+of the $\ker P_v$, since the simultaneous invariant space is
+the intersection of the ranges of $P_v$. This uses continuity
+of the action on $G^V$ and density of finitely supported
+rotations. The spectral projection of $S$ above $\theta_\beta$
+annihilates that whole complement. On $P_{\rm g}\Hh$ the
+operator $S$ is $T$. These facts give the upper bounds in
+\eqref{eq:compare} and \eqref{eq:infinite}. The lower bound
+in \eqref{eq:compare} follows from \eqref{eq:exact}.
+On $\Z^3$ each local gauge-averaged vector orthogonal to the
+vacuum belongs to $\K$ for every box sufficiently far along
+the sequence, by the box conclusion of Theorem \ref{thm:main}.
+Such vectors are dense in the centered physical space. Taking
+Rayleigh quotients and using $\delta\to0$ in \eqref{eq:quad}
+gives the lower bound in \eqref{eq:infinite}. This finishes the
+proof of Theorem \ref{thm:rate}.
+\hfill$\square$
+
+
+
+\section{The same observations at a finite thermal period}\label{sec:thermal}
+
+A slowest decay rate does not count the thermally occupied states.
+At a finite period this distinction matters even for a very small
+lattice spacing. We now prove that the three windings also
+recover the full thermal operator, with uniform errors including
+multiplicities. A change of normalization makes the same
+conditional dependence almost undetectable, even when using the
+entire infinite past and future.
+
+Use a finite spatial torus and $Z$ equal to its three based
+windings with $b=2$. Continue to take observations in the
+infinite-time law. The target is the periodic Wilson law with
+time period $N=4k$, $k\ge1$. Write
+\[
+ Z_{\rm th}=\Tr_{\rm phys} T^N,\qquad q_N=1-Z_{\rm th}^{-1},
+ \qquad P_\Omega=\Omega\otimes\Omega .
+\]
+Here $u\otimes v$ as a rank-one operator sends $x$ to
+$u\lla v,x\rra$. The top eigenvalue of $T$ is one, simple by
+Section \ref{sec:limit}. The seam projection in Section
+\ref{sec:transfer} identifies $Z_{\rm th}$ with the periodic
+Wilson partition function divided by $\lambda^N$, where
+$\lambda$ is the leading unnormalized transfer eigenvalue.
+Thus $q_N$ is the thermal probability of the excited subspace.
+
+\subsection{One conditional covariance and two inner products}
+
+For real continuous functions of a finite history, put
+\[
+ f_a^\pm=f(Z_{\pm a},Z_{\pm(a+1)},\ldots),\qquad
+ [f,g]_0=\E f_0^-g_0^+ .
+\]
+Fix any
+\[
+ J\subseteq\{-k+1,\ldots,-1,1,\ldots,k-1\}
+\]
+and prescribe arbitrary tuples $Z_j=z_j$ for $j\in J$.
+The omitted center permits a cut of the transfer into equal
+halves. We use continuous versions in these variables. Define
+\begin{equation}\label{eq:conditionalform}
+ Q_{\mathbf z}(f,g)=\Cov(f_k^-,g_k^+\mid Z_J=\mathbf z).
+\end{equation}
+For each of two choices of inner products take the supremum
+\begin{equation}\label{eq:dualtrace}
+           \sup\ \sum_{i=1}^m Q_{\mathbf z}(f_i,g_i)
+\end{equation}
+over all finite $m$ and two orthonormal lists, one on each side.
+\begin{enumerate}[label=(\roman*)]
+\item For $\mathcal D_N(\mathbf z)$ use $[\,\cdot,\cdot\,]_0$
+on both sides, restricting to functions invariant under common
+conjugation of the entire history. This is the reflected inner
+product taken \emph{before} the separation and conditioning.
+\item For $\mathcal C_N(\mathbf z)$ use ordinary conditional
+$L^2$ on the respective histories, with no invariance restriction.
+For example on the left the inner product is
+$\E(f_k^- g_k^-\mid Z_J=\mathbf z)$.
+\end{enumerate}
+Both suprema use only the law of the three windings in temporal
+gauge. Equivalently one may align the original windings by the
+temporal products as in \eqref{eq:aligned}. For a trace-class
+operator between the completed spaces the supremum is its
+trace norm, by the singular value decomposition and finite
+orthonormal approximation from the dense domains. We denote this
+norm by $\|\cdot\|_1$ and the Hilbert--Schmidt norm by
+$\|\cdot\|_2$ when applied to operators.
+
+\begin{theorem}\label{thm:thermal}
+Use the $\delta,r$ of Theorem \ref{thm:rate}, with
+$\delta\le1/2$ and $|J|\delta\le1/10$. The following bounds
+hold with numerical constants at every choice of $\mathbf z$.
+\begin{enumerate}[label=(\roman*)]
+\item Under the first normalization, $Q_{\mathbf z}$ acts on
+the physical Hilbert space by Theorem \ref{thm:main}. Its
+operator $Q_{\mathbf z}^{\rm ref}$ satisfies
+\begin{align}
+ \big\|Q_{\mathbf z}^{\rm ref}-(T^N-P_\Omega)\big\|_1
+       &\le C |J|\delta Z_{\rm th},\label{eq:trace}\\
+ \left|\frac{\mathcal D_N(\mathbf z)}{1+\mathcal D_N(\mathbf z)}
+               -q_N\right|&\le C |J|\delta .\label{eq:dth}
+\end{align}
+If $J$ and its values are symmetric under $j\mapsto-j$, the
+operator is positive and the two lists in \eqref{eq:dualtrace}
+may be taken equal in this case.
+\item Under the second normalization,
+\begin{equation}\label{eq:classical}
+ \mathcal C_N(\mathbf z)\ \le\
+          \frac{C\delta^2}{1-r^4-C\delta^2}
+ \qquad\text{whenever the denominator is positive}.
+\end{equation}
+In particular the total variation distance of the two
+\emph{entire} conditional histories from independence is at most
+$\mathcal C_N(\mathbf z)/2$.
+\end{enumerate}
+\end{theorem}
+
+The first estimate controls a sum over all thermal states
+without a factor depending on their number. The second controls
+the sum of all singular values of the conditional covariance
+in ordinary probability norms. For an empty interior, the first
+operator is exactly $T^N-P_\Omega$. The estimates are also
+uniform when every allowed interior observation is prescribed.
+
+\subsection{Proof in the reflected inner product}
+
+The Markov description of Section \ref{sec:limit} identifies the
+temporal-gauge reflection space with $L^2(\mu)$ for the stationary
+slice law $\mu=\psi^2\dd x$, by conditioning a future test on
+the time-zero slice. In this realization $\Omega=1$, and the
+transition kernel of $S$ relative to $\mu$ is continuous and
+strictly positive. We use $B_z$ on this whole space here, before
+restricting to $\K$. It is the integral kernel of two successive
+steps with the middle winding tuple specified, as a density
+relative to product Haar. Indeed one changes a single link
+on each path to the winding coordinate in the middle integral.
+This gives a continuous version in both endpoints and $z$.
+The ratio of its kernel to the kernel of $S^2$ is the conditional
+density of that middle tuple given both outside slices. Thus
+\begin{equation}\label{eq:sandwich}
+ (1-\delta)S^2(x,y)\le B_z(x,y)\le (1+\delta)S^2(x,y)
+\end{equation}
+pointwise by Lemma \ref{lem:nearhaar}. These are inequalities
+of kernels. Positivity as an operator follows separately from
+$S M_f S\ge0$ for nonnegative $f$. The operators leave $\K$
+invariant and restrict to the continuous version of Lemma
+\ref{lem:B}, by integration and continuity.
+
+Write $A_j=B_{z_j}$ at the prescribed sites and $A_j=S^2$
+at other sites. Define
+\[
+ U_-=S A_{-k+1}\cdots A_{-1} S,\qquad
+ U_+=S A_1\cdots A_{k-1} S,\qquad D=U_- U_+,\qquad
+ p=\lla\Omega,D\Omega\rra .
+\]
+Then $p$ is the density of $Z_J=\mathbf z$. Matrix elements of
+$D/p$ between the unshifted classes of the histories give the
+conditional product expectation in \eqref{eq:conditionalform},
+by the slice Markov law. In particular
+$(1-\delta)^{|J|}\le p\le(1+\delta)^{|J|}$.
+The conjugation-invariant classes in the definition of
+$\mathcal D_N$ are dense in the physical space by
+\eqref{eq:exact}. Put $P=P_{\rm g}$ and
+$H=P D P/p$ on that space. The covariance operator is
+\begin{equation}\label{eq:rankone}
+ Q_{\mathbf z}^{\rm ref}=H-(H\Omega)\otimes(H^*\Omega).
+\end{equation}
+
+Pointwise multiplication of the kernel bounds under integration
+gives $|U_\pm(x,y)-S^{N/2}(x,y)|\le C |J|\delta S^{N/2}(x,y)$.
+Applying $P$ in either variable averages by positive
+probabilities. Since $P$ commutes with $S$,
+\[
+ \|P S^{N/2}\|_2^2=Z_{\rm th}.
+\]
+Consequently
+\[
+ \|P(U_- - S^{N/2})\|_2+\|(U_+ - S^{N/2})P\|_2
+                  \le C |J|\delta\sqrt{Z_{\rm th}} .
+\]
+Multiplying the two factors and using
+$\|AB\|_1\le\|A\|_2\|B\|_2$, then dividing by $p$, gives
+$\|H-T^N\|_1\le C |J|\delta Z_{\rm th}$. The same pointwise
+bounds integrated against the constant $1$ show that
+$\|H\Omega-\Omega\|+\|H^*\Omega-\Omega\|\le C |J|\delta$.
+This proves \eqref{eq:trace} by \eqref{eq:rankone}.
+Since $\|T^N-P_\Omega\|_1=Z_{\rm th}-1$, taking norms and
+dividing by $Z_{\rm th}(1+\mathcal D_N)$ proves \eqref{eq:dth}.
+For reflected values $U_+=U_-^*$, so $H$ is positive and
+$\lla\Omega,H\Omega\rra=1$. Cauchy--Schwarz for $H$ proves
+positivity of \eqref{eq:rankone}, as asserted.
+
+
+\subsection{Proof in ordinary probability norms}
+
+Let $\mathcal V$ be the ordinary $L^2$ space of one unconditioned
+infinite history with its stationary law. Define
+\[
+ R:\mathcal V\longrightarrow\K,\qquad
+ Rf=(I-P_\Omega)S[f_0^+] .
+\]
+It is a contraction by \eqref{eq:os}. We shall show
+\begin{equation}\label{eq:HS}
+ \|R\|_2^2\le C\delta^2/(1-r^4-C\delta^2)
+\end{equation}
+under the hypothesis of \eqref{eq:classical}. There is no
+restriction to a fixed number of observations.
+
+For a history $u=(z_1,\ldots,z_j)$ of length $j$ write
+\[
+ v(u)=\frac{B_{z_1}\cdots B_{z_j}\Omega}{p(u)}
+           =\Omega+w(u),\qquad w(u)\perp\Omega ,
+ \qquad V_j=\int\|w(u)\|^2 p(u)\dd u ,
+\]
+with $w=0$ and $V_0=0$ at the empty word. By the formula for
+$B(f)$, the integral of $f(u)v(u)$ against $p(u)\dd u$ is
+$S[f_0^+]$. Thus $V_j$ is the squared Hilbert--Schmidt norm
+of $R$ restricted to functions of these $j$ observations.
+This follows by summing the squared norms of the coordinate
+functionals in an orthonormal basis of $\K$.
+
+Prepend one tuple $z$ to $u$. Its conditional density
+$\ell(z\mid u)=p(z,u)/p(u)$ lies in $[1-\delta,1+\delta]$ and
+\[
+ \int\|w(z,u)\|^2\ell(z\mid u)\dd z
+  =\int\frac{\|(I-P_\Omega) B_z v(u)\|^2}{\ell(z\mid u)}\dd z .
+\]
+With $L=S^2|_\K$ and $B_z=L+E_z$, the last expression is at most
+\[
+ \|Lw(u)\|^2+C\delta^2\|v(u)\|^2 .
+\]
+Indeed $\int E_z\dd z=0$ and $\int(\ell-1)\dd z=0$. Expanding
+$\ell^{-1}=1-(\ell-1)+O(\delta^2)$ cancels all linear terms,
+using $\|E_z\|\le\delta$ for the error. Integrating over $u$ gives
+\[
+ V_{j+1}\le(r^4+C\delta^2)V_j+C\delta^2 .
+\]
+The geometric series is bounded under the stated hypothesis.
+The history spaces increase to a dense union in $\mathcal V$,
+proving \eqref{eq:HS}.
+
+There is one empty single step at each outer end of $D$. Write
+$D/p=S H' S$ on $\K$. The norm of $H'$ is bounded by
+$(1+\delta)^{|J|}/(1-\delta)^{|J|}$ by Lemma \ref{lem:B}.
+Thus $Q'=H'-(H'\Omega)\otimes(H'^*\Omega)$ has bounded norm
+and annihilates $\Omega$ on both sides. In unconditioned
+history norms the operator of \eqref{eq:conditionalform} is
+$R^* Q' R$, of trace norm at most $\|Q'\|\|R\|_2^2$.
+The conditional history laws relative to the unconditioned
+ones have densities between
+$((1-\delta)/(1+\delta))^{|J|}$ and its reciprocal by
+conditioning successively at the sites of $J$, even given
+any finite history. These bounds pass to the full histories.
+Changing both norms therefore costs only a numerical factor.
+This proves \eqref{eq:classical}.
+
+Finally, a Hilbert--Schmidt covariance operator between the two
+conditional $L^2$ spaces has an $L^2$ kernel relative to the
+product of their marginal laws. Testing rectangles identifies
+the kernel times this product measure with the conditional joint
+law minus the product. Half its $L^1$ norm is the total variation
+distance, bounded by half the Hilbert--Schmidt norm and thus
+by half the trace norm. The conditional laws used here can be
+constructed at every prescribed word from the positive transfer
+kernels and the Markov past and future given the endpoint slices.
+This completes the proof of Theorem \ref{thm:thermal}.
+\hfill$\square$
+
+\subsection{Implications for ordered continuum limits}\label{sec:ordered}
+
+Take a sequence of physical periods $L\to\infty$. At each fixed
+$L$ first take a mesh sequence $a\downarrow0$ with time period
+$N=L/a$ divisible by four, shortest spatial winding
+$R\ge c_L/a$ and $\beta=O_L(\log(1/a))$. Define
+\begin{equation}\label{eq:dL}
+ d_L=\liminf_{a\downarrow0}
+       \frac{\mathcal D_N(\mathbf z)}{1+\mathcal D_N(\mathbf z)},
+ \qquad
+ m_*=\limsup_{L\to\infty}\frac{-\log d_L}{L} ,
+\end{equation}
+where $-\log0=+\infty$. The interior sets and prescriptions
+are arbitrary, and may vary with the cutoff. Since $N\delta$
+tends to zero faster than any power of $a$ at fixed $L$,
+\eqref{eq:dth} gives $d_L=\liminf_{a\downarrow0}q_N$.
+In particular the number $d_L$ is independent of the prescription.
+
+Here are precise conditional consequences. They require only
+separated readings and a positive-energy reconstruction. The
+ordered Wilson construction submitted in \cite{YM} motivates
+these hypotheses. The argument does not verify that construction.
+
+\begin{corollary}\label{cor:thermalgap}
+Suppose a word of insertions on the periodic Wilson tori has
+the two-word and four-word readings specified below, with
+reflected adjoints and finite limits in the stated order at
+all fixed positive physical gaps used. Suppose the limiting
+two-word reading has the form
+\[
+ C_\infty(u)=c_\infty+\int_{(0,\infty)}e^{-uE}\dd\nu(E),
+ \qquad \nu\ge0,\qquad u>0 .
+\]
+Then $\nu((0,m_*))=0$. If $\nu\ne0$, then $d_L>0$ for every
+sufficiently large period in the sequence.
+If these hypotheses hold for a total set of word vectors of a
+positive-energy theory, its Hamiltonian has no spectrum in
+$(0,m_*)$. The same conclusion holds in every phase if the
+two-word readings are averages of such phase readings over a
+full-support probability, continuous in the phase at each
+positive separation, with totality in every phase.
+\end{corollary}
+\begin{proof}
+At a fixed cutoff let a word in a slab of width $w$ steps give
+a bounded insertion kernel $A$ between the boundary slices, with
+the same normalization as $T^w$. Use its reflected adjoint
+$A^*$. The word and its margins have fixed bounded physical
+extent. Write
+\begin{align*}
+ R_t&=N-2w-t,\qquad K_t=A T^t A^*,\\
+ C(t)&=Z_{\rm th}^{-1}\Tr K_t T^{R_t},\qquad
+ H(t,j)=Z_{\rm th}^{-1}\Tr T^{2R_t-N-2j}K_t T^{2j}K_t .
+\end{align*}
+These are the required two-word and four-word readings on the
+same period. Use $0<t_0<t<t'$ and $j>0$ tending in physical
+units to $0<u_0<u<u'$ and a fixed positive auxiliary gap,
+respectively. Take $L$ large enough that $R_{t'}$ and
+$2R_t-N-2j$ are positive with positive physical margins, so
+all individual insertions remain separated.
+
+In an eigenbasis of $T$ write $\lambda_0=1$ and
+$0\le\lambda_i\le r_{\rm phys}$ for $i>0$. The terms of $C(t)$
+with exterior index zero give the constant $|A_{00}|^2/Z_{\rm th}$
+and a remainder bounded above by
+$r_{\rm phys}^{t-t_0} C(t_0)$. For the terms with exterior
+index $i>0$, Cauchy--Schwarz gives
+\[
+ \left(Z_{\rm th}^{-1}\sum_{i>0}\lambda_i^{R_t}
+                 (K_t)_{ii}\right)^2
+ \le q_N Z_{\rm th}^{-1}\sum_{i>0}
+        \lambda_i^{2R_t-N}|(K_t)_{ii}|^2\le q_N H(t,j).
+\]
+The last sum includes only diagonal terms of the nonnegative
+expansion of the four-word reading. Retain just the constant
+as a lower bound at $t'$, and use
+$r_{\rm phys}^N\le q_N/(1-q_N)$. This proves
+\begin{equation}\label{eq:thermalgap}
+ C(t)-C(t')\le
+ \min\big\{1,(q_N/(1-q_N))^{(t-t_0)/N}\big\}C(t_0)
+      +\sqrt{q_N H(t,j)} .
+\end{equation}
+There is no restriction on how fast the norms of the insertion
+kernels grow with the cutoff.
+
+Take the inner limit along a subsequence attaining $d_L$ for
+$q_N$. This preserves the assumed limits of all fixed readings.
+If $\nu\ne0$, then the strictly positive limiting difference
+between $u$ and $u'$ persists at every sufficiently large fixed
+$L$, so \eqref{eq:thermalgap} forces $d_L>0$ there.
+For any $0<m<m_*$ choose a subsequence with $d_L\le e^{-mL}$.
+Since $(t-t_0)/N$ tends to $(u-u_0)/L$, the outer limit gives
+\[
+ C_\infty(u)-C_\infty(u')\le e^{-m(u-u_0)} C_\infty(u_0).
+\]
+Let $u'\to\infty$ and then use positivity of $\nu$. Any positive
+mass below $m$ contradicts the bound as $u\to\infty$.
+Let $m$ increase to $m_*$. For a total set, the spectral
+projection on this interval vanishes on a dense span and hence
+on the entire space.
+
+In the mixture case, the difference of the readings at $u$ and
+$u'$ cancels the constant in each phase. If a phase had positive
+spectral mass in $(0,m)$, choose a nonnegative continuous
+function of $e^{-E}$ supported on a compact subinterval of
+$0<E<m$ with positive integral against $e^{-u_0 E}\dd\nu(E)$
+in that phase. This integral is continuous in the phase by
+uniform polynomial approximation with value zero at $e^{-E}=1$,
+using the readings at $u_0+j$, $j\ge0$, and local boundedness
+of the reading at $u_0$. Here the constants in the phase readings
+are the nonnegative vacuum contributions. Full support makes
+the averaged spectral integral positive, a contradiction.
+\end{proof}
+
+\paragraph{A separation of the two normalizations.}
+In the nontrivial case of Corollary \ref{cor:thermalgap}, at
+each sufficiently large fixed $L$ the reflected quantity
+$\mathcal D_N$ stays bounded away from zero, uniformly over
+the prescribed words. If the physical cylinder gap in lattice
+units is bounded below by any fixed positive power of $a$
+times a positive constant, then
+$\mathcal C_N$ tends to zero faster than any power of $a$,
+uniformly even over infinite histories. This follows from
+\eqref{eq:compare} and \eqref{eq:classical}. Conversely, if
+$\mathcal C_N$ stays bounded below by a positive constant on a
+subsequence, \eqref{eq:classical} forces $1-r^4=O(\delta^2)$
+there, including when its denominator fails to be positive.
+The charge bound then forces $-\log r_{\rm phys}=O(\delta^2)$.
+Thus ordinary statistical independence can be an extremely
+poor guide to a thermal signal carried by the same histories.
+The positive lower bound $m_*>0$ is open.
+
+
+
+
+\section{A finite-period criterion using only the fixed path}\label{sec:flux}
+
+The short path of Theorem \ref{thm:fixed} has a precise obstruction
+on a spatial torus. We identify that obstruction, then show why
+the states omitted in this way can still be handled for local
+continuum readings. In particular no control of the splitting
+between the lowest states in different electric flux sectors
+is needed.
+
+\subsection{What the short path misses}
+
+Represent the vertices of the finite spatial torus by
+$0\le x_i<n_i$ and use the same path as in Section \ref{sec:four},
+without wrap edges. Set $\mathcal Z=Z(G)^3$, the product of
+three copies of the center of $G$. This is a finite abelian
+group, since the Lie algebra of the center is zero. An element
+$z=(z_1,z_2,z_3)$ multiplies every positively oriented wrap
+link in direction $j$ by $z_j$, simultaneously at all times.
+These twists preserve the action, commute with spatial gauge
+rotations and give unitaries $V_z$ commuting with $S,T$.
+We call the character spaces of $\mathcal Z$ in the physical
+space the electric flux sectors, with the trivial character
+denoted by $0$. Such sectors and the Fourier transform of
+twisted partition functions are classical, see for example
+\cite{FS}. Use $T_0$ for the physical transfer in the trivial
+sector and set $Z_{\rm neut}(t)=\Tr T_0^t$ for integers $t\ge2$.
+
+\begin{theorem}\label{thm:neutral}
+On a spatial torus, the four-link path of Theorem \ref{thm:fixed},
+with its two endpoint transports, generates exactly the physical
+subspace fixed by $\mathcal Z$ on the positive spectral part.
+The finite alphabet in that theorem has positive transfer
+unitarily equivalent to $T_0^2$.
+\end{theorem}
+\begin{proof}
+The observed path and its endpoints use no wrap link. Thus
+$\K$ of \eqref{eq:cyclic} is fixed pointwise by $\mathcal Z$.
+Repeat the projection lifts in Section \ref{sec:four} until the
+entire open box with these coordinates is filled. This requires
+only positive extensions. Each starting face is chosen at an
+interior coordinate in the third direction as before, and a new
+layer is added only while the new vertices are still inside the
+open box. All three side lengths in edge units are at least two
+at completion.
+
+Let $U,V$ be parallel, positively oriented wrap links of one
+direction at adjacent transverse positions, adjacent here in
+the open transverse grid. They form opposite sides of a
+plaquette. The other two sides are observed open-box links.
+Apply the argument of Lemma \ref{lem:square} to these two
+\emph{opposite} sides. Their unique common plaquette survives
+the mixed centering. The resulting projection therefore
+commutes with multiplication by
+\[
+                   \Re\Tr\rho(a U b V^{-1})\qquad (a,b\in G).
+\]
+These functions determine $(U,V)$ up to simultaneous central
+multiplication. Indeed for each fixed $b$, varying $a$ determines
+$U b V^{-1}$ by the strict maximum argument. If a second pair
+$U',V'$ gives the same products for every $b$, then
+$(U')^{-1}U b=b(V')^{-1}V$. Taking $b=1$ and then arbitrary $b$
+gives the common central multiplier. Connectedness of the open
+transverse grid makes this multiplier common to all wrap links
+of that direction.
+
+Together with the individual open-box links these functions
+therefore separate the $\mathcal Z$-orbits of the full slice.
+The projection commutes with every continuous invariant
+multiplier by Stone--Weierstrass on the compact quotient. It
+fixes the vacuum. In finite spatial volume, the reflection
+space is $L^2(\mu)$ of the single slice, as verified in Section
+\ref{sec:limit}, and invariant continuous functions are dense
+in its invariant subspace. Hence the final projection fixes
+that whole subspace. Undoing the lifts on vectors invariant
+off the original endpoints proves
+\[
+             \K=\Hh^{\,G^{V\setminus\{o,w\}}\times\mathcal Z}.
+\]
+The proof of Section \ref{sec:code} now applies verbatim with
+this $\K$, giving the claim for the finite alphabet.
+\end{proof}
+
+\subsection{The quantity to test}
+
+For the finite-valued process $Y$ use functions $f$ of finite
+words and the shorthand
+\[
+  f^- = f(Y_{-1},Y_{-2},\ldots),\qquad
+  f_n^+= f(Y_n,Y_{n+1},\ldots),\qquad
+  (f,g)_Y=\E f^-g_0^+ .
+\]
+For $n\ge1$ define the single number
+\begin{equation}\label{eq:fixedtrace}
+ J_n=\sup\sum_{i=1}^d\Cov(f_i^-,(f_i)_n^+),
+ \qquad (f_i,f_j)_Y=\ind_{\{i=j\}},
+\end{equation}
+where the supremum runs over all finite real orthonormal lists.
+The law used here is the infinite-time law at the chosen spatial
+period and coupling. By Theorem \ref{thm:neutral} and the
+trace variational principle,
+\begin{equation}\label{eq:fixedthermal}
+                  1+J_n=Z_{\rm neut}(2n).
+\end{equation}
+Indeed the covariance form is the compression of the $n$th
+power of the symbol transfer with its vacuum projection
+subtracted. That difference is positive, and finite-word
+vectors are dense. In particular \eqref{eq:fixedtrace} uses
+a fixed finite alphabet, arbitrary word lengths and no winding
+around the torus.
+
+\subsection{A nearly invariant vector in a character space}
+
+We need a bound uniform in the multiplicities and in the small
+neutral gap. The argument uses the Markov form of the transfer.
+Taking the modulus of a charged function is the elementary
+diamagnetic comparison. For related comparisons of vector and
+scalar graph energies see \cite{BSS}. Here the second vector
+in the same character space is important.
+
+\begin{lemma}\label{lem:phase}
+Let $T$ be a reversible positive Markov contraction on
+$L^2(\mu)$ for a probability measure $\mu$, commuting with a
+measure-preserving action of a finite abelian group. Write
+$\mathcal E(f)=\lla f,(1-T)f\rra$ and suppose
+\[
+     \mathcal E(h)\ge g\big(\|h\|^2-|\E h|^2\big),\qquad g>0,
+\]
+for invariant functions $h$. If $f$ is a complex unit vector
+transforming by one character with $\mathcal E(f)\le b g$,
+then every unit vector $u$ orthogonal to $f$ in the same
+character space satisfies
+\begin{equation}\label{eq:phase}
+              \mathcal E(u)\ge (1-\eta(b))g,
+              \qquad \lim_{b\downarrow0}\eta(b)=0 ,
+\end{equation}
+where $\eta$ is numerical.
+\end{lemma}
+\begin{proof}
+The energy is half the mean squared difference over a stationary
+one-step pair. Thus $\mathcal E(|f|)\le\mathcal E(f)$ and
+$\||f|-1\|_2^2\le2b$ by the invariant bound. Put
+$\phi=f/\max(1,|f|)$, the metric projection to the unit disk.
+It transforms by the same character,
+$\mathcal E(\phi)\le bg$, $\|\phi-f\|_2\le\sqrt{2b}$ and
+$\|1-|\phi|\|_2\le\sqrt{2b}$.
+
+We cannot multiply an arbitrary $u$ by this approximate phase
+and assume its mass avoids the exceptional set of $f$.
+Instead fix $R>1$ and take $\alpha(r)$ equal to zero for
+$r\le R$, equal to $\pi/2$ for $r\ge R^2$ and linear in
+$\log r$ in between. Use the two components
+\[
+       u_1=u\cos\alpha(|u|),\qquad u_2=|u|\sin\alpha(|u|).
+\]
+The map from $\mathbb C$ to $\mathbb C\oplus\R$ has pointwise
+norm $|u|$ and Lipschitz constant at most
+$L_R=\sqrt{1+\pi^2/(4\log^2 R)}$. Indeed its radial derivative
+has squared length $1+(r\alpha'(r))^2$, the unit angular
+derivative has length at most one and the derivatives are
+orthogonal. Integration along line segments gives the bound
+also across the two radii. Thus
+$\mathcal E(u_1)+\mathcal E(u_2)\le L_R^2\mathcal E(u)$.
+
+Now $v=(\bar\phi u_1,u_2)$ has invariant components and
+$\|u_1\|_\infty\le R^2$. The triangle inequality for the
+one-step differences gives
+\[
+ \sqrt{\mathcal E(v)}\le L_R\sqrt{\mathcal E(u)}+R^2\sqrt{bg},
+ \qquad \|v\|_2\ge 1-R^2\sqrt{2b},
+\]
+where vector energy is summed over the two components. Moreover
+$|\E u_2|\le1/R$, and
+$|\E(\bar\phi u_1)|\le \sqrt{2b}+1/R$ by
+$\lla f,u\rra=0$ and
+$\E(|u|\ind_{\{|u|>R\}})\le1/R$.
+Apply the invariant bound to both components of $v$. Taking
+$R=b^{-1/8}$ for small positive $b$ proves \eqref{eq:phase},
+including uniformity. The case of zero energy follows by taking
+arbitrarily small positive $b$.
+\end{proof}
+
+
+\subsection{The ordered gap estimate}
+
+Use the periods, meshes and separated readings of Section
+\ref{sec:ordered}. Assume each slab insertion kernel preserves
+the electric flux sectors. This holds for gauge-invariant
+insertions supported in a contractible spatial box. The seams
+can be placed outside the box, since moving a seam changes its
+action by a gauge rotation, trivial in the physical space.
+In particular this applies to a fixed finite set of local
+stencils inside a bounded physical region at all sufficiently
+large physical periods.
+
+\begin{theorem}\label{thm:fixedgap}
+Set, using the fixed local alphabet and $N=L/a$,
+\begin{equation}\label{eq:fixedmass}
+ d_L^0=\liminf_{a\downarrow0}\frac{J_{N/4}}{1+J_{N/4}},
+ \qquad m_0=\limsup_{L\to\infty}\frac{-2\log d_L^0}{L}.
+\end{equation}
+Under the hypotheses of Corollary \ref{cor:thermalgap} and the
+sector preservation just stated, all conclusions of that
+corollary hold with $m_0,d_L^0$ in place of $m_*,d_L$.
+In particular $m_0$ bounds the continuum Hamiltonian gap from
+below, with the same qualification on totality. If a limiting
+two-word measure is nonzero then $d_L^0>0$ for every sufficiently
+large fixed period.
+\end{theorem}
+
+\begin{proof}
+Use complex scalars for the flux decomposition. In the
+single-slice representation $T=S P_{\rm g}$ on $L^2(\mu)$ is
+a reversible positive Markov contraction, since the gauge average
+preserves $\mu$ and commutes with $S$. Set
+$g=1-\|T_0|_{\Omega^\perp}\|>0$. The hypothesis of
+Lemma \ref{lem:phase} holds for all $\mathcal Z$-invariant
+functions, since the additional nonphysical vectors are killed
+by $T$. Let $P_\chi$ denote the character projection on the
+full slice space. For all integers $q\ge2$,
+\begin{equation}\label{eq:fluxdom}
+       0\le\Tr P_\chi T^q\le\Tr P_0 T^q=Z_{\rm neut}(q).
+\end{equation}
+Indeed every $\Tr V_z T^q$ is nonnegative. It is the integral of
+the positive kernel of $T^q$ at the twisted diagonal, as follows
+also by splitting into two Hilbert--Schmidt factors. Use the
+Fourier formula for $P_\chi$ and the triangle inequality.
+The zero transfer modes contribute nothing.
+
+Fix a small $b>0$. In each character space retain the eigenvector,
+if any, whose eigenvalue $\lambda$ has $1-\lambda\le b g$.
+There is at most one up to scalars by Lemma \ref{lem:phase}.
+Every other eigenvalue in a sector with a retained state has
+$1-\lambda\ge(1-\eta(b))g$. In all sectors the discarded states
+have $1-\lambda>b g$. Their thermal probability $q_{\rm rem}$
+at period $N$ obeys
+\begin{equation}\label{eq:rem}
+ q_{\rm rem}\le
+    |\mathcal Z|\,e^{-b g N/2} Z_{\rm neut}(N/2).
+\end{equation}
+Indeed keep half of each discarded eigenvalue power in the
+trace, bound the other half by the exponential, and apply
+\eqref{eq:fluxdom} and $Z_{\rm th}\ge1$.
+
+Repeat the eigenbasis proof of \eqref{eq:thermalgap}. When the
+exterior index $i$ is retained, the only terms have interior
+index $j$ in its own character space. The terms $i=j$ are
+independent of the separation $t$ and cancel in the difference.
+For the other terms the ratio at $t$ to the weight at $t_0$ is
+\[
+ \left(\frac{\lambda_j}{\lambda_i}\right)^{t-t_0}
+   \le \exp\big(-(1-\eta(b)-b)g(t-t_0)\big),
+\]
+since $\lambda_i\ge1-bg$ and
+$\lambda_j\le1-(1-\eta(b))g$. For the discarded exterior
+indices use the same diagonal Cauchy--Schwarz argument as in
+Corollary \ref{cor:thermalgap}. This proves
+\begin{equation}\label{eq:fluxbound}
+ C(t)-C(t')\le
+ e^{-(1-\eta(b)-b)g(t-t_0)} C(t_0)
+                 +\sqrt{q_{\rm rem}H(t,j)} .
+\end{equation}
+
+By \eqref{eq:fixedthermal}, $J_{N/4}=Z_{\rm neut}(N/2)-1$ and
+$(1-g)^{N/2}\le J_{N/4}$. If $d_L^0=0$ at fixed $L$, along
+an inner subsequence $J_{N/4}\to0$ and $gN\to\infty$.
+Take $b=(gN)^{-1/2}$ there. Equations \eqref{eq:rem}
+and \eqref{eq:fluxbound} exclude a strictly positive limiting
+difference between the two fixed physical gaps at that period.
+This proves the last assertion of the theorem.
+
+For $0<m<m_0$ choose an unbounded subsequence of periods
+and at each such $L$ a cutoff subsequence with
+$J_{N/4}/(1+J_{N/4})\le e^{-mL/2}$. This is possible by first
+using a rate strictly between $m$ and $m_0$ in
+\eqref{eq:fixedmass}. For $L$ large we have
+\[
+        Z_{\rm neut}(N/2)\le 2,\qquad
+        g\ge1-\exp\big(-a(m-2\log(2)/L)\big).
+\]
+Take $b=L^{-1/2}$. In the specified order of limits the error
+\eqref{eq:rem} tends to zero, while the exponential in
+\eqref{eq:fluxbound} has upper limit at most
+$e^{-m(u-u_0)}$. The remainder of the argument in Corollary
+\ref{cor:thermalgap} applies, including the phase conclusion.
+\end{proof}
+
+The factor two in \eqref{eq:fixedmass} converts from the half
+period $N/2$ tested in the neutral sector. A positive rate in
+this formula is a sufficient condition. No such rate is
+established here, and a gap of the local continuum theory
+alone need not control thermally populated states that decouple
+from its local fields.
+
+
+
+\section{Sharp distinctions and limitations}\label{sec:scope}
+
+\paragraph{The Abelian obstruction.}
+For comparison, take a nontrivial compact connected Abelian group
+with a faithful representation. On a finite three-torus, spatial
+inversion $x\mapsto-x$ followed by group inversion on each oriented
+link preserves the action and the kinetic operator. It fixes each
+coordinate winding product at the origin, because reversal of a
+cycle and group inversion cancel, and fixes the invariant vacuum. Thus the space in \eqref{eq:cyclic}
+is pointwise invariant under this symmetry. It misses physical
+vectors. For example a real plaquette character on a face through
+the origin is carried to the character on the spatially inverted
+face. Use the real part of any nontrivial one-dimensional
+character. The difference times $\Omega$ is a nonzero
+gauge-invariant vector odd under the symmetry. The faces are
+distinct, a link belonging to only one can be varied, and the
+slice law has full support by the local Gibbs equations. Since the group is Abelian,
+a gauge-invariant function of the three winding matrices and any
+positive-time temporal transports reduces to a function of the
+windings alone by fixing the temporal transports at the origin.
+Equivalently, conditioning in temporal gauge integrates those
+transports as independent Haar variables. Thus the observed
+physical space really is smaller in this example. The bracket
+step in \eqref{eq:powers} detects a necessary distinction between
+these cases.
+
+\paragraph{What remains for the mass gap.}
+The proof of Theorem \ref{thm:main} gives exact closed spans on cylinders and in periodic
+thermodynamic limits. In particular it provides no uniform bound
+on the number, range or norms of the observations needed to
+approximate a normalized state. The analytic continuation
+in Lemma \ref{lem:asympt} uses arbitrarily large parameters for
+each fixed path length and each finite representation block.
+The tower of projection lifts is also qualitative. A family of
+states can become arbitrarily difficult to detect as the spatial
+period grows. Consequently a nearly product distribution of long
+straight paths at a fixed number of observation times does not
+give a lower bound on the transfer gap. Theorem \ref{thm:rate} compares long-time exponents with
+quantitative errors, but a bound on the conditional information
+decay rate at the physical scale is still missing.
+
+
+\paragraph{Relation to prior results.}
+The Wilson transfer construction and reflection positivity
+are classical \cite{Luscher,OS}. The observable algebra of gauge
+systems on finite lattices has been studied extensively, for
+example in \cite{KR}. Graph propagation of operator generation
+has a precedent in the local control of quantum networks
+\cite{BBBG}. The timelike tube theorem of relativistic field theory
+\cite{SW} provides a continuum comparison for local generation.
+Here there is no open region in continuum spacetime. The
+present problem concerns the cyclic space of
+a specified set of matrix-valued observations under one fixed
+positive transfer. Exact blocking formulas \cite{Liu}, taking
+powers of a transfer and defining a straight-chain marginal
+\cite[\S\S55.1, 79.10]{Mi} are related operations. The
+identification of the cyclic space in \eqref{eq:exact} requires
+the path lift. Conditional damping of long $\mathrm{SU}(2)$
+products in \cite[Theorems 161 and 164]{Hex} addresses the size
+of the observable signal. The use of products of matrices to
+study loss of memory has precedents in nonlinear filtering and
+finite hidden Markov models \cite{AZ,CL}. Section \ref{sec:rate}
+bounds an averaged information exponent by the positive transfer
+radius, using the generation result for the lower bound. We
+make no claim of priority.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{Luscher} M. L\"uscher.
+\href{https://doi.org/10.1007/BF01614090}{Construction of a selfadjoint,
+strictly positive transfer matrix for Euclidean lattice gauge theories}.
+Communications in Mathematical Physics \textbf{54} (1977).
+
+\bibitem{OS} K. Osterwalder and E. Seiler.
+\href{https://doi.org/10.1016/0003-4916(78)90039-8}{Gauge field theories on a lattice}.
+Annals of Physics \textbf{110} (1978).
+
+\bibitem{BTD} T. Br\"ocker and T. tom Dieck.
+\href{https://doi.org/10.1007/978-3-662-12918-0}{Representations of Compact Lie Groups}.
+Springer, Graduate Texts in Mathematics 98.
+
+\bibitem{KR} J. Kijowski and G. Rudolph.
+\href{https://arxiv.org/abs/hep-th/0404155}{Charge superselection sectors
+for QCD on the lattice}. Journal of Mathematical Physics
+\textbf{46} (2005), 032303.
+
+\bibitem{BBBG} D. Burgarth, S. Bose, C. Bruder and V. Giovannetti.
+\href{https://arxiv.org/abs/0805.3975}{Local controllability of quantum
+networks}. Physical Review A \textbf{79} (2009), 060305(R).
+
+\bibitem{SW} A. Strohmaier and E. Witten.
+\href{https://arxiv.org/abs/2303.16380}{The timelike tube theorem in
+curved spacetime}. arXiv:2303.16380 (2023).
+
+\bibitem{Liu} Y. Liu et al.
+\href{https://arxiv.org/abs/1307.6543}{Exact blocking formulas for spin
+and gauge models}. Physical Review D \textbf{88} (2013), 056005.
+
+\bibitem{Mi} A. Mihajlovic.
+\href{https://arxiv.org/abs/2611.11534}{SU(2) Yang--Mills. Spectral
+bounds, vacuum concentration, and criteria for the continuum limit}.
+arXiv:2611.11534 (2026), \S\S55.1, 79.10.
+
+\bibitem{Hex} D. Bhattacharjee, U. Bhattacharya, J. M. Lockwood and
+T. Romanov.
+\href{https://hexagonmath.org/pdf/2610.00341v7}{One cube estimate implies
+the Yang--Mills mass gap}. Preprint v7, 4 November 2026,
+Proposition 133 and Theorems 161 and 164.
+\bibitem{GT} B. C. Geiger and C. Temmel.
+\href{https://arxiv.org/abs/1212.4375}{Lumpings of Markov chains,
+entropy rate preservation, and higher-order lumpability}.
+Journal of Applied Probability \textbf{51} (2014), 1114--1132.
+
+\bibitem{Perimeter} B. Simon.
+\href{https://doi.org/10.1016/0370-2693(82)90815-2}{Rigorous perimeter law
+upper bound on Wilson loops}. Physics Letters B \textbf{115}
+(1982), 145--147.
+
+\bibitem{Chatterjee} S. Chatterjee.
+\href{https://arxiv.org/abs/2006.16229}{A probabilistic mechanism for
+quark confinement}. arXiv:2006.16229, especially \S12.
+
+\bibitem{AZ} R. Atar and O. Zeitouni.
+\href{https://www.numdam.org/item/AIHPB_1997__33_6_697_0/}{Exponential
+stability for nonlinear filtering}. Annales de l'Institut Henri
+Poincar\'e B \textbf{33} (1997), 697--725.
+
+\bibitem{CL} P. Collet and F. Leonardi.
+\href{https://arxiv.org/abs/0908.0077}{Loss of memory of hidden Markov
+models and Lyapunov exponents}. Annals of Applied Probability
+\textbf{24} (2014), 422--446.
+\bibitem{FS} P. de Forcrand and L. von Smekal.
+\href{https://arxiv.org/abs/hep-lat/0107018}{'t Hooft loops, electric
+flux sectors and confinement in SU(2) Yang--Mills theory}.
+arXiv:hep-lat/0107018.
+
+\bibitem{BSS} A. S. Bandeira, A. Singer and D. A. Spielman.
+\href{https://arxiv.org/abs/1204.3873}{A Cheeger inequality for the
+graph connection Laplacian}. arXiv:1204.3873.
+
+\bibitem{YM} OpenAI.
+\href{https://github.com/yang-mills-group/OpenAI-YM-20261104}{Yang--Mills
+submission of 4 November 2026}. For the ordered-limit hypotheses see
+\href{https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/main/lean/YangMills/Existence.lean}{Existence},
+\href{https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/main/lean/YangMills/FiniteVolume.lean}{FiniteVolume} and
+\href{https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/main/lean/YangMills/LatticeFields.lean}{LatticeFields}.
+Corollary \ref{cor:thermalgap} states its assumptions independently.
+\end{thebibliography}
+\end{document}
+

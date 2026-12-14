@@ -1,0 +1,311 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{25,61,100}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Coupling the weights in right-angled Singer vanishing}]{hyperref}
+\setlength{\emergencystretch}{1.4em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\lk}{lk}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rk}{rk}
+\newcommand{\F}{\mathbb F}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\sm}{\setminus}
+\newcommand{\bq}{\mathbf q}
+\newcommand{\bp}{\mathbf p}
+\title{\bfseries Coupling the weights in right-angled\\Singer vanishing}
+\author{Anish Gupta}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a right-angled Coxeter system all the weighted cubical chain
+complexes admit a common realization by projections in the group
+von Neumann algebra of the associated right-angled Artin group.
+In the coordinates $p_v=q_v/(1+q_v)$ the Betti numbers are
+separately convex. A one-coordinate increment is bounded on its
+two sides by the Betti numbers of the vertex link in two successive
+degrees. In particular ordinary Singer vanishing on the nerve and
+its links implies both weighted bounds, including the
+full-subcomplex conclusions. With the ordinary vanishing result
+of the companion manuscript this proves the right-angled weighted
+bounds for all flag simplicial spheres and more generally flag
+homology spheres over $\F_2$.
+\end{abstract}
+
+\section{Comparison and vanishing}
+
+Let $X$ be a finite flag complex on $V$, with the empty face
+included. Write $W_X$ for its right-angled Coxeter group,
+$\Sigma_X$ for the cubical Davis complex and
+$b_j(X;\bp)$ for the reduced weighted $\ell^2$-Betti number
+of $\Sigma_X$ in the conventions of
+Davis--Dymara--Januszkiewicz--Okun \cite{DDJO}, with
+\[
+                     p_v=\frac{q_v}{1+q_v}.
+\]
+The word reduced refers to closure of the boundaries.
+The parameters $\bq$ are positive real numbers, arbitrary and
+independent in the right-angled case. We set $b_j=0$ in negative
+degrees. Parameters on links and full subcomplexes are always
+restricted from $X$. For a specified $v$ put $L=\lk_X v$ and
+write $b_j(X;t)$ when only $p_v=t$ varies.
+
+\begin{theorem}\label{thm:comparison}
+The functions $b_j(X;\bp)$ extend continuously to the closed
+unit cube. Setting $p_v=0$ deletes $v$. For $0\le s\le t\le1$
+one has
+\begin{equation}\label{eq:comparison}
+ -(t-s)b_j(L)
+ \ \le\ b_j(X;t)-b_j(X;s)\
+ \le\ (t-s)b_{j-1}(L).
+\end{equation}
+Furthermore $b_j(X;t)$ is convex in $t$.
+\end{theorem}
+
+Here is the implication for the weighted Singer question
+\cite[Conjecture 14.7 and \S16]{DDJO}. We formulate the
+comparison independently of any coefficients for the nerve.
+
+\begin{theorem}\label{thm:weighted}
+Let $X$ have dimension $d-1$. Suppose for every face $S$
+including the empty face that
+\[
+       b_j(\lk_X S;\tfrac12\mathbf 1)=0
+                 \qquad (2j\ne d-|S|).
+\]
+Then the following assertions hold.
+\begin{enumerate}
+\item For $\bq\le\mathbf 1$ and every full subcomplex $A$,
+including $X$ itself, $b_j(A;\bp)=0$ for $2j>d$.
+If $d$ is even the relative groups of $(X,A)$ also vanish
+for $2j>d$.
+\item For $\bq\ge\mathbf 1$ one has $b_j(X;\bp)=0$ for
+$2j<d$.
+\end{enumerate}
+The relative complex uses $\Sigma_X$ and all translates of
+$\Sigma_A$, as in \cite[\S16]{DDJO}.
+\end{theorem}
+
+\begin{proof}[Deduction from Theorem~\ref{thm:comparison}]
+Induct on $d$, starting with the empty-vertex complex. Decrease
+the parameters $p_v$ one at a time from $1/2$. For $2j>d$
+the possible increase is bounded by the change of $p_v$ times
+$b_j(L)$, zero by induction. Values zero outside $A$ give the
+full-subcomplex assertion. In the opposite direction the possible
+increase for $2j<d$ is bounded using $b_{j-1}(L)=0$. For the
+relative assertion add the vertices of $X-A$ one at a time
+to the full subcomplex. At each step the relative complex of
+the two successive subcomplexes is the link complex, shifted by
+one, with all dimensions multiplied by $p_v$, as verified below.
+Its link is a full subcomplex in $L$. For even $d$ and $2j>d$
+one has $2(j-1)>d-1$, so these successive quotients have zero
+Betti numbers in degree $j$. This suffices since the Betti
+number of a filtered complex is at most the sum of those of
+its graded pieces, by the rank calculation below.
+\end{proof}
+
+\begin{corollary}\label{cor:weighted}
+The conclusions of Theorem~\ref{thm:weighted} hold for every
+finite flag homology sphere over $\F_2$, including every
+triangulated sphere that is flag.
+\end{corollary}
+
+\begin{proof}
+Use the ordinary $\ell^2$ conclusion of the companion proof
+\cite[\S\S3--4]{Tate} on $X$ and all its links. Indeed the
+commutator subgroup of each of the relevant right-angled
+Coxeter groups acts freely and cocompactly on its Davis complex
+with finite quotient the corresponding real moment-angle
+homology manifold. Ordinary $\ell^2$-Betti numbers multiply by
+the finite index. At $q_v=1$ the weighted complex is the
+ordinary complex.
+\end{proof}
+
+The comparison itself needs no vanishing theorem. In
+\cite[\S14]{DDJO} the homology sphere condition is allowed over
+the reals only. The corollary does not settle the additional cases
+where mod-two local or global duality fails. Theorem
+\ref{thm:weighted} reduces those cases to the ordinary question
+on the same class of nerves.
+
+\section{A single algebra for all weights}
+
+Write $A_X$ for the right-angled Artin group with generator $g_v$
+for each vertex and commutation along edges. Work on
+$\HH=\ell^2(A_X)$, with the right group von Neumann algebra
+$\NN$ and its normalized trace $\tau$. Identify the algebra of
+the right translation by $g_v$ with
+$L^\infty(\TT)$ by Fourier transformation, with Haar measure of
+mass one. For any measurable $E_v\subseteq\TT$ let $P_v$ be its
+characteristic projection in this algebra. For a face $S$ put
+\[
+        P_S=\prod_{v\in S}P_v,\qquad P_\varnothing=1 .
+\]
+These projections commute within a face. With a fixed ordering of
+the vertices form the complex
+\begin{equation}\label{eq:chain}
+        C_j(X;P)=\bigoplus_{|S|=j}P_S\HH
+\end{equation}
+with boundary the alternating sum of inclusions obtained by
+deleting one vertex. We measure a closed subspace given by a
+matrix projection over $\NN$ by the sum of the traces of its
+diagonal entries. In particular $\rk T$ is the dimension of the
+closure of the image of $T$. Polar decomposition gives
+$\rk T=\dim\operatorname{dom} T-\dim\ker T$.
+
+\begin{lemma}\label{lem:model}
+If $E_v$ has measure $p_v\in(0,1)$ then the reduced homology of
+\eqref{eq:chain} has dimensions $b_j(X;\bp)$. Full subcomplexes
+and relative complexes are obtained by keeping their face
+summands and by taking the corresponding quotients. These ranks
+depend only on the measures, also when some measures are zero
+or one.
+\end{lemma}
+
+\begin{proof}
+We give the trace verification to fix the parameter convention.
+Use unnormalized Hecke generators $T_v$ with
+$(T_v+1)(T_v-q_v)=0$. The alternating projection is
+\[
+                        h_v=\frac{q_v-T_v}{1+q_v}
+\]
+and has the canonical Hecke trace $p_v$. For a clique the
+alternating projection is $h_S=\prod_{v\in S}h_v$. In the
+Coxeter-cell complex the summand of type $S$ is the range of
+right multiplication by $h_S$. The boundary is the signed sum
+of inclusions after multiplying each summand by a nonzero
+scalar. This is the model of \cite[\S7, (7.10)--(7.12)]{DDJO}.
+Explicitly, for the shortest $u$ in a coset $uW_S$, extend a
+cell coefficient $a$ to the entries
+$(-1)^{\ell(w)}q_w^{-1}a$ at $uw$, $w\in W_S$, where $q_w$ is
+the product of the weights in a reduced word. This is the
+alternating space. Its squared norm on that coset is
+$q_u |a|^2\prod_{v\in S}(1+q_v^{-1})$.
+The weighted boundary takes the same values on the two
+subcosets for a deletion, with the incidence signs, exactly the
+inclusion in these unnormalized coordinates. The bounded changes
+of basis do not change reduced homology dimensions.
+
+The right-angled Hecke description as a graph product is
+standard, see \cite{CKL}. In this case the trace comparison with
+the Artin group is direct. A word of vertex labels is reduced
+if between any two consecutive occurrences of a given letter
+there is a letter that does not commute with it. The canonical Hecke trace of a product of
+$h_v-p_v$ along a nonempty reduced word is zero, since up to
+scalars it is the Hecke basis element of that word. The same
+holds for $P_v-p_v$ in $\NN$. Indeed approximate each centered
+function by uniformly bounded centered Fourier polynomials in
+$L^2$, for instance by Fej\'er sums. Each resulting product of
+nonzero powers along the reduced word is a nonidentity group
+element, by the graph product normal form. The trace passes to
+the limit by Cauchy--Schwarz. Commutations and the projection
+relations reduce every other moment to these, by induction on
+word length. This proves the equality of all joint moments. It
+also proves dependence on the measures alone at the endpoints.
+
+Extend each boundary matrix by zero on the orthogonal complements
+of its source spaces. The dimensions and ranks in question are
+determined by joint moments, since the spectral measure of a
+bounded positive matrix $T^*T$ is determined by its moments and
+its mass off zero gives $\rk T$. Thus both complexes have the
+same Betti numbers. Keeping only the faces of a full subcomplex
+keeps exactly its union of translated Coxeter cells. The same
+matrix argument applies to the quotient.
+\end{proof}
+
+\section{Ranks of the increments}
+
+Vary only $P_v$, taking it to be the characteristic projection
+of a set $E$. Let $C(E)$ be \eqref{eq:chain}. Let $D$ be the
+complex on the deletion of $v$, with the same ambient
+representation. The quotient $K(E)=C(E)/D$ is formed by the
+faces containing $v$. After a choice of signs this is the complex
+on $L$, shifted up one degree and restricted to $P_v\HH$.
+The algebra on $v$ and the link is a tensor product with product
+trace, since the corresponding Artin subgroup is
+$\langle g_v\rangle\times A_L$. In particular, for $t=|E|$,
+\begin{equation}\label{eq:link}
+                  b_j(K(E))=t\, b_{j-1}(L).
+\end{equation}
+Exactly the same description holds for $C(E)/C(E')$ if
+$E'\subseteq E$, with the projection on $E\sm E'$.
+
+We recall a rank formula. In a short exact sequence of such
+complexes $D\to C\to K$, use the orthogonal splitting and write
+\[
+      d_j^C=\begin{pmatrix}d_j^D&a_j\\0&d_j^K\end{pmatrix},
+ \qquad r_j=\rk\big(\ker d_j^K\xrightarrow{a_j}
+                    D_{j-1}/\overline{\im d_j^D}\big).
+\]
+The image from $D_j\oplus\ker d_j^K$ has closure of dimension
+$\rk d_j^D+r_j$. The remaining domain has dimension $\rk d_j^K$
+and its projection by the differential into $K_{j-1}$ already
+has this rank. Consequently $\rk d_j^C=\rk d_j^D+\rk d_j^K+r_j$.
+Since the displayed map factors through reduced homology, one
+gets
+\begin{equation}\label{eq:rank}
+ b_j(C)=b_j(D)+b_j(K)-r_j-r_{j+1},\qquad
+              r_j\le\min\{b_j(K),b_{j-1}(D)\}.
+\end{equation}
+This calculation requires no closed range assumption.
+
+\begin{proof}[Proof of Theorem~\ref{thm:comparison}]
+Take nested arcs of measures $s,t$. Apply \eqref{eq:rank} with
+$D=C(s)$, $C=C(t)$ and quotient given by the difference of the
+arcs. The two bounds follow from \eqref{eq:link}, using
+$r_j\le b_j(K)$ and $r_{j+1}\le b_{j+1}(K)$ for the lower one.
+The link Betti numbers are bounded by the face counts, so the
+bound is uniform. This proves continuity on the closed cube
+and agrees there with the endpoint model of Lemma~\ref{lem:model}.
+
+For convexity use $D=C(\varnothing)$, $C=C(E)$. The spaces
+$\ker d_j^{K(E)}$ are the restrictions of one fixed kernel by
+the commuting projections of $E$ at $v$. Likewise $a_j$ is the
+restriction of a fixed operator. Thus for the rank $r_j(E)$
+in \eqref{eq:rank} one has
+\[
+   r_j(E\cup E')+r_j(E\cap E')\le r_j(E)+r_j(E').
+\]
+Indeed the first image closure is the closed span of the two
+images and the second is contained in the intersection of their
+closures. The dimension identity for closed spans follows by
+applying the rank formula for an operator to addition on the
+direct sum. The rank $r_j(E)$ depends only on $|E|$ by the
+boundary rank formula and Lemma~\ref{lem:model}. Choosing two
+sets of equal measure with prescribed intersection and union
+gives midpoint concavity as a function of the measure. These
+ranks are bounded and continuous, since adding a disjoint set
+increases each rank by at most its measure times the number of
+relevant link faces. They are therefore concave. Equation
+\eqref{eq:rank} now gives convexity of the Betti numbers.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{CKL}
+M.~Caspers, M.~Klisse and N.~S.~Larsen,
+\emph{Graph product Khintchine inequalities and Hecke
+$C^*$-algebras}, J. Funct. Anal. \textbf{280} (2021), 108795.
+\href{https://arxiv.org/abs/1912.09061}{arXiv:1912.09061}.
+
+\bibitem{DDJO}
+M.~W.~Davis, J.~Dymara, T.~Januszkiewicz and B.~Okun,
+\emph{Weighted $L^2$-cohomology of Coxeter groups},
+Geom. Topol. \textbf{11} (2007), 47--138.
+\href{https://arxiv.org/abs/math/0402377}{arXiv:math/0402377}.
+
+\bibitem{Tate}
+\emph{Tate squares, Singer vanishing and Gal's conjecture},
+companion manuscript, 13 December 2026.
+\end{thebibliography}
+\end{document}

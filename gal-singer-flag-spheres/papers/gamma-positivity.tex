@@ -1,0 +1,2160 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathrsfs}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{25,61,100}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Gamma positivity for flag spheres, links and equators}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\lk}{lk}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Hilb}{Hilb}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\HH}{\widehat H}
+\newcommand{\sm}{\setminus}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv~#1}}
+\newcommand{\A}{\mathscr A}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathbb D}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\extp}{\mathsf P}
+\newcommand{\Hc}{\mathscr H}
+\newcommand{\bd}{\partial_{\mathrm{cub}}}
+\newcommand{\Par}{\operatorname{par}}
+\newcommand{\cl}[1]{\left[#1\right]}
+\title{\bfseries Gamma positivity for flag spheres,\\ links and equators}
+\author{Anish Gupta}
+\date{December 13, 2026}
+\begin{document}
+\maketitle
+\vspace{-1.6em}
+\begin{abstract}
+We prove that the gamma polynomial of a flag homology sphere over
+$\F_2$ has nonnegative coefficients and dominates that of every
+vertex link and every induced equator. The results apply to all flag
+triangulations of spheres. A Tate square of cochains and a
+vanishing theorem for higher Tor prove characteristic-two Singer
+vanishing for finite aspherical Poincar\'e duality spaces with
+bi-orderable poly-free fundamental group. On right-angled Coxeter
+groups this gives a pure resolution indexed by fixed loci, from
+which the first assertion follows. We then recover its differential
+as a secondary operation on the Tate module of an involution. An
+anisotropic pairing controls the projection of an exterior
+differential on the vertex deletion. This produces a second pure
+resolution computing the difference with a link.
+\end{abstract}
+
+\section{Results}
+
+Let $X$ be a finite flag simplicial complex of rank $d$, meaning that
+$\dim X=d-1$ and every clique of the graph spans a face. Write
+$k=\F_2$. We say $X$ is a $k$-homology sphere if for each face $A$,
+including the empty face, the link $\lk_X A$ has the reduced
+$k$-homology of $S^{d-|A|-1}$. The link of a facet is
+$\{\varnothing\}$, of rank zero. Put
+\[
+ F_X(x)=\sum_{A\in X} x^{|A|},\qquad
+ h_X(t)=(1-t)^dF_X\left(\frac{t}{1-t}\right).
+\]
+Dehn--Sommerville gives the unique expansion
+\begin{equation}\label{eq:gamma}
+ h_X(t)=(1+t)^d\Gamma_X\left(\frac{t}{(1+t)^2}\right),\qquad
+ \Gamma_X(u)=\sum_{j=0}^{\lfloor d/2\rfloor}\gamma_j(X)u^j .
+\end{equation}
+
+We will also use the equivalent identity
+\begin{equation}\label{eq:facegamma}
+              F_X(x)=(1+2x)^d\Gamma_X\left(\frac{x(1+x)}{(1+2x)^2}\right).
+\end{equation}
+
+\begin{theorem}\label{thm:gal}
+Every finite flag $k$-homology sphere satisfies $\gamma_j(X)\ge 0$
+for all $j$. In particular this holds for every flag triangulation of
+a sphere and every flag integral generalized homology sphere.
+\end{theorem}
+
+This proves the gamma conjecture of Gal \cite[Conjecture 2.1.7]{Gal}
+in the stated setting. In particular, for $d=2m$ it gives the
+Charney--Davis inequality $(-1)^m h_X(-1)=\gamma_m(X)\ge 0$.
+The hypothesis on homology includes links and uses characteristic
+two. No assertion for complexes that are homology spheres only over
+$\Q$ is implicit in this formulation.
+
+We write polynomial inequalities coefficientwise. The next two
+statements concern the same class of flag $k$-homology spheres.
+\begin{theorem}\label{thm:link}
+For every vertex $v$ of $X$ and $L=\lk_X v$ one has
+\[
+                            \Gamma_X(u)\ge \Gamma_L(u).
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:equator}
+Every induced $k$-homology sphere $E$ of codimension one in $X$
+satisfies $\Gamma_X\ge\Gamma_E$. For every flag $k$-homology
+ball $C$ of rank $d$ with induced boundary, its theta polynomial
+$h_C(t)-h_{\partial C}(t)$ has nonnegative coefficients in the
+basis $t^i(1+t)^{d-2i}$.
+\end{corollary}
+\begin{proof}
+Coning off the boundary of $C$ produces a flag $k$-homology
+sphere $X'$ with the boundary as the new vertex link. The theta
+polynomial is $h_{X'}(t)-(1+t)h_{\partial C}(t)$, giving the second
+claim. For the equator, the two sides are homology balls with
+induced boundary $E$. Cone off the two sides separately to obtain
+$X_1,X_2$. Then $\Gamma_X=\Gamma_{X_1}+\Gamma_{X_2}-\Gamma_E$,
+which proves the first claim. This is the equivalence in
+\cite[Proposition 3.1]{CN} and \cite[Proposition 5.6]{Ath}.
+\end{proof}
+
+These are the Link and Equator Conjectures of Chudnovsky--Nevo
+\cite[Conjectures 1.2 and 1.3]{CN} and the theta conjecture of
+Athanasiadis \cite[Conjecture 5.4]{Ath}, in the stated homology
+setting. Iterating Theorem~\ref{thm:link} also gives comparison
+with every face link. We will also prove a refinement in odd rank.
+\begin{theorem}\label{thm:odd}
+Let $d=2m+1$ and fix a vertex $v$. Let $J$ consist of vertices
+distinct from and nonadjacent to $v$. Then
+\[
+ \sum_{j\in J}\gamma_m(\lk_X j)\ \ge\ \gamma_m(\lk_X v),
+          \qquad \gamma_m(X)\ \ge\ \gamma_m(\lk_X v).
+\]
+The same assertions apply in all odd-rank links. For even rank
+the top link inequality is immediate from gamma nonnegativity.
+\end{theorem}
+
+\subsection*{The topological input}
+
+For a bi-orderable group $G$, let $D_{kG}$ denote the division closure
+of $kG$ in the Malcev--Neumann series division ring for a bi-order
+on $G$. This is the smallest division subring containing $kG$. For
+a connected complex $P$ with group $G$, write
+\[
+ H_p(P;D)=H_p\big(D\otimes_{kG} C_*(\widetilde P;k)\big),
+ \qquad D=D_{kG},
+\]
+using left deck transformations on the universal cover. The homology
+spaces are left $D$-spaces.
+
+\begin{theorem}\label{thm:singer}
+Let $P$ be a finite connected aspherical $k$-Poincar\'e duality
+complex of formal dimension $r$.
+If its fundamental group $G$ is bi-orderable and poly-free, then
+\[
+                   H_p(P;D_{kG})=0 \qquad (2p\ne r).
+\]
+If $G$ embeds in a right-angled Artin group on a finite graph, these
+hypotheses hold and also $b_p^{(2)}(P)=0$ for $2p\ne r$.
+The ordinary $\ell^2$ conclusion holds as well if a finite-index
+subgroup admits such an embedding.
+\end{theorem}
+
+A group is poly-free here if it has a finite subnormal series with
+free successive quotients, with infinite rank allowed. By $k$-Poincar\'e
+duality we mean duality induced by the fundamental class over $k$
+for all local systems of $k$-spaces. This includes closed triangulated
+$k$-homology manifolds. Such a manifold has the sphere homology
+condition at each nonempty face, with no global sphere condition. Theorem
+\ref{thm:singer} applies to the real moment-angle manifold of $X$
+and to those of all its links. For the background on the right-angled
+Singer conjecture see Davis--Okun \cite{DO}. Avramidi, Okun and
+Schreve \cite[Theorem 1.4]{AOS26} reduce its $\F_2$ version for PL
+spheres to minimal flag triangulations in even sphere dimensions.
+Their examples for odd primes, discussed in the same introduction,
+show the importance of the characteristic.
+
+\subsection*{Outline}
+
+Sections~\ref{sec:tate} and \ref{sec:division} prove
+Theorem~\ref{thm:singer}. The Tate square detects cohomology with
+a single coefficient system using the cohomology of its tensor
+square. For the division ring coefficients, duality converts this
+second calculation into one of higher Tor groups, which vanish
+by induction on the free quotients.
+
+For a flag homology sphere the chains on the real moment-angle
+manifold and its coordinate fixed loci occur simultaneously in
+the Koszul complex of a module. By Theorem~\ref{thm:singer} its
+minimal resolution has generating degrees $s+2i$ in index $i$,
+for one common $s$. We pair this resolution with a line bundle
+on a product of projective lines. This proves
+Theorem~\ref{thm:gal} by the end of Section~\ref{sec:gamma}.
+
+For the comparison with a vertex link we need the maps in the
+resolution. Sections~\ref{sec:chains}--\ref{sec:pairing} recover
+them intrinsically and establish adjunction and a metric identity.
+The exchange maps between fixed loci give
+Theorem~\ref{thm:odd} in Section~\ref{sec:exchange}. The remaining
+sections prove Theorem~\ref{thm:link}. The main point is to produce
+a second resolution with the same step of two in its generating
+degrees, whose Hilbert numerator after a common shift is a
+positive constant times
+\[
+         \frac{\Gamma_X((1-z^2)/4)-\Gamma_{\lk_X v}((1-z^2)/4)}
+                  {1-z^2}.
+\]
+This requires a projection in one direction external to the
+link. A transversality statement for the adjoint pair of
+differentials ensures that the projected resolution has the
+claimed degrees.
+
+\section{The Tate square and its degree}\label{sec:tate}
+
+\subsection{Bounded cochain complexes with involution}
+
+Let $C$ be a bounded cochain complex of $k$-spaces with involution
+$T$ commuting with its differential $d$. The spaces need not have
+finite dimension. Put $N=1+T$ and form the single differential
+\[
+                       \delta=d+N\quad\text{on }\bigoplus_i C^i .
+\]
+Since $d^2=N^2=0$ and $2=0$, this satisfies $\delta^2=0$. Write
+$\HH(C)$ for its cohomology. This is the total Tate complex for the
+order-two action, with the period-one repetition suppressed. Filter
+its cohomology by representative degree,
+\[
+ F_s\HH(C)=\{[u]:\delta u=0,\ u\text{ has components only
+ in degrees at most }s\}.
+\]
+
+\begin{lemma}\label{lem:tate}
+The following properties hold.
+\begin{enumerate}
+\item If $H^i(C)=0$ for $i\le s$, then $F_s\HH(C)=0$.
+\item An equivariant ordinary quasi-isomorphism induces an isomorphism
+on $\HH$ preserving the filtrations in both directions.
+\item If every $C^i$ is free over $k[C_2]$, then $\HH(C)=0$.
+\item For a bounded $k$-complex $A$ with the swap on $A\otimes_k A$,
+the square of representatives induces a natural isomorphism
+\[
+          \bigoplus_i H^i(A)\ \longrightarrow\ \HH(A\otimes_k A),
+          \qquad [z]\longmapsto[z\otimes z].
+\]
+It sends $\bigoplus_{2i\le s}H^i(A)$ onto $F_s\HH(A\otimes_k A)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The highest component of a $\delta$-cycle is an ordinary cocycle.
+Under (1) it is an ordinary coboundary if its degree is at most $s$.
+Subtract a $\delta$-coboundary removing that component and proceed
+downward. Boundedness gives termination, with a primitive in degrees
+at most $s-1$.
+
+For (2), the ordinary cone of an equivariant quasi-isomorphism
+$f:C\to C'$ is acyclic, hence has zero total Tate cohomology by (1).
+The total differential on the cone is the cone of the total map, so
+the induced map is an isomorphism. To check its inverse, take a
+$\delta$-cycle $a\in C'$ in degrees at most $s$. The cone cycle
+$(a,0)$ in $\operatorname{Cone}(f)^i=(C')^i\oplus C^{i+1}$ has a
+primitive $(h,b)$ in cone degrees at most $s-1$. Thus
+$\delta b=0$, $a=\delta h+f(b)$ and $b$ has degrees at most $s$.
+
+For (3) remove the lowest component first, since the kernel of $N$
+on a free module is its image, and proceed upward.
+For (4), choose a cochain projection $A\to H^*(A)$ inducing the
+identity, with the target given zero differential. Its tensor square
+is an equivariant quasi-isomorphism. On the target, $\ker N/\im N$
+has basis the squares of any homogeneous basis of $H^*(A)$, since
+distinct ordered pairs come in free orbits. A basis square from
+degree $i$ has degree $2i$. The square map is additive modulo $\im N$
+on this target and $k=\F_2$. The projection and (2) therefore give
+(4), including independence of representatives. The formula on
+cycles gives naturality.
+\end{proof}
+
+\subsection{A degree bound for local systems}
+
+Let $P$ be a finite simplicial complex and $\mathcal M$ a local
+system of $k$-spaces, possibly infinite-dimensional. On
+$\mathcal M\otimes_k\mathcal M$ use simultaneous monodromy and the
+involution interchanging the factors.
+
+\begin{theorem}\label{thm:square}
+There is an isomorphism
+\begin{equation}\label{eq:square}
+ \bigoplus_p H^p(P;\mathcal M)\ \xrightarrow{\ \sim\ }\
+       \HH\big(C^*(P;\mathcal M\otimes_k\mathcal M)\big)
+\end{equation}
+which sends $H^p(P;\mathcal M)$ into $F_{2p}$. In particular
+\begin{equation}\label{eq:degree}
+ H^q(P;\mathcal M\otimes_k\mathcal M)=0\ \text{for }q\le 2p
+                  \quad\Longrightarrow\quad H^p(P;\mathcal M)=0 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Put $A=C^*(P;\mathcal M)$. On $P\times P$ take the external product
+$\mathcal M\boxtimes\mathcal M$, with the coefficient swap over the
+geometric swap. Cochains for the product cell structure give
+$A\otimes_k A$, since $P$ has finitely many cells. Barycentrically
+subdivide the product cells and denote the resulting cochains by $C$.
+The subdivision map on cochains
+\[
+                              C\longrightarrow A\otimes_k A
+\]
+is an equivariant ordinary quasi-isomorphism. It sums over the flags
+subdividing each product cell, transporting coefficients inside the
+cell. The ordinary quasi-isomorphism follows by the cellular
+filtration, and the subdivision commutes with the swap.
+
+In this subdivision any invariant simplex has all its vertices
+fixed, since it is a chain of cells of distinct dimensions. Hence the
+diagonal is a subcomplex, identified with the subdivided copy of $P$.
+Restriction of cochains to it is an equivariant surjection. Its kernel
+is free over $k[C_2]$ in each degree since all the other simplices
+occur in free pairs, with the two fibers in a pair interchanged
+isomorphically. By the exact sequence of total differential spaces
+and Lemma~\ref{lem:tate}(3), restriction induces an isomorphism on
+$\HH$. It preserves the filtration in the direction of restriction.
+
+Apply the square in Lemma~\ref{lem:tate}(4), the inverse of the
+subdivision isomorphism on $\HH$, and restriction to the diagonal,
+in that order. The local system there is precisely
+$\mathcal M\otimes_k\mathcal M$. Passing back from the subdivision
+of $P$ uses another equivariant quasi-isomorphism. Part (2) of the
+lemma gives the required degree bound throughout. This proves
+\eqref{eq:square}, and part (1) gives \eqref{eq:degree}.
+\end{proof}
+
+The isomorphism is natural in maps of coefficient systems. Its
+construction is the external square followed by restriction to the
+diagonal, in the tradition of the Steenrod operations. The degree
+bound uses the inverse of subdivision on Tate cohomology. No
+equivariant cellular approximation to the diagonal in the original
+product cells is required.
+
+\subsection{The role of stable flatness}
+
+Let $P$ be a finite connected aspherical $k$-Poincar\'e duality
+complex of formal dimension $r$, with group $G$. Use a finite
+simplicial model up to homotopy. Suppose $D$ is a division ring
+containing $kG$ with an anti-involution $a\mapsto a^*$ sending each
+$g\in G$ to $g^{-1}$. Let $\mathcal D$ be the local system given by
+the right $kG$-module $D$. For cochains, the associated left
+$G$-action on a right module is $g\cdot x=xg^{-1}$.
+
+\begin{lemma}\label{lem:tor}
+For each $q$ one has a natural identification
+\begin{equation}\label{eq:tor}
+ H^q(P;\mathcal D\otimes_k\mathcal D)
+   \ \cong\ H_{r-q}(P;\mathcal D\otimes_k\mathcal D)
+   \ \cong\ \Tor^{kG}_{r-q}(D,D).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first isomorphism is duality with local coefficients. For the
+second, use the involution to turn the second right coefficient
+space into the ordinary left module $D$. The complex
+$C_*(\widetilde P;k)\otimes_k D$ with diagonal left action is a
+free $kG$-resolution of this left module, by contractibility of the
+universal cover. For freeness, each $kG\otimes_k D$ with diagonal
+action is free on the elements $1\otimes b$ for a $k$-basis $b$ of $D$.
+Tensoring the resolution on the left by the right module $D$ gives
+the desired identification. Explicitly the isomorphism of chains is
+\[
+           (x\otimes y)\otimes c\longmapsto x\otimes(c\otimes y^*).
+\]
+Acting by $g$ on both $x,y$ replaces $y^*$ by $g^{-1}y^*$,
+which cancels the action on that factor when $g$ moves across the
+tensor sign.
+\end{proof}
+
+\begin{proposition}\label{prop:diagonal}
+Under these assumptions, if $\Tor_i^{kG}(D,D)=0$ for every $i>0$,
+then $H_p(P;D)=0$ for $2p\ne r$.
+\end{proposition}
+\begin{proof}
+By \eqref{eq:tor}, $H^q(P;\mathcal D\otimes_k\mathcal D)=0$ for
+$q<r$. By \eqref{eq:degree}, $H^p(P;\mathcal D)=0$ for $2p<r$.
+By duality with local coefficients this kills $H_{r-p}(P;D)$.
+It also kills $H_p(P;D)$, since in lifted cell bases the cochain
+complex with this local system is the $D$-linear dual of the chain
+complex, with scalars converted by the involution. Indeed the
+involution converts each transport to its inverse. This gives
+both vanishings.
+\end{proof}
+
+The argument identifies the possible middle space intrinsically.
+For a division ring with involution in characteristic two consider
+the usual Tate module of the involution
+\cite[p.~236]{CR},
+\begin{equation}\label{eq:TD}
+ \TT(D)=\frac{\{a\in D:a^*=a\}}{\{b+b^*:b\in D\}},
+       \qquad d\cdot[a]=[d a d^*].
+\end{equation}
+This is a left $D$-space. The cross terms in the rule for a sum of
+scalars have the form $b+b^*$. A homomorphism of division rings
+respecting the involutions gives a semilinear map of these spaces.
+
+\begin{corollary}\label{cor:TD}
+In Proposition~\ref{prop:diagonal}, suppose in addition that
+multiplication $D\otimes_{kG}D\to D$ is an isomorphism. The square
+in \eqref{eq:square} induces an isomorphism of left $D$-spaces
+\[
+                      \bigoplus_p H^p(P;\mathcal D)\ \cong\ \TT(D).
+\]
+In particular $\TT(D)=0$ when $r$ is odd.
+\end{corollary}
+\begin{proof}
+The cochain complex on the right in \eqref{eq:square} has cohomology
+only in degree $r$. It is equivariantly quasi-isomorphic to that
+cohomology via the subcomplex which agrees with it below $r$, has
+cocycles in degree $r$ and is zero above it. By \eqref{eq:tor} and
+multiplication this cohomology is identified with $D$ by
+$x\otimes y\mapsto xy^*$ on coinvariants. Thus the swap is $*$,
+and the Tate space is \eqref{eq:TD}. Left multiplication by $d$ on
+coefficients acts in both factors of the square and on this last
+space by $[a]\mapsto[dad^*]$. This gives linearity.
+\end{proof}
+
+\section{Division closures and free quotients}\label{sec:division}
+
+\subsection{Inputs about division rings}
+
+Let $G$ be bi-orderable, so it has a total order invariant under
+multiplication on both sides. The Malcev--Neumann division ring
+$k((G))$ consists of series with well-ordered support. For $H\le G$
+write $D_H$ for the division closure of $kH$ in this ring, using
+$D_G=D_{kG}$. Since $k((H))$ for the restricted order is a division
+subring, $D_H$ is the same closure computed in $k((H))$. In particular
+its elements are supported on $H$. Distinct coset representatives
+are linearly independent on the appropriate side over $D_H$. See
+\cite[\S3]{AOS} for this construction.
+
+We record the external division ring results we use, to specify
+especially the role of infinitely generated free groups. For a
+division ring $E$ and a group $F$, a crossed product $E*F$ has an
+$E$-basis of units indexed by $F$ normalizing $E$, with products
+given by the group law up to units in $E$. A division ring of
+fractions is an embedding into a division ring generated by the
+image as a division ring. It is Hughes-free if for each nontrivial
+finitely generated $H\le F$, each normal $J\triangleleft H$ with
+$H/J$ infinite cyclic and each lift $u$ of a generator, the powers
+of the corresponding unit are linearly independent over the
+division closure of $E*J$.
+\begin{itemize}
+\item For a locally indicable group, Hughes-free division rings of
+fractions are unique over the crossed product when they exist
+\cite{Hughes}, \cite[Definition 4.1 and the following paragraph]{HL}.
+\item For $F$ free, $E*F$ is a free ideal ring, in particular
+hereditary on both sides. It has a universal division ring of
+fractions obtained by universal localization at the full square
+matrices, those of size $a$ admitting no factorization through
+fewer than $a$ columns. See \cite[\S1, discussion following
+Definition 1.12 and Proposition 1.16]{HL} and \cite[Chapter 7]{Cohn}.
+\item This universal division ring is Hughes-free. For a nontrivial
+free group this follows in particular from \cite[Theorem 4.2]{HL},
+since $F$ maps onto $\mathbb Z$ with free kernel. The trivial group
+requires no localization.
+\end{itemize}
+None of these free group assertions needs a finite basis.
+
+A poly-free group is locally indicable, since every nontrivial
+subgroup has a nontrivial image in one of the free successive
+quotients by using the first term of the series containing the
+subgroup. The coset independence above shows $D_G$ is Hughes-free
+over $kG$. So is the opposite division ring with $g$ embedded as
+$g^{-1}$. Uniqueness gives an anti-automorphism of $D_G$ extending
+inversion. Its square fixes the generating group ring and hence
+the entire division ring. This supplies the involution of
+Proposition~\ref{prop:diagonal} without any assumption that
+termwise inversion preserves well-ordered supports.
+
+\subsection{The homological calculation}
+
+Call a ring map $R\to S$ a homological epimorphism if multiplication
+$S\otimes_R S\to S$ is an isomorphism and $\Tor_i^R(S,S)=0$ for
+$i>0$. Equivalently multiplication $S\otimes_R^{\mathbf L}S\to S$
+is a quasi-isomorphism. Such maps compose, since for a further map
+$S\to T$ one has
+\[
+ T\otimes_R^{\mathbf L}T \simeq
+ T\otimes_S^{\mathbf L}(S\otimes_R^{\mathbf L}S)
+                         \otimes_S^{\mathbf L}T
+\]
+by associativity.
+
+\begin{lemma}\label{lem:free}
+If $E$ is a division ring containing $k$, $F$ is free and
+$S=E*F$, the map to any Hughes-free division ring of fractions
+$D$ of $S$ is a homological epimorphism.
+\end{lemma}
+\begin{proof}
+By the inputs above, $D$ is the universal localization of $S$ at
+the full square matrices. Multiplication $D\otimes_S D\to D$ is an
+isomorphism. Indeed $a\otimes 1=1\otimes a$ for $a\in S$, and this
+property is closed under addition, multiplication and taking
+inverses of nonzero elements, so holds for all $a\in D$.
+
+Here is the degree-one argument for this localization. Every
+extension of two left $D$-spaces as left $S$-modules has middle
+module a left $D$-space compatibly with both maps. Each matrix
+being inverted acts bijectively on finite columns over the end
+modules, so it acts bijectively on columns over the middle module
+by the short exact sequence. The action on the middle module
+therefore extends by the universal property, applied to its ring
+of additive endomorphisms. The maps commute with the inverses on
+columns, and hence with the extended action. Thus the extension
+splits. In particular
+\[
+ \Hom_k(\Tor_1^S(D,D),k)
+       \ \cong\ \Ext^1_S(D,\Hom_k(D,k))=0,
+\]
+using the dual of the right $D$-space for the second left module.
+The isomorphism follows by tensor-Hom adjunction on a free resolution
+and exactness of $k$-duality. Higher Tor vanishes by heredity.
+\end{proof}
+
+\begin{theorem}\label{thm:flat}
+For a bi-orderable poly-free group $G$, the map $kG\to D_G$ is a
+homological epimorphism.
+\end{theorem}
+\begin{proof}
+Induct on the length of the series, starting from the trivial group.
+Let $N\triangleleft G$ be the penultimate term and $F=G/N$ free.
+Put $E=D_N$ and $D=D_G$. Conjugation by $G$ normalizes $E$, since
+it preserves $kN$. Choose lifts in $G$ of the elements of $F$.
+Their $E$-span inside $D$ is a crossed product $S=E*F$ by disjoint
+supports. The division closure of $S$ is $D$. For every $J\le F$
+the division closure of $E*J$ is supported on the preimage of $J$
+in $G$, as it is contained in the series division ring of that
+preimage. Thus the disjoint supports also give the Hughes-free
+condition over $S$ for $D$. Lemma~\ref{lem:free} applies to $S\to D$.
+
+For the other map, multiplication identifies $kG\otimes_{kN} E$
+with $S$ as a left $kG$-module, using the lifts as right $E$-basis.
+Since $kG$ is free as a right $kN$-module, this computes the derived
+tensor as well. Consequently
+\[
+             S\otimes^{\mathbf L}_{kG} S
+               \simeq S\otimes^{\mathbf L}_{kN} E
+               \simeq S
+\]
+under multiplication. The last step uses freeness of $S$ as a
+right $E$-module and the induction hypothesis for $kN\to E$.
+This proves that $kG\to S$ is a homological epimorphism, and
+composition proves the theorem.
+\end{proof}
+
+\subsection{The Singer conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:singer}]
+The first assertion follows from Proposition~\ref{prop:diagonal},
+Theorem~\ref{thm:flat} and the involution constructed above.
+
+A right-angled Artin group on a finite graph is residually torsion-free
+nilpotent by the results of Droms and of Duchamp--Krob recalled in
+\cite[remark following Corollary 3.7]{AOS}. Thus it is bi-orderable.
+It is also poly-free, as one sees by deleting one generator at a
+time. The presentation is an HNN extension of the group on the
+remaining vertices with stable letter the deleted generator,
+centralizing the subgroup on its neighbors. The retraction killing
+that generator is injective on each conjugate of the base. Its
+kernel therefore acts freely on the Bass--Serre tree and is free.
+Induction gives the required series. Subgroups inherit all three
+properties, using intersections with the series and the subgroup
+theorem for free groups.
+
+For a finite complex with residually torsion-free nilpotent group,
+Avramidi--Okun--Schreve \cite[Theorem 3.6, Corollaries 4.1
+and 4.2]{AOS} identify the $D_{kG}$-Betti number with the infimum
+of normalized $k$-Betti numbers of finite covers and the ordinary
+$\ell^2$-Betti number with the corresponding rational infimum.
+On each finite cover the rational Betti number is at most the
+mod-two Betti number by universal coefficients. This proves the
+ordinary vanishing for the stated subgroups. Multiplicativity of
+ordinary $\ell^2$-Betti numbers under finite covers gives the final
+assertion.
+\end{proof}
+
+
+\section{Cubical chains on all links}\label{sec:cubes}
+
+Return to a flag $k$-homology sphere $X$ of rank $d$ on vertex set
+$V$, with $n=|V|$. Write $W=W_X$ for the right-angled Coxeter
+group on its graph, generated by involutions $s_v$ commuting along
+edges. Let $G$ be its commutator subgroup, the kernel of the map to
+$(\mathbb Z/2)^V$. For an induced subcomplex $Y$ the corresponding
+group $W_Y$ is a subgroup by the retraction which sends the other
+generators to $1$. Write $G_Y=G\cap W_Y$, the commutator of $W_Y$.
+For a face $A$ use $W_A$ for the elementary abelian subgroup of
+order $2^{|A|}$ on its vertices.
+
+We recall the cubical description from \cite{DO,AOS26}.
+The cubical Davis complex $\Sigma_X$ has vertices $W$ and one cube
+of dimension $|F|$ for each coset $wW_F$, $F\in X$. It is contractible.
+Indeed its vertex links are $X$, hence flag, and its two-skeleton
+is simply connected by the presentation of $W$. The flag link
+criterion gives the $\mathrm{CAT}(0)$ assertion. The action of $G$
+by left translations is free on cubes since every $W_F$ injects
+under abelianization. The finite quotient $P_X=G\backslash\Sigma_X$
+is the real moment-angle complex, the subcomplex of $[0,1]^V$ with
+varying coordinates a face of $X$. It is a closed $k$-homology
+$d$-manifold. At the interior of a cube indexed by $F$ the transverse
+link is $\lk_X F$, which gives the required local homology. All
+these statements hold for the links $Y$ as well.
+
+The group $G$ embeds in the right-angled Artin group on the same
+graph. For example, direct each edge of $P_X$ from coordinate $0$
+to $1$ and map the edge in direction $v$ to the corresponding
+oriented loop in the Salvetti complex. This is a cubical local
+isometry. The link map at each vertex chooses one of the two
+directions of each generator and its image is full, since $X$ is
+flag. The link criterion for a local isometry and passage to
+$\mathrm{CAT}(0)$ universal covers give injectivity on fundamental
+groups. Equivalently, a path mapping to a trivial Artin word reduces
+by exchanges of commuting letters and cancellations, each realized
+by a square or a backtrack in $P_X$.
+
+Fix a bi-order on $G$ and set
+\[
+       D=D_G,\qquad U=D\otimes_{kG} kW,\qquad N=\dim_D U=2^n.
+\]
+The left $D$-space $U$ has a commuting right $W$ action. Define
+\begin{equation}\label{eq:IF}
+ I_F=
+ \begin{cases}
+ U\displaystyle\prod_{v\in F}(1+s_v),& F\in X,\\
+ 0,& F\notin X .
+ \end{cases}
+\end{equation}
+The factors for a face commute. These subspaces satisfy
+$I_{F'}\subseteq I_F$ for $F\subseteq F'$ and
+$\dim_D I_F=N2^{-|F|}$ on faces, as follows also from the next
+description. We use the assigned value zero on nonfaces throughout.
+
+\begin{proposition}\label{prop:links}
+For $A\in X$, the chain complex with degree-$i$ space
+\[
+      \bigoplus_{\substack{F\in\lk_X A\\ |F|=i}} I_{A\cup F}
+\]
+and differential given by the inclusions deleting one vertex of $F$
+has homology only in degree $(d-|A|)/2$. If $d-|A|$ is odd it is
+acyclic.
+\end{proposition}
+\begin{proof}
+For $A=\varnothing$, this is the cubical chain complex of $P_X$
+with coefficients in $D$. In fact, before tensoring, send the cube
+$wW_F$ to the sum of its vertices
+$w\prod_{v\in F}(1+s_v)$ in the $F$-labeled copy of $kW$.
+These sums have disjoint supports for distinct cosets with fixed
+$F$. They span a split $kG$-submodule. Choose a distinguished
+vertex for one cube from each $G$-orbit and extend these choices
+equivariantly, possible since $G$ acts freely on cubes. Reading the
+coefficient at each distinguished vertex gives a retraction.
+The two opposite facets in a given direction have sums adding to
+the original vertex sum, so the boundary maps are the inclusions in
+the statement. After tensoring, each summand identifies with $I_F$
+and has dimension the number $2^{n-|F|}$ of $G$-orbits of cubes
+of that type. Theorem~\ref{thm:singer} proves the first case.
+
+For general $A$, put $Y=\lk_X A$, an induced subcomplex by flagness.
+The subgroup on $A$ and $Y$ is $W_A\times W_Y$. Decompose $kW$
+according to the double cosets $Gw(W_A\times W_Y)$. By abelianization,
+\[
+          G\cap w(W_A\times W_Y)w^{-1}=wG_Yw^{-1}.
+\]
+Thus the summand of $U$ for this double coset is
+\[
+            D\otimes_{kG_Y} k[W_A\times W_Y],
+\]
+where the right action of $G_Y$ on $D$ uses $g\mapsto wgw^{-1}$.
+Explicitly the tensor $a\otimes b$ maps to $a\otimes wb$.
+Multiplying by the sum over $W_A$ leaves just that one vector in
+the $kW_A$ factor. What remains is the same cubical construction
+for $W_Y$ with $D$ on the left. The division closure of the
+conjugated $kG_Y$ in $D$ is the division closure for the bi-order
+restricted to $wG_Yw^{-1}$. The complex is therefore obtained by
+free extension of scalars from the corresponding $D_{kG_Y}$-complex.
+Apply the first case to $Y$ with this order. For rank zero the
+complex is one space in degree zero, as required.
+\end{proof}
+
+\begin{remark}
+For $d=2m$ the dimension of $\TT(D_G)$ in \eqref{eq:TD} is
+$2^{n-d}\gamma_m(X)$. Indeed by Corollary~\ref{cor:TD} and
+Proposition~\ref{prop:links} its dimension is
+$(-1)^m\chi(P_X)=(-1)^m 2^n F_X(-1/2)$, giving the formula by
+\eqref{eq:gamma}. This already proves the Charney--Davis sign.
+The next step uses the concentration on all links for the other
+coefficients.
+\end{remark}
+
+\section{The full gamma polynomial}\label{sec:gamma}
+
+\subsection{A pure resolution}
+
+Use the polynomial ring $R=D[x_v:v\in V]$ with commuting central
+variables, graded by exponent vectors. Define a left submodule
+$M\subseteq U[x_v:v\in V]$ by putting
+\begin{equation}\label{eq:M}
+             M_{\alpha}=x^\alpha I_{V\sm\operatorname{supp}\alpha}
+             \qquad(\alpha\in\mathbb N^V).
+\end{equation}
+The nesting of the subspaces makes this a module. It is squarefree
+in the sense that multiplication by a variable already in the
+support is an isomorphism to the next component. Hilbert series
+will use total degree and dimensions over $D$.
+
+\begin{lemma}\label{lem:pure}
+Write $s=n-d$. In the minimal finely graded free resolution of $M$,
+all summands in homological degree $i$ have total generating degree
+$s+2i$. Their numbers $b_i$ vanish for $i>d/2$ and satisfy
+\begin{equation}\label{eq:P}
+       \sum_i (-1)^i b_i z^{2i}
+                   = N\Gamma_X\left(\frac{1-z^2}{4}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+One constructs a minimal resolution by choosing homogeneous
+$D$-bases modulo the ideal of positive-degree variables, lifting and
+applying the same procedure to each kernel. Induction on total degree
+gives generation at each step. Since the differentials become zero
+modulo the variables, the numbers and fine degrees of generators are
+the dimensions and degrees of $\Tor^R_i(D,M)$. This argument permits
+initially unrestricted ranks.
+
+Compute these Tor groups with the Koszul resolution on the central
+variables, obtained by extension from the ordinary polynomial ring
+over $k$. A fine degree with any coordinate at least two gives an
+acyclic complex, since the two parts in that coordinate are joined
+by an isomorphism, by \eqref{eq:M}. In squarefree degree $V\sm A$
+the degree-$i$ part is
+\[
+          \bigoplus_{\substack{F\subseteq V\sm A\\|F|=i}} I_{A\cup F}.
+\]
+If $A$ is a nonface this is zero. Otherwise the complex is exactly
+the one in Proposition~\ref{prop:links}. Its only possible homology
+occurs when $2i=d-|A|$, so the total degree is $n-|A|=s+2i$.
+All resulting numbers of generators are finite.
+
+Taking Hilbert series from \eqref{eq:M} gives
+\begin{align*}
+ (1-z)^n\Hilb_M(z)
+   &=N\sum_{F\in X}2^{-|F|}z^{n-|F|}(1-z)^{|F|}\\
+   &=N z^n F_X\left(\frac{1-z}{2z}\right)
+    =N z^s\Gamma_X\left(\frac{1-z^2}{4}\right)
+\end{align*}
+by \eqref{eq:gamma}. Computing the same numerator from the
+resolution and canceling $z^s$ gives \eqref{eq:P}.
+\end{proof}
+
+\subsection{Positivity on products of projective lines}
+
+We supply the positivity argument over the division ring. It uses
+the idea of pairing a resolution with a sheaf of prescribed
+cohomology as in the work of Eisenbud and Schreyer \cite{ES}.
+We give the argument with only the total grading, as the second
+resolution will lose some of the fine grading.
+
+\begin{lemma}\label{lem:positive}
+Let a finite pure resolution over a division ring with central
+polynomial variables have shifts $s+2i$ and ranks $c_i$. Then
+\[
+                  \sum_{i\ge h}(-1)^{i-h}\binom{i}{h}c_i\ge0
+                         \qquad(h\ge0).
+\]
+\end{lemma}
+\begin{proof}
+For $h=0$ take rank after passing to a division ring of rational
+functions in the central variables. For $h>0$ remove the common
+shift and substitute independent generic sections of
+$\OO(1,\ldots,1)$ on a product of $h$ projective lines. Here
+each polynomial variable is replaced by a general multilinear
+form on the factors, with separate central coefficient
+indeterminates for each monomial and each variable.
+
+The resulting sheaf complex is exact in positive homological
+degrees over a division ring extension containing those
+indeterminates. Indeed on each standard affine chart, before
+passing to the extension, the substitution is flat. One
+independent coefficient in each substituted form occurs with
+coefficient one, so replacing those coefficients by the
+original variables exhibits a polynomial extension. Then pass
+to the rational division ring in the central coefficient
+parameters, leaving the chart variables free. This is flat
+by taking the parameters successively. A polynomial ring in
+one central variable over a division ring admits the left and
+right division algorithms and is an Ore domain. Its division
+ring of fractions is flat on both sides. Adjoining the other
+central variables preserves these base changes. This also
+justifies the case $h=0$.
+
+Twist on factor $a$, $1\le a\le h$, by $2(a-1)-1$.
+The term of index $i$ has a factor of degree $-1$ if $i<h$,
+so all its cohomology vanishes. For $i\ge h$ the only
+cohomology is in degree $h$ and has dimension
+\[
+                     2^h h!\binom{i}{h}c_i
+\]
+over the extended division ring. This follows by the usual
+line-bundle calculation on each factor or by the product
+\v Cech complex over the central ground field. The resulting
+hypercohomology can occur only in total degrees $h-i\le0$.
+Taking sheaf homology first gives only nonnegative total degrees
+by the exactness above. Hence the Euler characteristic is
+nonnegative. Dividing by $2^h h!$ proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gal}]
+Substitute $z^2=1-u$ in \eqref{eq:P} and compare the coefficient
+of $u^j$. Lemmas~\ref{lem:pure} and \ref{lem:positive} give
+\[
+           \frac{N}{4^j}\gamma_j(X)
+             =\sum_{i\ge j}(-1)^{i-j}\binom{i}{j}b_i\ \ge\ 0
+                    \qquad(j\ge1).
+\]
+The constant coefficient of $\Gamma_X$ is $1$. This completes the
+proof. In fact the space in the last hypercohomology calculation
+has dimension $2^{n-j} j!\gamma_j(X)$ over the extended division
+ring.
+\end{proof}
+
+
+\section{The cubical Tate module}\label{sec:chains}
+
+We now turn to the link inequality. Retain $X,W,G,D$ from
+Section~\ref{sec:cubes}. Call the image of $w\in W$ in
+$W/G=(\mathbb Z/2)^V$ its parity, viewed as a subset of $V$.
+Hughes uniqueness as in Section~\ref{sec:division} extends
+every automorphism of $G$ uniquely to $D$. Thus the left
+$D$-space $U$ of Section~\ref{sec:cubes} is the underlying
+space of a crossed product with involution.
+Choose a representative $w_S$ of each parity $S$. We use
+$\A=D*(W/G)$, explicitly
+\[
+                      \A=\bigoplus_{S\subseteq V}D w_S .
+\]
+Multiplication extends that of $kW$ using conjugation by $W$ on $D$.
+It is associative by uniqueness of the extended conjugations and
+the identities in $W$. It carries the involution extending inversion.
+As a left $D$-space with right $W$-action, it is
+$D\otimes_{kG}kW$. Put $n_i=1+s_i$, and for a face $F$ define
+\[
+             n_F=\prod_{i\in F} n_i,\qquad I_F=\A n_F.
+\]
+The factors commute. Write $W_F$ for the subgroup on $F$. When
+$F$ is a face take $w_F=\prod_{i\in F}s_i$. For a nonface set
+$I_F=0$.
+
+Our main object is the usual Tate module of the involution
+\cite[p.~236]{CR} on this algebra, with the indicated decomposition,
+\begin{equation}\label{eq:tate}
+  \TT(\A)=\frac{\{b\in\A:b^*=b\}}{\{u+u^*:u\in\A\}}
+             =\bigoplus_{S\subseteq V} T_S,\qquad
+                  T_S=\TT(Dw_S).
+\end{equation}
+Here the last notation means the same quotient in the additive
+summand, which is stable under $*$. The module rule is
+$a\cdot[b]=[aba^*]$. It is additive in $a$ since the cross terms
+are alternating, and respects the quotient. Each $T_S$ is an
+$\A$-submodule, since homogeneous conjugation preserves parity.
+
+Write $\Sigma=\Sigma_X$ and $P=P_X=G\backslash\Sigma$.
+The group
+$W/G$ acts by coordinate reflections. For $S\subseteq V$, denote
+the fixed locus of reflection of all coordinates in $S$ by $P^S$,
+so these coordinates are at their midpoints. Use the local system
+$D$ on $P$ given by the right $kG$-module $D$, also restricted to
+each fixed locus.
+
+\begin{theorem}\label{thm:fixed}
+There is an identification of left $D$-spaces
+\[
+                        T_S\simeq\bigoplus_r H_r(P^S;D).
+\]
+In particular $T_S$ is zero unless $S$ is a face and $d-|S|$
+is even, and the only possible homology is in degree $(d-|S|)/2$.
+\end{theorem}
+
+\begin{proof}
+For chains with involution $T$, let $\bd$ denote the chain boundary
+and $\delta=\bd+1+T$. Lemma~\ref{lem:tate}, with degrees reversed,
+applies to the homology of this differential. In particular
+equivariant quasi-isomorphisms induce isomorphisms of Tate homology.
+Use the complex
+\begin{equation}\label{eq:K}
+    K=(\A\otimes_k\A)\otimes_{kW} C_*(\Sigma;k)
+\end{equation}
+with simultaneous right $W$-action and involution $T$ swapping
+the two factors. It decomposes by the difference $S$ of the two
+coefficient parities. The augmentation followed by multiplication
+$a\otimes b\mapsto ab^*$ defines an equivariant map $K\to\A$
+in degree zero. This is an ordinary quasi-isomorphism.
+
+Indeed for $w=w_S$ its $S$-summand identifies with
+\begin{equation}\label{eq:KS}
+        K^S=(D\otimes_k Dw)\otimes_{kG} C_*(\Sigma;k).
+\end{equation}
+One moves the parity representative of the first coefficient
+across the tensor sign. This gives the identification since
+$\A\otimes\A$ in parity difference $S$ is induced from
+$D\otimes Dw$ by the simultaneous right action. Its involution is
+\[
+       (a\otimes b)\otimes c\longmapsto
+                   (bw^{-1}\otimes aw^{-1})\otimes wc .
+\]
+By contractibility and freeness of the $G$-action the homology of
+\eqref{eq:KS} is $\Tor_*^{kG}(D,Dw)$ with $Dw$ made a left
+coefficient by inversion of the second factor. Explicitly
+$(a\otimes b)\otimes c\mapsto a\otimes(c\otimes b^*)$ identifies
+the chains with the result of tensoring the right module $D$ with
+the free resolution $C_*(\Sigma;k)\otimes_k Dw$ of the left module
+$Dw$ with diagonal left action. Since $Dw$ is a free left
+$D$-space of rank one, Theorem~\ref{thm:flat} proves the assertion.
+
+It follows that the total Tate homology of $K$ is $\TT(\A)$,
+compatibly with the simultaneous left action on the two
+coefficient factors. Consider the filtration by cube degree.
+The cube summand of $K$ for type
+$F$ is $(\A\otimes_k\A)_{W_F}$, the coinvariants for the diagonal
+right action. Take first the homology for $N=1+T$ on this summand,
+called vertical homology. It is
+\begin{equation}\label{eq:vert}
+        \bigoplus_{S\subseteq F} I_F,\qquad
+        a n_F\longmapsto[a\otimes a w_S]\quad\text{in parity }S .
+\end{equation}
+In fact $\A$ is free on the right over $kW_F$ by the coset basis.
+For a right module basis and its $W_F$-translates, pairs of different
+basis members are freely exchanged. A pair using the same basis
+member has a ratio in $W_F$, unchanged by swapping since $W_F$ is
+elementary abelian. This gives exactly \eqref{eq:vert}. The formula
+is additive in $a$, as the mixed terms are interchanged in
+coinvariants. It is $\A$-linear for the simultaneous action on both
+coefficients and the usual action on $I_F$.
+
+The cubical boundary deleting $i\in F$ is
+\[
+       b_i(a\otimes b)=a\otimes b+a s_i\otimes b s_i .
+\]
+On \eqref{eq:vert} this is the inclusion $I_F\to I_{F-i}$ when
+$i\notin S$, and zero otherwise. We write $F-i$ for
+$F\sm\{i\}$ and use $F+i$ for adjoining an index. Thus in parity
+$S$ the first page of the filtration by cube degree is the complex
+\begin{equation}\label{eq:links}
+          (C_S)_r=\bigoplus_{\substack{F\in X,\ S\subseteq F\\
+                                    |F|-|S|=r}} I_F
+\end{equation}
+with the indicated inclusions, shifted by $|S|$. This is precisely
+the cubical chain complex of $P^S$ with coefficients in $D$. Each
+fixed cube is the slice of a cube of type $F$, with its $S$ directions
+at their midpoints. Its generator corresponds to the sum of all
+vertices of the original cube. The subspace $I_F$ has left
+$D$-dimension $2^{n-|F|}$ by the coset basis.
+
+By Proposition~\ref{prop:links} this page has homology in at most the
+single cube degree
+\begin{equation}\label{eq:ps}
+                         p_S=(d+|S|)/2 .
+\end{equation}
+All further differentials preserve parity and lower cube degree,
+so vanish. The filtration is finite. Henceforth identify $T_S$
+with $H_{(d-|S|)/2}(C_S)$ by this filtration. In particular a
+representative can be taken with cube degrees at most $p_S$, and
+its leading vertical cycle gives the corresponding link class.
+These statements follow also by removing the highest component
+whenever its vertical class bounds on the first page.
+\end{proof}
+
+For a facet $F$, the class $[w_F]$ corresponds to $n_F$. To check
+this normalization restrict to the standard cube on $F$ with
+coefficient algebra $kW_F$. Its ordinary augmentation calculation
+holds by freeness over the whole finite group algebra. In parity
+$F$ the top cube gives the only vertical class, so it maps to
+the unique nonzero class $[w_F]$ over $k$. Inclusion gives the
+assertion in $\A$.
+
+\section{Secondary operations}\label{sec:operations}
+
+Recall $s=n-d$, $R=D[x_i:i\in V]$ and the squarefree
+module $M$ of \eqref{eq:M}.
+
+We summarize the additional structure. Let $\partial_i$ be the
+derivation of $\A$ specified by $\partial_i s_j=\delta_{ij}$.
+Its existence is proved in this section. On
+a symmetric representative $b$ write $\partial_i b=u_i+u_i^*$.
+The operators
+\begin{equation}\label{eq:B}
+ B_{ii}[b]=[\partial_i u_i],\qquad
+ B_{ij}[b]=[\partial_i u_j+\partial_j u_i]\quad(i\ne j)
+\end{equation}
+are well defined, and
+\[
+            \BB(x)=\sum_i x_i^2 B_{ii}+\sum_{i<j}x_i x_j B_{ij}
+\]
+squares to zero. Each $B_{ij}$ toggles indices $i,j$, with two
+toggles cancelling for $i=j$. Use the subring
+$C=\bigcap_i\ker\partial_i$ of joint constants.
+
+\begin{theorem}\label{thm:structure}
+With the above notation the following hold.
+\begin{enumerate}
+\item The part of $\BB(x)$ that increases $|S|$ by two is the
+minimal free differential of $M$ over $R$. The generators from
+$T_S$ have fine degree $V\sm S$ and homological degree
+$(d-|S|)/2$.
+\item The off-diagonal operators are $\A$-linear and self-adjoint
+for the orthogonal sum of middle-dimensional Poincar\'e pairings
+on the fixed loci. The diagonal operators are additive connections
+for the derivations $\partial_i$. They preserve the corresponding
+$\A$-valued pairing in the sense of
+\eqref{eq:metric} below.
+\end{enumerate}
+\end{theorem}
+
+\begin{lemma}
+There are unique derivations $\partial_i$ of $\A$ with
+$\partial_i s_j=\delta_{ij}$. They commute, square to zero, commute
+with $*$ and toggle the indicated parity bit.
+\end{lemma}
+\begin{proof}
+The formulas respect the group algebra relations in characteristic
+two. On $kG$ use the representation
+\[
+                   a\longmapsto
+       \begin{pmatrix}a&\partial_i a\\0&a\end{pmatrix}
+\]
+on columns over $\A$. It extends to $D$. Indeed the two
+subquotients are left $D$-spaces and
+$\Ext^1_{kG}(\A,\A)=0$. To see this, multiplication
+$D\otimes_{kG}^{\mathbf L}\A\to\A$ is a quasi-isomorphism
+by Theorem~\ref{thm:flat} and freeness over $D$. Applying
+$D$-linear Hom into $\A$ computes $\Ext^*_{kG}(\A,\A)$ by
+tensor-Hom adjunction and yields zero in positive degrees.
+Choose a splitting and use the direct-sum
+$D$-action. Every map commuting with the original $kG$-action
+commutes with this extension since the division ring is generated
+by $kG$ under sums, products and inverses. In particular the
+extended action commutes with right multiplication by $\A$ and
+therefore is given by matrices of the same triangular form. This
+defines the derivative on $D$.
+
+Compatibility of these triangular representations with conjugation
+by $w\in W$ holds on $D$ because it holds on $kG$ and respects
+inverses. Here conjugation of matrices uses the corresponding
+triangular matrix of $w$. The representations therefore extend to
+$\A$ by the crossed product law. Uniqueness follows by division
+generation on $D$ and the product rule. Squares and commutators
+of the indicated derivations are derivations in characteristic
+two and vanish on the generators. The involution identity follows
+by uniqueness and the parity assertion by the inverse rule.
+\end{proof}
+
+All nonzero $T_S$ have $|S|$ of the same parity as $d$. Consequently
+$\partial_i$ acts trivially on $\TT(\A)$ and the primitives $u_i$
+in \eqref{eq:B} exist. They can be taken in the toggled parity for
+a homogeneous $b$.
+
+\begin{proposition}\label{prop:secondary}
+The operations in \eqref{eq:B} are well defined. For $i\ne j$
+the map $B_{ij}$ is $\A$-linear, and
+\begin{equation}\label{eq:connection}
+            B_{ii}(a\cdot z)=a\cdot B_{ii}(z)+(\partial_i a)\cdot z.
+\end{equation}
+One has $\BB(x)^2=0$.
+\end{proposition}
+\begin{proof}
+The representatives in \eqref{eq:B} are symmetric since the
+derivations commute and square to zero. A change of a primitive
+adds the derivative of a symmetric element, hence an alternating
+element. For a change of $b$ by an alternating element use
+derivatives of its primitive. For $aba^*$ a primitive of its
+$i$-th derivative is
+\[
+                     (\partial_i a)b a^*+a u_i a^* .
+\]
+Differentiating again gives \eqref{eq:connection} modulo alternating
+elements. For two distinct indices the same calculation adds only
+alternating cross terms, giving linearity.
+
+Equivalently use $\partial(x)=\sum_i x_i\partial_i$ and the
+primitive $u(x)=\sum_i x_i u_i$ over the central polynomial
+variables with coefficientwise involution. The resulting operation
+is $\BB(x)$. Its output is represented by $\partial(x)u(x)$,
+which is killed by $\partial(x)$, so its next primitive can be zero.
+This proves the last assertion.
+\end{proof}
+
+For example, over the polynomial module $\BB(x)$ is contractible
+wherever $x_i$ is invertible, by the operator $x_i^{-2}s_i$ acting
+by the module rule. This follows immediately from
+\eqref{eq:connection}. In this statement multiplication by the
+polynomial $x_i^{-2}$ is ordinary coefficientwise multiplication.
+
+\subsection{Operations on the cubical model}
+
+On the summand of cube type $F$ define
+\begin{equation}\label{eq:nabla}
+       \nabla_i=\partial_i\otimes 1+1\otimes\partial_i
+                               +{\bf1}_{i\in F} R_i ,
+\end{equation}
+where $R_i$ is right multiplication by $s_i$ on the first factor
+when $i\in F$. In coinvariants it then equals right multiplication
+by $s_i$ on the second factor. The derivation sum is well defined
+because differentiating the relation
+$a s_i\otimes b s_i=a\otimes b$ adds the two equal terms
+$a\otimes b s_i$ and $a s_i\otimes b$. The operators $\nabla_i$
+commute with each other and with the swap. They square to zero,
+since for $i\in F$ the two extra contributions are
+$\partial_i s_i=1$ and $s_i^2=1$. They commute with $\bd$, since
+the same two extra terms in the $i$-deletion are exactly $b_i R_i$
+and $R_i$ is absent in the target. Augmentation intertwines
+$\nabla_i$ with $\partial_i$.
+
+Thus we may compute the secondary operations in $K$ by the
+same recipe, replacing $1+*$ by $\delta=N+\bd$. On the vertical
+spaces \eqref{eq:vert} the induced operation is the cut
+\[
+                c_i:C_S\longrightarrow C_{S+i}\quad(i\notin S)
+\]
+of degree $-1$, retaining the summand $I_F$ unchanged if $i\in F$
+and otherwise zero. For $i\in S$ the induced operation is zero.
+Indeed the derivative terms from $a$ in $a\otimes a w_S$ are
+alternating in coinvariants. Differentiating $w_S$ cancels $R_i$
+exactly when $i\in S$.
+
+\subsection{The increasing part and the pure resolution}
+
+For $i,j\notin S$, $i\ne j$, the formula on the first page is
+\begin{equation}\label{eq:raise}
+ B_{ij}[\xi]=[c_i y_j+c_j y_i],\qquad
+               \bd y_i=c_i\xi,\quad \bd y_j=c_j\xi .
+\end{equation}
+Indeed take a total cycle with highest cube degree $p_S$ and
+leading vertical cycle $\xi$. Each toggled parity complex has
+acyclic first page, by odd link rank. Thus a total primitive of
+the image under $\nabla_i$ can be chosen of degree at most $p_S+1$
+with leading class $y_i$. Explicitly lift $y_i$ to a vertical cycle,
+subtract its total differential, kill the discrepancy in degree
+$p_S$ by a vertical primitive, and continue downward. The same
+applies to $j$. The target parity is concentrated in degree
+$p_S+1$, giving \eqref{eq:raise}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:structure}(1)]
+A free resolution before minimalization has a copy of
+\eqref{eq:links} for each $S$ with generating degree $V\sm S$,
+and differential
+\[
+                       \bd+\sum_i x_i c_i .
+\]
+The homological degree on $I_F$ in this copy is $|F|-|S|$.
+The differential squares to zero since cuts commute with one
+another and with the boundary. Augmentation is by the inclusions
+on the summands $S=F$, with the given generating monomials.
+In a fixed monomial degree with missing set $T$, only
+$S\supseteq T$ occur. Filter by $|F|$. At fixed $F$ the remaining
+differential marks an unmarked element by adding it to $S$. This
+is the augmented simplex complex on $F\sm T$, so it is acyclic
+unless $F=T$, which gives precisely $I_T$ in degree zero.
+
+Split off the internal contractible pairs of the link complexes.
+This can be done by graded cancellation of scalar pivots, since
+the other entries strictly increase $|S|$. The remaining generators
+are exactly $T_S$ in the asserted homological degrees, with total
+shifts $s+2i$ in degree $i$. Thus the remaining entries must all
+be quadratic. To compute such an entry lift $\xi$, cancel the
+linear part of its boundary by $\sum_i x_i y_i$ and take the
+homology class of the quadratic terms. This gives precisely
+\eqref{eq:raise}. There can be no higher entries by the shifts.
+\end{proof}
+
+In particular $b_i=\sum_{|S|=d-2i}\dim_D T_S$ in
+\eqref{eq:P}. Evaluating that identity at $z^2=-1$ gives
+$\dim_D\TT(\A)=2^n\Gamma_X(1/2)$.
+
+\section{The decreasing part and the pairing}\label{sec:pairing}
+
+For $i\in S$ let $q_i:C_S\to C_{S-i}$ be the degree-zero push
+setting the $i$-midpoint to the endpoint $0$. In the vertex-sum
+description this sends $a n_F$ to $a n_{F-i}$ when $a$ has
+$i$-parity zero. Such representatives suffice since $s_i n_F=n_F$.
+Equivalently retain precisely the terms of $i$-parity zero in the
+vertex sum. The pushes commute with one another and with the cuts
+at distinct indices.
+
+\begin{proposition}\label{prop:lower}
+For distinct indices $i,j$ in $S$ the operation is given by
+\begin{equation}\label{eq:lower}
+  B_{ij}[\xi]=[q_j y_i+q_i y_j],\qquad
+           \bd y_i=q_i\xi,\quad\bd y_j=q_j\xi .
+\end{equation}
+For $j\in S$, $i\notin S$ it is given by
+\begin{equation}\label{eq:mixed}
+  B_{ij}[\xi]=[q_j y_i+c_i y_j],\qquad
+           \bd y_i=c_i\xi,\quad\bd y_j=q_j\xi .
+\end{equation}
+In particular for nonadjacent vertices the latter operation is the
+linking map of two disjoint hyperplanes in $P^{S-j}$, obtained by
+bounding the pushed cycle and cutting the resulting chain.
+\end{proposition}
+
+The issue in this assertion is that the first vertical operation
+for removing a member of $S$ is zero. We compute the next term
+explicitly.
+
+\subsection{A homotopy on the star}
+
+Write $K_i$ for the subcomplex retaining only cube types $F$
+such that $F+i$ is a face, and use $K_{ij}$ for the corresponding
+condition on the pair. The subcomplexes are stable under the
+operators \eqref{eq:nabla}. In a parity containing $i$, inclusion of
+$K_i$ induces an isomorphism on total Tate homology by
+\eqref{eq:vert}, and likewise for two indices. Let $\eps_i(a)$ be
+the part of $a$ of $i$-parity one. The operator
+\[
+                        D_i a=\partial_i a+\eps_i(a)s_i
+\]
+commutes with right multiplication by $s_i$ and by each generator
+commuting with $s_i$. For the first assertion use
+$\eps_i(a s_i)=(a+\eps_i(a))s_i$. Consequently on $K_i$ the
+operators $D_i^{(1)},D_i^{(2)}$ in the two coefficient positions
+are well defined and commute with $\bd$. With brackets denoting
+commutators, put
+\[
+            h_i=D_i^{(1)}T,\qquad
+            \overline\nabla_i=\nabla_i+[\delta,h_i].
+\]
+Here $[\delta,h_i]=D_i^{(1)}+D_i^{(2)}$. If $j$ is adjacent to $i$,
+$h_i$ commutes with $\nabla_j$ on $K_i$ and with
+$\overline\nabla_j$ on $K_{ij}$, by commuting the right
+multipliers and observing that each derivative preserves the
+other parity. For nonadjacent $j$ all cubes of $K_i$ omit $j$,
+so $h_i$ still commutes with $\nabla_j$, which there contains
+only the two derivations.
+
+In a parity containing $i$, the replacement $\overline\nabla_i$
+vanishes on cubes containing $i$. Indeed in each homogeneous term
+exactly one factor has $i$-parity one and both right multipliers
+agree in coinvariants. On cubes missing $i$ it multiplies the unique
+$i$-odd factor on the right by $s_i$.
+
+In \eqref{eq:lower} we may take a total representative $Z$ in
+$K_{ij}$, a primitive $Y_i$ of $\nabla_i Z$ in $K_j$ and $Y_j$
+in $K_i$. This uses the acyclicity of both intermediate parities
+and the inclusion isomorphisms. Replace $\nabla_i$ by
+$\overline\nabla_i$, adding $h_i Z$ to $Y_i$. The resulting change
+to the secondary is
+\[
+                 [\delta,h_i]Y_j+\nabla_j h_i Z
+                                 =\delta h_i Y_j .
+\]
+Next do the same with $j$, using the commutations above. In the
+mixed case we take $Z,Y_i$ in $K_j$, and replace only $\nabla_j$.
+After any such replacement the indicated primitives may be chosen
+freely in those subcomplexes by acyclicity there.
+
+\subsection{The first surviving degrees}
+
+In a parity containing $i$, quotient by the subcomplex of cube
+types missing $i$. On that subcomplex $k_i=\eps_i^{(1)}T$ is a
+contracting homotopy for $\delta$. Indeed $Nk_i+k_i N=1$, the
+projection is well defined since $i$ is absent in the stabilizers,
+and $k_i$ commutes with the remaining boundary terms. A chain
+section from the quotient is given by identity on the cubes
+containing $i$ and $k_i b_i$ on those missing $i$. This follows
+from the contracting identity and the commutation of $b_i$ with
+the two differentials on the quotient and subcomplex. We may lift
+successively for two directions using the same argument inside
+the first quotient. Each restored omission lowers cube degree by
+one. These statements hold on the star subcomplexes as well.
+
+On the vertical class at $F\supseteq S$, the composite
+$\overline\nabla_i k_i b_i$ gives precisely the push $q_i$. It
+acts on vertical homology since $\overline\nabla_i b_i=0$ there
+as an operator on chains from cubes containing $i$. For a
+representative $a\otimes a w_S$ with $a$ of $i$-parity zero,
+$k_i b_i$ gives $a w_S\otimes a$, and the replacement sends this
+to $a w_{S-i}\otimes a$. This represents $a n_{F-i}$ in
+\eqref{eq:vert}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:lower}]
+Put $p=p_S$. In the case of two pushes take a total cycle $Z$ of
+degrees at most $p$ with leading vertical cycle $\xi$, lifting
+successively for $i,j$ as just described. Its terms missing either
+index have degree at most $p-1$, and the terms missing both have
+degree at most $p-2$. Thus $\overline\nabla_i Z$ has degree at most
+$p-1$ with leading class $q_i\xi$, and its terms missing $j$ have
+degree at most $p-2$.
+
+Take a primitive $Y_i$ in $K_j$ with degrees at most $p$ and
+leading vertical class $y_i$, by the cancellation argument for
+\eqref{eq:raise}. Its degree-$p$ vertical cycle can be chosen
+supported on cubes containing $j$. In degree $p-1$ on cubes
+missing $j$, the primitive equation gives
+\[
+                N(Y_i)_{p-1}= b_j(Y_i)_p .
+\]
+Thus on these cubes $(Y_i)_{p-1}$ differs from $k_j b_j(Y_i)_p$
+by a vertical cycle, which is a vertical boundary by
+\eqref{eq:vert}. Applying $\overline\nabla_j$ gives leading class
+$q_j y_i$. The other term follows by interchanging $i,j$.
+The target parity is concentrated in cube degree $p-1$,
+proving \eqref{eq:lower}.
+
+For a cut at $i$ and a push at $j$, lift $Z$ for $j$ alone. A
+primitive $Y_i$ of $\nabla_i Z$ in $K_j$ has degree at most $p+1$
+with leading vertical class $y_i$ bounding $c_i\xi$. Its top
+cycle can again be supported on cubes containing $j$, and
+$\nabla_i Z$ has no terms in degree $p$ missing $j$. Hence
+$\overline\nabla_j Y_i$ contributes $q_j y_i$ in degree $p$
+by the same primitive equation. For $\overline\nabla_j Z$ a
+primitive of degree at most $p$ has leading vertical class $y_j$
+bounding $q_j\xi$. Its image by $\nabla_i$ gives $c_i y_j$.
+The target degree is $p$. For nonadjacent indices $c_i$ vanishes
+in the presence of $j$, so we may take $y_i=0$. The pushed cycle
+is homotopic to the original one away from the $i$-hyperplane,
+as stated.
+\end{proof}
+
+\subsection{Exact duality identities}
+
+For each $S$ with $P^S$ nonempty, the components are copies of
+the real moment-angle complex of $\lk S$, hence closed
+$k$-homology manifolds of dimension $d-|S|$. Convert the dual of
+a $D$-space to a left $D$-space by the involution and denote
+the resulting adjoint by $\vee$. The rank-one local system is
+unitary since $g^*=g^{-1}$ for $g\in G$. Cubical cap product
+with the fundamental cycle gives a duality quasi-isomorphism
+$\Phi_S$ from cochains to chains in complementary degrees.
+It induces the nonsingular hermitian middle pairing $h_D$ over
+$D$, taken linear in the first coordinate. Use the orthogonal
+sum over $S$.
+
+Choose the cubical diagonal which splits the varying directions
+into disjoint $A,B$, with the first face varying on $A$ and
+$B$ set to $0$, and the second varying on $B$ and $A$ set to
+$1$. Sum over all splits and transport inside the cube. This is
+the tensor product of interval diagonals. Writing $q_i^e$ for
+the push to endpoint $e$, we have simultaneously
+\begin{equation}\label{eq:PD}
+ c_i\Phi_S=\Phi_{S+i}(q_i^0)^\vee,\qquad
+ q_i^1\Phi_{S+i}=\Phi_S c_i^\vee\qquad(i\notin S).
+\end{equation}
+For the first identity cutting the second face retains exactly
+$i\in B$ and the first face has $i$ at $0$. For the second
+identity cutting the first face retains $i\in A$ and the second
+face has $i$ at $1$. The contributing top cubes correspond
+bijectively under the cut. In a mixed secondary one may replace
+$q_j^0$ by $q_j^1$ since the prism inserting the free $j$-edge
+is a homotopy commuting with $c_i$. Indeed the resulting change
+is a boundary by the same primitive calculation used on the star.
+
+Identities \eqref{eq:PD} transport primitives in the cut
+formulas to the corresponding dual complexes. The secondary
+of transpose maps is the transpose of the secondary. For example
+if $\bd y_i=q_i\xi$ and $\bd y_j=q_j\xi$, and the dual primitives
+for $q_j^\vee\eta,q_i^\vee\eta$ are $z_j,z_i$, then
+\[
+ \langle\eta,q_j y_i+q_i y_j\rangle
+         =\langle z_j,q_i\xi\rangle+\langle z_i,q_j\xi\rangle .
+\]
+The mixed computation uses the two identities simultaneously,
+choosing the indicated endpoints. By
+\eqref{eq:raise}--\eqref{eq:mixed} every $B_{ij}$ for $i\ne j$
+is therefore self-adjoint on the orthogonal sum.
+
+\subsection{The facet computation}
+
+For a facet $F$ and $i\in F$, let $j$ be opposite $i$ across
+$F-i$. Thus $F'=F-i+j$ is the unique other facet containing
+that ridge. Vertices $i,j$ are nonadjacent by flagness. Put
+\[
+                          a=(s_i+s_j)^{-1}.
+\]
+The inverse exists since $1+(s_i s_j)^2$ is nonzero in $kG$
+and hence a unit in $D$. Here $s_i s_j$ has infinite order, as
+seen in the retraction onto the two generators. We have
+$a^*=a$, $a s_i=s_j a$, $a s_j=s_i a$. A primitive of
+$\partial_i w_F$ under $1+*$ is $s_i a w_{F-i}$ since
+$s_i a+a s_i=1$. For indices outside $F$ choose zero primitives.
+Using $\partial_i a=\partial_j a=a^2$ gives
+\begin{equation}\label{eq:facet}
+  B_{ii}[w_F]=a\cdot[w_F],\qquad
+  B_{ij}[w_F]=a\cdot[w_{F'}],\qquad
+  B_{i\ell}[w_F]=0\quad(\ell\notin F+j).
+\end{equation}
+For example $a+s_i a^2=a s_i a$ and $s_i a^2=a s_j a$.
+For $i\notin F$ one has $B_{ii}[w_F]=0$.
+
+\subsection{The metric connection}
+
+The pairing $h_D$ is equivariant in the sense
+$h_D(wu,wv)=w h_D(u,v)w^{-1}$ for $w\in W$. Indeed the
+simultaneous multiplication in \eqref{eq:K} induces left
+multiplication on the vertex sums \eqref{eq:vert}, which is the
+reflection symmetry on the fixed loci with the conjugated
+coefficient system. Poincar\'e duality on homology is natural
+under these symmetries. Define
+\[
+                  h(u,v)=\sum_{R\subseteq V}h_D(u,w_R v)w_R .
+\]
+Equivalently the $D$-component of $h(u,v)b^*$ is $h_D(u,bv)$
+for all $b\in\A$. Equivariance and this characterization give
+$h(au,bv)=a h(u,v)b^*$ and $h(v,u)=h(u,v)^*$. This pairing is
+perfect since projection onto the $D$-component identifies left
+$\A$-linear functionals to $\A$ with $D$-linear functionals to
+$D$, by the crossed product basis. The $\A$-linear off-diagonal
+operators remain self-adjoint for $h$.
+
+\begin{proposition}\label{prop:metric}
+The diagonal connections satisfy
+\begin{equation}\label{eq:metric}
+             \partial_i h(u,v)=h(B_{ii}u,v)+h(u,B_{ii}v).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The difference of the two sides is sesquilinear by
+\eqref{eq:connection}. Write it as $h(L_i u,v)$, with $L_i$
+an $\A$-linear operator preserving every summand $T_S$. For
+each off-diagonal $B_{ab}$ the commutator $[B_{ii},B_{ab}]$
+is self-adjoint. Indeed $\BB(x)^2=0$ shows it is zero for a
+repeated index and equals $[B_{ia},B_{ib}]$ otherwise. Comparing
+the difference on $(B_{ab}u,v)$ and on $(u,B_{ab}v)$ shows
+$L_i B_{ab}=B_{ab} L_i$.
+
+On a facet $F$ the pairing is $h(a' n_F,b' n_F)=a' n_F (b')^*$,
+since the fixed cubes are points and the $D$-pairing reads the
+$D$-component of this formula on the coset basis. If $i\notin F$
+the difference vanishes on $n_F$ by the facet computation.
+Otherwise use \eqref{eq:facet} and
+$a n_F+n_F a=n_{F-i}=\partial_i n_F$.
+Thus $L_i$ vanishes at all facets. The increasing blocks from
+any nonfacet $S$ are jointly injective. A common kernel vector
+would give a constant-coefficient cycle of the minimal resolution
+in positive homological degree, impossible by exactness and
+minimality. Commutation with those blocks now gives $L_i=0$
+by descending induction.
+\end{proof}
+
+This proves Theorem~\ref{thm:structure}(2).
+
+\section{The two sets of variables and the exchange maps}\label{sec:exchange}
+
+Use two sets of central variables $x,y$. Define a $C[x,y]$-linear
+operator on $\TT(\A)[x,y]$ by the formula on $T_S$
+\begin{equation}\label{eq:doubled}
+        \DD(x,y)=\sum_i x_i y_i B_{ii}
+               +\sum_{i<j} t_i(S)t_j(S) B_{ij},\qquad
+        t_i(S)=\begin{cases}
+             x_i & i\notin S,\\
+             y_i & i\in S.
+        \end{cases}
+\end{equation}
+It squares to zero. Indeed for each monomial in the identity
+$\BB(t)^2=0$, all terms from the same initial $S$ acquire the
+same new monomial, alternating $x_i$ and $y_i$ at every repeated
+toggle. A diagonal term uses one of each. Decompose
+\[
+                    \DD=d_+(x)+d_0(x,y)+d_-(y)
+\]
+by the change $+2,0,-2$ in $|S|$. Thus $d_+$ is the pure
+resolution differential and $d_-$ its adjoint in the $y$ variables.
+
+\begin{lemma}\label{lem:Q}
+The middle part $d_0(x,y)$ is a chain map of the resolution
+$d_+(x)$ lifting $Q=\sum_i x_i y_i\partial_i$ on $M[y]$.
+\end{lemma}
+\begin{proof}
+Commutation with $d_+$ is the part of $\DD^2=0$ raising the
+parity size by two. To identify the map on the augmentation,
+observe that $Q$
+preserves $M[y]$. The product rule maps $I_F$ by $\partial_i$
+into $I_{F-i}$ if $i\in F$, and into $I_F$ otherwise, and $x_i$
+removes $i$ from the missing set. On a facet generator
+$x_{V\sm F} n_F$, where $x_A=\prod_{i\in A}x_i$, the contribution
+from $i\in F$, with $j,F',a$ as in \eqref{eq:facet}, is
+\[
+ x_i y_i x_{V\sm F} n_{F-i}
+   =x_i y_i a x_{V\sm F} n_F
+        + x_j y_i a x_{V\sm F'} n_{F'} .
+\]
+This holds by $a(n_i+n_j)=1$. It agrees exactly with
+\eqref{eq:facet}. The contribution for $i\notin F$ is zero.
+The connection rule \eqref{eq:connection} extends the calculation
+to all coefficients.
+\end{proof}
+
+\subsection{Joint nonedge maps}
+
+Fix a vertex $v$ with link $L$ and nonneighbors $J$, excluding
+$v$ itself. Write $U=V\sm\{v\}$ and use the variables $x_i$ on
+$U$. Keep in $d_+$ only the terms avoiding $v$. This gives two
+complexes $F^v$ and $F^o$ on the summands containing and
+omitting $v$, respectively. Use in both the degree
+$(d-|S|)/2$ at $T_S$ and the generating multidegree $U\sm S$.
+We compare their augmentations directly.
+
+\begin{lemma}\label{lem:aug}
+The two complexes are resolutions of squarefree modules
+$M^v,M^o$ with the following coefficients at missing set
+$H\subseteq U$,
+\[
+                  M^v_H=I_{H+v},\qquad
+                  M^o_H=I_H/I_{H+v}.
+\]
+Multiplication on coefficients by variables uses the maps induced
+by inclusion.
+\end{lemma}
+\begin{proof}
+In the minimal resolution of $M$ the summands containing $v$
+form a subcomplex. They give a resolution of the module obtained
+by taking the strand of exponent zero at $v$ and freely adjoining
+$x_v$ again, since the generators omitting $v$ have positive
+exponent there. This strand has coefficients $I_{H+v}$.
+The inclusion of the resulting module in $M$ is injective on each
+monomial degree. Thus the quotient complex is exact in positive
+degrees, resolving the quotient module. Its terms and degree-zero
+homology all have a common factor $x_v$. Removing that factor
+and the free variable $x_v$ leaves $F^o$ and the stated
+coefficients.
+\end{proof}
+
+Put $x_v=0$, $y_v=1$ and $y_i=0$ for $i\in U$ in
+\eqref{eq:doubled}. The only extra term besides these two
+increasing differentials is
+\begin{equation}\label{eq:Psi}
+          \Psi=\sum_{i\in U} x_i B_{iv}:F^v\longrightarrow F^o,
+\end{equation}
+where only exchanges of $v$ for an absent $i$ are included.
+Square-zero says that this is a chain map. By \eqref{eq:facet}
+its map on the augmented modules sends the generator at a facet
+$F=A+v$ to the generator at $A+j$ with coefficient
+$x_j(s_v+s_j)^{-1}$, for $j$ opposite $v$. In particular the
+map is homogeneous for the indicated generating multidegrees.
+
+\begin{proposition}\label{prop:joint}
+For each $A\subseteq V(L)$ the simultaneous maps
+\[
+                T_{A+v}\longrightarrow\bigoplus_{j\in J}T_{A+j},
+                       \qquad u\longmapsto(B_{jv}u)_{j\in J}
+\]
+are injective. Their image is the kernel of the increasing
+differential using only pairs in $J$, evaluated at ones, from
+the displayed sum to $\bigoplus_{B\subseteq J,\ |B|=3} T_{A\cup B}$.
+\end{proposition}
+\begin{proof}
+Set $x_j=1$ for all $j\in J$ in the chain map and the two
+resolutions. This preserves exactness, since inverting the
+variables first gives, by rescaling homogeneous bases, the
+faithfully flat Laurent extension of the specialized complexes.
+For each module one may compute its specialization by taking the
+coefficient at all positive exterior exponents. Indeed increasing
+these exponents acts by identity once positive. Thus at missing
+set $A$ in the link variables the specialized coefficients are
+$I_{A+v}$ and $I_A/I_{A+v}$. Right multiplication by $n_v$
+identifies the latter with the former. For a face of $L$ this
+follows on decomposing $I_A$ in cosets of $W_A$, paired by right
+multiplication by $s_v$. For nonfaces both coefficients vanish
+by flagness.
+
+On the specialized augmentation \eqref{eq:Psi} is the inverse
+of this identification. Indeed for each facet $A+v$, with
+opposite $j$ as above, $j\in J$ and
+\[
+               (s_v+s_j)^{-1} n_A n_j n_v=n_A n_v
+\]
+by $(s_v+s_j)^{-1}(n_v+n_j)=1$ and $n_v^2=0$.
+The facets generate and the maps are $\A$-linear. Thus the
+specialized map is a quasi-isomorphism of bounded free resolutions
+over the remaining polynomial ring. Its cone is contractible
+by splitting from the lowest degree, so it remains a
+quasi-isomorphism upon setting the link variables to zero.
+
+After this last specialization $F^v$ has zero differential.
+The target $F^o$ splits by the fixed intersection $A$ with the
+link, and its differential increases the number of exterior
+indices by two. The map \eqref{eq:Psi} lands in exterior count
+one and has exactly the components stated. There are no
+boundaries into that count, proving the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:odd}]
+For $d=2m+1$ the dimension of $T_{\{j\}}$ over $D$ is
+$2^{n-d}\gamma_m(\lk_X j)$. Indeed take the middle-degree
+Euler characteristic of \eqref{eq:links} and evaluate
+\eqref{eq:facegamma} for the link at $t=-1/2$, using the expanded
+polynomial. Proposition~\ref{prop:joint} with $A=\varnothing$
+gives the first inequality. For the second, differentiating
+\eqref{eq:facegamma} gives
+\[
+ \sum_{i\in V}\Gamma_{\lk_X i}(u)
+                 =2d\Gamma_X(u)+(1-4u)\Gamma_X'(u),
+\]
+since differentiating the face polynomial sums the face
+polynomials of the links. The coefficient at $u^m$ on the right
+is $2\gamma_m(X)$. All link coefficients are nonnegative by
+Theorem~\ref{thm:gal}. Thus the first inequality gives
+$2\gamma_m(X)\ge 2\gamma_m(\lk_X v)$. In even rank the top
+coefficient of the link vanishes by degree. The argument applies
+unchanged to every link.
+\end{proof}
+
+By adjunction, the reverse sum of the exchanges in
+Proposition~\ref{prop:joint} is onto $T_{A+v}$.
+
+\section{Anisotropy and transversality}\label{sec:input}
+
+Keep the notation $v,L,J$ and call members of $J$ exterior
+vertices. We write $M_X$ for the module \eqref{eq:M} to
+distinguish it from the deletion module used below.
+
+Put $C_0=D\cap\bigcap_i\ker\partial_i$, a division ring by the
+inverse rule. It has finite left index in $D$. Indeed the ring
+of joint constants in $\A$ decomposes by parity, and each
+nonzero component is generated over $C_0$ by any nonzero member
+since it is a homogeneous unit with constant inverse. Also $\A$
+is spanned over the joint constants by the $2^n$ ordered products
+of subsets of the $n_i$. One can see this
+by subtracting $(\partial_S a)n_S$ for a maximal set $S$ with
+$\partial_S a\ne0$, using the product $\partial_S$ of the indicated
+derivations and any fixed ordering for the product $n_S$.
+All subsequent sums, kernels and polynomial operations involving
+connections are taken over $C_0$. The other maps may also be
+regarded over this smaller division ring. Set
+\[
+                        N_0=2^n\dim_{C_0}D .
+\]
+
+\subsection{Anisotropy from the metric identity}
+
+\begin{proposition}\label{prop:anisotropic}
+For $z\in T_S$ the parity-$S$ component of $[h(z,z)]$ is $z$.
+In particular $h(z,z)\ne0$ for every nonzero $z\in T_S$.
+\end{proposition}
+\begin{proof}
+The map $J_{\rm all}(z)=[h(z,z)]$ is additive and $\A$-linear
+by the module rule and hermitian symmetry. By \eqref{eq:metric}
+a primitive in \eqref{eq:B} for the $i$-derivative of $h(z,z)$
+is $h(B_{ii}z,z)$. Hence for distinct $i,j$,
+\[
+ \begin{aligned}
+ B_{ij}J_{\rm all}(z)
+  &=[h((B_{ii}B_{jj}+B_{jj}B_{ii})z,z)]\\
+  &=[h(B_{ij}^2z,z)]=[h(B_{ij}z,B_{ij}z)].
+ \end{aligned}
+\]
+The two other terms are alternating. The second equality is the
+coefficient of $x_i^2x_j^2$ in $\DD(x,x)^2=0$.
+Thus $J_{\rm all}$ commutes with every off-diagonal operation.
+The part $J_0$ which preserves each parity also commutes with them,
+since each operation toggles a fixed pair.
+
+At a facet $F$, the parity-$F$ part of $n_F$ is $w_F$, so $J_0$
+fixes its generator. The increasing blocks from any nonfacet
+sector are jointly injective. Otherwise a common kernel vector
+would give a constant-coefficient cycle of the minimal resolution
+in positive degree, impossible by exactness and minimality.
+Descending induction on $|S|$ proves $J_0=1$.
+\end{proof}
+
+For each $j\in J$ adjoin an independent central Laurent variable
+$u_j$, using iterated Laurent series in any fixed order. Extend
+the involution by fixing the variables. This scalar extension is
+exact. The finite left dimension of $D$ over $C_0$ makes the two
+extensions compatible by expanding in a fixed basis, and the same
+holds for $\A$. We retain the symbols for the coefficient rings
+when the extension is understood. Write $u_S=\prod_{j\in S}u_j$
+for $S\subseteq J$.
+
+For a fixed $A\subseteq V(L)$ consider the sums of the $T_{A\cup S}$
+with $S\subseteq J$ of each fixed size. Write $D_+(u)$ for the
+increasing differential using only exterior pairs in $J$ with
+weights $u_i u_j$. Let $D_-$ be the unweighted decreasing
+differential using only those pairs. Thus $D_-$ is the adjoint
+of $D_+(1)$.
+
+\begin{corollary}\label{cor:transverse}
+In each of the above sums,
+\begin{equation}\label{eq:transverse}
+                     \ker D_+(u)\cap\im D_-=0 .
+\end{equation}
+In particular $D_+(u)$ maps no nonzero member of $\im D_-$ into
+$\im D_-$ at the next exterior size.
+\end{corollary}
+\begin{proof}
+On any scalar-extended $\A$-submodule $W'$ of the sum, the
+restriction of the weighted pairing
+$\sum_S u_S h_D(z_S,z'_S)$ is nonsingular. If $z$ is in the
+radical, pairing with $w_R z$ for all $R$ gives
+\[
+                            \sum_S u_S h(z_S,z_S)=0 .
+\]
+In the iterated Laurent valuation the nonzero terms have
+valuations $2\operatorname{val}(z_S)+\mathbf1_S$ by
+Proposition~\ref{prop:anisotropic} applied to the leading
+coefficient. They are distinct by parity, a contradiction unless
+$z=0$.
+
+Now take $W'=\ker D_+(1)$, an $\A$-submodule. The kernel at $u$ is
+obtained by multiplying its components by $u_S$, and $\im D_-$
+is its orthogonal complement for the original pairing before this
+scaling. This proves \eqref{eq:transverse}. The last assertion
+uses $D_+(u)^2=0$.
+\end{proof}
+
+
+\section{An acyclic differential on the deletion}\label{sec:deletion}
+
+For the deletion use $m=|J|$ and change the shift to $s=n-d-1$. There is at least one nonneighbor,
+since otherwise $X$ would be a cone. Write $C=X-v$ and let $M$
+be the module of the deletion, defined as in \eqref{eq:M}
+on $V\sm\{v\}$ with the same coefficients $I_F$. For
+$\ell\in V(L)$ keep the letter $x_\ell$ and write $Y_j$ for the
+exterior variables, $j\in J$. Work over
+\[
+                         R=C_0[x_\ell,Y_j].
+\]
+Use the fine grading on the link variables and the single total
+exterior grading on the $Y_j$.
+
+\begin{proposition}\label{prop:acyclic}
+On $M$ the operator
+\[
+                          q=\sum_{j\in J}Y_j\partial_j
+\]
+is an $R$-linear differential of exterior degree one and is
+acyclic.
+\end{proposition}
+\begin{proof}
+The commutation and square-zero properties give $q^2=0$. The
+product rule maps $I_F$ under $\partial_j$ into $I_{F-j}$ when
+$j\in F$, and into $I_F$ otherwise. Thus $Y_j\partial_j$ preserves
+the module.
+
+Fix the link-variable monomial, with missing set $A\subseteq V(L)$.
+We may assume $A\in L$, since $L$ is induced and otherwise the
+strand is zero. The exterior complex
+\[
+                   K_A=\{S\subseteq J:A\cup S\in X\}
+\]
+is acyclic over $k$ in reduced homology. In the sphere $\lk_X A$
+the star of $v$ is induced by flagness and is contractible.
+Alexander duality gives the assertion since the complement of
+the star retracts onto $K_A$, by deleting the star coordinates
+and renormalizing. In rank one this simply leaves the other
+vertex.
+
+Filter $I_A$ by the maximal order of a nonzero derivative from
+$J$. Put $J'=V(K_A)$ and
+$H_A=I_A\cap\bigcap_{j\in J}\ker\partial_j$. In the associated
+graded there is one copy of $H_A$ for each $U\subseteq J$, in
+order $|U|$. To see this, for $a\in H_A$ use the element
+\[
+                      n_{U\sm J'}\,a\,n_{U\cap J'} .
+\]
+The products are taken in fixed orders. The right-hand factors
+commute with $n_A$, so the element belongs to $I_A$. Applying
+$\partial_U$ recovers $a$ and a derivative involving an outside
+index is zero. Subtracting the terms for maximal nonzero
+derivatives proves spanning and independence as additive
+$k$-spaces. The top identifications are intrinsic, since the
+projections are the derivatives themselves. For $S\in K_A$ take
+the members of $S$ last in the right-hand order. Multiplication
+by $n_S$ on the right then shows that $I_{A\cup S}=I_A n_S$ has
+exactly the associated graded summands $U\supseteq S$.
+
+On the fixed-link strand use the increasing filtration by exterior
+polynomial degree plus coefficient order. In the associated
+graded a monomial with exponents $\alpha$ and coefficient index
+$U$ has preserved weight
+\[
+                           \alpha+\mathbf1_U .
+\]
+Each coordinate is positive since the missing set in $J$ is
+contained in $U$. A coordinate of weight at least two gives a
+contracting homotopy by inserting that direction whenever absent
+and lowering its exponent. The missing set is unchanged in that
+coordinate. For the all-ones weight the coefficient index is
+exactly the missing set $S\in K_A$, and $q$ acts by deleting
+one member at a time. This is the augmented simplicial chain
+complex of $K_A$ with copies of $H_A$. Thus all weights are
+acyclic, and the filtration is finite in each degree.
+\end{proof}
+
+Put $P=M/qM$. Proposition~\ref{prop:acyclic} supplies the exact
+sequence
+\begin{equation}\label{eq:exact}
+ 0\longrightarrow P(-1)\xrightarrow{\lambda} M
+        \xrightarrow{\pi}P\longrightarrow0,\qquad
+                 \lambda(\pi a)=q a ,
+\end{equation}
+with exterior shift one.
+
+\subsection{The two adjacent shifts}
+
+A minimal resolution $F$ of $M$ is obtained from $d_+$ by setting
+$x_v=1$. Indeed first inverting $x_v$ in the finely graded
+resolution gives the faithfully flat Laurent extension of this
+complex, by rescaling bases with the corresponding powers of
+$x_v$. Its augmentation is the deletion module since the
+coefficients at positive $v$-exponents are precisely those of $M$.
+No scalar entries occur, since the original entries are squarefree
+quadrics.
+
+Fix a link fine degree $V(L)\sm A$. Write $M_i,P_i$ for
+$\Tor_i^R(C_0,M)$ and $\Tor_i^R(C_0,P)$ in this link degree,
+with all variables acting by zero on the residue division ring.
+We use left spaces via the coefficients in the Koszul complex.
+Subtract the common shift $s$ when referring to their total
+degrees. Set $t_i=d-2i-|A|$. Then $M_i$ is the sum of
+\[
+ \begin{aligned}
+ U_i&=\bigoplus_{\substack{S\subseteq J\\|S|=t_i}}
+               T_{A\cup S} &&\text{in degree }2i,\\
+ V_i&= T_{A+v}\ \text{if }t_i=1,\quad 0\ \text{otherwise}
+                                      &&\text{in degree }2i+1 .
+ \end{aligned}
+\]
+Write $a_i,b_i$ for their dimensions. Other link fine degrees
+outside the squarefree range do not occur in $M_i$, hence do
+not occur in $P_i$ either by induction in \eqref{eq:exact}.
+
+In $\DD$ put $y_j=1$ for $j\in J$, all other $y$ zero, and
+$x_v=1$, with the other $x$ variables retained. The resulting
+$d_0$, denoted $Q$, is a chain map on $F$ lifting $q$. The
+decreasing operator is $D_-$, with zero action on sectors
+containing $v$. The doubled identity gives
+\begin{equation}\label{eq:deform}
+                  (d_F+\eps Q+\eps^2 D_-)^2=0
+\end{equation}
+for a central parameter $\eps$. On reducing the variables of $R$
+to zero, $Q$ becomes precisely the sum of the exchanges $B_{jv}$
+from $T_{A+j}$ to $T_{A+v}$. Thus $q$ on $M_i$ maps onto $V_i$
+by Proposition~\ref{prop:joint} and adjunction.
+
+\begin{lemma}\label{lem:betti}
+The only possible degrees of $P_i$ are $2i-1$ and $2i$. For
+their dimensions $o_i,e_i$ we have
+\begin{equation}\label{eq:betti}
+          o_0=0,\qquad a_i=e_i+o_i,\qquad e_i=b_i+o_{i+1}.
+\end{equation}
+The map $\lambda$ on Tor embeds the lower part in $U_i$, and
+$\pi$ maps $U_i$ onto the upper part.
+\end{lemma}
+\begin{proof}
+Use the long exact Tor sequence of \eqref{eq:exact}. A nonzero
+class of degree $l<2i-1$ in $P_i$ would force one of degree
+$l+1$ in $P_{i+1}$, because the target of $\lambda$ is zero
+in that degree. Continuing contradicts finite length of the
+Koszul resolution of the residue division ring. The vanishing
+above $2i+1$ follows by induction from $i=0$, since the connecting
+map lands in $P_{i-1}(-1)$. In degree $2i+1$ the image of
+$\lambda$ includes $V_i$ by the surjectivity of $\lambda\pi=q$
+onto it, so this degree is also absent from $P_i$.
+The two remaining degrees now give the asserted injections,
+surjections and dimensions by exactness. In particular
+$o_i\ne0$ requires $t_i\ge0$, and $e_i\ne0$ requires $t_i\ge1$.
+\end{proof}
+
+\section{An injective linear part}\label{sec:linear}
+
+Take a minimal free resolution of $P$ in the grading above. Such
+resolutions exist by choosing minimal homogeneous generators at
+each step. Their ranks and lengths are finite by noetherianity
+of a polynomial ring in central variables over a division ring
+and the Koszul resolution of the residue division ring.
+
+\begin{proposition}\label{prop:linear}
+For each $A$ and $i$ the block from degree $2i-1$ in term $i$
+to degree $2i-2$ in term $i-1$ of this resolution, at the same
+link degree, is injective after evaluating $Y_j=u_j$.
+\end{proposition}
+
+We give the two Koszul comparisons needed in the proof. If a
+differential varies as $b+\eps b_1+\eps^2 b_2+\cdots$, its first
+operation on ordinary homology takes $[w]$ to $[b_1 w]$. For a
+class in the kernel of this operation choose $b z=b_1 w$.
+The second operation is
+\[
+                          [b_2 w+b_1 z]
+\]
+modulo images of the first, with the appropriate degree. These
+formulas follow by taking the boundary of $w+\eps z$ through
+order two. Changing the lift adds a first image or a boundary,
+and a change of $w$ by a boundary can be lifted by adding a
+total boundary. In particular the operations are natural for
+power-series chain maps, even if the map itself varies, provided
+one uses the map at $\eps=0$ on ordinary homology.
+
+Let $b$ denote the Koszul boundary on all variables of $R$, and
+put $r=\sum_{j\in J}u_j\iota_j$, where $\iota_j$ deletes the
+Koszul direction for $Y_j$. The operator $r$ commutes with $b,q$
+and squares to zero. We use the Laurent extension above from
+here on. On the Koszul complex tensored with a module, replace
+$b$ by $b+\eps r$. Its first operation on Tor is the exterior
+linear part of the minimal differential evaluated at $Y_j=u_j$.
+Indeed tensor the free resolution with the deformed Koszul
+complex. The two augmentations go to the deformed Koszul complex
+of the module and to the free resolution evaluated at
+$x_\ell=0,\ Y_j=\eps u_j$. The latter kills the deformed Koszul
+boundary. Both maps are quasi-isomorphisms at $\eps=0$, proving
+the identification by naturality. For $M$ there is no such
+linear part, since all linear entries of $F$ use a link
+variable. The same comparison identifies the second operation
+for $M$ with $D_+(u)$ on the sectors omitting $v$.
+
+\begin{lemma}\label{lem:lambda}
+The image of $\lambda$ in $U_i$ lies in the image of $D_-$.
+\end{lemma}
+\begin{proof}
+Use the Koszul complex of $M$ with variation $b+\eps q$. Tensor
+the Koszul complex with the resolution $F$ deformed as in
+\eqref{eq:deform}. The augmentation to $M$ intertwines the
+variations since $Q$ lifts $q$ and $D_-$ increases resolution
+index. The other augmentation sets all variables of $R$ equal
+to zero. As before these maps are ordinary quasi-isomorphisms
+at $\eps=0$. The first operation is the sum of exchanges onto
+$V_i$. The second on the kernel of the first is $D_-$ modulo
+first images. One may take $\eps$ of homological degree $-1$
+in this comparison.
+
+Represent a lower class of $P_i$ by a Koszul cycle $\pi z$.
+Then $b z=q w$ by \eqref{eq:exact}. We may take $w$ a $b$-cycle.
+Indeed $\pi w$ represents the connecting class in the upper
+degree of $P_{i-1}$, onto which $U_{i-1}$ maps by
+Lemma~\ref{lem:betti}. Hence $w$ differs from a cycle by
+$b a+q c$, which we may absorb by changing $z$ by $q a$.
+Now $[q z]$ represents the second operation on $[w]$. Its degree
+is $2i$ and the first images in $M_i$ have degree $2i+1$.
+Thus $[q z]$ belongs to $\im D_-$, as required.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:linear}]
+Suppose a lower class $[\pi z]\in P_i$ maps to zero under $r$.
+Then on the Koszul complex of $M$,
+\[
+                              r z=b a+q c.
+\]
+The class $[q z]$ is its image under $\lambda$. Since
+$r(qz)=b(q a)$, the second operation for $b+\eps r$ on $[q z]$
+is represented by $q r a$. But $b r a=q r c$, so $\pi r a$ is
+a cycle and $[q r a]$ belongs to $\im\lambda$. Consequently
+$[qz]$ and $D_+(u)[qz]$ both belong to $\im D_-$ by
+Lemma~\ref{lem:lambda}. Corollary~\ref{cor:transverse} forces
+$[qz]=0$. Injectivity of $\lambda$ on the lower part proves
+$[\pi z]=0$, proving the claim.
+\end{proof}
+
+
+\section{Projection along an exterior line}\label{sec:projection}
+
+Fix $j_0\in J$. We retain the central Laurent extension and let
+$\kappa$ denote the extended ground field of characteristic two.
+Introduce a variable $T$ and variables $z_j$ for
+$j\in J\sm\{j_0\}$, putting $z_{j_0}=0$. The change of variables
+$Y_j=z_j+u_jT$ is invertible. We project away $T$.
+
+\begin{lemma}\label{lem:special}
+After inverting the $Y_j$, the module $P$ is flat over the
+central exterior Laurent ring $\kappa[Y_j^{\pm1}:j\in J]$.
+Setting $Y_j=u_j$ in the resolution of $P$ gives a free
+resolution over the link variables. The homology of its
+further reduction at the origin in the link variables has
+dimension $b_i$ in each link degree and homological index $i$.
+\end{lemma}
+\begin{proof}
+After inversion $M$ becomes the module on $L$ with the full
+coefficients $I_A$, freely extended in the exterior variables.
+Indeed increasing all exterior exponents to positive values
+removes precisely the exterior missing faces. In this
+localization $q$ has contracting homotopy given by left
+multiplication by $s_{j_0}/Y_{j_0}$, by the product rule. It
+preserves all link constraints. The homotopy need only be linear
+over the central Laurent ring, and that suffices. Thus $P$
+is a direct summand over this ring of a free module, proving
+flatness. It follows that the specified base change preserves
+both the resolution and \eqref{eq:exact}.
+
+After setting $Y_j=u_j$, the homotopy commutes with the link
+variables, so it contracts the induced $q$ on the homology
+of the link Koszul complex of the specialized $M$. Thus the
+kernel equals the image there. Apply the long exact Tor
+sequence to the specialized \eqref{eq:exact}. The image of
+$\lambda$ contains the image of $q$ and lies in its kernel,
+so equals that common space. The map $\pi$ is onto in index
+zero and therefore $\lambda$ is injective there, since
+$\ker\pi=\im\lambda=\ker q$ and $\lambda\pi=q$. Induction on
+the index gives surjectivity of $\pi$ and injectivity of
+$\lambda$ throughout.
+
+The specialized $M$ splits into two copies of the link module
+with coefficients $I_{A+v}$. Indeed split $I_A$ by $v$-parity
+and multiply on the right by $n_v$ on each half, an isomorphism
+onto $I_{A+v}$ by the coset basis. That link module is the
+exponent-zero strand in $x_v$ of $M_X$ with the common exterior
+monomial removed. The resolution of this strand consists of the
+sectors containing $v$ and uses only link variables, giving the
+ranks $b_i$. Hence the specialized $M$ has twice these ranks.
+By the exact sequences on Tor the specialized $P$ has ranks
+$b_i$, as claimed.
+\end{proof}
+
+\begin{proposition}\label{prop:pure}
+There is a graded module over $C_0[x_\ell,z_j:j\ne j_0]$ with a
+pure resolution of shifts $s+2i$ and ranks $\sum_A o_{i+1}$.
+\end{proposition}
+\begin{proof}
+Use a relative projective line $[a:b]$ over the central polynomial
+ring in the link variables and the remaining $z_j$. Substitute
+\[
+                           Y_j=z_j a+u_j b
+\]
+in the minimal resolution of $P$. Give a basis member of exterior
+generating degree $f$ the line bundle $\OO(m-2-f)$. This makes
+the differentials homogeneous, since the entries have exterior
+degree equal to the difference of the generating degrees.
+The resulting sheaf complex is exact in positive homological
+degrees. On $a\ne0$ this follows from the invertible change
+$T=b/a$. On $b\ne0$ near $a=0$ all substituted $Y_j$ are units,
+so Lemma~\ref{lem:special} applies. Here base change is only in
+the central exterior variables, with all link variables retained.
+
+For a fixed link degree $V(L)\sm A$ the lower and upper parts
+in Lemma~\ref{lem:betti} have exterior degrees $m-t_i-1$
+and $m-t_i$, respectively. Thus their line degrees are
+\[
+                  t_i-1 \quad(o_i),\qquad t_i-2\quad(e_i).
+\]
+All occurring degrees are at least $-1$ by
+Lemma~\ref{lem:betti}. Relative global sections therefore give
+a free resolution over the remaining variables. Indeed the
+two-open \v Cech complex has no higher cohomology for any free
+term and the sheaf complex has homology only in index zero.
+The two orders of the double-complex calculation imply the
+claim. This works with the given division ring coefficients
+by tensoring the line-bundle calculation over $\kappa$.
+
+Explicitly a generator of line degree $l$ supplies copies
+$T^p$ for $0\le p\le l$ on the chart $a=1$, with total
+generating degree increased by $p$. The maps expand the entries
+after $Y_j=z_j+u_j T$. After reducing the remaining polynomial
+variables to zero the maps preserve
+\[
+                                  k'=l-p .
+\]
+In fact only equal link degrees are connected and an exterior
+degree difference $c$ increases both $l$ and $p$ by $c$.
+At each fixed $k'\ge0$ we obtain the complex with all $Y_j=u_j$
+and link variables zero, retaining just the terms
+\begin{equation}\label{eq:cutoff}
+              t_i\ge k'+1\quad(o_i),\qquad
+              t_i\ge k'+2\quad(e_i).
+\end{equation}
+
+By Lemma~\ref{lem:special} the full evaluated complex at this
+link degree has homology of dimension $b_i$, possible only when
+$t_i=1$. Its differential out of term $i$ has rank $o_i$ by
+\eqref{eq:betti} and induction starting at $i=0$. If there is
+a nonnegative $i$ with $t_i\ge k'+1$, take the largest such $i$,
+allowing zero-dimensional terms. All earlier terms are retained
+in full and have $t>1$. There are two cases.
+\begin{itemize}
+\item If $t_i=k'+1$ only the lower part of the final term is
+retained. Its map into the upper part in the previous term
+is injective by Proposition~\ref{prop:linear}, so its outgoing
+image is the same as that of the full term. There is no
+homology. For $i=0$ the lower part is zero.
+\item If $t_i=k'+2$ the full final term is retained. Its
+homology has dimension $e_i=o_{i+1}$ and there is no other
+homology. The power $p$ is zero on the upper part and one on
+the lower, so the full generating degree is $s+2i$ on both.
+\end{itemize}
+Every nonzero $o_{i+1}$ occurs in exactly one instance of the
+second case, since $t_{i+1}\ge0$ then. The homology of the
+reduced resolution gives the minimal Betti groups, proving the
+assertion.
+\end{proof}
+
+\subsection{The link comparison}
+
+\begin{proof}[Proof of Theorem~\ref{thm:link}]
+Now sum $a_i,b_i,o_i$ over the link labels. The $b_i$ are the
+ranks of the pure resolution for the link with coefficients
+$I_{A+v}$, so
+\[
+       \sum_i(-1)^i b_i z^{2i}
+             =\frac{N_0}{2}\Gamma_L\left(\frac{1-z^2}{4}\right).
+\]
+Indeed the coefficient at a missing face $A$ has dimension
+$N_0/2^{|A|+1}$ for a link face, giving this numerator by
+partition into monomial supports. Similarly $a_i+b_i$ are the
+ranks for $X$. Consequently \eqref{eq:betti} gives
+\[
+ \begin{aligned}
+ N_0\left(\Gamma_X\left(\frac{1-z^2}{4}\right)
+          -\Gamma_L\left(\frac{1-z^2}{4}\right)\right)
+      &=\sum_i(-1)^i(a_i-b_i)z^{2i}\\
+      &=(1-z^2)\sum_i(-1)^i o_{i+1}z^{2i}.
+ \end{aligned}
+\]
+Substitute $z^2=1-u$. For $h\ge1$ the coefficient of $u^h$
+on the right is nonnegative by Proposition~\ref{prop:pure}
+and Lemma~\ref{lem:positive} at index $h-1$. The two constant
+coefficients on the left cancel. This proves all the
+inequalities.
+\end{proof}
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AOS}
+G.~Avramidi, B.~Okun and K.~Schreve,
+\emph{Homology growth, hyperbolization, and fibering},
+\arx{2301.06112}.
+\bibitem{AOS26}
+G.~Avramidi, B.~Okun and K.~Schreve,
+\emph{Reflections on branched covers}, \arx{2610.02723}.
+\bibitem{Ath}
+C.~A.~Athanasiadis, \emph{Triangulations of simplicial complexes
+and theta polynomials}, \arx{2209.01674}.
+\bibitem{CN}
+M.~Chudnovsky and E.~Nevo,
+\emph{Induced equators in flag spheres}, \arx{1908.08727}.
+\bibitem{Cohn}
+P.~M.~Cohn, \emph{Free Ideal Rings and Localization in General Rings},
+Cambridge University Press, 2006.
+\bibitem{CR}
+F.~Connolly and A.~Ranicki,
+\emph{On the calculation of UNil},
+Adv. Math. \textbf{195} (2005), 205--258, \arx{math/0304016}.
+\bibitem{DO}
+M.~W.~Davis and B.~Okun,
+\emph{Vanishing theorems and conjectures for the $\ell^2$-homology
+of right-angled Coxeter groups}, \arx{math/0102104}.
+\bibitem{ES}
+D.~Eisenbud and F.-O.~Schreyer,
+\emph{Betti numbers of graded modules and cohomology of vector bundles},
+\arx{0712.1843}.
+\bibitem{Gal}
+S.~R.~Gal,
+\emph{Real Root Conjecture fails for five and higher dimensional
+spheres}, \arx{math/0501046}.
+\bibitem{HL}
+F.~Henneke and D.~L\'opez-\'Alvarez,
+\emph{Pseudo-Sylvester domains and skew Laurent polynomials over firs},
+\arx{2006.08454}.
+\bibitem{Hughes}
+I.~Hughes, \emph{Division rings of fractions for group rings},
+Comm. Pure Appl. Math. \textbf{23} (1970), 181--188,
+\href{https://doi.org/10.1002/cpa.3160230205}{doi:10.1002/cpa.3160230205}.
+\end{thebibliography}
+\end{document}
+

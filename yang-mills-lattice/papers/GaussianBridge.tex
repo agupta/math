@@ -1,0 +1,1500 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1.05in,footskip=.5in,headheight=14pt]{geometry}
+\usepackage{xcolor,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{142B44}
+\definecolor{teal}{HTML}{00625E}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ pdftitle={A spacetime gauge at weak coupling}]{hyperref}
+\usepackage{bookmark}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Transfer operators}}
+\fancyhead[R]{\small\color{ink}A spacetime gauge at weak coupling}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1.5em}
+\setlist{nosep,leftmargin=2.0em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\lla}{\langle}
+\newcommand{\rra}{\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\su}{\mathrm{SU}(2)}
+\newcommand{\Tt}{\mathbb T}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ad}{\operatorname{Ad}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Ent}{\mathrm{S}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathsf T}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\QQ}{\mathsf Q}
+\newcommand{\ZZ}{\mathsf Z}
+\newcommand{\ww}{\mathsf w}
+\newcommand{\wh}{\widehat}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\db}{\mathbf d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\logg}{\log}
+\newcommand{\FI}{\mathcal F}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\Lh}{\mathcal H}
+\newcommand{\calJ}{\mathcal J}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Eps}{\mathsf e}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\Imag}{\operatorname{Im}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\pa}{\partial}
+\newcommand{\laa}{\langle}
+\newcommand{\raa}{\rangle}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\ol}{\overline}
+\newcommand{\s}{s_*}
+\newcommand{\sig}{\sigma}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsf{PREPRINT \quad / \quad DECEMBER 13, 2026}}
+\par\medskip
+
+\noindent{\color{ink}\LARGE\bfseries
+A spacetime gauge at weak coupling\\[3pt]
+for four-dimensional Wilson fields\par}
+\medskip
+\noindent{\normalsize\color{ink}Anish Gupta\par}\medskip
+\noindent\color{teal}\rule{\linewidth}{.6pt}\color{black}
+
+\begin{abstract}
+For the fundamental $\su$ Wilson interaction we
+construct a gauge on boxes of side $\exp(c\beta)$
+in which the logarithms of the links have small
+local $H^{-1}$ norm with scale-invariant normalization.
+This holds with high probability under every
+translation-invariant Gibbs law. The spatial gauge
+uses a minimizing frame on one slice at a time.
+Two independent measurement errors separate the
+choice of frame from the recovery of the original
+links. For the time component we compare three copies
+of a slice conditioned on a common Gaussian field.
+This gives a dimension-free inequality for every
+antisymmetric test of two measured slices. Applying
+it with arbitrary symmetric endpoint weights gives
+Gaussian tails through whole intervals of time.
+In the same construction the polar parts of local
+frame overlaps give coarse links whose plaquettes
+are close to one simultaneously on all these
+scales. The proof uses the two companion manuscripts
+\cite{CC,PE}. The estimates do not establish a
+positive continuum mass gap.
+\end{abstract}
+
+\section{The gauge}
+
+On the positive links of $\Z^4$ take unit quaternions
+$U_e$, with $U_{-e}=U_e^*$ for reversed orientations.
+Use normalized Haar reference and a factor
+$\exp(\beta\Re U(\partial p))$ per plaquette, with
+products in path order, so $\Re$ is half the trace.
+A Gibbs law has the corresponding conditional
+distributions on finite link sets. In this paper
+$\mu$ is any translation-invariant Gibbs law at
+$\beta>0$. We call the first coordinate time.
+
+On $\Z^d$ let $B(z,r)$ be the cube of integer points
+within distance $r$ of $z$ in maximum norm.
+For a vector array $A$ sampled at origins and
+$B=B(z,r)$ with integer $r\ge1$, put
+\begin{equation}\label{e:m}
+ \m_B(A)=r^{-d/2}
+    \sup_{\supp v\subset B,\,\|\nabla v\|_2\le1}
+                   |\laa A,v\raa| .
+\end{equation}
+Here $\nabla$ is the full grid gradient with zero
+extension of $v$, and norms use counting measure.
+We take one link direction at a time.
+This is the local negative Sobolev norm for a field
+with the dimension of an inverse length. A uniform
+pointwise bound $|A|\le\delta$ alone would give
+$C r\delta$, attained up to a factor by a constant
+field.
+
+\begin{theorem}\label{t:main}
+There are absolute $C,c_0>0$ with the following
+property. Let $\beta$ be sufficiently large and
+\[
+             10\log\beta\le T\le c_0\beta,
+          \qquad 1\le L\le e^T .
+\]
+With probability at least $1-e^{-T}$ there is a
+gauge $G$ on the spacetime cube $[-L,L]^4$ in which
+the actual links $Q_e=G_x^* U_e G_y$, $e=x\to y$,
+satisfy
+\begin{equation}\label{e:main}
+ \max_e |1-Q_e|+
+ \max_{i,B}\big\{\m_B(\log Q_i)+\m_B(\Imag Q_i)\big\}
+                     \le C\sqrt{T/\beta}.
+\end{equation}
+Use all cubes of origins whose indicated links lie
+in the spacetime cube. The logarithm is principal.
+For the spatial components the bound also holds
+in dimension three on every spatial slice.
+\end{theorem}
+
+The next statements describe the gauge and its
+transport in time. On spatial links use
+\begin{equation}\label{e:V}
+         V_e=U_e+\xi_e+\eta_e,\qquad
+                \xi_e,\eta_e\sim N(0,\beta^{-1}I_4)
+\end{equation}
+independently, including independence of $U$.
+On a spatial cube $D$ of edge length $R$ choose
+a frame $g_x$ at each time by minimizing
+\begin{equation}\label{e:g}
+                  -\sum_{x\to y\text{ in }D}
+                                  \Re(g_x^*V_e g_y)
+\end{equation}
+over unit quaternions. At good inputs there is
+a unique solution up to a common right factor.
+Write $\wh H=H/|H|$ for a nonzero quaternion.
+With $h_{x,t}$ the actual temporal links, set
+\begin{align}
+ H_t&=\av_{x\in D} g_{x,t}^*h_{x,t}g_{x,t+1},
+          & u_t&=\wh H_t,                                      \label{e:H}\\
+ a_{t+1}&=u_t^*a_t,
+          & G_{x,t}&=g_{x,t}a_t .                               \label{e:ag}
+\end{align}
+An initial right factor is immaterial in the
+estimates. The oriented temporal links
+$Q_{x,t}=G_{x,t}^*h_{x,t}G_{x,t+1}$ have real
+nonnegative spatial mean on $D$. To obtain
+Theorem~\ref{t:main} take $D$ to be a fixed
+sufficiently large enlargement of the spatial
+cube. All claimed probabilities for this construction
+include the measurements. Existence in the theorem
+then holds under the original law.
+
+Spatial averages of time links in Coulomb gauge
+are classical observables for the residual gauge
+symmetry, see for example \cite{GOZ,Grady}.
+Here they choose the common right factors separately
+in each box. The side length in our estimates is
+finite at each $\beta$.
+
+\begin{theorem}\label{t:time}
+For some absolute $c,C>0$, $\beta$ large,
+$1\le R\le e^{c\beta}$, the construction on $D$
+has the following bound. Take either
+$\varphi(q)=\Imag q$ or a fixed smooth extension
+on the unit sphere of $\log q$ near one, odd under
+inversion and equivariant under conjugation.
+For any real profile $b\ne0$ on $D$, integer $m\ge1$
+and $s>0$,
+\begin{equation}\label{e:tail}
+ \Prb\left\{\left|\sum_{t=0}^{m-1}\sum_{x\in D}
+                  b_x\varphi(Q_{x,t})\right|\ge s\right\}
+ \le C\exp\left(-\frac{c\beta s^2}{m\|b\|_{6/5}^2}\right)
+                          +C m e^{-c\beta}.
+\end{equation}
+Failure to have unique frames modulo right factors,
+$|H_t|\ge3/4$, and all $Q_{x,t}$ in a fixed small
+neighborhood of one on the interval can be included
+in the exceptional event.
+\end{theorem}
+
+The proof gives an operator bound allowing
+simultaneous control of many disjoint intervals.
+For $b$ a normalized average on a spatial cube
+of side $r$, $\|b\|_{6/5}^2$ is of order $1/r$.
+Consequently \eqref{e:tail} controls the accumulated
+rotation through $r$ steps on the scale
+$\beta^{-1/2}$ uniformly in $r$.
+
+For a spatial grid of spacing $r\ge1$ use
+$D_z=z+[-2r,2r]^3$ at each grid vertex. On
+$z\to w=z+r e_i$ put
+\begin{equation}\label{e:q}
+ q_{zw,t}=\left(\av_{x\in z+[0,r]^3}
+                g_{z,x,t}^*g_{w,x,t}\right)^{\!\wedge},
+\end{equation}
+where the first subscript selects the box. Use
+inverse on reversal and $u_{z,t}$ from \eqref{e:H}
+for time links, taking their products in time
+for longer intervals. This defines coarse links
+up to vertex gauges.
+
+\begin{theorem}\label{t:coarse}
+For a pair $z,w$ as in \eqref{e:q} and $4r\le
+e^{c\beta}$, the mixed plaquette of spatial length
+$r$ and temporal length $m$ has product $P$ satisfying
+\begin{equation}\label{e:mixed}
+            \Prb\{|P-1|\ge s\}
+           \le C e^{-c\beta r s^2/m}+C m e^{-c\beta},
+                        \qquad s>0 .
+\end{equation}
+Undefined polar parts or nonunique frames are
+included as failures. Under the conditions of
+Theorem~\ref{t:main}, with probability at least
+$1-e^{-T}$, every spatial coarse plaquette and
+every mixed one with $m\le r$ has
+$|P-1|\le C\sqrt{T/\beta}$, simultaneously in the
+stated spacetime window for all integer scales
+and translates with the required boxes in the window.
+\end{theorem}
+
+The coarse links depend on the chosen scale.
+The assertions impose no consistency of successive
+blockings and give no lower bound on fluctuations.
+
+
+\section{Three copies at a time step}\label{s:three}
+
+We first give an abstract inequality. Let $X,Y$
+be arrays of real variables with a finite or countable
+index set. Take independent Gaussian noise $\zeta$
+of variance $\sig^2$ per coordinate and suppose
+\begin{equation}\label{e:bridge}
+                Z=X+Y+\zeta,\qquad
+   X,Y\text{ are independent with the same law given }Z.
+\end{equation}
+Measure $X,Y$ with independent copies of this Gaussian
+noise, obtaining $V,W$. The hypothesis is preserved
+by any change of law of density proportional to
+$f(X)f(Y)$ for measurable $f\ge0$ with finite
+positive normalization.
+
+\begin{lemma}\label{l:skew}
+For every square integrable Hilbert-valued test
+$h$ satisfying $h(v,w)=-h(w,v)$,
+\begin{align}
+ \E\|\E[h(V,W)\mid X,Y]\|^2
+         &\le\tfrac13 \E\|h(V,W)\|^2,                           \label{e:third}\\
+ \E\|h(V,W)\|^2
+         &\le\tfrac32\sig^2 \E\|Dh(V,W)\|_{\HS}^2               \label{e:poin}
+\end{align}
+where the second line is for smooth cylinder tests
+with the usual Gaussian Sobolev integrability.
+The constants are sharp. For a real skew cylinder
+test of Lipschitz constant $D$ one has
+\begin{equation}\label{e:mgf}
+         \E e^{\lambda h(V,W)}
+                \le\exp(C\lambda^2\sig^2 D^2).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take three independent conditional copies $Y_i$
+given $Z$ and three fresh independent Gaussian
+errors $\eta_i$ of the indicated variance. Put
+\[
+         V_i=Z-Y_i,\qquad W_i=Y_i+\eta_i,\qquad
+                              h_i=h(V_i,W_i).
+\]
+The three pairs are independent with the same law
+given $Z$ and each has the measured law.
+Indeed for distinct $i,j$,
+\[
+       V_i=Y_j+\zeta_{ij},\qquad V_j=Y_i+\zeta_{ij},
+         \qquad \zeta_{ij}=Z-Y_i-Y_j .
+\]
+By \eqref{e:bridge} the common error is independent
+of $Y_i,Y_j$ and has the law of $\zeta$. It is also
+independent jointly with that pair of the fresh
+errors. Skewness gives
+\begin{equation}\label{e:pair}
+ h_i+h_j=h(Y_j+\zeta_{ij},Y_i+\eta_i)
+                       -h(Y_j+\eta_j,Y_i+\zeta_{ij}).
+\end{equation}
+
+Decompose $h$ at fixed original inputs into its
+mean, its two centered one-noise projections and the
+orthogonal remainder. Write $M,A,B,E$ for their
+mean square norms averaged over the inputs.
+Then $A=B$ by exchange symmetry. In
+$\E\laa h_i,h_j\raa$, condition on $Y_i,Y_j$ and
+integrate out $\eta_i,\eta_j$. By \eqref{e:pair}
+only the mean and the two respective one-noise
+projections enter, with a minus sign. Therefore
+\[
+       0\le \E\laa h_i,h_j\raa
+                         \le -M+\sqrt{AB},
+\]
+the first inequality by independence given $Z$.
+This proves \eqref{e:third}, and Gaussian
+Poincar\'e applied at fixed original inputs gives
+\eqref{e:poin}. In dimension one use density
+proportional to
+$\exp(-(x-y)^2/(2\sig^2)-\eps(x^2+y^2))$ and
+$h(v,w)=v-w$. Completing the square verifies
+\eqref{e:bridge}, and $\E(X-Y)^2\to\sig^2$ as
+$\eps\downarrow0$.
+
+For the exponential bound use
+$(\E e^{\lambda h})^2\le\E e^{\lambda(h_i+h_j)}$
+by conditional independence, first allowing
+nonnegative extended integrals. At fixed $Y_i,Y_j$
+the right side of \eqref{e:pair} has mean zero
+and Lipschitz constant at most $2D$ in the three
+noises. Use Gaussian concentration. Throughout,
+the Gaussian bound with an absolute factor follows
+by interpolating between independent copies as
+$A\cos t+B\sin t$ for $0\le t\le\pi/2$. The
+velocity is independent of the point at each $t$.
+Apply Jensen to the integral of the derivative
+and then the one-dimensional Gaussian moment,
+using smooth approximation.
+\end{proof}
+
+For norm estimates we use the identities themselves.
+If each pair sum in \eqref{e:pair} is small,
+so are all three individual values, since
+\begin{equation}\label{e:triple}
+         2h_i=(h_i+h_j)+(h_i+h_k)-(h_j+h_k)
+\end{equation}
+for distinct $i,j,k$. This also allows an error
+bounded by a sufficiently small multiple of the
+largest of the three norms on the right.
+
+\subsection{The Wilson law}
+
+By \cite[Theorem 1.1 and \S7]{PE}, the spatial slices
+of original links form a stationary reversible
+Markov chain, with the time links as marks on
+transitions. More precisely, the successive marked
+steps concatenate using the conditional laws given
+their initial slices, and reversal exchanges endpoints
+and inverts marks. Split each $h_x=a_x b_x$ on a
+single step by independent Haar $a_x$ given the
+whole field. Using $U,U'$ for the two spatial slices,
+in the middle gauge set
+\[
+       X_{xy}=a_x^*U_{xy}a_y,\qquad
+       Y_{xy}=b_x U'_{xy}b_y^* .
+\]
+Then \eqref{e:bridge} holds with $\sig^2=1/\beta$.
+In fact the mixed weights are
+$\exp(\beta X_e\cdot Y_e)$, and the Gaussian
+factorization of \cite[\S7]{PE} can be taken in
+the four real quaternion coordinates. In that
+factorization each Gaussian variable divided by
+$\sqrt\beta$ has conditional mean $X_e+Y_e$ and
+variance $1/\beta$ per component. The two split
+halves are conditionally independent with identical
+laws given these observations. The argument there
+includes equality in the projection back from the
+enlarged step, so the independent Gaussian errors
+are available in this very coupling.
+The same construction with any nonnegative
+gauge-invariant endpoint weight $f(U)f(U')$
+uses $f(X)f(Y)$.
+
+To get the variance $2/\beta$ of \eqref{e:V},
+give each of $V_i,W_i$ one more independent
+Gaussian error of variance $1/\beta$ in the above
+construction. In \eqref{e:pair} each of the two
+tests now sees two independent measurement errors
+of variance $2/\beta$, at the same ordered pair
+of underlying fields. The errors in the two tests
+can be correlated. The individual conditional laws
+suffice for comparing Lipschitz functions by
+concentration about the same mean. In middle
+coordinates we use the measured fields and omit
+the time links in overlaps. Returning to the original
+gauges restores exactly the time links in
+\eqref{e:H}, since both the measurements and the
+minimizing frames transform by vertex gauges.
+
+
+\section{Frames on a slice}\label{s:slice}
+
+We record precisely the results on a spatial
+slice used from \cite{CC}. We use them conditionally
+on the invariant field of translations in three
+axes, including the axis normal to the slice,
+as in that paper. Write $\E_*,\Prb_*$ for these
+conditional expectations and probabilities. All
+unconditional applications follow by integration.
+
+\begin{enumerate}[label=(\roman*)]
+\item With $H=U+\xi$ and the extra independent
+$\eta$ of \eqref{e:V}, every bounded invariant real
+test $f(H,\eta)$ supported in a slice cube of side
+$w\ge1$ and of Euclidean Lipschitz constant $D$
+has
+\begin{equation}\label{e:sliceconc}
+ \E_* \exp(\lambda(f-\E_* f))
+         \le \exp(C\lambda^2 D^2 w/\beta).
+\end{equation}
+Here invariance is under vertex gauges on the two
+inputs. Indeed integrate $\eta$ first by Gaussian
+concentration and apply \cite[Theorem 1.3]{CC}
+to the resulting invariant conditional mean.
+The reflection and one-anchor small-ball statements
+of \cite[\S2]{CC} continue to hold with this extra
+noise. On reflected halves the new errors integrate
+independently off the shared slice, and shared
+errors are fixed in a reflection through that slice.
+The same facts hold with $(V,Y)=(H+\eta,H-\eta)$
+as inputs, with at most a fixed factor in the
+Lipschitz constant.
+\item On any window of side at most $e^S$ in a
+spatial slice, $10\log\beta\le S\le c_1\beta$,
+there is an event $\cA_0$ of conditional probability
+at least $1-e^{-S}$ on which the measured frame of
+\eqref{e:g} is regular on every cube in the window.
+The regularity level is $M_0=C_0\sqrt{S/\beta}$.
+Here regularity is the closed condition of
+\cite[\S4.3]{CC}, including stationarity, positive
+real parts at least $1/2$, small radial errors,
+and a small local negative norm of the reflected
+imaginary current. It gives uniqueness modulo
+one factor, and
+\[
+        \max_e |g_x^* V_e g_y-1|\le CM_0 .
+\]
+The event can include the bounds
+$|\xi_e|+|\eta_e|\le CM_0$ throughout, increasing
+$C_0$ if needed.
+\item For regular inputs $V,V'$ in the same cube,
+the frames $g,g'$ have
+\begin{equation}\label{e:stab}
+    \|\nabla(g^*g')\|_2\le C\|V-V'\|_2 .
+\end{equation}
+In this and other frame estimates the gradient
+uses the actual edges of the cube. On an interior
+patch of scale $r$ of two overlapping cubes with
+the same data and fixed margins of order $r$,
+their relative frame $p=g^*g'$ has
+\begin{equation}\label{e:trans}
+    r^{-1/2}\|\nabla p\|_2+
+       \max_{x,y}|p_x-p_y|\le CM_0 .
+\end{equation}
+Each left side in \eqref{e:trans} also has
+conditional root mean square at most $C/\sqrt\beta$
+with the indicator of $\cA_0$. These are the stability,
+transition and moment bounds of
+\cite[\S\S4--6,8]{CC}.
+\item Use two cubes of edge length $8r$ facing
+across one step at a common central square $\Gamma$
+of $r$ by $r$ vertices, $r$ dyadic, with matching
+tangential centers rounded down as in \cite[\S7]{CC}.
+Put both inside a larger cube $D$, and align each
+frame to $g_D$ by the polar mean of the relative
+frame on its central half in each direction.
+Denote the aligned frames by $G_A,G_B$.
+For the one-step link $L(p)$ obtained by normalizing
+the measured connector, the face estimate is
+\begin{equation}\label{e:face}
+ \E_*\ind_{\cA_0}\av_{p\in\Gamma}
+   |1-G_A(p)^* L(p)G_B(p')|^2\le C S/\beta,
+\end{equation}
+where $p'$ faces $p$. This is the bound for $W_D$
+in \cite[\S8]{CC}.
+\end{enumerate}
+
+For clarity, \cite[Theorem 1.4]{CC} uses single
+noise variance. To use its proof in (ii)--(iv)
+with the doubled variance here, keep the original
+field and the reflection connectors $L_U$ unchanged.
+The probabilistic inputs in \cite[\S\S6--8]{CC}
+are the plaquette bound on $U$, Gaussian tails and
+second moments for $V-U$, \eqref{e:sliceconc} and
+the reflection small-ball estimate in (i).
+The first is identical and the others hold with
+absolute factors. All deterministic estimates apply
+to the measured data as given. In particular the
+same induction of \cite[\S8.4]{CC} works with a
+larger threshold constant and smaller $c_1$,
+including the base event with the two individual
+error bounds. No change of the Wilson coupling
+is involved.
+
+\subsection{Comparing orientations}
+
+For a single cube, or two neighboring cubes in
+\eqref{e:q}, call an input regular if the designated
+frames are regular at a fixed small absolute level,
+and, for two cubes, the overlap in \eqref{e:q} before
+normalization has norm at least $3/4$. By
+\eqref{e:trans} the latter holds at regularity
+of both cubes with sufficiently small level.
+In the two-cube case write
+\[
+           \gamma_1=g_1,\qquad
+           \gamma_2=g_2 q_{zw}^*.
+\]
+In the single-cube case just take $\gamma_1=g$.
+The arrays $(\gamma_j)$ are now defined up to a
+\emph{common} right factor. Use for distances the
+maximum row norm modulo this factor. Also form
+the unit quaternion column $F$ by stacking the
+columns $F_j=(\gamma_{j,x})_x/\sqrt{|D_j|}$
+and dividing by the square root of their number.
+
+For two regular inputs the frames can be oriented so
+\begin{equation}\label{e:L6}
+       \sum_j\|\gamma_j-\gamma'_j\|_6
+                               \le C\|V-V'\|_2,\qquad
+        \|F-F'\|_2\le C R^{-1/2}\|V-V'\|_2 ,
+\end{equation}
+where $R$ is their common edge length. Indeed in
+dimension three the mean-zero discrete Sobolev
+bound $\|p-\av p\|_6\le C\|\nabla p\|_2$ on a cube
+follows by reflection and cutoff from the usual
+Sobolev inequality, as in \cite[\S4.1]{CC}.
+Use \eqref{e:stab}, taking the common constant
+of comparison at a point nearest the mean.
+After doing this for the two cubes separately,
+the change of $q_{zw}$ is at most
+$C R^{-1/2}\|V-V'\|_2$ by averaging, H\"older
+and the lower bound on the overlap length.
+This costs at most $C\|V-V'\|_2$ in $\ell^6$.
+The second estimate follows from the first.
+
+There are two useful choices of orientations.
+Pinning one row of $\gamma_1$ to one gives a
+Lipschitz constant $C$ for every single row,
+by \eqref{e:L6}. Alternatively on a set of
+inputs where $|F_0^*F|\ge1/2$ for a fixed unit
+column $F_0$, orient each $F$ so $F_0^*F$ is real
+and positive. Then \eqref{e:L6} holds in these
+orientations as well. In fact after the pairwise
+adjustment given there the two further corrections
+differ by at most $C\|F-F'\|_2$ by the polar formula.
+All frames on regular sets are measurable, by
+uniqueness after pinning and compactness.
+
+
+\section{One step with endpoint weights}\label{s:one}
+
+Fix one of the two arrangements of cubes just
+described. Call an original slice admissible if
+its conditional probability of irregular measured
+data is at most $e^{-c_2\beta}$. By (ii), with
+$S$ a sufficiently small fixed multiple of $\beta$,
+the probability of an inadmissible slice is at most
+$e^{-c_2\beta}$ when $R\le e^{c\beta}$ with $c$
+small. Admissibility is gauge invariant.
+
+For any sufficiently small fixed $\eps>0$ and
+each admissible original slice there is a reference
+array of regular frames so that the measured array
+lies within $\eps$ of it in maximum row distance
+modulo orientation, except with probability
+$C e^{-c_3\beta}$. Indeed extend the four real
+components of each pinned row from the regular
+set, preserving their Lipschitz bounds by scalar
+extension. At fixed original slice the extended
+rows concentrate around their means by Gaussian
+concentration. Use a union bound over $O(R^3)$
+rows, decreasing $c$ after choosing $\eps$, and
+take any successful measurement as reference.
+The probability statements may equally use an
+independent successful draw for that reference.
+This gives measurable reference choices by adjoining
+auxiliary randomness conditionally on the original
+input.
+
+On a step define the discrepancy $d$ to be either
+\begin{align}
+ d&=\left|\sum_{x\in D} b_x\varphi(Q_x)\right|,
+      & D_0&=\|b\|_{6/5},                                       \label{e:d1}\\
+ d&=|u_1 q' u_2^*-q|,
+      & D_0&=R^{-1/2}.                                          \label{e:d2}
+\end{align}
+Here $q,q'$ are the spatial links on the initial
+and final slices, and the $u_i$ use the unadjusted
+frames $g_i$. These sizes are independent of the
+initial common factors.
+
+\begin{lemma}\label{l:one}
+In the step law with any admissible nonnegative
+gauge-invariant endpoint weight $f(U)f(U')$
+normalized to probability, where $f$ vanishes
+off the admissible set,
+\begin{equation}\label{e:one}
+     \Prb_f\{d>s\}\le
+             C e^{-c\beta s^2/D_0^2}+C e^{-c\beta}.
+\end{equation}
+Irregular endpoints, small overlaps $|H_j|<3/4$
+and failure of the pointwise temporal neighborhood
+in Theorem~\ref{t:time} have probability at most
+$C e^{-c\beta}$ under this same weighting.
+\end{lemma}
+
+\begin{proof}
+Use the middle-frame construction of Section~\ref{s:three}.
+In its triple, for each $i\ne j$ the arrays at
+$V_i$ and $W_j$ are both measurements of $Y_j$,
+so each is $\eps$-close to its reference except
+on a set of probability $C e^{-c\beta}$. This
+uses only the pair marginals, since the original
+two inputs are admissible in the weighted law.
+On simultaneous success, in the distance modulo
+orientation the arrays at $V_i$ and $W_i$ are
+within $6\eps$ by the path $V_i,W_j,V_k,W_i$,
+using distinct indices. Thus on each step the
+individual overlaps have length at least $3/4$,
+and every individual aligned time link is within
+$C\eps$ of one. Fix $\eps$ small enough here
+and below.
+
+For a measured pair $V,W$ in the middle gauge
+write
+\[
+        H_j=F_j(V)^* F_j(W),\qquad
+                   K=F(V)^*F(W).
+\]
+For one cube use $u=\wh H_1$ and form
+\[
+     \Delta=\left(\sum_x b_x
+         \varphi(\gamma_x(V)^*\gamma_x(W)u^*)\right)u .
+\]
+For two cubes use
+$\Delta=\wh H_1-\wh H_2$. In this case
+$K=(H_1+H_2)/2$, and $\wh H_2=q u_2(q')^*$.
+In both cases $|\Delta|=d$, interchanging $V,W$
+takes $\Delta$ to $\Delta^*$, and changing the
+right factors at the two ends by $\alpha,\alpha'$
+takes $\Delta$ to $\alpha^*\Delta\alpha'$.
+
+Use the orientation-independent skew matrix
+\[
+       B=F(V)\Delta F(W)^*,\qquad h=B-B^* ,
+\]
+putting $h$ equal to zero off the symmetric regular
+set with good overlaps. The norm is the Euclidean
+norm of all quaternion entries. Cyclicity of the
+real trace gives
+\begin{equation}\label{e:hsize}
+   \|h\|_{\HS}^2=2|\Delta|^2-2\Re\big((\Delta K^*)^2\big)
+                                     \ge |\Delta|^2 .
+\end{equation}
+In the single-cube case $\Re(\Delta K^*)=0$.
+In the other case
+\[
+   \Re(\Delta K^*)=
+        (|H_1|-|H_2|)|\Delta|^2/4 ,
+\]
+of absolute value at most $|\Delta|/2$.
+
+For each pair $i\ne j$ fix the underlying ordered
+inputs $Y_j,Y_i$ and use the two respective reference
+columns to orient all measurements as after
+\eqref{e:L6}. On the set of regular inputs close
+to those references with good overlaps, $\Delta$
+is $C D_0$-Lipschitz. In the single-cube case use
+H\"older with \eqref{e:L6} on the individual rows,
+and use $\|b\|_1\le C\sqrt R\,D_0$ for changes
+of $u$. For two cubes only the second estimate
+of \eqref{e:L6} is needed.
+
+Compare $\Delta$ on $(V_i,W_i)$ and $(W_j,V_j)$,
+with both pairs ordered at $Y_j,Y_i$. Their values
+in these orientations differ by at most $s$ except
+on the preceding failures and a set of probability
+$C e^{-c\beta s^2/D_0^2}$. Indeed extend each
+component with the same Lipschitz bound from
+this set. If the set is empty no comparison is
+needed. Both pairs conditionally have the same
+independent Gaussian measurement law, so apply
+concentration about the same mean. This argument
+is pointwise in $Y_j,Y_i$, with fixed references.
+The columns in the two evaluations differ by at
+most $C\eps$ in $\ell^2$ after orientation. Thus
+by skewness and \eqref{e:hsize},
+\[
+     \|h_i+h_j\|_{\HS}\le C s+
+                  C\eps(\|h_i\|_{\HS}+\|h_j\|_{\HS}).
+\]
+Apply \eqref{e:triple} to the largest of the
+three norms and absorb the last term. This proves
+\eqref{e:one} after a constant adjustment.
+\end{proof}
+
+
+\section{Intervals of time}\label{s:time}
+
+Enlarge the stationary chain by the independent
+measurements at each slice and by a Haar orientation
+$a$ for each selected frame, transported by
+\eqref{e:ag}. Use frames pinned at a row.
+If a required frame or polar part fails, one may
+use an independent Haar transport for that step.
+The cuts used below exclude these failures. The
+invariant law of the enlarged state is the original
+slice law times measurement errors and independent
+Haar orientations. The marked chain is reversible,
+since the transports are isometries of Haar measure
+and are inverted by reversal.
+
+In \eqref{e:d1} let $z$ be a real component of
+the vector whose norm is $d$. In \eqref{e:d2}
+take a component of the difference, final minus
+initial, of the oriented spatial link $a_1^*q a_2$.
+Again its vector norm is $d$. These increments
+are skew on reversal of the marked step. Kill any
+step with either original endpoint inadmissible,
+any of the failures of Lemma~\ref{l:one}, or
+$d>D_0$. All cuts are symmetric, independent of
+the Haar orientations, and together have probability
+at most $C e^{-c\beta}$ under the stationary law
+by the lemma. To apply it here, restrict both
+original endpoints to the admissible set and
+use its indicator for $f$.
+
+\begin{lemma}\label{l:operator}
+Let $K_m$ have the transition kernel of $m$
+successive surviving steps with extra path weight
+\[
+          \exp\left(
+             \frac{c_4\beta}{mD_0^2}
+                           \left|\sum_{t<m}z_t\right|^2\right).
+\]
+Then $\|K_m\|_{2\to2}\le C$ for an absolute
+$c_4>0$, uniformly in $m,D_0$. The same holds
+for the squared vector norm with a smaller $c_4$.
+\end{lemma}
+
+\begin{proof}
+On a step let $M$ be the survival indicator times
+$\exp(c_5\beta d^2/D_0^2)$ for small $c_5$.
+For nonnegative functions $f$ of the original slice,
+\begin{equation}\label{e:endpoint}
+          \E f(U)f(U') M^2\le C\|f\|_2^2 .
+\end{equation}
+Indeed one can average $f$ separately over vertex
+gauges at the two slices since the step law and
+the weight are invariant, and restrict to admissible
+slices. Gauge invariance of the law follows first
+for finitely supported transformations by the
+Gibbs property, then for arbitrary ones by local
+approximation. Both operations on $f$ reduce its
+norm. For the resulting $f$ integrate
+\eqref{e:one} up to $d=D_0$, using $2c_5<c$
+and $\E f(U)f(U')\le\|f\|_2^2$.
+When the latter product has zero integral the
+assertion is immediate.
+
+The enlarged transition weighted by $M$ has
+operator norm at most $C$. Indeed for a nonnegative
+test $F$ of the enlarged state, Cauchy--Schwarz
+in Haar measure bounds the integral of its endpoint
+product by $F_1(U,\text{noise})F_1(U',\text{noise}')$,
+where $F_1$ is the Haar root mean square. At fixed
+original marked step apply Cauchy--Schwarz to
+the two independent measurement errors at the
+endpoints, giving
+\[
+    (\E[M^2\mid U,h,U'])^{1/2}\,f(U)f(U'),
+\]
+where now $f$ is the measurement root mean square
+of $F_1$. Apply Cauchy--Schwarz once more under
+the original step law with density $f(U)f(U')$
+and use \eqref{e:endpoint}. This controls the
+quadratic form by $C\|F\|_2^2$ for nonnegative
+tests. Symmetry of the kernel and domination by
+absolute values give the norm.
+
+Write $T_\lambda$ for the surviving transition
+weighted by $e^{\lambda z}$. It is bounded since
+$|z|\le D_0$ on survival. Its numerical radius
+on complex $L^2$ satisfies
+\begin{equation}\label{e:num}
+ w(T_\lambda)=\sup_{\|F\|_2=1}
+           |\laa F,T_\lambda F\raa|
+              \le \exp(C\lambda^2D_0^2/\beta).
+\end{equation}
+By positivity of the kernel replace $F$ by its
+absolute value, then use symmetry to replace
+the weight by $\cosh(\lambda z)$. Write
+$p=\sqrt\beta d/D_0$ and $q=|\lambda|D_0/\sqrt\beta$.
+For $q\le1$ use
+$\cosh(pq)\le1+Cq^2 e^{c_5 p^2}$ and the norm
+one bound on the unweighted surviving transition.
+For $q>1$ use
+$\cosh(pq)\le e^{Cq^2+c_5 p^2}$. The preceding
+bound on the kernel weighted by $M$ gives
+\eqref{e:num}.
+
+For any bounded operator $T$,
+$\|T^m\|\le 4w(T)^m$ for $m\ge1$. To check this,
+for $|z|w(T)<1$ the operator $1-zT$ and its adjoint
+have strictly positive real part bounded below by
+a positive constant, hence $1-zT$ is invertible
+and its inverse has positive real part. For a
+unit vector $F$ the real part of
+$\laa F,(1-zT)^{-1}F\raa$ on a circle of radius
+$r$ in this disk is nonnegative with mean one.
+Its $m$-th Fourier coefficient is
+$r^m\laa F,T^mF\raa/2$, using the Taylor expansion
+at zero. Let $r$ increase to $1/w(T)$ and use
+polarization. The zero case follows by polarization
+as well.
+
+Consequently $\|T_\lambda^m\|\le
+4\exp(Cm\lambda^2D_0^2/\beta)$. Integrate in
+a centered real Gaussian $\lambda$ of variance
+$2c_4\beta/(mD_0^2)$ to obtain the claim. For
+the vector norm use convexity to average the
+bounds for the fixed number of components.
+\end{proof}
+
+\begin{proof}[Proofs of Theorems~\ref{t:time} and \ref{t:coarse}]
+Test the last lemma on constants and add the
+union bound for killed steps. For \eqref{e:d2}
+the increments telescope and the endpoint
+difference has norm $|P-1|$. This proves the
+two tail estimates. For a spatial coarse square
+the four boxes have a common interior vertex
+at distance at least $r$ from every wall. Each
+polar overlap is within $C\sqrt{S/\beta}$ of the
+relative frame there on the event of
+Section~\ref{s:slice}(ii), by \eqref{e:trans}
+on the overlap connecting the averaging patch to
+that vertex. Their product is therefore within
+$C\sqrt{S/\beta}$ of one. Use $S$ a sufficiently
+large fixed multiple of $T$ in (ii), and
+$s=C_6\sqrt{T/\beta}$ in \eqref{e:mixed} with
+$C_6$ sufficiently large. There are at most
+$e^{CT}$ choices of locations, scales and time
+intervals. A union bound, decreasing $c_0$,
+gives the simultaneous statement.
+\end{proof}
+
+
+\section{A local square estimate}\label{s:square}
+
+We pass from individual averages to the norm
+\eqref{e:m}. In dimension three or four take
+even probability kernels $k_l$ supported in
+$B(0,l)$ for dyadic integers $l\ge1$, with
+$k_1$ a unit point mass. For $r$ dyadic one has
+\begin{equation}\label{e:sq}
+  \m_{B(z,r)}(A)^2\le C r^{-d}
+       \sum_{l\le r}\ \sum_{x\in B(z,2r)}
+                            l^2 |k_l*A(x)|^2 ,
+\end{equation}
+with dyadic summation here and below. To see this,
+telescope
+\[
+  \laa A,v\raa=\laa k_r*A,k_r*v\raa+
+    \sum_{l<r}\laa(k_l+k_{2l})*A,(k_l-k_{2l})*v\raa .
+\]
+The second inputs are supported in $B(z,2r)$.
+For the first term use $\|v\|_2\le Cr\|\nabla v\|_2$
+by zero extension. For the sum use Cauchy--Schwarz
+and
+$\sum_{l<r}l^{-2}\|(k_l-k_{2l})*v\|_2^2\le
+C\|\nabla v\|_2^2$. The latter follows by Parseval
+since the difference multiplier is bounded by
+$C\min(l^2|\theta|^2,1)$ by evenness. This proves
+\eqref{e:sq}. Non-dyadic radii may be rounded up
+with an absolute factor when an enlargement is
+available.
+
+\begin{proposition}\label{p:temporal}
+Choose $D$ centered at zero of edge length a
+fixed sufficiently large multiple of $\lceil L\rceil$.
+For the temporal links of \eqref{e:ag} on the window
+of Theorem~\ref{t:main}, the assertions of
+\eqref{e:main} hold with failure probability
+at most $e^{-2T}$.
+\end{proposition}
+\begin{proof}
+Use the enlarged gauge construction on a fixed
+enlargement in time as well. Take $A_{x,t}=
+\varphi(Q_{x,t})$ and in \eqref{e:sq} use the
+uniform kernel on $B(0,l-1)$ in dimension four.
+For a fixed spatial center $x$ put $b$ equal to
+the spatial average on the corresponding three-cube,
+so $\|b\|_{6/5}^2\le C/l$. For a target box
+$B(z,r)$, partition all time centers in its
+double into residue classes modulo $2l-1$.
+Each class has $N\le Cr/l$ disjoint time intervals
+of length $m=2l-1$ defining its averages. By
+Lemma~\ref{l:operator} and multiplication of
+operators, on survival through these intervals,
+\[
+   \E\left[\ind_{\rm survival}
+    \exp\left(c\beta\sum_{t\ {\rm in\ class}}
+                 l^2|k_l*A(x,t)|^2\right)\right]\le C^N .
+\]
+The disjoint intervals may share endpoint states.
+The measurements at a shared endpoint are retained
+in that state, exactly as in the operator proof.
+For each such class the probability of any killed
+step is bounded by $Cr e^{-c\beta}$.
+Hence except on a set of probability at most
+$e^{-K T}+Cr e^{-c\beta}$ the indicated sum
+is at most $C_K(r/l+T)/\beta$. Sum over residue
+classes and spatial centers and use \eqref{e:sq}.
+The bound for the squared norm is
+\[
+             \frac{C_K}{\beta}\sum_{l\le r}
+                         (1+Tl/r)\le C_K' T/\beta.
+\]
+Here the term $Tl/r$ avoids a factor $T$ multiplying
+the number of scales. On survival the chosen
+extension of the logarithm is the principal one.
+Pointwise bounds follow also from \eqref{e:tail}
+with one site and one step. There are at most
+$e^{CT}$ choices, including the enlargements,
+so $K$ large and then $c_0$ small prove the claim.
+\end{proof}
+
+\section{The spatial links}\label{s:spatial}
+
+The gauge was chosen on measured data. A direct
+absolute bound on the measurement errors could
+cost the radius in \eqref{e:m}. We first treat
+an independent noisy copy of the original links
+and then recover the original ones.
+
+\begin{proposition}\label{p:spatial}
+Let $D$ be a spatial cube in a window of side
+at most $e^S$, $10\log\beta\le S\le c_1\beta$,
+and let $g_D$ be the frame of \eqref{e:g}.
+For both $\varphi$ of Theorem~\ref{t:time},
+with probability at least $1-C e^{-S}$,
+\begin{equation}\label{e:spatial}
+ \m_{B(z,r)}
+     \big(\varphi(g_{D,x}^* U_{x,x+e_i}g_{D,x+e_i})\big)
+                         \le C\sqrt{S/\beta}
+\end{equation}
+in dimension three for every dyadic $r$ with
+$B(z,100r)\subset D$. This holds simultaneously
+for all such $D$ and all three spatial directions,
+decreasing $c_1$ if necessary. The pointwise
+distance to one of the gauged links on all of
+$D$ is at most $C\sqrt{S/\beta}$ on the same event.
+\end{proposition}
+
+Throughout this section use
+\[
+           Y=U+\xi-\eta,\qquad V=U+\xi+\eta .
+\]
+In particular $Y-U$ is independent of $(U,V)$.
+First take a smooth compactly supported function
+$P:\HH\to\Imag\HH$ on real quaternion space with
+\[
+ P(q^*)=-P(q),\qquad
+ P(a^*qa)=a^*P(q)a\quad (|a|=1).
+\]
+It can depend on $\beta$ with fixed support and a
+fixed bound on the function and its first derivatives.
+Write
+\[
+           J_{D,e}=P(g_{D,x}^*Y_e g_{D,y}),\qquad e=x\to y .
+\]
+We prove \eqref{e:spatial} first for this current
+$J_D$. The signed tests in the proof allow currents
+which need not have zero divergence.
+
+
+\subsection{A local change of orientation}
+
+Here is the needed deterministic estimate. Suppose
+on three-dimensional arrays near $B=B(z,r)$, $r$
+dyadic, that
+\begin{equation}\label{e:prelim}
+       \m_{B(p,l)}(J)\le M,\qquad p\in B(z,4r),
+                \quad l\le r/8\text{ dyadic}.
+\end{equation}
+We first use $r\ge16$. This implies, with fixed
+constants, the same bound for tests at $B$ and
+$2B$ by partition into a bounded number of
+pieces of scale $r/8$ with slopes $C/r$, and
+$\|v\|_2\le Cr\|\nabla v\|_2$ for the full
+test. Let $u$ be unit quaternions on $3B$ and
+$R_x b=u_x^* b u_x$. There is a constant rotation
+$R_0$ such that
+\begin{equation}\label{e:rotate}
+       |\laa (R-R_0)J,v\raa|
+         \le C M r\,\|\nabla u\|_{2,3B}\|\nabla v\|_2
+                         \qquad(\supp v\subset B).
+\end{equation}
+
+For detail, cut off $J$ to $2B$ by a function
+$\chi$ equal to one on $B$ with slope $C/r$.
+Put $F=\nabla\Delta^{-1}(\chi J)$ on the infinite
+grid, $\Delta=\nabla^*\nabla$, component by
+component. We claim
+\begin{equation}\label{e:primitive}
+      \|F\|_2\le C M r^{3/2},\qquad
+                     \|F\|_{3,2B}\le C M r .
+\end{equation}
+For the first bound use duality, testing $\chi J$
+against $f$ with $\|\nabla f\|_2\le1$ and
+$\|f\|_6\le C$. Then $\|\nabla(\chi f)\|_2\le C$
+by H\"older, and use the full-size partition.
+This applies to $f=\Delta^{-1}\nabla^* v$ with
+$\|v\|_2\le1$ by Fourier transformation and the
+grid Sobolev inequality. The cutoff field $\chi J$
+has the same local norm bound $CM$ on every grid
+cube, by the product rule and \eqref{e:prelim}
+for small cubes meeting $2B$, and by the first
+bound of \eqref{e:primitive} for radii comparable
+to $r$ or larger.
+
+To bound mean oscillations on a cube of radius $l$,
+use the last dual test with $v$ of sum zero supported
+there. Cut $f$ off at distance $Cl$ for the nearby
+part, giving a bound $C M l^{3/2}$ as above.
+On annuli of scale $a\ge Cl$ one has
+\[
+             |f|\le C l^{5/2} a^{-3},\qquad
+             |\nabla f|\le C l^{5/2}a^{-4},
+\]
+by cancellation against the kernel of
+$\Delta^{-1}\nabla^*$. Its differences of order
+$k\le2$ are $O((1+|x|)^{-2-k})$ by the dyadic
+Fourier estimate of \cite[\S4.1]{CC} before
+periodization. Use a smooth dyadic partition with
+slopes $C/a$. The local norm bound gives
+$C M l^{5/2}/a$ per annulus, summable to
+$C M l^{3/2}$. Thus all root mean square
+oscillations of $F$ are bounded by $C M$.
+The John--Nirenberg estimate, or its subdivision
+proof in \cite[\S4.1]{CC}, and the first bound of
+\eqref{e:primitive} give the second one.
+Take $R_0$ at a vertex with $u$ nearest its mean
+on $3B$, so $\|R-R_0\|_{6,2B}\le C\|\nabla u\|_{2,3B}$.
+Using $\nabla^* F=\chi J$ in \eqref{e:rotate},
+apply the product rule and H\"older with exponents
+$3,6,2$ and $\|v\|_6\le C\|\nabla v\|_2$.
+This proves \eqref{e:rotate}.
+
+For two frames on the same edges with relative
+field $u=g^*g'$, and possibly different underlying
+data, conjugation equivariance yields
+\begin{equation}\label{e:change}
+       J'_e=R_x J_e+O(|u_y-u_x|+|Y'_e-Y_e|).
+\end{equation}
+For large $Y_e$ the orientation change has no cost
+outside a fixed ball by the support of $P$.
+It follows that for $M\le1$,
+\begin{equation}\label{e:normchange}
+ \left|\m_B(J')-\m_B(J)\right|
+        \le Cr^{-1/2}
+            \left(\|\nabla u\|_{2,3B}
+                            +\|Y'-Y\|_{2,B}\right),
+\end{equation}
+using \eqref{e:rotate}, the constant rotation
+invariance of the norm, and $\|v\|_2\le Cr\|\nabla v\|_2$.
+Only the current $J$ needs \eqref{e:prelim}.
+Together with \eqref{e:stab} this gives Lipschitz
+constant $C/\sqrt r$ for $\m_B$ on the local set
+with a regular frame and \eqref{e:prelim}.
+
+\subsection{Signed averages}
+
+For $J_D$ in a given direction $i$ take a signed
+test
+\begin{equation}\label{e:signed}
+   F_D=\sum_x w_x J_{D,(x,x+e_i)},\qquad
+   |w_x|\le C r^{-2},\quad |\nabla w_x|\le C r^{-3}
+\end{equation}
+supported on origins in $B(z,r)$ and even in the
+$i$-th origin coordinate about $z_i$. We use
+fixed absolute factors in these bounds.
+Assume $B(z,50r)\subset D$, and $r$ dyadic.
+Work on an event $\cA\subset\cA_0$ of conditional
+probability at least $1-C e^{-S}$ with the following
+preliminary bounds. For all cubes $A$ in the
+window, all dyadic $l<r$ and all centers with
+$B(p,100l)\subset A$,
+\begin{equation}\label{e:old}
+                    \m_{B(p,l)}(J_A)\le M,\qquad M\le1 .
+\end{equation}
+For the bounded scales $r\le r_0$ below one may
+use $\|J_D\|_\infty\le C M_0$ on $\cA_0$.
+Write $\|X\|_{\cA}=(\E_*\ind_{\cA}|X|^2)^{1/2}$.
+
+We show, uniformly for the larger scales, that
+\begin{equation}\label{e:signedgoal}
+                     \|F_D\|_{\cA}\le C/\sqrt\beta .
+\end{equation}
+Take three profiles translated by $0,16r,32r$
+in direction $i$, all in $D$. Each pair is
+reflected across the one-step gap halfway between
+the two \emph{edge} centers. Around each profile
+in the pair use a cube $A$ or $B$ of edge length
+equal to their separation $16r$ or $32r$, with
+the near faces at that gap, equal tangential
+centers $z_j$, and the two cubes reflected into
+each other. Their central facing squares of side
+$2r$ or $4r$ are as in \eqref{e:face}. These
+choices fit in $D$ and leave fixed interior margins
+around the test supports.
+
+We spell out the signed comparison, using the
+one-anchor argument of \cite[\S7.4]{CC}. On
+each outer cube $A$ use the local event of regularity
+and the bounds \eqref{e:old} for that cube. The
+test $F_A$ there is uniformly bounded. Indeed
+partition its support into a fixed number of
+pieces of scale $r/128$ with slopes $C/r$.
+Their supports have the required margins, and
+the $\ell^2$ gradient of each weighted test is
+at most $C r^{-3/2}$. This gives $|F_A|\le C M$.
+We take $r_0$ sufficiently large for the partitions.
+On the same set, choosing the comparison right
+factor as in \eqref{e:L6},
+\begin{equation}\label{e:Flip}
+ |F_A-F'_A|\le C r^{-1/2}(\|V-V'\|_2+\|Y-Y'\|_2).
+\end{equation}
+In fact \eqref{e:change} costs $C r^{-1/2}$
+times the corresponding gradient and data errors.
+For the rotation term test $J_A$ against
+$w(R-I)$ with the same partition. Its cost is
+bounded by
+\[
+       C M r^{3/2}\left(r^{-3}\|u-1\|_2+
+                              r^{-2}\|\nabla u\|_2\right).
+\]
+Use \eqref{e:stab} and the mean adjustment
+$\|u-1\|_2\le Cr\|\nabla u\|_2$.
+For the same data and two cubes $A,D$, applying
+these estimates on the support and its enlargement,
+with the bulk adjustment of \eqref{e:face}, gives
+\begin{equation}\label{e:Fmove}
+                  \|F_D-F_{A\mid D}\|_{\cA}\le C/\sqrt\beta
+\end{equation}
+by the root mean square version of \eqref{e:trans}.
+Here $F_{A\mid D}$ uses the frame of $A$ aligned to
+$D$. The central half and the support are connected
+inside an interior region with the required margins.
+
+
+Use $F_A,F_B$ equal to zero outside the respective
+local events, and put $H=\|F_A\|_{2,*}+\|F_B\|_{2,*}$
+with conditional $L^2$ norms. At a facing vertex
+$p$ take $Q_p=g_A(p)F_Ag_A(p)^*$. Its reflection
+in the common frame is
+\[
+          -L_U(p) g_B(p') F_B g_B(p')^* L_U(p)^*,
+\]
+where $L_U$ is the true spatial link across
+the gap in the normal direction. The sign follows
+from $P(q^*)=-P(q)$ and evenness of the profile
+in origin coordinates. The local events correspond
+under reflection, using reflected origin coordinates
+for a reversed edge. In imposing \eqref{e:old}
+on a local event we use only the direction $i$,
+and take the margin condition on the edge centers
+symmetrically, as specified just below.
+By \cite[\S2.4]{CC}, with conditional probability
+at least $c_\lambda>0$ the two quaternions are
+within $\lambda H$ and have norm at most $8H$,
+for fixed $\lambda>0$. If $H=0$ the comparison
+follows directly from \eqref{e:Fmove}.
+
+For the symmetric local convention, require
+\eqref{e:old} only when both $B(p,100l)$ and
+$B(p+e_i,100l)$ lie in the outer cube. This
+condition is invariant under the reflection with
+edge reversal and is a subset of the assumed
+conditions. All support partitions above satisfy
+both margins, by the fixed room and the choice
+$r/128$.
+
+Consider the invariant size
+\[
+ X=\left(\av_{p\in\Gamma}
+     |Q_p+L(p)g_B(p')F_Bg_B(p')^* L(p)^*|^2\right)^{1/2}
+\]
+on the two local sets, using
+$L(p)=V_{pp'}/\max(1/2,|V_{pp'}|)$.
+It has a bounded invariant extension of Lipschitz
+constant $C/\sqrt r$, as do $|F_A|,|F_B|$.
+For $X$ use \eqref{e:Flip} and the trace bound
+$\|u-1\|_{2,\Gamma}\le C\sqrt r\,\|\nabla u\|_2$
+after the mean adjustment, by telescoping squares
+on normal lines and averaging over parallel faces.
+The connector changes cost $C/r$ in root mean
+square by disjointness. Extend bounded scalar
+values with the scalar Lipschitz extension formula
+and truncate. The input set and metric are invariant.
+Thus all three extensions concentrate at scale
+$C/\sqrt\beta$ by \eqref{e:sliceconc}.
+
+Choose $p$ uniformly in $\Gamma$ independently.
+Let $P_p=G_A(p)^* L(p) G_B(p')$ using the aligned
+frames. On $\cA$, both $|1-P_p|$ and its root
+mean square over the face are at most $\lambda$,
+and $|L-L_U|$ at $p$ is at most $\lambda$,
+except with conditional probability
+$C\lambda^{-2} S/\beta$ by \eqref{e:face} and
+the measurement estimates. Choose $c_1$ so this
+and the probability of $\cA^c$ sum to less than
+$c_\lambda/2$. At the intersection with the
+one-anchor success event, the aligned sum
+$F_{A\mid D}+F_{B\mid D}$ is at most $C\lambda H$
+in norm and the averaged $X$ is also at most
+$C\lambda H$. Thus the extension of $X$ has
+conditional $L^2$ norm at most
+$C\lambda H+C_\lambda/\sqrt\beta$ by concentration.
+On $\cA$, its difference from the size of that
+aligned sum is at most
+$2|F_B|(\av_\Gamma |1-P_p|^2)^{1/2}$.
+In conditional $L^2$ the cost with indicator is
+at most $C\sqrt{S/\beta}\,H+C/\sqrt\beta$.
+Indeed replace the extended size of $F_B$ by
+its conditional mean, using concentration and
+the bounded second factor, then apply \eqref{e:face}.
+That mean is at most $H+C e^{-S/2}$ by agreement
+on $\cA$.
+
+Let $F_D^i$ now index the three translates by
+$i=1,2,3$. By \eqref{e:Fmove},
+$H\le\|F_D^i\|_{\cA}+\|F_D^j\|_{\cA}
++C/\sqrt\beta$ for the pair under comparison.
+Consequently for each fixed small $\eps>0$ the
+pair sums have
+\[
+   \|F_D^i+F_D^j\|_{\cA}\le C_\eps/\sqrt\beta+
+              \eps\big(\|F_D^i\|_{\cA}+\|F_D^j\|_{\cA}\big)
+\]
+by choosing $\lambda$ and then $c_1$ small. Use
+\eqref{e:triple} and absorb to prove
+\eqref{e:signedgoal}. Importantly, all concentrations
+and one-anchor probabilities are for extensions
+or local events, without conditioning on overall
+success of the induction.
+
+\subsection{Closing the local bounds}
+
+We claim that with conditional failure probability
+at most $C e^{-S}$ simultaneously for every
+admissible center and scale in \eqref{e:spatial},
+\begin{equation}\label{e:closed}
+                         \m_B(J_D)\le K\sqrt{S/\beta}
+\end{equation}
+for an absolute $K$. Work by induction over dyadic
+radii, keeping $\cA_0$ and all successes at smaller
+radii. Bounded radii satisfy this by the pointwise
+bound on $\cA_0$ for $K$ sufficiently large.
+For a new radius $r$, use $\cA$ equal to these
+preceding successes and $\cA_0$. Thus
+\eqref{e:old} holds with $M=K\sqrt{S/\beta}\le1$
+after decreasing $c_1$.
+
+For $B=B(z,r)$ in $D$, compare to $D'=B(z,100r)$.
+At $D'$ use \eqref{e:sq} for $J_{D'}$ and smooth
+even kernels, obtained by normalizing a fixed
+nonnegative smooth bump on the grid at scale $l$,
+using a unit mass for $l=1$. The bump may be
+taken even in each coordinate and positive at
+zero. Each $l k_l*J_{D'}$ on $2B$ is a test
+as in \eqref{e:signed} at scale $l$. Its center
+has the needed $50l$ margin. Therefore
+\begin{equation}\label{e:meanbound}
+       \E_*\ind_{\cA}\m_B(J_{D'})^2\le C S/\beta.
+\end{equation}
+Here the bounded first scales use the pointwise
+bound on $\cA_0$ at cost $C S/\beta$ in total,
+and the others use \eqref{e:signedgoal} and
+$\log(2r)\le C S$.
+
+On $D'$ use the local set of regular inputs
+satisfying \eqref{e:prelim}. It contains $\cA$
+in its restriction to $D'$. By \eqref{e:normchange}
+the norm in \eqref{e:meanbound} has an invariant
+extension with Lipschitz constant $C/\sqrt r$.
+It is bounded by a fixed constant on this set by
+the partition after \eqref{e:prelim}. Apply
+\eqref{e:sliceconc} on $D'$ to the extension.
+By \eqref{e:meanbound} and the preliminary event
+probability, its conditional mean is at most
+$C\sqrt{S/\beta}$. Hence for $K$ large
+the extended norm exceeds $K\sqrt{S/\beta}/2$
+with conditional probability at most
+$C e^{-c K^2 S}$. On $\cA$ the cost of comparison
+to $D$ by \eqref{e:normchange} and
+\eqref{e:trans} is at most $C M_0$.
+Increase $K$ accordingly. There are at most
+$e^{CS}$ choices in the complete induction.
+The sum of first-failure probabilities is at
+most $e^{-S}$ after fixing $K$ large, then $c_1$
+small, independently of $\beta$. Together with
+$\cA_0$ this justifies the preliminary probability
+at every stage and proves \eqref{e:closed}.
+
+
+\subsection{Recovering the actual links}
+
+\begin{proof}[Proof of Proposition~\ref{p:spatial}]
+For $\varphi=\Imag$ or the principal logarithm
+near one, let $f$ be an ambient real analytic
+extension there to quaternions, odd under quaternion
+conjugation and equivariant under conjugation by
+units. For the logarithm use the imaginary part
+of the ordinary convergent quaternion logarithm
+series, taking imaginary projection coefficientwise.
+Extend its three real components holomorphically
+to a complex ball about one, by the same real
+power series. Take $\rho>0$ small enough that
+the extension and first derivatives are bounded
+on the complex ball of radius $6\rho$.
+Use a smooth real cutoff $\chi$ of $|q-1|$
+equal to one within $2\rho$ and zero beyond
+$3\rho$. Define
+\begin{equation}\label{e:undo}
+  P(q)=\chi(|q-1|)\,
+      \Re_{\C}\E_{\theta}\big[\ind_{|\theta|\le2\rho}
+                                      f(q+\mathrm i\theta)\big],
+            \qquad \theta\sim N(0,2\beta^{-1}I_4),
+\end{equation}
+with zero value outside the cutoff.
+Complexification and real part here apply to
+the coordinates, and $\mathrm i$ commutes with
+quaternions. The functions have the uniform
+bounds and symmetries used for \eqref{e:closed}.
+For a real quaternion $v$ within $\rho$ of one
+and an independent $\zeta$ of the law of $\theta$,
+\begin{equation}\label{e:undoresult}
+                 |\E P(v+\zeta)-f(v)|\le C e^{-c\beta}.
+\end{equation}
+Indeed on $|(\zeta,\theta)|\le\rho$ the cutoffs
+are one. The Gaussian restricted to this ball is
+radial in eight real coordinates, so the conditional
+average of the holomorphic function is its value
+at the center by harmonicity. The excluded tails
+give the stated error.
+
+On $\cA_0$ the gauged true links on all cubes are
+within $C M_0$ of one by the two measurement
+bounds. Take $c_1$ small to make this at most
+$\rho$. With probability at least $1-C e^{-S}$
+over $(U,V)$, the conditional probability given
+these inputs of simultaneous success of
+\eqref{e:closed} and $\cA_0$ is at least $1/2$,
+by Markov's inequality. Fix such inputs. The true
+links still have the stated pointwise bound.
+The variables $Y-U$ are conditionally independent
+Gaussian with covariance $2\beta^{-1}I_4$, also
+after applying their fixed endpoint frames.
+Thus \eqref{e:undoresult} estimates the conditional
+means of all $J_{D,e}$. For each individual unit
+gradient test $v_0$ in \eqref{e:m}, the conditional
+variance of the normalized pairing with $J_D$ is
+at most $C r^{-3}\|v_0\|_2^2/\beta\le C/\beta$
+by independence and the derivative bound. Since
+the pairing is at most $K\sqrt{S/\beta}$ in
+absolute value with probability at least $1/2$,
+its conditional mean is at most $C\sqrt{S/\beta}$
+in absolute value, uniformly in the test. The
+error from \eqref{e:undoresult} in its normalized
+pairing is $C r e^{-c\beta}$, negligible after
+the choice of $c_1$. Take the supremum over tests.
+This proves \eqref{e:spatial} simultaneously for
+the two functions on decreasing the event by a
+union bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Choose $D$ a centered cube of edge length
+$1000\lceil L\rceil$ and take $S$ a large fixed
+multiple of $T$ in Proposition~\ref{p:spatial}.
+The event holds on every required time slice by
+a union bound with failure at most $e^{-2T}$
+for large $\beta$. The enlarged $D$ permits
+rounding radii up to dyadic ones. The right
+factors in \eqref{e:ag} conjugate each spatial
+current by one constant per time slice, preserving
+all the three-dimensional bounds. To pass to four
+dimensions, for any spatial component and test $v$
+on a spacetime cube of radius $r$, sum the slice
+estimates and use
+\[
+       \sum_t r^{3/2}\|\nabla_{\rm space} v_t\|_2
+                             \le C r^2\|\nabla v\|_2 .
+\]
+Combine with Proposition~\ref{p:temporal}, reducing
+$c_0$ to accommodate all enlargements and error
+bounds. This gives \eqref{e:main} for the constructed
+frames and hence existence under $\mu$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{CC}
+\emph{Coulomb gauges on slices and exponential scales in
+Wilson lattice gauge theory},
+private companion manuscript for verification,
+December 2026, \texttt{CoulombCubes.tex}.
+
+\bibitem{PE}
+\emph{Conditional independence at an infinite slice
+in Wilson lattice gauge theory}, private companion
+manuscript for verification, December 2026,
+\texttt{PlaneEntropy.tex}.
+
+\bibitem{GOZ}
+J.~Greensite, \v S.~Olejnik and D.~Zwanziger,
+\emph{Coulomb energy, remnant symmetry, and the phases
+of non-Abelian gauge theories},
+Phys.\ Rev.\ D \textbf{69} (2004), 074506,
+\href{https://arxiv.org/abs/hep-lat/0401003}{arXiv:hep-lat/0401003}.
+
+\bibitem{Grady}
+M.~Grady, \emph{Exploring residual gauge symmetry
+breaking}, \href{https://arxiv.org/abs/hep-lat/0610042}{arXiv:hep-lat/0610042}.
+\end{thebibliography}
+
+\end{document}
+

@@ -1,0 +1,408 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{25,61,100}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Free conjugation and weighted Atiyah ranks}]{hyperref}
+\setlength{\emergencystretch}{1.4em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\lk}{lk}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rk}{rk}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\sm}{\setminus}
+\newcommand{\bq}{\mathbf q}
+\newcommand{\bp}{\mathbf p}
+\newcommand{\tp}{\varepsilon}
+\title{\bfseries Free conjugation and weighted Atiyah ranks}
+\author{Anish Gupta}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a variational formula for kernel dimensions of polynomial
+matrices in projections with a graph product law. The formula
+eliminates an independent set of vertices by optimizing over
+projections on their respective links. It yields the weighted
+Atiyah conjecture for every chordal defining graph. For arbitrary
+finite graphs it gives joint convexity in the trace parameters
+at independent vertices. We also prove the denominator statement
+at all rational weights. On fixing rational weights outside an
+independent set, the kernel dimension is the maximum of finitely
+many affine functions in the remaining trace parameters, with the
+prescribed integer clique expansion. The full piecewise formula
+for general graphs at unrestricted weights remains open here.
+\end{abstract}
+
+\section{Results}
+
+Let $\Gamma$ be a finite simple graph on $V$, and $W$ the
+associated right-angled Coxeter group. Give each $v$ a projection
+$P_v$ of trace $p_v\in(0,1)$ and form the tracial graph product
+$M$ of the binary algebras they generate. Thus the projections
+commute on edges and the trace of a nonempty reduced word in
+the centered generators $P_v-p_v$ is zero. A word is reduced if
+between consecutive occurrences of the same vertex there is a
+vertex not adjacent to it. These moments specify the tracial
+von Neumann algebra with its generators. We use left matrices on
+columns, taking dimensions of closed right submodules by the
+ordinary matrix trace over the normalized trace of $M$.
+
+For a fixed polynomial matrix $A$ in the projections let
+$f_A(\bp)$ denote its kernel dimension. This includes the
+right-angled weighted Atiyah problem of Okun and Scott
+\cite[\S2]{OS}. In the usual Hecke convention with unnormalized
+generators $T_v$, put
+\[
+       p_v=\frac{q_v}{1+q_v},\qquad
+       P_v=\frac{q_v-T_v}{1+q_v}.
+\]
+The group generator is identified with $1-2P_v$.
+The centered generators are multiples of $T_v$, proving the
+moment rule by the Hecke basis. Right multiplication can be treated
+by passing to the opposite algebra. A \emph{clique polynomial}
+is an integer linear combination of $\prod_{v\in S}p_v$ over
+cliques $S$, including the empty one. Equivalently one can use
+$\prod_{v\in S}(1-p_v)=1/W_S(\bq)$, by expansion.
+
+\begin{theorem}\label{thm:main}
+For any fixed complex polynomial matrix $A$ the function
+$f_A$ is Lipschitz and jointly convex in the coordinates of any
+independent set, with the others fixed. If $\Gamma$ is chordal,
+$f_A$ is the maximum of finitely many clique polynomials.
+\end{theorem}
+
+\begin{theorem}\label{thm:rational}
+For any finite graph and any fixed rational polynomial matrix
+$A$, suppose $p_v=a_v/n_v$ in lowest terms for all $v$. Then
+\begin{equation}\label{eq:lcm}
+           D f_A(\bp)\in\ZZ,\qquad
+           D=\mathop{\rm lcm}_{S\text{ clique}}\prod_{v\in S}n_v .
+\end{equation}
+More generally, fix rational coordinates on $V-I$ where $I$ is
+independent. On this slice $f_A$ is the maximum of a finite list
+of affine functions of $(p_i)_{i\in I}$, each the restriction of
+a clique polynomial.
+\end{theorem}
+
+In particular both conclusions apply to the fixed matrices over
+$\ZZ W$ in the right-angled formulation. Okun and Scott proved
+the infinite dihedral case \cite{OS} and obtained membership
+in the prescribed group at a dense set of rational weights
+\cite{OS2}. The optimization below uses freeness over the link
+algebra. In the setting without edges it is related to the
+minimal kernel property of free variables with prescribed atoms,
+see \cite{ACSY}.
+
+\section{Eliminating independent vertices}
+
+For $S\subseteq V$ denote the von Neumann subalgebra on $S$ by
+$M_S$ and the trace-preserving conditional expectation by $\EE_S$.
+A projection over $M_S$ specifies a submodule also after extension
+to $M$. For a bounded column matrix $B$ with entries in $M$, the
+smallest such projection containing its image is
+\[
+                    \operatorname{supp}\EE_S(BB^*) .
+\]
+Indeed a projection $E$ over $M_S$ contains the image exactly
+when $(1-E)B=0$, which is detected by the trace of
+$(1-E)\EE_S(BB^*)$. Here and below expectations on matrices
+act entrywise. We write $s_S U$ for the corresponding closed
+span over $M_S$ of a submodule $U$, understood as the range of
+this smallest projection. The same notation denotes its extension.
+
+Every matrix kernel in the problem can be presented without
+changing dimension as
+\begin{equation}\label{eq:system}
+ K=\{x:P_{v\tp}A_{v\tp}x=0\quad (v\in V,\ \tp\in\{+,-\})\},
+ \quad P_{v+}=P_v,\quad P_{v-}=1-P_v ,
+\end{equation}
+where the $A_{v\tp}$ are constant matrices. To see this, introduce
+auxiliary variables for subexpressions, using the equations
+$P_v(y-z)=0$ and $(1-P_v)y=0$ for $y=P_v z$. The scalar equations
+can be solved first. The extra variables are uniquely specified by
+bounded operators on the original kernel. The number of variables
+and rows used is bounded in terms of the original sizes, word
+length and graph. Write $p_{v\tp}$ for the trace of $P_{v\tp}$.
+
+\begin{proposition}\label{prop:max}
+Let $I$ be an independent set, $D'=V-I$ and $L_v=\lk_\Gamma v$
+for $v\in I$. Let $E_{v\tp}$ vary through all projections of the
+output size of $A_{v\tp}$ over $M_{L_v}$. Define $X(E)$ over
+$M_{D'}$ by retaining the equations of \eqref{eq:system} outside
+$I$ and replacing the equations at $v\in I$ by the conditions
+$A_{v\tp}x\in\im E_{v\tp}$. Then
+\begin{equation}\label{eq:max}
+       \dim K=\max_E\left\{
+       \dim X(E)-\sum_{v\in I,\tp}p_{v\tp}\dim E_{v\tp}
+                         \right\}.
+\end{equation}
+At the maximizing choice
+$\im E_{v\tp}=s_{L_v}(A_{v\tp}K)$ one has $X(E)=s_{D'}K$.
+\end{proposition}
+
+\begin{proof}
+Independence gives $L_v\subseteq D'$.
+On $X(E)$ the remaining row maps take values in the ranges of
+$P_{v\tp}E_{v\tp}$. Each of these projections has dimension
+$p_{v\tp}\dim E_{v\tp}$, by the tensor product decomposition on
+the star. This proves the lower bound for $\dim K$.
+
+Take the indicated choice of $E$. Write $Z$ for the kernel
+projection and $Y=s_{D'}K$, so $K\subseteq Y\subseteq X(E)$.
+It suffices to prove the map
+\begin{equation}\label{eq:dense}
+          Y\longrightarrow\bigoplus_{v\in I,\tp}
+                 \im(P_{v\tp}E_{v\tp}),\qquad
+          x\longmapsto (P_{v\tp}A_{v\tp}x)_{v,\tp}
+\end{equation}
+has dense image. Its kernel is $K$ and the assertion then follows
+by rank-nullity and the lower bound.
+
+Let $F$ be the projection on the orthogonal complement of this
+image within the target, extended by zero to the full output
+space. Use block rows $F_{v\tp}$. Fix $v\in I$.
+Enlarge the graph product by a centered self-adjoint unitary $h$
+at a new vertex adjacent precisely to $L_v$. In the enlarged
+algebra we have
+\begin{equation}\label{eq:expect}
+                     \EE_V(h b h)=\EE_{L_v}(b),\qquad b\in M .
+\end{equation}
+This follows from the graph-product amalgamated free product
+decomposition at the new vertex \cite[Theorem 3.26]{CF}.
+The decomposition at $v$ in the enlarged graph also gives
+trace-preserving automorphisms $\alpha_t$ fixing every other
+vertex algebra and conjugating $P_v$ by $e^{ith}$, for real $t$.
+Indeed the unitary is in the other free factor and commutes with
+the amalgamating algebra $M_{L_v}$. Thus conjugating the star
+factor preserves amalgamated freeness and the conditional law.
+For example in each alternating centered product the intervening
+elements of the other factor stay centered after conjugation.
+The inverse automorphism is given by $-t$. On every fixed
+element the action is continuous in trace $L^2$ by approximation
+with polynomials.
+
+Put $Z(t)=\alpha_t(Z)$ and $P_{u\tp}(t)=\alpha_t(P_{u\tp})$.
+The kernel identities give
+\[
+              \sum_{u\in I,\tp}
+              F_{u\tp}^* P_{u\tp}(t) A_{u\tp} Z(t)=0 .
+\]
+This also holds with all $P_{u\tp}(t)$ replaced by $P_{u\tp}$
+while retaining $Z(t)$, since the range of $Z(t)$ is in the
+extension of $Y$ and $F$ annihilates \eqref{eq:dense}. These
+identities hold after extension by trace-preserving inclusion,
+since kernel and range projections are given by spectral calculus.
+Subtract and divide by $t$. The derivative of $P_{v\tp}(t)$ at
+zero is $i[h,P_{v\tp}]$ in operator norm, and $Z(t)$ converges
+in trace $L^2$. Using $P_{v\tp}A_{v\tp}Z=0$ and
+$P_{v\tp} F_{v\tp}=F_{v\tp}$ gives
+\[
+                    \sum_\tp F_{v\tp}^* h A_{v\tp} Z=0 .
+\]
+The summands are orthogonal in trace $L^2$. In fact
+$\EE_{L_v}(F_{v+}F_{v-}^*)=0$ entrywise by traciality against
+$M_{L_v}$, since the two projections $P_{v+},P_{v-}$ commute
+with that algebra and are orthogonal. Apply \eqref{eq:expect}.
+Thus the squared norm for each sign is zero. By the same identity
+it is
+\[
+ \operatorname{Tr}\big(
+           F_{v\tp}F_{v\tp}^*\,\EE_{L_v}(A_{v\tp}Z A_{v\tp}^*)
+                   \big).
+\]
+The support of the second positive factor is precisely $E_{v\tp}$,
+which contains the range of $F_{v\tp}$. Trace faithfulness forces
+$F_{v\tp}=0$. This holds for every chosen vertex, as desired.
+\end{proof}
+
+\section{Convexity and finite elimination}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The maximization in \eqref{eq:max} is over a fixed family
+independent of all coordinates on $I$. Each candidate is affine
+in those coordinates and all its slopes have a common bound.
+This proves convexity and, by varying one coordinate at a time,
+the Lipschitz assertion.
+
+For a chordal graph induct along a perfect elimination ordering.
+We prove a uniform statement for a bound on the matrix sizes
+and word lengths. There is a finite list of clique polynomials,
+depending only on those bounds and the graph, such that every
+matrix kernel function is the maximum of a nonempty sublist.
+This is immediate on the empty graph. For a simplicial vertex
+$v$, apply Proposition~\ref{prop:max} with $I=\{v\}$. Its link is
+a clique, hence $M_{L_v}$ is the algebra of functions on the
+binary patterns there. A pair $E$ just chooses scalar projections
+on those patterns. At each choice the cost of the two projections
+is a clique polynomial from a fixed finite list, since the pattern
+weights are products of $p_{u\tp}$ on $L_v+v$ and the scalar ranks
+are bounded integers.
+
+Moreover the equations for $X(E)$ are a polynomial matrix of
+uniformly bounded size and word length on the deletion. Indeed
+each pattern projection on the link is a product of signed
+projections there. Apply the uniform induction hypothesis to the
+kernel on the deletion and subtract the costs. The union over
+all the choices of the resulting sublists still lies in a fixed
+finite list. Its maximum is \eqref{eq:max}, completing the induction.
+\end{proof}
+
+\section{The denominator and rational slices}
+
+\begin{lemma}\label{lem:finite}
+Let $G$ be a graph product of finite groups $H_v$ on $\Gamma$.
+It is virtually compact special, and the least common multiple
+of the orders of its finite subgroups is
+$\mathop{\rm lcm}_{S\text{ clique}}\prod_{v\in S}|H_v|$.
+\end{lemma}
+\begin{proof}
+Here are details for nontrivial vertex groups, after omitting
+any trivial ones. Use the cubical complex whose vertices are
+$gH_S$, with $S$ a clique, $H_S=\prod_{v\in S}H_v$. Cubes are
+the Boolean intervals in this coset poset. At $gH_S$ the link
+is the join of the discrete sets $H_v$, $v\in S$, for downward
+directions and the clique complex on the common neighbors
+outside $S$ for upward directions. This follows by choosing a
+subcoset in each coordinate removed from $S$ and any commuting
+set of additional coordinates. In particular the links are flag.
+
+The complex is simply connected. One may replace a loop by one
+on group elements, with each step through a coset of a single
+vertex group. Indeed choose a group element at each coset on
+the loop and connect the chosen elements along successive
+inclusions by such paths in the larger coset. All replacements
+are homotopies because the subcomplex below any coset is
+contractible, as seen in the order subdivision with its maximum.
+The group presentation now suffices, since the multiplication
+and commutation relations lie below cosets of cliques.
+Thus the complex is CAT(0). A finite subgroup fixes a point, so
+it preserves the unique open cube containing that point and fixes
+its top vertex. This proves the order assertion.
+
+The kernel of $G\to\prod_v H_v$ acts freely, since the map is
+injective on all coset stabilizers. Its quotient is the following
+finite cubical complex. In a product of finite stars with leaves
+$H_v$ and one center for each color, retain cells whose nonleaf
+coordinates form a clique. Indeed the orbit of a coset $gH_S$
+records the centers in $S$ and the outside coordinates of the
+product image of $g$. Intervals give the cubes just described.
+Orient edges toward their centers and label each by its vertex
+and leaf. These labels give a cubical local isometry to the
+Salvetti complex with one generator per label and commutations
+on adjacent colors. The link maps are injective with full image
+since incident directions span cubes exactly for distinct
+pairwise adjacent colors. This gives compact specialness of
+the quotient, as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rational}]
+For a projection of trace $p_v$ in each $\QQ H_v$, the joint
+moments in the ordinary group trace of the graph product are the
+desired ones. Indeed centered elements have zero identity
+coefficient, so a product along a reduced word has zero trace
+by the graph product normal form. Matrix ranks are determined
+by these moments, by taking the spectral measure of $A^*A$.
+Schreve's theorem \cite[Theorem 1.2]{Sch} and Lemma~\ref{lem:finite}
+therefore give a denominator bound. We specify two choices of
+groups so only integral group-ring matrices, after clearing
+denominators, are needed. Rectangular matrices may be padded
+with zero rows or columns.
+
+Write $p_v=a/n$ in lowest terms, suppressing v.
+First take $H_v=C_n\times (C_2)^m$. In the $2^m$ rational
+character summands of the second factor take full, trivial-character
+or zero projections on the first. For sufficiently large $m$,
+$a2^m$ is a sum of $2^m$ entries from $\{n,1,0\}$, by Euclidean
+division and $a<n$. This realizes the desired trace.
+Second take $C_n\times (C_3)^m$. The second factor contributes
+one trivial character and $(3^m-1)/2$ conjugate pairs, with the
+projection onto each pair rational. In the trivial summand take
+first-factor rank $a\bmod 2$. Half the remaining rank
+$(a3^m-(a\bmod2))/2$ is again a sum of $(3^m-1)/2$ entries
+from $\{n,1,0\}$ for sufficiently large $m$, to be used on the
+pairs. These constructions give integrality of $Df_A$ times a
+power of two and times a power of three. This proves
+\eqref{eq:lcm}. At the fixed rational coordinates the integer
+span of the clique monomials is exactly $D^{-1}\ZZ$. In fact
+$1/n_v$ is an integer linear combination of $1$ and $p_v$, so
+all the reciprocal clique denominators occur in this span.
+Their integer span is $D^{-1}\ZZ$ by B\'ezout.
+
+Now fix rational weights outside $I$ and write $D_0$ for the
+corresponding least common multiple on $V-I$. On a common
+grid of denominator $q$ in the remaining coordinates,
+$g=D_0 f_A$ has values in $q^{-1}\ZZ$, because every clique
+contains at most one member of $I$. By Theorem~\ref{thm:main}
+the function $g$ is convex and Lipschitz on this slice. At a
+differentiability point $x$ in the open cube choose grid points
+$y_q$ within $O(1/q)$ of $x$. Then
+\[
+            q\big(g(y_q+e_i/q)-g(y_q)\big)
+                     \longrightarrow \partial_i g(x).
+\]
+Thus every component of the gradient is an integer. Subtract
+the corresponding linear function, and let $c$ be the remaining
+value at $x$. Differentiability shows that the distance from
+$qc$ to the integers tends to zero as $q$ runs over all large
+integers. Subtracting successive approximations gives
+$c\in\ZZ$. The supporting affine functions at differentiability
+points thus belong to a finite list, by the Lipschitz and value
+bounds. They recover $g$ by taking the maximum since
+differentiability points are dense.
+
+After dividing by $D_0$, the constant terms are in the required
+clique span. To sharpen each slope bound, retain only affine
+functions attaining the maximum on open sets. These suffice by
+continuity, since the equality hyperplanes between distinct
+functions have empty interior. Fix rational coordinates of the
+other variables in $I$ at an interior point of such an open set.
+For grids in $p_i$ of denominator $q$ divisible by all fixed
+denominators, the full least common multiple divides
+$q D_{L_i}$, where $D_{L_i}$ is calculated just on the link
+of $i$. Indeed choose $q$ also divisible by the fixed clique
+denominators outside $i$. Differences at consecutive grid points
+show that the slope belongs to $D_{L_i}^{-1}\ZZ$.
+The reciprocal-denominator argument on the link now supplies
+exactly the clique expansion after multiplication by $p_i$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{ACSY}
+O.~Arizmendi, G.~C\'ebron, R.~Speicher and S.~Yin,
+\emph{Universality of free random variables: atoms for
+non-commutative rational functions}.
+\href{https://arxiv.org/abs/2107.11507}{arXiv:2107.11507}.
+
+\bibitem{CF}
+M.~Caspers and P.~Fima,
+\emph{Graph products of operator algebras},
+J. Noncommut. Geom. \textbf{11} (2017), 367--411.
+\href{https://ems.press/content/serial-article-files/30688}{Article}.
+
+\bibitem{OS}
+B.~Okun and R.~Scott, \emph{The Atiyah conjecture for the
+Hecke algebra of the infinite dihedral group}.
+\href{https://arxiv.org/abs/1202.6285}{arXiv:1202.6285}.
+
+\bibitem{OS2}
+B.~Okun and R.~Scott, \emph{On Atiyah conjecture for
+right-angled Hecke--von Neumann algebras}.
+\href{https://bpb-us-w2.wpmucdn.com/sites.uwm.edu/dist/1/154/files/2016/05/os3-14juicd.pdf}{Preprint}.
+
+\bibitem{Sch}
+K.~Schreve, \emph{The strong Atiyah conjecture for virtually
+cocompact special groups}, Math. Ann. \textbf{359} (2014), 629--636.
+\href{https://arxiv.org/abs/1305.1071}{arXiv:1305.1071}.
+\end{thebibliography}
+\end{document}

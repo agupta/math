@@ -1,0 +1,465 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,xcolor}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=1.06in]{geometry}
+\definecolor{deep}{RGB}{11,70,104}
+\usepackage[colorlinks=true,urlcolor=deep,linkcolor=deep,citecolor=deep]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\A}{\mathcal A}
+\newcommand{\hq}{\widehat}
+\newcommand{\qp}{\mathsf P}
+\newcommand{\Ex}{\mathsf E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\lcm}{\operatorname{lcm}}
+
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\alg}{\mathsf A}
+\newcommand{\op}{\mathcal L}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\rr}{\mathbf r}
+\newcommand{\pol}{\Pi}
+\newcommand{\sect}[1]{\medskip\noindent\textbf{#1.}\ }
+\title[The sharp cost of the second step]{The sharp cost of the second step\\
+Which polynomial identities can a torus miss?}
+\author{Anish Gupta}
+\date{December 13, 2026}
+\begin{document}
+\begin{abstract}
+A commutator can detect an identity on two samples of a
+polynomial progression even when ordinary identities have
+smaller degree. We determine the entire space of leading
+terms that can occur at a position of fixed scalar complexity.
+A single example for each order realizes every allowed
+two-variable leading term at once. The largest degree at the
+second step is asymptotically three halves the scalar degree.
+We also prove that the loss over all steps is strictly less
+than a factor of three. The proofs are polynomial algebra.
+The connection to ergodic averages uses the separate realization
+theorem for polarized complexity.
+\end{abstract}
+\maketitle
+
+\section{The extremal problem}
+
+Let $P_j(X,Y)=X+Q_j(Y)$, $0\le j\le t$, where the $Q_j$
+are distinct integer polynomials with $Q_j(0)=0$ and $Q_0=0$.
+Fix a position $i$. For a positive integer $h$ consider identities
+\begin{equation}\label{eq:rel}
+     \sum_j R_j(P_j(z_1),\ldots,P_j(z_h))=0,\qquad
+              z_l=(X_l,Y_l),\quad R_j\in\Q[U_1,\ldots,U_h].
+\end{equation}
+The $z_l$ are independent variables. Denote the largest possible
+total degree of $R_i$ by $s_h$, taking zero if there is no
+positive degree. Unused variables are allowed. The first term
+$A=s_1$ is the algebraic complexity at $i$ of
+\cite[\S4]{K}; write $\pol_i=\sup_h s_h$. These agree with
+the definitions in \cite{P} by setting unwanted variables to
+zero and applying inclusion-exclusion.
+
+The algebra below is self-contained. Here is its application.
+By the realization theorem in the companion draft \cite{P},
+$s_h$ is the largest characteristic order needed at $i$ for
+totally ergodic affine nilsystems with connected group of
+step at most $h$. Thus $s_1$ measures what affine tori see.
+The unrestricted $\pol_i$ equals both the totally ergodic
+Host--Kra complexity and the prime-field true complexity.
+This makes the size of the gap in the proposed equalities
+of \cite[Conjecture 1.9]{K}, \cite[Problem 33]{K3} a concrete
+extremal question. All comparisons below are at a \emph{fixed
+position}. In particular a large gap here need not be a large
+gap between the maxima over positions.
+
+\begin{theorem}[Complete two-variable extremizers]\label{thm:sharp}
+Let $A\ge0$. If $D>A$, the leading homogeneous part at position
+$i$ of degree $D$ in a two-sample relation must belong to
+\begin{equation}\label{eq:ideal}
+ \mathcal I_{A,D}=
+ \{B\in\Q[u,v]_D:(uv)^{D-A}(u-v)^{D-A+1}\ \text{divides } B\},
+\end{equation}
+where $[\,\cdot\,]_D$ denotes homogeneous degree.
+For each $A\ge3$ there is a \emph{single} finite progression,
+position $*$ of algebraic complexity $A$, and signed rational
+row $(c_j)$ with $c_*\ne0$, such that
+\begin{equation}\label{eq:all}
+    \sum_j c_j B(P_j(z),P_j(z'))=0
+                \qquad(D>A,\ B\in\mathcal I_{A,D}).
+\end{equation}
+Consequently the largest possible second order $s_2$ at a
+position with scalar order $A$ is
+\[
+             \boxed{\max\{A,\lfloor(3A-1)/2\rfloor\}.}
+\]
+\end{theorem}
+
+For $A\le2$ the upper bound forces equality. Examples of
+scalar order $A$ exist for every $A$, by taking $A+2$ consecutive
+linear forms $X+jY$. Indeed their powers of each fixed
+degree have the ranks of Vandermonde matrices, and different
+degrees separate by homogeneity.
+
+\begin{theorem}[All steps]\label{thm:upper}
+If $s_h>s_{h-1}$ for $h\ge2$, then
+\begin{equation}\label{eq:step}
+   \left(\binom{h+1}2-1\right)s_h
+                           \le\binom{h+1}2 s_{h-1}-\binom h2 .
+\end{equation}
+In particular a strict increase requires $s_h\ge h^2$ and
+$s_{h-1}\ge h^2-1$. If $A>0$, then $\pol_i<3A$.
+If $A=0$, then $\pol_i=0$.
+\end{theorem}
+
+For instance $A\le5$ gives $s_2\le7$. No further step can
+increase this value since $s_2$ would need to reach eight.
+Theorem~\ref{thm:sharp} then gives the exact unrestricted
+extremum throughout this range. We make no sharpness claim
+for \eqref{eq:step} when $h>2$.
+
+\section{The derivative that can be integrated}
+
+All orders used above are finite. For completeness, differentiating
+a scalar relation $r=0,\ldots,t$ times in $Y$ gives a system of
+commuting differential operators in $\partial_X$ with symbol
+matrix $M_{rj}=e^{-TQ_j}\partial_Y^r e^{TQ_j}$.
+Its determinant is a polynomial in $T$ with top coefficient
+the nonzero Vandermonde determinant in the $Q'_j$. By the
+adjugate this operator kills each $R_j(P_j)$, bounding scalar
+degrees by $\binom{t+1}2-1$. Freezing other samples bounds
+each individual degree in \eqref{eq:rel} by $A$ at $i$.
+This suffices for fixed $h$.
+
+\begin{lemma}\label{lem:collision}
+Suppose $D=\deg R_i>s_{h-1}=s$ in \eqref{eq:rel} and $h\ge2$.
+Then its leading form $B$ is divisible by
+\begin{equation}\label{eq:div}
+     \prod_{a=1}^h U_a^{D-s}
+           \prod_{1\le a<b\le h}(U_a-U_b)^{D-s+1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $Y_a=0$ and extract powers of $X_a$. Every resulting
+polynomial at $i$ has degree at most $s$, which gives the
+first factors. Setting $z_b=z_a$ gives one power of $U_a-U_b$.
+
+For every $r\ge1$ form
+\[
+ f_j(u,\ldots)=
+        (\partial_b^r R_j)(\ldots,U_a=u,\ldots,U_b=u,\ldots)
+\]
+with the other variables retained. Apply $\partial_{X_b}^{r-1}$
+to the identity. Differentiate once more, first with respect
+to $X_b$ and separately with respect to $Y_b$, then identify
+$z_b=z_a$. We get
+\[
+  \sum_j f_j(P_j(z_a),\ldots)=0,\qquad
+  \sum_j Q'_j(Y_a) f_j(P_j(z_a),\ldots)=0 .
+\]
+These are the two partial derivatives in $X_a,Y_a$ of the
+same sum with $f_j$ replaced by
+$F_j(u,\ldots)=\int_0^u f_j(v,\ldots)\,dv$. At $z_a=0$
+that sum is zero. Thus the primitives themselves give an
+identity on $h-1$ samples. The coefficient of $(U_b-U_a)^r$
+in $B$, expanded at $U_b=U_a$, if nonzero, would give
+$F_i$ degree $D-r+1$. Consequently it vanishes for
+$1\le r\le D-s$. All displayed factors are pairwise relatively
+prime before taking powers.
+\end{proof}
+
+Counting degrees gives \eqref{eq:step} and the necessity
+of \eqref{eq:ideal}. If $d=s_h-s_{h-1}\ge1$ then
+$s_h\ge\binom{h+1}2d+\binom h2$ and
+$s_{h-1}\ge(\binom{h+1}2-1)d+\binom h2$. Even without
+the subtracted term in \eqref{eq:step} we get
+\[
+       s_h\le A\prod_{r=2}^h
+          \frac{r(r+1)}{(r-1)(r+2)}=\frac{3h}{h+2}A.
+\]
+These integer orders stabilize since they are bounded and
+nondecreasing, proving Theorem~\ref{thm:upper}.
+
+\section{A symmetric polynomial on two-value lists}
+
+We prove sufficiency in Theorem~\ref{thm:sharp}. Put
+\[
+       m=A+1,\qquad L=\lfloor(3A-1)/2\rfloor<2m.
+\]
+If $m\le D\le L$, every derivative of total order $D-m$
+of a form in \eqref{eq:ideal} has degree $m$ and is divisible
+by $uv(u-v)^2$. The next lemma gives a simultaneous way
+to erase precisely these contributions while preserving
+a scalar value.
+
+\begin{lemma}\label{lem:T}
+For $m\ge2$ and $E\ge 3m$ there is a homogeneous symmetric
+rational polynomial $T(Z_1,\ldots,Z_m)$ of degree $E$,
+divisible by $Z_1\cdots Z_m$, such that
+\[
+ T(y,\ldots,y)=y^E,\qquad
+ T_j(y,z)=T(\underbrace{y,\ldots,y}_{j},
+            \underbrace{z,\ldots,z}_{m-j})
+\]
+depends affinely on $j$ for $1\le j\le m-1$.
+\end{lemma}
+\begin{proof}
+First choose a homogeneous $H(y,z)$ of degree $E$, divisible
+by $(yz)^{m-1}$, with $H(y,z)\equiv y^E\bmod (y-z)^m$.
+For example expand $y^E/(yz)^{m-1}$ at $y=z$ and keep
+terms of order less than $m$ in $y-z$, then multiply back.
+The bound on $E$ makes every retained term polynomial.
+Prescribe
+\begin{equation}\label{eq:pres}
+ T_j(y,z)=\frac jm H(y,z)+\frac{m-j}{m}H(z,y)
+                         \quad(1\le j\le m-1).
+\end{equation}
+We must interpolate these prescriptions by a symmetric
+polynomial with the desired divisibility.
+
+Divide the prescriptions by $y^j z^{m-j}$ to obtain
+polynomials $S_j$ of degree $E-m$. Write
+\[
+       t=\frac{jy+(m-j)z}{m},\qquad d=y-z,\qquad
+       y=t+\frac{m-j}{m}d,\quad z=t-\frac{j}{m}d .
+\]
+In the full set of variables use $t=m^{-1}\sum Z_i$
+and $w_i=Z_i-t$. Through degree $m-1$ in $d$,
+$S_j$ agrees with the restriction of the expansion
+\begin{equation}\label{eq:jet}
+         \frac{\sum_i(t+w_i)^E}{m\prod_i(t+w_i)}
+\end{equation}
+through degree $m-1$ in $w$. This follows from the
+congruence defining $H$, expanding over $\Q(t)$.
+The truncated expression is a symmetric polynomial since
+a term of $w$-degree $l$ carries $t^{E-m-l}$.
+
+For every remaining degree $m\le l\le E-m$, the prescribed
+coefficient of $t^{E-m-l}d^l$ is a rational function of the
+finite index $j$ in the sense of a table of rational numbers,
+with parity $f(m-j)=(-1)^l f(j)$. It can be realized by
+a symmetric homogeneous polynomial in the $w_i$ of degree $l$,
+times $t^{E-m-l}$. Indeed write $p_k=\sum w_i^k$. The
+restriction of $p_k$ is $d^k$ times
+\[
+ g_k(j)=j(1-j/m)^k+(m-j)(-j/m)^k .
+\]
+For $k\ge2$ this has degree at most $k$, parity $k$ under
+reflection about $m/2$, and a simple zero at $j=0$.
+Thus
+\[
+              g_2^{a-1}g_{l-2a+2},
+                        \qquad 1\le a\le\lfloor l/2\rfloor,
+\]
+are independent by their distinct orders $a$ at zero.
+They form a basis of polynomials of degree at most $l$
+of parity $l$ vanishing at $0,m$, by counting powers of
+$j-m/2$. These interpolate every such table on $1,\ldots,m-1$,
+by ordinary interpolation including zero values at the endpoints
+and imposing parity. Use the corresponding products of $p_k$.
+This completes the symmetric interpolation of $S_j$.
+Multiplying by $\prod Z_i$ gives $T$ with the claimed diagonal
+by \eqref{eq:jet}.
+\end{proof}
+
+
+\section{A signed family of shifts}
+
+A signed sum below has finite rational support and rational
+weights. We apply it to polynomials coefficient by coefficient.
+Choose $E=3m$ and $T$ as in Lemma~\ref{lem:T}.
+
+\begin{lemma}\label{lem:table}
+There is a signed sum $\op$ over polynomials $q(Y)$ of
+degree at most $E$ with $q(0)=0$, such that
+\begin{align}
+       [Y^E]q^k&=0 \quad (1\le k<m)\quad
+                                    \text{on each row},\label{eq:low}\\
+ \op\bigg(\prod_{l=1}^k q(Y_l)\bigg)
+       &=\begin{cases}
+              T(Y_1,\ldots,Y_m)&k=m,\\
+              0&0\le k\le E+L,\ k\ne m .
+          \end{cases}                                  \label{eq:moment}
+\end{align}
+In particular $\op([Y^E]q^m)=1$. For every $B$ in
+\eqref{eq:all},
+\begin{equation}\label{eq:base}
+        \op\big(B(X+q(Y), X'+q(Y'))\big)=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Start with $q_0(Y)=Y+\sum_{r=2}^E b_rY^r$ and freely vary
+$b_2,\ldots,b_{E-m+1}$. For $k=m-1,m-2,\ldots,1$ solve
+$[Y^E]q_0^k=0$ for $b_{E-k+1}$, whose coefficient is $k$.
+The remaining terms use only earlier coefficients.
+In $\prod_{l=1}^m q_0(Y_l)$, a term of total degree $E$
+using exponents $d_l\ge1$ has coefficient
+$\prod_l b_{d_l}$ with $b_1=1$. All these involve only
+the free variables. Distinct unordered partitions give
+distinct monomials, since the number of ones is recovered
+from the other multiplicities. Thus we can prescribe their
+signed means to be the corresponding coefficients of $T$,
+by linear independence and interpolation on a finite rational
+grid.
+
+Now replace $q_0$ by $q(Y)=u q_0(vY)$ and extract
+$[u^m v^E]$ by interpolation on a sufficiently large
+rational grid, through degrees $E+L$ in $u$ and
+$E(E+L)$ in $v$. This preserves \eqref{eq:low} and gives
+\eqref{eq:moment}. Diagonal evaluation gives
+$\op([Y^E]q^m)=1$.
+
+In the expansion in $q(Y),q(Y')$ of the left side of
+\eqref{eq:base} only degree $m$ survives. Its coefficients
+in $X,X'$ before applying $\op$ are scalar multiples of
+derivatives of $B$ of order $D-m$. As observed above, every
+such derivative $\sum_{j=1}^{m-1} a_j u^jv^{m-j}$ is divisible
+by $uv(u-v)^2$. Thus $\sum a_j=\sum ja_j=0$. By
+\eqref{eq:pres}, $\sum a_j T_j=0$ as required.
+\end{proof}
+
+\section{Making the scalar test see one position}
+
+We must still arrange that a single position cannot occur with
+degree $m$ in \emph{any} scalar relation. A nonzero scalar
+moment under one signed sum does not by itself achieve this.
+We will construct an operator taking a scalar identity to the
+$m$th derivative of its polynomial at one position.
+
+\sect{High powers}
+Choose an integer $R>2L+2$,
+$K=R^{m(E-m+1)}$, and let $H$ be a multiple of $K$ larger
+than $(E+2)K$. Introduce $m$ new coefficients in each
+block $j=m,\ldots,E$. Put
+\[
+ \begin{split}
+ e_{jl}&=H+R^{m(j-m)+l-1}\qquad (1\le l\le m),\qquad
+ w_j=\sum_{l=1}^m e_{jl},\\
+ Q(Y)&=q(Y^K)+\sum_{j=m}^E\sum_{l=1}^m r_{jl}Y^{e_{jl}},\qquad
+ z_j=\prod_{l=1}^m r_{jl}.
+ \end{split}
+\]
+A sum of exponents occurring in $Q$ can equal $w_j$ only
+by taking the entire indicated block once. In fact
+$w_j<(m+1)H$ so there are at most $m$ new exponents.
+Reduction modulo $K$ and base $R$ digits force exactly those
+$m$ entries, leaving no room for old terms. In a formal variable
+$\tau$ use
+\[
+       \dd_\tau=[Y^{EK}]+\sum_{j=m}^E
+                            \tau^{j-m}[Y^{w_j}].
+\]
+Since $H>EK$ and \eqref{eq:low} holds,
+\begin{equation}\label{eq:detector}
+       \dd_\tau \exp(\tau Q)=
+       \sum_{j=m}^E \tau^j \left(\frac{[Y^E]q^j}{j!}+z_j\right).
+\end{equation}
+For each original row we therefore impose
+\[
+                         z_j=-[Y^E]q^j/j! .
+\]
+
+\sect{Distributing a fixed product}
+For each block take a signed sum of mass one on the indicated
+product fiber. On block $m$ require the mean of every monomial
+of degree at most $L$ missing at least one variable to be one.
+On blocks $j>m$ require the corresponding means to agree with
+evaluation at zero. Such sums exist. For $z_j\ne0$ eliminate
+the last variable by division. Two exponent vectors give
+proportional Laurent monomials only if they differ by a
+multiple of $(1,\ldots,1)$. Among vectors with minimum zero
+this means equality. Interpolate on a rational grid avoiding
+zero, after multiplying by a common monomial. When $z_j=0$
+use the zero point on blocks $j>m$. On block $m$ use the
+sum on the proper subset indicators $\ind_S\in\{0,1\}^m$
+with weights $(-1)^{m-|S|+1}$. Inclusion-exclusion gives the
+required moments, including the mass.
+
+Because $L<2m$, a monomial using all $m$ variables has some
+exponent exactly one. Dividing by the full product leaves
+a monomial missing at least one variable. Hence on block $m$
+the mean of every full-support monomial through degree $L$
+is $z_m$. On any later block the only full-support monomial
+that can have nonzero mean is the product itself, of mean $z_j$.
+Use the product of these signed sums on each original row
+and then take the original weighted sum $\op$. Call the
+result on shifts $Q$ the first family. Its rows all have
+zero output in \eqref{eq:detector}.
+
+\sect{One exceptional row}
+For $S\subseteq\{1,\ldots,m\}$ put
+$Q_S=\sum_{l\in S}Y^{e_{ml}}$. Add a second family consisting
+of these shifts with weights $(-1)^{m-|S|}/m!$. All rows
+in both families have zero output in \eqref{eq:detector}
+except $*=Q_{\{1,\ldots,m\}}$, with output $\tau^m$.
+Its weight is $1/m!$.
+
+We verify \eqref{eq:all} exactly. In the first family initially
+replace all the new coefficients by one on block $m$ and
+zero on later blocks. The signed average would then vanish
+by \eqref{eq:base}, substituting $Y^K,(Y')^K$ for $Y,Y'$
+and translating $X,X'$ by the two fixed sums of new powers.
+Compare the actual average term by term in $B(X+Q(Y),X'+Q(Y'))$.
+Only terms containing a full block can differ, and there
+cannot be two full blocks. For a later block the only possible
+new contribution has a factor $z_j$, a homogeneous expression
+of degree $j>m$ in the coefficients of $q$. Its mean, even
+times any further old factors, is zero by \eqref{eq:moment}.
+
+For a full block $m$ the change in the mean on each row is
+$z_m-1$ times the other factors evaluated at the initial
+replacement. A term with $k>0$ further old factors has zero
+mean under $\op$, since $k\le L-m<m$ and $m+k>m$.
+For $k=0$ the mean change is $-1/m!$, since $\op(1)=0$ and
+$\op([Y^E]q^m)=1$. Thus the discrepancy consists of exactly
+$-1/m!$ times all terms using the full block $m$ with no
+old or later factors. Inclusion-exclusion on the second
+family cancels precisely these terms. This proves the
+claimed identity for every $B$ at once.
+
+Combine equal shifts and discard rows of weight zero, retaining
+the zero shift if needed. The exceptional row cannot be merged
+away by \eqref{eq:detector}. For any scalar identity
+$\sum_j F_j(X+Q_j(Y))=0$, apply $\dd_{\partial_X}$ to both
+sides. Since $F_j(X+Q_j(Y))=\exp(Q_j(Y)\partial_X)F_j(X)$,
+\eqref{eq:detector} gives $F_*^{(m)}(X)=0$. Hence $s_1\le m-1$.
+On the other hand \eqref{eq:all} includes the degree $m$
+form $uv(u-v)^{m-2}$. Taking $Y'=0$ and extracting $[X']$
+gives a scalar relation of degree $m-1$ at $*$. Thus $s_1=A$.
+
+Finally multiply all shifts by a common integer to clear
+denominators. This preserves scalar degrees by rescaling $X$
+and preserves \eqref{eq:all} by homogeneity. A nonzero form
+in \eqref{eq:ideal} exists at $D=L$ since $3(L-A)+1\le L$.
+This completes Theorem~\ref{thm:sharp}.
+
+\begin{thebibliography}{9}
+\bibitem{K} B. Kuca, \emph{On several notions of complexity of
+polynomial progressions},
+\href{https://arxiv.org/abs/2104.07339v2}{arXiv:2104.07339v2}.
+\bibitem{K3} B. Kuca, \emph{Joint ergodicity---40 years on},
+\href{https://arxiv.org/abs/2603.18974}{arXiv:2603.18974}.
+\bibitem{P} \emph{What polynomial progressions see.
+Polarization and true complexity}, private companion draft,
+December 2026, Theorems 1.2--1.3, file \texttt{polarized.tex}.
+\end{thebibliography}
+\end{document}

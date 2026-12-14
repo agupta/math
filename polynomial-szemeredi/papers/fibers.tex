@@ -1,0 +1,1315 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,xcolor}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=1.06in]{geometry}
+\definecolor{deep}{RGB}{11,70,104}
+\usepackage[colorlinks=true,urlcolor=deep,linkcolor=deep,citecolor=deep]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\A}{\mathcal A}
+\newcommand{\hq}{\widehat}
+\newcommand{\qp}{\mathsf P}
+\newcommand{\Ex}{\mathsf E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\dens}{\operatorname{dens}}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\fg}{\mathfrak g}
+\newcommand{\fh}{\mathfrak h}
+\newcommand{\fw}{\mathfrak w}
+\newcommand{\BC}{\mathcal B}
+\newcommand{\sph}{\mathcal W}
+\newcommand{\ar}{\mathfrak a}
+\title[Displacing a difference]{Displacing a common difference\\
+and a sharp Fourier bound for polynomial progressions}
+\author{Anish Gupta}
+\date{December 13, 2026}
+\begin{document}
+\begin{abstract}
+Consider one distant point $x+P(y)$ of degree $d$ and $m$ points
+$x+a_i y$ in a short interval. Even a single character at the
+distant point can be detected perfectly by the other points if
+$m>d$. We give a local description of everything they can detect
+when $m\le 2d$. On suitable arithmetic cells their joint output is,
+up to small mean error, an absolutely convex combination of characters.
+The coefficient budget is one, and drops to the mass of any
+prescribed bounded weight of lower degree on the difference.
+Both the budget and the threshold $2d$ are sharp.
+
+For recurrence we construct joint laws of long progressions
+in which one can pin the degree-$d$ part of the difference to zero,
+keeping every individual marginal. One can restore the missing
+part along any subprogression by moving the individual observations
+through one common action, with different speeds.
+This gives bounds of fixed exponential height in the polynomial
+Szemer\'edi theorem over the integers for any $m\le 2d$
+and any $P$ with $P(0)=0$.
+\end{abstract}
+\maketitle
+
+\section{The two thresholds}
+
+Let $\T=\R/\Z$, $e(t)=\exp(2\pi i t)$ and $[N]=\{1,\dots,N\}$.
+Fix distinct integers $a_0=0,a_1,\ldots,a_{m-1}$, and $d\ge2$.
+A bound is \emph{elementary} in $U\ge 2$ if it is at most
+$\exp^{(C)}(U^C)$ for a fixed $C$, with $\exp^{(C)}$ denoting
+$C$-fold iteration. Constants may depend on the fixed pattern.
+\begin{theorem}\label{rec}
+Suppose $m\le 2d$ and $P_0\in\Z[Y]$ has degree $d$ and $P_0(0)=0$.
+For $0<\delta\le1/2$ there is a threshold elementary in $1/\delta$
+such that every subset of $[N]$ of density at least $\delta$ above
+that threshold contains the distinct points
+\begin{equation}\label{pattern}
+           (x+a_i y)_{0\le i<m},\qquad x+P_0(y),\qquad y>0 .
+\end{equation}
+\end{theorem}
+One can always translate a linear slope to zero at the cost
+of changing the linear term of $P_0$. It suffices to treat
+$d+1\le m\le2d$ by adjoining slopes if necessary.
+An example beyond the scope of individual positive lifts
+\cite{Lift} is
+\[
+       x,\ x+y,\ x+2y,\ x+3y,\ x+y^2 .
+\]
+Indeed, even if any one of the four linear observations is
+deleted, the remaining three can still detect every Fourier
+character of the last point. A positive replacement of just
+the deleted observation that spreads out the last point on a
+long arithmetic progression is impossible \cite[\S5]{Lift}.
+The phenomenon begins with $m=d+2$. The device here moves a
+whole progression at once.
+
+\subsection*{A sharp local bound}
+Write
+\[
+ P(y)=\textstyle\sum_{i=1}^d b_i y^i,\quad
+  b_i\in\Z,\quad b_d=\sigma Q,\quad Q\in\N,\quad \sigma=\pm1,\quad
+ |b_i|\le C_* Q,\quad M=\lfloor (N/Q)^{1/d}/J\rfloor
+\]
+with $C_*$ fixed and $J\ge1$. The coefficient $Q$ will be
+unbounded. Call $w$ a weight of complexity $k$ if
+$w(y)=\psi(\sum_{j<d}\xi_j y^j)$ for $\xi_j\in\T^k$ and
+$\psi:\T^k\to[0,1]$ of Lipschitz constant at most $k$
+for the sup metric. We allow the constant weight.
+Set $p_w=\E_{y\in[M]}w(y)$ and, for arbitrary $1$-bounded
+complex inputs, set
+\[
+ D_w(n)=\E_{y\in[M]}w(y)\prod_i u_i(n-P(y)+a_i y).
+\]
+For $W,H\in\N$, partition $[N]$ by residues modulo $W$, splitting
+each residue into intervals of between $H$ and $2H$ terms.
+Write $\mathcal P$ for any such partition and put
+\[
+ e_\mathcal P(h)=N^{-1}\sum_{I\in\mathcal P}\sup_{\theta\in\T}
+                     \left|\sum_{n\in I} h(n)e(\theta n)\right|.
+\]
+
+\begin{theorem}\label{spectral}
+Let $m\le 2d$ and $0<\epsilon\le1/2$. There are positive
+integers $A,C$ and $0<\rho\le1/4$ with $A,C,\rho^{-1}$
+elementary in $J+k+1/\epsilon$ such that for
+\[
+ N\ge C' Q^{A'},\qquad W=C Q^A,\qquad H=\lfloor\rho N/W\rfloor
+\]
+with $C',A'$ of the same type, $H\ge1$ and
+\begin{equation}\label{sbound}
+   \left|N^{-1}\sum_{n\in[N]}D_w(n)h(n)\right|
+          \le p_w e_\mathcal P(h)+\epsilon
+                         \qquad (|h|\le1).
+\end{equation}
+Equivalently, on the cells $I$ there exist sums $g_I(n)=
+\sum_\theta b_{I,\theta} e(\theta n)$ with
+$\sum_\theta |b_{I,\theta}|\le p_w$ and
+$N^{-1}\sum_I\sum_{n\in I}|D_w(n)-g_I(n)|\le\epsilon$.
+\end{theorem}
+
+The equivalence is separation in finite dimensions. The absolutely
+convex hull on each cell is compact, and the normalized $\ell^1$
+error ball has support function $\epsilon\|h\|_\infty$.
+For $m<d+1$ adjoin constant inputs.
+The coefficient $p_w$ is necessary by the all-ones example.
+There is also a precise reason for $2d$. Every polynomial
+in $(x,y)$ of total degree at most $m-1$ is a sum of univariate
+polynomials in the $x+a_i y$, by Vandermonde in each homogeneous
+degree. Thus for $m\ge 2d+1$ one can make $D_1(n)=e(\theta n^2)$
+for any irrational $\theta$. Taking $h(n)=e(-\theta n^2)$ and
+$Q=1$, any fixed $W,\rho>0$ give $e_\mathcal P(h)=o(1)$.
+Indeed one van der Corput differencing with fixed shifts gives
+geometric sums tending to zero uniformly in the linear frequency,
+then one lets the number of shifts tend to infinity.
+Even a fixed larger budget fails. At $m=d+1$ the same
+Vandermonde observation already gives every linear phase as an
+output.
+
+\subsection*{What needs to be added to earlier results}
+The prime-field true complexity results of Kuca
+\cite[Theorems 1.6--1.7]{Kuca} already exhibit the importance
+of linear bias at the last site in this range. The duality
+argument in \cite[\S\S2--3]{Lift} detects large signed outputs on
+integer progressions. Neither a large-coefficient inverse theorem
+nor a decomposition with cost depending on $\epsilon$ gives
+\eqref{sbound}. The sharp constant allows the lower-degree
+weight to be chosen \emph{after} a Fourier model of the last input.
+Its mass can be far smaller than the error used to construct that
+model. Quantitative transference \cite{AS} applies to different
+systems. For the distinction between a cubic and a square after
+three linear terms see \cite[pp.~1--3]{BGS}.
+
+We use standard nilmanifolds and their joint progression groups,
+in particular the Lie algebra description of Altman \cite{Alt}.
+These groups alone do not give the bound. We read a degree-$d$
+difference as an observable of their Haar laws. Two displacements
+of this observable leaving complementary sets of positions fixed
+give the coefficient budget. Pinning and restoring the observable
+gives a positive count. The conditional laws and the two uses of
+their symmetry are described first.
+
+
+\section{A phase carried by a progression}\label{disp}
+
+Fix integer positions $j$ in a finite interval $\mathcal J$.
+The following structure on a probability law is useful. An
+observation at $j$ is a bounded function $F_j$ on the sample
+space. The law is invariant under an action $A(p)$ of the
+additive group of polynomials $p$ of degree $\le d$ with
+coefficients in a real vector space $E$. We require
+\begin{align}
+ F_j(A(p)\omega)&=F_j(A(p(j))\omega),\label{site}\\
+ S(A(p)\omega)&=S(\omega)+\pi([Y^d]p) .\label{phase}
+\end{align}
+Here $p(j)$ denotes a constant polynomial on the right,
+$S$ takes values in a torus, and $\pi$ is a linear map into its
+Lie algebra followed by reduction modulo one. We call $S$ a
+\emph{displaceable phase}. We also allow observations fixed by
+every displacement. All spaces below can be taken compact metric
+with continuous actions and observations, or finite mixtures
+thereof, using measurable choices for conditioning. Write
+$F_j(r)$ for $F_j\circ A(r)$.
+
+\begin{lemma}[Two masks]\label{two}
+Suppose $S$ has coordinates $S_\theta$ indexed by a finite set,
+and group indices into classes $C$ according to equality of
+their real linear functions $\pi_\theta$ on $E$.
+For at most $2d$ marked positions with $|F_j|\le1$,
+invariant coefficients $b_\theta$ and invariant $w\ge0$,
+\begin{equation}\label{maskineq}
+ \left|\E w\prod_j F_j\sum_\theta b_\theta e(S_\theta)\right|
+ \le \E w\max_C\left|\sum_{\theta\in C}b_\theta e(S_\theta)\right| .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Partition the marked positions into two sets of size at most $d$.
+Take monic polynomials $p,q$ of degree $d$ each vanishing on one
+set. Act by $p r+q s$ with independent $r,s$ uniform on a large
+box in $E$. For fixed $\omega$ the product splits as $U(r)V(s)$
+with $|U|,|V|\le1$. A class with linear function $\chi$ gains
+$e(\chi(r))e(\chi(s))$. The coefficient of that class after
+averaging is thus a product of two Fourier averages.
+The sum of their absolute products is at most $1+o(1)$ by
+Cauchy--Schwarz. Indeed the Gram matrix of the finitely many
+distinct characters for either average tends to the identity
+as the boxes grow. Use invariance, then take the limit.
+\end{proof}
+
+\begin{lemma}[Pinning]\label{pin}
+Suppose $E=V$ is a rational subspace of $\R^k$ and $\pi$ is
+the natural projection onto its image $T$ in $\T^k$. Choose
+measurably a point $S_0$ on each coset of $T$, nearest to zero.
+There is a law with $S=S_0$ having the following properties.
+\begin{enumerate}
+\item At each single position the joint law of the process
+$(F_j(r))_{r\in V}$ and all invariant observations is unchanged.
+The new law is invariant under constant displacements.
+\item Displacing the new sample by any independent random
+polynomial whose leading coefficient projects to Haar measure
+on $T$ restores the original law.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Take a measurable lift $u(S)$ of $S-S_0$ into $V$ and put
+$\omega_0=A(-Y^d u(S))\omega$. Such selections exist, for
+example by successive minimization of coordinates in compact
+fibres, using a closed fundamental parallelepiped for lifts.
+The joint law of $(\omega_0,S)$ is unchanged by any displacement
+of the first coordinate whose leading coefficient projects to
+zero. This follows by commutation and the invariance of the
+original law. Consequently such displacements may also depend
+measurably on $S$, first by simple approximation and then by
+continuity. In particular one can replace $Y^d$ by $(Y-j)^d$
+when pinning. This proves the first claim.
+
+For any $v\in V$, apply $A(Y^d v)$ before pinning. The resulting
+pair differs from $(\omega_0,S+\pi(v))$ by just such a
+displacement of the first coordinate depending on $S$.
+Thus conditional on $\omega_0$ the variable $S$ is uniform
+on its coset, by averaging in $\pi(v)$. Undoing the pin by
+$Y^d u(S)$ now proves the second claim since only the leading
+coefficient modulo the lattice matters. Indeed the pinned law
+conditional on the coset is invariant under all displacements
+in this kernel by the same commutation argument. All arguments apply
+unchanged when $T$ is trivial.
+\end{proof}
+
+
+\begin{prop}[Restoration along subprogressions]\label{restore}
+Let $m\ge d+1$ and $0<\tau<1/2$. There exist $K\ge d$ and $c>0$ with
+$K,c^{-1}$ elementary in $1/\tau$ only, apart from the pattern,
+with the following property. Use positions $0,\ldots,K$ in
+Lemma~\ref{pin}. Take $0\le F_j\le1$, invariant $v_j\in\T^k$
+and an $L_0$-Lipschitz function $G:\T^k\to[0,1]$, $L_0\ge1$.
+With $j$ uniform independently of the sample, suppose
+\[
+ \E F_jG(v_j)\ge \tau,\qquad
+ \E\dist(S,T)\le\zeta,\qquad
+ \left|\E\phi(v_j)-\int_T\phi\right|\le\zeta
+ \quad(0\le\phi\le1,\ \Lip(\phi)\le1).
+\]
+Here $\zeta>0$ can be chosen with reciprocal elementary in
+$1/\tau+L_0$. Then
+\begin{equation}\label{sumgood}
+ \sum_{i,t}\E\left[G(v_i+t^d S)\prod_{a} F_{i+a t}\right]\ge c ,
+\end{equation}
+where $a$ ranges over the prescribed slopes and the sum is over
+$t>0$, $i+a t\in\{0,\ldots,K\}$ for all $a$.
+\end{prop}
+\begin{proof}
+We use Gowers \cite[Theorem 1.3]{Gow}, including its explicit
+dependence on length. In particular the threshold for finding
+a progression of length $b$ at density $\gamma$ is elementary
+in $b+1/\gamma$. All choices below involve a fixed number of
+applications.
+
+First choose $L$ such that in any probability system with a
+measure-preserving invertible transformation $U$ and observable
+$0\le F\le1$, $\E F\ge \tau/4$, we have
+\begin{equation}\label{stat}
+ \E_{\ell\in[L]}\E\prod_a F\circ U^{\ell a^d}\ge c_1
+\end{equation}
+with $L,c_1^{-1}$ elementary in $\tau^{-1}$. Indeed sample
+$U^j$ for $j\in[L]$. With probability $\gg\tau$ at least
+a proportion $\tau/16$ of the entries are $\ge\tau/8$.
+Find the translate and positive dilate of $\{a^d\}$ by
+Szemer\'edi's theorem at the length of its integer span,
+and sum over at most $L^2$ start and step choices, using
+stationarity. Repeated offsets cause no problem.
+
+Write
+\[
+ B(v)=\int_T\prod_{\ell=1}^L G(v+\ell z)\,dz .
+\]
+For some $b>0$ with $b^{-1}$ elementary in $\tau^{-1}$,
+the Haar measure in $T$ of
+$\{v:G(v)\ge\tau/32,\ B(v)<b\}$ is less than $\tau/32$.
+Otherwise sample $v_0+j z$ for $j$ in a long interval of
+elementary length $D$ with $v_0,z$ independent Haar on $T$.
+With probability $\gg\tau$ this set occurs at density at least
+$\tau/64$, so there is an arithmetic progression of $L+1$
+such visits. For each fixed start and positive step, the value
+and increment in $T$ are independent Haar by connectedness.
+Thus for some fixed choice
+$\int_{\{B<b\}}B\gg\tau(\tau/32)^L/D^2$, impossible for
+small enough $b$.
+
+Use now the pinned law. The one-position hypotheses are
+unchanged by Lemma~\ref{pin}. The function
+$G(v)(1-B(v)/b)_+$ is bounded by one and Lipschitz with
+constant at most $L_0(1+L/b)$. Its integral on $T$ is at
+most $\tau/16$. Taking $\zeta$ small enough therefore gives
+$\E F_j\ind_{B(v_j)\ge b/2}\ge\tau/2$.
+On a set of $(j,v_j)$ of probability at least $\tau/4$ we
+have both $B(v_j)\ge b/2$ and conditional mean of $F_j$
+at least $\tau/4$. Conditional laws here are invariant under
+the constant displacements, since $v_j$ is fixed by them
+(use a countable dense subgroup and continuity).
+
+Take $u$ a measurable real lift of a uniform point of $T$ and
+$\ell$ uniform on $[L]$, independent also of the pinned sample.
+Put $r_*=(K!)^d u$ and $r=\ell r_*$. Then
+\begin{equation}\label{goodslots}
+ \E\left[G(v_j+\pi(r))\prod_a F_j(a^d r)\right]\ge c_2
+\end{equation}
+for $c_2>0$ of the same type, independent of $K,k,L_0$.
+Indeed bound the first factor below by the product over
+all $1\le\ell\le L$. Apply \eqref{stat} conditionally with
+transformation $A(r_*)$ and integrate $u$ using uniformity
+of $\pi(r_*)$.
+
+Choose $K$ by Szemer\'edi's theorem for the original slopes
+at density $c_2/4$. With probability at least $c_2/2$ a
+proportion at least $c_2/4$ of the slots have integrand in
+\eqref{goodslots} at least $c_2/4$. Find $i,t$ among these
+slots. Summing the nonnegative quantities
+\[
+     G(v_i+\pi(r))\prod_a F_{i+a t}(a^d r)
+\]
+over all admissible $i,t$ and taking expectations therefore
+gives at least $(c_2/2)(c_2/4)^{m+1}$.
+Adding $t^d S_0$ inside $G$ costs in total at most
+$(K+1)^2 L_0 K^d\zeta$, since the mean norm of $S_0$ is at
+most $\zeta$. Finally for each \emph{fixed} $i,t$ undo the
+pin with the polynomial $((Y-i)/t)^d r$. Its leading
+coefficient projects to Haar measure since $t\le K$ and
+$t\mid K!$. By \eqref{site}--\eqref{phase} the resulting
+expectation is the corresponding summand of \eqref{sumgood}.
+This proves the proposition.
+\end{proof}
+
+
+\section{Producing the symmetry at finite scales}\label{produce}
+
+We specify the quantitative version of the progression group
+needed here. We use simply connected nilpotent groups with
+lattices, rational Mal'cev bases, right-invariant chain metrics
+and complexity as in \cite{Leng,LSS}. A torus coordinate is a
+direct circle factor with the usual lattice. In a degree-$s$
+filtration $\fg_1=\fg$ and $[\fg_i,\fg_j]\subset\fg_{i+j}$
+with $\fg_i=0$ for $i>s$. A torus carrying a polynomial of
+degree $b$ has full filtration up through $b$ and zero above.
+A filtered polynomial sequence has
+$\log g(n)=\sum_{j=0}^s X_j n^j$ with $X_j\in\fg_j$ for $j>0$.
+This follows from its Taylor product by the bracket rule.
+
+\begin{lemma}\label{factor}
+Let $d\le s<2d$ and $\mathcal J$ contain $0,\ldots,d$.
+Let $g$ be a degree-$s$ polynomial sequence in $G$ with
+nilmanifold $G/\Gamma$. Put
+$D=(2+\dim G)(2+|\mathcal J|+\max_{i\in\mathcal J}|i|)$.
+Take $B\ge 2D$ bounding also the complexity. There is
+$L=B^{\exp(D^{C_s})}$, with $C_s$ fixed, such that for
+$S_*\ge L$ the following holds.
+
+Sample independent integers $X,Y$ in intervals contained in
+$[-B S_*,B S_*]$, each of length $\ge S_*/B$.
+On all tests bounded by $B$ with Lipschitz constant at most $B$
+the law of
+\[
+             \big(g(X+iY)\Gamma\big)_{i\in\mathcal J}
+\]
+differs by at most $1/B$ in expectation from a mixture of
+laws with the following common data.
+There are rational subspaces $\fh_j\subseteq\fg_j$,
+$1\le j\le s$, of height at most $L$ satisfying
+$[\fh_i,\fh_j]\subseteq\fh_{i+j}$. Each law is invariant
+under simultaneous displacements at its positions by
+\begin{equation}\label{act}
+    x_i\mapsto e_i\exp(p(i))e_i^{-1}x_i,\qquad
+    p\in\fh_d[Y],\quad\deg p\le d ,
+\end{equation}
+where $e_i\in G$ are fixed within a component. This is an
+additive action since $2d>s$. For any integral row $\ell$ on
+torus coordinates of height $\le B$,
+\begin{align}
+ \|q\ell X_d\|_\T\le B S_*^{-d}\quad(1\le q\le B)
+      &\Longrightarrow\ell(\fh_d)=0,\label{low}\\
+ \ell(\fh_d)=0
+      &\Longrightarrow\|q\ell X_d\|_\T\le L S_*^{-d}
+                     \quad\text{for some }1\le q\le L.\label{high}
+\end{align}
+In \eqref{low} it is enough that one such $q$ exists.
+\end{lemma}
+
+\begin{proof}
+We include details to keep the dependence on $B$ polynomial
+at fixed dimension. The description by coefficient spaces
+is closely related to Altman's joint Lie algebras
+\cite[\S\S2--4]{Alt}. For the progression considered here the
+degree-$j$ coefficient contributes all monomials $i^b$,
+$0\le b\le j$. This allows a short simultaneous factorization.
+
+\smallskip\noindent
+\emph{Quantitative conventions.}
+At any stage let $R\ge B$ bound the data so far. One stage
+will cost at most $R^{D^{O_s(1)}}$, denoted by $R^+$, where
+a bounded number of such costs may be combined.
+We use the coordinate and basis bounds of \cite[Appendix B]{Leng}.
+Logarithms and second-kind coordinates, products and inverses
+are related by bounded-degree polynomials of coefficient heights
+at most $R^+$. This follows also by truncating the
+Baker--Campbell--Hausdorff series and solving by successive
+layers. Rational subspaces and their brackets, kernels and
+sections of rational linear maps admit bases in these bounds
+by minors, using a common denominator for at most $D^{O_s(1)}$
+entries. In a rational basis the logarithm of a lattice lies
+between $q\Z^b$ and $q^{-1}\Z^b$ for some $q\le R^+$, where
+$b$ denotes dimension. This follows by both coordinate
+conversions and clearing denominators. This property passes
+to rational subgroups and quotients by taking a rational
+adapted basis and clearing denominators again. It gives a
+weak basis, convertible to a Mal'cev basis adapted to the
+lower central series by \cite[Lemmas B.10--B.12]{Leng}, with
+cost $R^+$. Inclusion, bounded left translation and descent
+of invariant functions through a central quotient cost at
+most $R^+$ in Lipschitz norm. Indeed on small increments
+use the coordinate bounds for inclusion and conjugation,
+or lift by a bounded linear section in log coordinates.
+Sum along chains and use the supremum bound for large
+increments. We use the maximum metric on products.
+
+We need the following consequence of \cite[Theorem 4]{Leng}.
+A polynomial orbit in two variables of bounded log degree
+on a nilmanifold of bounded step, dimension $\le D$ and
+complexity $\le R^+$, failing Haar equidistribution by
+$1/R^+$ on some $R^+$-Lipschitz, $R^+$-bounded test on a
+large box, has a nonzero horizontal character of size
+$\le R^+$ smooth on that box. Here sizes and the required
+lower bound $R^+$ on each side may use enlarged exponents.
+Indeed expand along the last lower central torus by
+\cite[Lemma A.6]{Leng} to smaller uniform error. A surviving
+nonzero frequency has zero Haar mean and one applies
+Theorem 4. Its horizontal characters cannot all be zero
+since length-step commutators generate the last layer.
+The zero frequency descends to the quotient by that layer,
+so repeat at most the step many times. A bounded log degree
+$b$ gives a polynomial sequence for the filtration whose
+$j$th layer is the $\lceil j/b\rceil$th lower central layer
+by conversion to second-kind coordinates, so both degree
+and step used here are bounded in terms of $s$. Smoothness
+means that the nonconstant binomial coefficients of the
+character on a box of side lengths $N_1,N_2$, reindexed from
+$1$, have distances to integers at most
+$R^+ N_1^{-i}N_2^{-j}$ in bidegree $(i,j)$.
+
+\smallskip\noindent
+\emph{The factorization.}
+Write $g=\epsilon h\gamma$. Initially move $g(0)$ into a
+bounded fundamental domain by right multiplication by a
+constant lattice element (which changes no nonconstant
+torus coefficients). Take $\epsilon$ the resulting constant
+at zero, $\gamma=1$ and $h(0)=1$. Maintain
+\[
+  \log h(n)=\sum_{j=1}^s Z_j n^j,\quad Z_j\in\fh_j,
+   \qquad
+  \fw=\sum_{j=1}^s\sum_{b=0}^j
+          \fh_j\otimes(i^b)_{i\in\mathcal J}.
+\]
+Start with $\fh_j=\fg_j$. These spaces need not remain nested.
+The bracket containment makes $\fw$ a Lie algebra.
+Maintain the height bound $R$ for their bases, the bound
+$R S_*^{-j}$ for coefficients of degree $j$ in $\log\epsilon$
+including degree zero, and a common denominator $\le R$
+for all coefficients in $\log\gamma$. Rational numerators
+may be unbounded. All sequences remain filtered by the
+original filtration.
+
+If \eqref{low} fails, impose $\ell=0$ on $\fh_d$.
+The value $\ell Z_d$ is rational of denominator $\le R^+$
+up to $O(R^+ S_*^{-d})$, since torus projections are
+additive. This is one possible restriction in the operation
+below. Otherwise put $U=\exp\fw\subseteq G^{\mathcal J}$.
+The sequence $(h(X+iY))_i$ lies in $U$.
+Partition the box into rectangles of side at least $S_*/R^+$
+so that $\epsilon(X+iY)$ can be frozen with error $\le1/(4B)$
+on all the prescribed tests. Indeed its coordinates are
+bounded by $R^+$ with variation $\le R^+/S_*$ per unit,
+and the metric is right invariant.
+Also split both variables modulo a period $\le R^+$ for
+$\gamma(n)\Gamma$. Such a period is a common denominator
+of the second-kind coordinates of
+$\gamma(n)^{-1}\gamma(n+t)$ as polynomials in $n,t$,
+which vanish at $t=0$. On each part choose the fixed
+representatives $c_i$ of $\gamma(X+iY)\Gamma$ in a bounded
+fundamental domain. Their log coordinates are rational of
+height $\le R^+$ by reducing with lattice elements in the
+coordinate polynomials. Let $c=(c_i)_i$.
+
+On this part test the orbit in
+\[
+              U/(U\cap c\Gamma^{\mathcal J}c^{-1})
+\]
+by the map $u\mapsto(e_i u_i c_i\Gamma)_i$, with $e_i$
+the frozen smooth factors. The lattice bounds above apply
+also after this rational conjugation. The map is well defined
+and the Lipschitz cost is $\le R^+$. If Haar replacement on
+all parts succeeds to within $1/(2B)$, take the corresponding
+mixture. The action \eqref{act} comes from left multiplication
+in $U$ and \eqref{high} follows from the torus coefficients
+of $\epsilon,h,\gamma$. This finishes the construction in
+this case.
+
+If replacement fails, take the horizontal character $\lambda$
+of $U$ just obtained from equidistribution. View it as a
+linear functional on $\fw$ annihilating brackets. For every
+$j$ impose on $\fh_j$ the equations
+\begin{equation}\label{equ}
+          \lambda\big(Z\otimes(i^b)_i\big)=0,\qquad 0\le b\le j .
+\end{equation}
+At least one dimension drops because these tensors span $\fw$.
+The rows have height $\le R^+$. Their values on $Z_j$ equal
+rationals of common denominator $\le R^+$ up to errors
+$\le R^+ S_*^{-j}$. Indeed, up to $\binom jb$ these are
+the coefficients of $X^{j-b}Y^b$ in the character on the
+orbit. Changing from binomials to powers, undoing a dilation
+of size $\le R^+$ and undoing translations of size $O(B S_*)$
+preserve the stated bounds, as each coefficient of total
+degree $a\ge j$ enters with a multiplier of size
+$\le R^+ S_*^{a-j}$ and controlled denominator.
+
+\smallskip\noindent
+\emph{Performing a restriction.}
+In either kind of restriction the new $\fh_j$ contains
+$[\fh_a^{\rm old},\fh_{j-a}^{\rm old}]$ for $1\le a<j$.
+For \eqref{equ} split $b=b_1+b_2$ with $b_1\le a$,
+$b_2\le j-a$ and use that $\lambda$ kills brackets.
+Take independent equations and a rational right inverse
+inside each old space. Split off from $Z_j$ a vector $E_j$
+of size $\le R^+ S_*^{-j}$ and a vector $B_j$ with common
+denominator $\le R^+$ so that the remainder lies in the
+new space. Replace $h$ by
+\[
+       \exp(-\textstyle\sum E_j n^j)\ h(n)\
+                    \exp(-\textstyle\sum B_j n^j).
+\]
+All bracket corrections to degree $j$ lie in the new
+$\fh_j$ by the containment just proved. Absorb the outside
+factors into $\epsilon,\gamma$ in the corresponding order.
+The coefficient bounds are preserved with $R^+$ in place
+of $R$ by the bracket formula. After at most $s\dim G$
+restrictions the process must terminate. Iterating the
+stage bound gives $L$ as stated, allowing the necessary
+box lengths throughout by increasing $C_s$.
+\end{proof}
+
+For use below, if a torus coordinate of $g(n)$ is $\beta n^a/a!$
+with filtration length $a$, its $a$th difference at slots
+$0,\ldots,a$ is $\beta Y^a$. When $a=d$ this observation
+gains $d!$ times the corresponding projection of $[Y^d]p$
+under \eqref{act}. Every coordinate of filtration length
+less than $d$ is fixed. We always use fresh direct factors
+for these observations.
+
+
+\subsection*{Local replacement of the near functions}\label{near}
+We record precisely how we use the inverse theorem of
+Leng--Sah--Sawhney \cite[Theorem 1.2]{LSS}. On an interval
+$[-C S_*,C S_*]$ a $1$-bounded function can be replaced by
+$F(g(n)\Gamma)$ with $U^m$ error $\le\eta$, where $g$
+has degree $s=m-1$ and the dimension, complexity and
+Lipschitz constant are elementary in $C+\eta^{-1}$. The
+model is $1$-bounded and can be taken in $[0,1]$ for inputs
+in $[0,1]$. Indeed start at zero. If the error norm is
+larger, apply the inverse theorem to half the residual,
+obtaining a nilsequence of modulus at most one correlating
+by at least $\kappa$, with $\kappa^{-1}$ quasipolynomial
+in $\eta^{-1}$ after rescaling. Rotate it, using the real
+part for real inputs, add $\kappa$ times this sequence and
+project onto the unit disk or the unit interval. Normalized
+squared error drops by at least $\kappa^2$. Take the product
+of the nilmanifolds in the resulting bounded list and use
+the successive projections as one function. Interlacing bases
+and the triangle inequality give the indicated bounds.
+
+In an average over an $X,Y$ rectangle as above, consider at most
+$m$ distinct slots $X+jY$, with one such input at each, times
+an arbitrary $1$-bounded function of $Y$ and a linear phase
+in $X$. Choose $C$ large enough to contain the sampled slots.
+All the replacements together cost at most any specified
+$\nu>0$ by taking $\eta^{-1}$ sufficiently large but elementary
+in $B+D+C+\nu^{-1}$, where for this paragraph $B$ bounds
+the rectangle parameters and $D$ bounds the positions in
+absolute value. The choice does not depend on the models
+obtained. Here is a verification. Place the ranges in a prime
+cyclic group of length comparable to
+$100(1+B+C+D)^3 S_*$ and extend the near functions and their
+models by zero off the local interval. Include the $Y$ cutoff
+in its input. Smooth the $X$ cutoff by averaging translations
+of size at most $c\nu S_*/(1+B)$ with $c$ sufficiently small.
+The relative loss is $O(c\nu)$, and the smoothed cutoff
+has Fourier coefficient sum polynomial in the parameters
+by Parseval. Before expanding that cutoff absorb the real
+$X$ modulation into an integer slot and the $Y$ input, by
+$X=(X+jY)-jY$. There is no wrap on the original or smoothed
+box. Each character of the cyclic expansion can then be
+absorbed by the same identity in the group. For the full group average,
+Cauchy--Schwarz successively along the kernels of the other
+linear forms bounds it by the $U^m$ norm of the distinguished
+error, using monotonicity if there are fewer forms. Indeed
+each shift in a kernel gives a uniform independent shift
+of the distinguished form, by pairwise independence. Cyclic
+characters do not change this norm, and a real modulation
+preserves the norm on the original integer interval. The zero extension
+only decreases the normalized interval norm since cubes
+with all vertices in the interval lift to integer cubes.
+The group-to-box normalization costs a polynomial in the
+parameters, proving the assertion. The same argument with
+just one slot applies when testing its marginal.
+
+
+\section{Reducing a last test to finitely many waves}\label{smooth}
+
+We need a preliminary approximation whose coefficient cost
+can be very large. Only its independence of $Q$ matters.
+Use normalization $1/N$ in the integer norms and inner product.
+Put
+\[
+ b_L(f)=N^{-1}\sum_{r\bmod L}\sup_\theta
+       \left|\sum_{n\equiv r\ (L)}f(n)e(\theta n)\right|.
+\]
+This quantity increases under refinement by divisibility.
+Let $\OO$ be the absolutely convex hull of outputs $D_1$
+with inputs supported in $[-C_1N,C_1N]$ for a fixed large
+$C_1$. Elements are $1$-bounded and supported on
+$[-C_2N,C_2N]$. Translation by $\le N$ in absolute value
+only enlarges the support constant, and modulation preserves
+the class by Vandermonde.
+
+\begin{lemma}\label{average}
+Let $D\in\OO$. On each residue $r\bmod L$ take a probability
+measure $\mu_r$ on multiples of $L$ in $[-N,N]$. Write
+$Tf(n)=\sum_t\mu_{n\bmod L}(t)f(n-t)$. There are positive
+$C_3,A_3,\tau$ with $C_3,\tau^{-1}$ elementary in
+$J+\eta^{-1}$ and $A_3$ fixed, such that
+\begin{equation}\label{avgdet}
+ \|D-TD\|_2\ge\eta\quad\Longrightarrow\quad
+     b_{C_3(QL)^{A_3}}(D-TD)\ge\tau .
+\end{equation}
+We require $N\ge C_4(QL)^{A_4}$ with the same kinds of bounds.
+\end{lemma}
+\begin{proof}
+We give the changes to the proof of signed detection in
+\cite[Theorem 2.1, \S\S2--3]{Lift}. Selecting just one good
+residue would lose a factor depending on $Q$, and
+$R=D-TD$ need not be in $2\OO$ globally.
+Call a quantity large if bounded below by a reciprocal
+quasipolynomial in $J+\eta^{-1}$ with exponents depending
+on the fixed data.
+
+First $\Re\langle R,D\rangle\ge\|R\|_2^2/2$ by contraction
+of $T$ separately on residues. Expanding $D$ selects a single
+atom with large pairing. As in \cite[\S2]{Lift} write
+$x=u+\sum_{1\le j<d} b_j v_j+Qt$, taking $u$ in
+$[Q\lfloor N/Q^2\rfloor]$, $v_j$ in $[\lfloor N/Q\rfloor]$
+and $t$ unrestricted, with the indicated ranges imposed at
+the zero site only. The last vector displacement is
+$(0,y,y^2,\ldots,y^{d-1},\sigma y^d)$ and the near ones are
+$(a_i y,0,\ldots,0)$. Use the common support cutoffs of that
+proof, enlarging the one in $t$ to include the entire support
+of $R$ on each available slice. By Kravitz--Kuca--Leng
+\cite[Theorem 1.6]{KKL} the average of the normalized powered
+box norms in $t$ on these slices is large, all directions
+of scale $M^d$. Every term is bounded by a fixed constant
+and each residue of $u+\sum b_j v_j$ modulo $Q$ occurs on
+at most $O(1/Q)$ of the slices, since $u$ ranges over a
+cutoff of length $O(N/Q)$ and $N\gg Q^2$. A large proportion
+of residues therefore have large box norm. Comparison with
+ordinary interval uniformity and \cite[Theorem 1.2]{LSS}
+as in that proof give large nilsequence correlations for
+this proportion of residues, normalized by $Q/N$.
+
+Refine first to modulus $QL$. A correlation on modulus $l$
+is the average of the reindexed correlations at any multiple
+$l'$ with their respective normalizations $l/N,l'/N$.
+All are bounded by a constant for our large $N$ and the
+complexity of the nilmanifold and test does not change.
+So a large proportion survive. On each surviving class,
+$R$ agrees with one fixed signed mixture of mass at most
+two of translated atoms. This applies at every further
+restriction as well.
+
+Now use the step descent of \cite[\S3]{Lift} on these
+correlations. At modulus $l$ the rescaled polynomial is
+$(P(v+lz)-P(v))/l$ of leading coefficient $\sigma Ql^{d-1}$.
+The coefficient extraction there gives rational denominators
+dividing $b(Ql^{d-1})^a$, with $a=O(1)$ and $b$ at most
+quasipolynomial, and errors at the absolute scales
+$(N/l)^{-j}$ times a quasipolynomial. The horizontal kernel
+and the smaller-step test have complexity independent of
+$l,Q$. The periodic right factor introduces a subdivision
+by a period dividing $b'(Ql)^a$ with the same types of
+bounds. The smooth left factor costs a quasipolynomial number
+of intervals. Use the triangle inequality before selecting
+the interval, retaining a large proportion of subresidues
+with a large normalized correlation. On each of these choose
+its interval and remove that cutoff by the Fourier smoothing
+in \cite[\S3]{Lift}. The choice of linear modulation may
+vary by residue. At the final circle step make the same
+selection after freezing the higher powers. A large
+proportion therefore have a large ordinary Fourier coefficient.
+The number of steps is fixed. Even though periods can differ
+between residues, the terminal classes lie on a disjoint
+refinement tree with total retained relative weight large.
+Their moduli divide $C_3(QL)^{A_3}$ by taking the least common
+multiple of the bounded auxiliary factors. A further common
+refinement only increases the sum of Fourier suprema.
+This proves \eqref{avgdet}. All lower scale requirements
+are satisfied by taking $C_4,A_4$ sufficiently large.
+\end{proof}
+
+
+\begin{lemma}\label{prelim}
+Let $u_i$ have the preceding support and $w$ have complexity
+$k$. Given $\eta>0$ there exist $L=b Q^a$ and symmetric
+$\mu_r$ as above with
+\[
+      \|D_w-TD_w\|_2\le\eta,\qquad
+         \|\mu_r\|_\infty\le C_5 L/N .
+\]
+The numbers $a,b,C_5$ and the two parameters in a required
+threshold $N\ge C' Q^{A'}$ are elementary in $J+k+\eta^{-1}$.
+\end{lemma}
+\begin{proof}
+By convolution with product Fej\'er kernels, $w$ can be
+approximated uniformly to any $\eta'>0$ by a sum of polynomial
+phases of degree $<d$ with elementary coefficient sum in
+$k+1/\eta'$. Indeed in one coordinate the first moment of
+the kernel of order $n$ is $O(\log(2n)/n)$. The phases split
+over the near inputs by Vandermonde. By contraction and the
+support bound it suffices to prove the claim for $D\in\OO$
+with correspondingly smaller accuracy.
+
+Use Lemma~\ref{average} at this accuracy. Begin with $L=1$
+and model $g=0$ on a fixed interval $[-C_2N,C_2N]$ containing
+the support, zero outside. Write $L'=C_3(QL)^{A_3}$.
+If $b_{L'}(D-g)>\tau/8$, add on each class modulo $L'$
+a small multiple $c\tau$ of a rotated character attaining
+the corresponding supremum, inside the support interval,
+and project onto the unit disk. This lowers $\|D-g\|_2^2$
+by $\gg\tau^2$ for small fixed $c$. Continue with $L'$.
+There are $O(\tau^{-2})$ updates. The iteration of
+$L\mapsto C_3(QL)^{A_3}$ has form $bQ^a$ with $a,b$ elementary
+in the stated data throughout, by taking logarithms.
+
+At termination, on each class modulo $L$, $g$ inside the
+interval is formed by successive additions and projections
+using at most $O(\tau^{-2})$ characters. Take $\mu_r$ uniform
+on multiples of $L$ of size $\le c'\tau N$ moving all their
+phases by at most $c'\tau^3$ modulo one. These sets have
+cardinality at least $(N/L)\exp(-O(\tau^{-2}\log(2/\tau)))$,
+by mapping multiples in $[0,c'\tau N]$ into boxes of that
+mesh on the torus and subtracting one member of a most
+populated box. The sets are symmetric. Nonexpansiveness and
+the two boundary strips give $\|g-Tg\|_1\le\tau/4$ for
+small enough $c'$. Also $b_{L'}(Tf)\le b_{L'}(f)$, since
+each fixed shift permutes subresidues of its $L$-class.
+Thus $b_{L'}(D-TD)\le\tau/2$, giving the claim.
+\end{proof}
+
+
+\section{Proof of the sharp local bound}\label{sharp}
+
+Fix a small $\eta$ equal to a sufficiently small pattern-dependent
+multiple of $\epsilon$. All bounds called elementary in this
+section are in $J+k+1/\eta$. Extend the last test $h$ by zero
+outside $[N]$ and cut all $u_i$ to $[-C_1N,C_1N]$, choosing
+$C_1$ so large that no required product changes.
+By Lemma~\ref{prelim}, contraction and symmetry, we may use
+$T^2 h$ in place of $h$ with error $2\eta$ in the pairing.
+Put
+\[
+       D=N/L,\qquad S_*=M/L,\qquad B_0=Q L^{d-1},\qquad
+                 B_0 S_*^d\asymp D/J^d .
+\]
+
+\subsection*{The preliminary waves}
+For $0\le r<L$, in the coordinate $n=r+Lu$ pad
+$h_r(u)=h(r+Lu)$ by zero in a cyclic group of length
+$\lceil C_6 D\rceil$, $C_6$ a sufficiently large fixed
+constant. Then for $|u|\le (C_2+5)D$ we have
+\begin{equation}\label{waves}
+ T^2 h(r+Lu)=H_r(u)+O(\eta),\qquad
+        H_r(u)=\sum_{\theta\in\Theta_r} b_\theta e(\theta u)
+\end{equation}
+with $|\Theta_r|,\sum|b_\theta|\le R$ elementary.
+Indeed the cyclic convolution agrees there with the ordinary
+one. Its Fourier coefficients are $\hq h_r(\theta)
+\hq\mu_r(\theta)^2$, using function averages and probability
+sums, with shifts in progression units. Parseval gives
+$\sum|\hq\mu_r|^2=O(C_6 C_5)$ and $\sum|\hq h_r|^2\le1$.
+Discarding modes with $|\hq h_r|<c\eta/(C_6 C_5)$ proves
+the assertion.
+
+For $x\in[-C_1N,C_1N]$ and $y\in[M]$ write
+\[
+   x=r_0+L X,\qquad y=v+L Y,\qquad
+   r\equiv r_0+P(v)\pmod L,\qquad 0\le r_0,v,r<L .
+\]
+Then $x+P(y)=r+Lu$ where
+\begin{equation}\label{vary}
+ u=X+c+P_v(Y),\quad c=(r_0+P(v)-r)/L,\quad
+ P_v(Y)=\frac{P(v+LY)-P(v)}L
+             =\sigma B_0Y^d+\dots.
+\end{equation}
+Partition the $X$ range into blocks of length between
+$S_*/2$ and $2S_*$. In a block recenter $X$ by translation,
+adjusting $c$ accordingly. The near functions are functions
+of the slots $X+a_iY$, with affine rescaling absorbed into
+each input. Replace them by the nilsequence models of
+\S\ref{produce}, with $s=m-1$, at aggregate error $\le\eta$
+in the block average with $wH_r$. Indeed for each individual
+wave the extra factor is a linear modulation in $X$ times
+a bounded function of $Y$, so it suffices to use accuracy
+$\eta/(1+R)$. Take the product of the resulting nilmanifolds.
+
+Enlarge this product by torus coordinates. Represent $w(v+LY)$
+by differences of degrees $<d$ as at the end of
+Lemma~\ref{factor}. For each $\theta$ include a linear slot-zero
+coordinate for $\theta X$, lower differences for the lower
+powers of $\theta P_v(Y)$, and a coordinate
+$\theta\sigma B_0 n^d/d!$ for its leading term.
+Thus the entire wave is read with bounded Lipschitz cost
+from these extra coordinates, uniformly in all frequencies,
+$Q,L,r_0,v$. Constants are placed in the test. Use positions
+in a fixed interval containing all slopes and $0,\ldots,d$.
+
+\subsection*{One division of the spectrum for each last residue}
+We must use the same grouping of the waves at all blocks and
+all $r_0,v$ leading to the same $r$. For $T_0\ge2$ mark a
+pair of frequencies if
+\begin{equation}\label{mark}
+   \|q B_0(\theta-\theta')\|_\T\le T_0 S_*^{-d}
+                     \quad\text{for some }1\le q\le T_0 .
+\end{equation}
+Take the starting $T_0$ elementary and sufficiently large
+to exceed $J+R+\eta^{-1}$, all the preceding model and
+product complexities, and the bounds in Lemma~\ref{factor}
+on the dimensions and on the Lipschitz norms of the tests
+below. The latter tests use products, sums of coefficient
+mass $\le R$ and maxima of moduli of such sums.
+Fix an elementary exponent $A_0$ so large that the conclusion
+$L$ of Lemma~\ref{factor} with $B=T$ is at most $T^{A_0}$
+for every $T\ge T_0$. Also take $A_0\ge 10(R^2+d+10)$.
+For each $r$ separately there is a $T\ge T_0$ such that
+no new pair is marked from $T$ to $T^{A_0}$.
+Indeed start at $T_0$ and iterate $T\mapsto T^{A_0}$ at most
+$1+R^2$ times. The upper bound
+$T_0^{A_0^{1+R^2}}$ is still elementary.
+
+Apply Lemma~\ref{factor} with this $B=T$. On each Haar
+component take $S_\theta$ to be the degree-$d$ difference
+coordinate. All other parts of a wave are invariant, as
+is $w$. By \eqref{low}--\eqref{high}, equality of the
+displacement characters of $\theta,\theta'$ holds exactly
+for the marked pairs. Indeed take $\ell$ to be $d!$ times
+the difference of the two coordinate rows, so
+$\ell X_d=\sigma B_0(\theta-\theta')$. This proves at once
+that marking is an equivalence relation, and that the
+classes $\mathcal C_r$ depend only on $r$.
+Use Lemma~\ref{two}, then return to the sampled orbit with
+the test given by the right side of \eqref{maskineq}.
+The original block average in modulus is at most
+\begin{equation}\label{env}
+    \E_{X,Y} w(v+LY) E_r(u)+O(\eta),\qquad
+    E_r(u)=\max_{C\in\mathcal C_r}
+                \left|\sum_{\theta\in C}b_\theta e(\theta u)\right|.
+\end{equation}
+Use zero for an empty maximum. This second application of
+equidistribution preserves any cancellation among the waves
+within one class, including their actual dependence on $X$.
+
+\subsection*{Recovering the coefficient budget}
+For each marked pair choose a witness $q$ in \eqref{mark}
+at threshold $T$. Put
+\[
+     t_r=B_0\prod q,\qquad
+     \kappa_r=\frac{c_d\eta}{(1+R)J^d T},\qquad
+     V_r=\{t\in t_r\Z:0\le t\le\kappa_r D\}.
+\]
+For $\theta_0\in\Theta_r$ the average over $t\in V_r$ of
+$H_r(u+t)e(-\theta_0 t)$ equals its class sum at $u$ up to
+$O(\eta)$. Indeed within the class the phases in $t$ have
+variation $\ll \kappa_r D T/(B_0 S_*^d)\ll\eta/(1+R)$.
+Outside the class,
+$\|t_r(\theta-\theta_0)\|_\T>T^{A_0} S_*^{-d}$ by the gap,
+since $t_r/B_0\le T^{R^2}$. The geometric series estimate
+gives an average of modulus at most
+\[
+         \frac{t_r S_*^d}{\kappa_r D T^{A_0}}
+                    \ll \frac{T^{R^2-A_0}}{\kappa_r J^d},
+\]
+sufficient by the choice of $A_0$. In particular
+\begin{equation}\label{localavg}
+ E_r(u)\ \le\ \sup_\theta\left|\E_{t\in V_r}
+              (T_{\mu}^2h)(r+L(u+t))e(\theta t)\right|+O(\eta),
+\end{equation}
+where $T_{\mu}$ denotes the earlier convolution operator
+to distinguish it from the numerical threshold $T$.
+
+Choose $W=C Q^A$ divisible by all possible $L t_r$ and
+$\rho$ so small that $\rho\le\eta\kappa_r/100$ for all $r$.
+Indeed $L t_r=Q L^d\prod q$ has a bounded power of $Q$
+times an elementary positive integer. Take the maximum
+exponent and the least common multiple of all positive
+integers up to the elementary bound. Thus $C,A,\rho^{-1}$
+are elementary. Require $N$ large enough that $H\ge1$.
+
+For each fixed $y$ sum \eqref{localavg} over the original
+$x$ range with normalization $1/N$. We claim the result
+is at most $e_{\mathcal P}(h)+O(\eta)$. Expand the two
+convolutions and use the triangle inequality before the
+supremum. For a fixed combined shift on the class $r$,
+the moving windows in original coordinates have step $L t_r$
+and length in distance at most $\kappa_r N$. Within each
+residue modulo $W$ split the window into full cells and
+at most two partial cells of the partition of $[N]$.
+At most $4H W/(L t_r)$ indices per window are in partial
+cells, costing $O(\rho/\kappa_r)$ after normalization
+by $|V_r|$. A full cell contributes at most its Fourier
+supremum divided by $|V_r|$. It can occur in at most
+$|V_r|$ windows, by fixing one of its points, since
+$x\mapsto x+P(y)$ is injective. Only its own class modulo
+$L$ can charge it, since both shifts preserve that class.
+Averaging the shifts therefore costs no factor, proving the
+claim. Multiplying by $w(y)$ and averaging gives
+$p_w e_{\mathcal P}(h)+O(\eta)$ as desired.
+
+All box lengths, padding requirements and uses of
+equidistribution above are valid for $N\ge C' Q^{A'}$:
+they require $S_*$ or $D$ to exceed elementary constants,
+or $N$ to exceed an elementary multiple of $W/\rho$.
+Here $L=bQ^a$ with $a,b$ elementary. The same bounds
+absorb nonintegral endpoints. This proves
+Theorem~\ref{spectral}.
+\hfill$\square$
+
+
+\section{Positivity in an arithmetic cell}\label{cell}
+Write $0\le f\le1$ on $[N]$, extended by zero. Suppose
+$\alpha\in V$ for a rational subspace $V\subseteq\R^k$
+and $G:\T^k\to[0,1]$ is $L_0$-Lipschitz with $L_0\ge1$.
+Assume
+\begin{equation}\label{mass}
+            \E_{n\in[N]} f(n)G(\alpha n)\ge 4\tau .
+\end{equation}
+For $t\in[K]$ take
+\[
+   M_*=\lfloor(N/Q)^{1/d}/(JK)\rfloor,\qquad
+   M_t=\lfloor t(N/Q)^{1/d}/(JK)\rfloor .
+\]
+Use the last test $G(\alpha n)$ only on $[N]$, setting it
+to zero elsewhere when counting. For a function $g$ with
+this support write
+\[
+ \Lambda_t(g)=\frac1N\sum_{x\in\Z}\E_{h\in[M_*]}
+       w(h)\,g(x+P(th))\prod_a f(x+a t h),
+                 \qquad p_*=\E_{h\in[M_*]}w(h).
+\]
+
+\begin{prop}\label{cellpositive}
+There are $K,J,c_0>0$ with $K,J,c_0^{-1}$ elementary in
+$1/\tau$ only, and $R$ elementary in $k+L_0+1/\tau$,
+such that the following holds. For any positive multiple
+$W$ of $Q$ assume
+\begin{equation}\label{minor}
+   \|W l\cdot\alpha\|_\T\ge R W/N\qquad
+     (l\in\Z^k,\ |l|_\infty\le R,\ l\notin V^\perp).
+\end{equation}
+Provided $M_*$ exceeds an elementary threshold in $k+L_0+1/\tau$,
+one can take a nonnegative weight $w\le1$ of complexity
+elementary in these data with $p_*^{-1}$ also elementary, and
+\begin{equation}\label{positive}
+               \sum_{t=1}^K\Lambda_t(G(\alpha\,\cdot))
+                              \ \ge\ c_0 p_* .
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Take $K,c,\zeta$ from Proposition~\ref{restore} at $\tau$.
+Choose $J$ sufficiently large that $O((K+1)^2/J^d)<c/16$,
+with constants depending only on the pattern. Fix
+$\lambda>0$ so small that
+\[
+    (K+1)^2 L_0 d K^d\lambda<c/16 .
+\]
+Let $w(h)$ be the product over coordinates $\alpha_i$ and
+$1\le j<d$ of
+$(1-\|\alpha_i b_j h^j\|_\T/\lambda)_+$, with empty product one.
+Increasing the complexity parameter accommodates its Lipschitz
+constant. On the support one may replace $\alpha P(th)$ by
+$\sigma\alpha Q t^d h^d$ in $G$ at cost at most
+$L_0dK^d\lambda$ for each $t$.
+
+The lower bound on $p_*$ follows from simultaneous polynomial
+recurrence modulo one \cite[Theorem 2]{CLR}. In detail, there
+is $D_0$ elementary in $k+\lambda^{-1}$ such that for every
+integer $z\ge1$ some $1\le a\le D_0$ gives
+$\|\alpha_i b_j (az)^j\|_\T\le\lambda/2$ for all $i,j$.
+Use $z\le M_*/D_0$ and multiplicity at most $D_0$ to give
+$p_*\gg 2^{-k(d-1)}D_0^{-2}$.
+
+Take $x_0$ uniform in $[N]$ and $h$ independently of law
+$w(h)/(M_*p_*)$ on $[M_*]$. Use the whole progression
+\[
+ n_j=x_0+j h,\qquad v_j=\alpha n_j,\qquad
+ S=\sigma Q\alpha h^d,\qquad j=0,\ldots,K .
+\]
+For this sampling the mean of $f(n_j)G(v_j)$ is at least
+$3\tau$ by \eqref{mass} and a boundary loss of at most
+$K M_*/N$. Also $S$ lies exactly in $T$, the image of $V$.
+For all fixed $h,j$ the variable $v_j$ is equidistributed
+to accuracy $\zeta/4$ against the tests of
+Proposition~\ref{restore}. Indeed approximate such tests
+uniformly to $\zeta/16$ by product Fej\'er smoothing on
+$\T^k$. Their bandwidth and coefficient sum are bounded
+elementarily. For frequencies trivial on $T$ the average
+is exact, and for the others it is at most $1/R$ in modulus
+by $\|l\cdot\alpha\|_\T\ge R/N$. Take $R$ large enough.
+
+\smallskip\noindent
+\emph{Replacing the sample by a law with symmetry.}
+Split $x_0$ into blocks of length between $M_*/2$ and
+$2M_*$, writing $x_0=b+X$ within each. Apply the local
+replacement of \S\ref{produce} to $f(b+n)$ on an interval
+containing all $X+jh$. Use a single model throughout a block.
+The tests to be approximated are the one-position means
+above and, for every allowed $i,t$,
+\begin{equation}\label{sample}
+        G(v_i+t^d S)\prod_a f(n_{i+a t}).
+\end{equation}
+Here $G$ is evaluated on the torus without any cutoff.
+Approximate $G$ uniformly by a trigonometric polynomial.
+For each term, including the weight, the extra factors have
+the form of a linear phase in $X$ times a bounded function
+of $h$. The local replacement thus applies at the indicated
+subsets of slots. To get error at most
+\[
+        \eta_0=\min(\tau,\zeta,c/(K+1)^2)/100
+\]
+in each normalized expectation it suffices to approximate
+$G$ to $\eta_0/10$ and then use local error at most
+$\eta_0 p_*/(10+10R_0)$ for each mode, where $R_0$ bounds
+the coefficient sum. Use the elementary lower bound for
+$p_*$ in all such choices.
+
+For the next step adjoin to the model the linear coordinates
+$\alpha(b+n)$, the degree-$d$ coordinates
+$\sigma Q\alpha n^d/d!$, and the lower-degree coordinates
+reading $w(h)$ by differences. Apply Lemma~\ref{factor}
+with $S_*=M_*$, first to the unweighted sample on each block.
+Use the original continuous $G$ on the torus for these tests.
+All Lipschitz bounds for the model tests, $w$, the distance
+of $S$ to $T$ and the test functions of $v_j$ are elementary
+in $k+L_0+1/\tau$, independently of $V,Q$. The dependence
+on $T$ in the distance test costs only Lipschitz constant
+one. Choose the parameter $B$ large enough to make these
+errors at most $\eta_0 p_*/10$ also with tests multiplied
+by $w$. Combine blocks by their lengths. Weight the mixture
+by $w$ and renormalize. The normalizer differs from $p_*$
+by at most $\eta_0 p_*/10$, so the normalized errors here
+are at most $\eta_0$. Denote the near observations of the
+resulting law by $F_j$.
+
+\smallskip\noindent
+\emph{Why every required displacement is present.}
+Let $\Pi$ be the projection of $\fh_d$ to the degree-$d$
+coordinates added for $S$. We claim $\Pi\supset V$ on
+every block. Otherwise some integral row $l$ of elementary
+height annihilates $\Pi$ but not $V$, by taking a basis
+of the annihilator by minors using Lemma~\ref{factor}.
+Projection of the smooth and rational factors in its proof
+gives
+\[
+       \|q Q l\cdot\alpha\|_\T\le C_7 M_*^{-d}
+                 \quad\text{for some }1\le q\le C_7 ,
+\]
+with $C_7$ elementary in the current data. Indeed these
+coefficients have elementary common denominator and absolute
+error an elementary multiple of $M_*^{-d}$ before applying
+the row $d!l$, so this assertion also holds for rows larger
+than the input bound $B$ in \eqref{high}. But \eqref{minor}
+for $ql$ gives a lower bound $RQ/N$ on the left, since
+$Q\mid W$. Take $R$ larger than $2^d C_7(JK)^d$ and than
+the row bounds. All factors in this choice were obtained
+independently of $R$.
+
+Lift $V$ linearly into $\fh_d$ on each block, with projection
+$v\mapsto v/d!$. Use this map on the coefficients of $p$
+in \eqref{act}. The phase $S$ then satisfies \eqref{phase}
+and the observations satisfy \eqref{site}; all $v_j$ and
+$w$ are invariant. In particular weighting did not disturb
+the symmetry. No bound on the norms of the lifts is needed.
+The hypotheses of Proposition~\ref{restore} hold by the
+preceding estimates. Thus the sum of the original
+expectations \eqref{sample} is at least $c/2$.
+
+Now replace $t^d S$ by $\alpha P(th)$ using the support of
+$w$, and impose the cutoff at $[N]$ for the last input.
+The cutoff costs at most
+$O((K+1)^2(K M_*/N+1/J^d))$ by the boundary estimate
+$|P(th)|\ll Q(K M_*)^d\ll N/J^d$. Hence the sum is at least
+$c/4$. For fixed $i,t,h$, $x=x_0+i h$ is injective in $x_0$.
+By nonnegativity each summand is bounded by $\Lambda_t/p_*$
+with the last test as in \eqref{positive}. Summing over
+$i$ gives \eqref{positive} with $c_0=c/(4(K+1))$.
+\end{proof}
+
+
+\section{The iteration}\label{finish}
+We show how the sharp weight dependence closes the argument.
+Set $\tau=\delta^2/100$, take $K,J,c_0$ from
+Proposition~\ref{cellpositive}, and choose
+\[
+        \lambda_0=c_0/(8K),\qquad
+        \omega=\tau\lambda_0/10,\qquad
+        k_0=\lceil 3+\omega^{-2}\rceil,\qquad
+        L_0=10(2+\omega^{-1}).
+\]
+Take $R$ in that proposition for all $k\le k_0$, and let
+$p_{\min}>0$ be the uniform lower bound for $p_*$ there.
+Throughout this section all parameters called elementary
+are in $1/\delta$. The order of choices matters.
+In particular $\lambda_0$ was chosen independently of
+the rank and of $p_{\min}$.
+
+On an arithmetic cell of step $p$ and length $N$, use local
+coordinate $n\in[N]$ and restrict the original difference
+to multiples of $p$. The local polynomial is
+$P(y)=P_0(py)/p$ and $Q=|\operatorname{lc}P_0|p^{d-1}$,
+where $\operatorname{lc}$ is the leading coefficient.
+For each $t\in[K]$ use the weight
+\[
+       w_t(y)=\ind_{t\mid y}\,w(y/t)
+\]
+on $[M_t]$, evaluating $w$ at integers when $t\mid y$.
+This is of elementary complexity. Indeed choose real
+representatives of the coefficients of the torus polynomial
+defining $w$, evaluate at $y/t$, and multiply the torus test
+by $(1-t\|y/t\|_\T)_+$ using one more linear coordinate.
+Its mean is $p_* M_*/M_t$ since $\lfloor M_t/t\rfloor=M_*$.
+Apply Theorem~\ref{spectral} with
+\[
+          \epsilon=\lambda_0 p_{\min}/(4K)
+\]
+simultaneously for all these weights, and scales with $J$
+in that theorem replaced by $JK/t$. Its construction uses
+only upper bounds on the parameters, so take one $W=CQ^A$,
+$A\ge1$, and $H=\lfloor \rho N/W\rfloor$ for all of them.
+The threshold is elementary times an elementary power of $p$.
+
+Suppose in such a cell that \eqref{mass}, \eqref{minor}
+and $e_{\mathcal P}(f-G(\alpha\,\cdot))\le\lambda_0$
+hold. Change variables $y=th$. Theorem~\ref{spectral} gives
+\[
+  |\Lambda_t(f)-\Lambda_t(G(\alpha\,\cdot))|
+   \le p_* \lambda_0+(M_t/M_*)\epsilon
+   \le 2p_* \lambda_0 .
+\]
+Thus $\sum_t\Lambda_t(f)\ge c_0p_*/2$. For each $t$, at
+most $md$ positive integers $h$ give collisions with the
+last site, by degree. These contribute at most $Kmd/M_*$
+in total. The threshold absorbs this by the lower bound
+on $p_*$. With $f$ the indicator of the set in the cell,
+a pattern of distinct points follows.
+
+\subsection*{Selection of the cell}
+We include the energy argument to control the number and
+cost of changes of step. Start on the full interval with
+the indicator $f$ of the given set, and constant model
+equal to its mean. Maintain on each current cell a model
+$g(n)=G(\alpha n)$ with values in $[0,1]$. Across the
+partition the mean square error is at most
+$\E f^2-\delta^2$, so $\E fg\ge\delta^2/2$. These averages
+weight every original integer equally.
+
+Prepare a model for \eqref{minor} by starting with
+$V=\R^k$. If the condition fails for $l$, take
+$w\in V\cap\Z^k$ with $l\cdot w\ne0$ and elementary
+sup norm. Such a vector is available by minors since
+$V$ is cut out by previously chosen rows of height at most
+$R$. Split the cell by step $s=W|l\cdot w|$ and split each
+class into intervals of length between $N/(2s D_0)$ and
+$2N/(s D_0)$ in progression units. Here $D_0$ is sufficiently
+large but elementary. In new coordinates $n=b+s n'$,
+translate the test by $\alpha b$ and use
+\[
+   \alpha'=s\big(\alpha-(l\cdot\alpha)w/(l\cdot w)\big)
+                       \in V\cap l^\perp .
+\]
+The frequency error relative to $s\alpha$ modulo the lattice
+is at most $\|w\|_\infty R W/N$. The uniform error on this
+subcell is therefore at most $2L_0\|w\|_\infty R/D_0$.
+Choose $D_0$ making this at most
+$\min(\tau,\lambda_0/2)/(k_0+1)$. Repeat on each path at
+most $k$ times, recomputing $W$ from the new step. This
+gives intermediate cells with prepared models satisfying
+\eqref{minor}. On each take the fine partition $\mathcal P$
+specified above.
+
+Test the residual of the \emph{original} model, reindexed
+but without the frequency adjustments, on each fine cell.
+Let $s_I$ be its largest normalized Fourier coefficient in
+modulus there. If the weighted average of $s_I$ is at most
+$\omega$, there is an intermediate cell where
+$\E fg\ge 5\tau$ and the weighted average of $s_I$ is at
+most $\lambda_0/2$. Indeed cells meeting the first condition
+have total weight at least $\delta^2/2-5\tau$.
+The prepared model on this cell now satisfies all three
+conditions just used, by the uniform error bound.
+
+Otherwise use each fine cell as a new cell, with the old
+model reindexed and an addition of $\omega$ times the
+rotated real part of a character correlating with the
+residual by $s_I$. Clip the sum to $[0,1]$.
+Mean square error across the partition drops by at least
+$2\omega\E s_I-\omega^2>\omega^2$. Each update adds one
+frequency and at most $2\pi\omega$ to the Lipschitz bound,
+justifying $k_0,L_0$. There are at most $1+\omega^{-2}$
+rounds.
+
+Finally, a subdivision at any point changes length and step by
+\[
+          p'\le C_8p^{A_8},\qquad
+          N'\ge N/(C_8p^{A_8})
+\]
+with $C_8,A_8\ge2$ elementary. We can also absorb every
+local threshold into $N\ge C_8p^{A_8}$ by enlarging the
+parameters. Along a path the number of such operations is
+at most $D_1=(k_0+1)(2+\omega^{-2})$. Induction on
+$\log(2p)$ and summing logarithmic length losses show that
+an initial length of
+$\exp((2A_8)^{D_1+4}\log(2C_8))$ suffices. This is elementary
+regardless of the number of cells. Theorem~\ref{rec} follows.
+\hfill$\square$
+
+\begin{thebibliography}{99}
+\bibitem{Alt} D. Altman,
+\emph{A non-flag arithmetic regularity lemma and counting lemma},
+\href{https://arxiv.org/abs/2209.14083}{arXiv:2209.14083}.
+\bibitem{AS} D. Altman and M. Sawhney,
+\emph{On polynomial progressions via transference},
+\href{https://arxiv.org/abs/2506.13010}{arXiv:2506.13010}.
+\bibitem{BGS} B. Bychawski, B. G\l owacki and I. Spyrydonov,
+\emph{Further bounds in the polynomial Szemer\'edi theorem},
+\href{https://arxiv.org/abs/2610.12032}{arXiv:2610.12032}.
+\bibitem{CLR} E. Croot, N. Lyall and A. Rice,
+\emph{A purely combinatorial approach to simultaneous polynomial recurrence modulo 1},
+\href{https://arxiv.org/abs/1307.0779}{arXiv:1307.0779}.
+\bibitem{Gow} W. T. Gowers,
+\href{https://www.cs.umd.edu/users/gasarch/TOPICS/vdw/sz-thm-gowers-proof.pdf}{\emph{A new proof of Szemer\'edi's theorem}},
+Geom. Funct. Anal. \textbf{11} (2001), 465--588.
+\bibitem{KKL} N. Kravitz, B. Kuca and J. Leng,
+\emph{Quantitative concatenation for polynomial box norms},
+\href{https://arxiv.org/abs/2407.08636}{arXiv:2407.08636}.
+\bibitem{Kuca} B. Kuca,
+\emph{True complexity of polynomial progressions in finite fields},
+\href{https://arxiv.org/abs/2001.05220}{arXiv:2001.05220}.
+\bibitem{Leng} J. Leng,
+\emph{Efficient equidistribution of nilsequences},
+\href{https://arxiv.org/abs/2312.10772}{arXiv:2312.10772}.
+\bibitem{LSS} J. Leng, A. Sah and M. Sawhney,
+\emph{Quasipolynomial bounds on the inverse theorem for the Gowers
+$U^{s+1}[N]$-norm},
+\href{https://arxiv.org/abs/2402.17994}{arXiv:2402.17994}.
+\bibitem{Lift} \emph{Positive lifts for mixed polynomial progressions},
+companion manuscript, 12 December 2026, \S\S2--3, 5.
+\end{thebibliography}
+\end{document}

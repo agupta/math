@@ -1,0 +1,1383 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,xcolor}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=1.06in]{geometry}
+\definecolor{deep}{RGB}{11,70,104}
+\usepackage[colorlinks=true,urlcolor=deep,linkcolor=deep,citecolor=deep]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\A}{\mathcal A}
+\newcommand{\hq}{\widehat}
+\newcommand{\qp}{\mathsf P}
+\newcommand{\Ex}{\mathsf E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\lcm}{\operatorname{lcm}}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\frg}{\mathfrak g}
+\newcommand{\frh}{\mathfrak h}
+\newcommand{\frw}{\mathfrak w}
+\newcommand{\frf}{\mathfrak f}
+\newcommand{\frn}{\mathfrak n}
+\newcommand{\Ga}{\Gamma}
+\newcommand{\alg}{\mathsf A}
+\newcommand{\weyl}{\mathsf W}
+\newcommand{\tru}{\mathsf T}
+\newcommand{\host}{\mathsf{HK}}
+\newcommand{\pol}{\Pi}
+\newcommand{\HHH}{\mathcal U}
+\newcommand{\av}[1]{\mathbb E_{#1}}
+\newcommand{\parhead}[1]{\medskip\noindent\textbf{#1.}\ }
+\title[Polarization and true complexity]{What polynomial progressions see\\
+Polarization and true complexity}
+\author{Anish Gupta}
+\date{December 13, 2026}
+\begin{document}
+\begin{abstract}
+An ordinary relation among polynomial forms feeds one sample of
+the forms to univariate tests. Feed several independent samples
+to multivariate tests, always reading the same position in each
+sample. We prove that the largest total degree visible in an
+identity of this kind equals both the prime-field true complexity
+and the totally ergodic Host--Kra complexity, position by position.
+The answer is computable by finite rational linear algebra.
+Grouping shifts by their leading coefficients gives the sharp
+upper bound of two less than the number of positions.
+We construct a single progression for which the ordinary and
+polarized answers are respectively three and four at every position.
+This gives negative answers to the conjectured equalities of Weyl
+and Host--Kra complexity and of algebraic and true complexity.
+The gap comes from the distinction between restricting a polynomial
+to a diagonal and evaluating a Lie bracket on independent inputs.
+\end{abstract}
+\maketitle
+
+\section{How many samples does an identity need?}
+Write
+\[
+ P_j(z)=X+Q_j(Y),\qquad z=(X,Y),\qquad 0\le j\le t,
+\]
+where $t\ge1$ and $Q_0=0,Q_1,\ldots,Q_t$ are distinct rational
+polynomials, integer valued on the integers, with $Q_j(0)=0$.
+Throughout, a position means one fixed $i\in\{0,\ldots,t\}$.
+In the usual algebraic test one looks for identities
+$\sum_j R_j(P_j(z))=0$. One tries to detect the largest power
+of the $i$th form that can occur.
+
+Consider the following more delicate possibility, with $u_j=P_j(z)$
+and $v_j=P_j(z')$.
+\begin{equation}\label{eq:quartic}
+                 \sum_j c_j u_j v_j (u_j-v_j)^2=0.
+\end{equation}
+Setting $z'=z$ loses everything. Setting $Y'=0$ and taking
+the coefficient of $X'$ gives a cubic identity. Could the lost
+fourth degree actually affect a count? It can. A commutator
+can put a cubic observation in one input and a linear observation
+in the other. The two inputs may be varied independently, even
+though the original average has only one sample.
+
+We use a dual form of the spaces in \cite[\S\S9,13]{Lei}.
+The new assertion will be an exact realization theorem for
+these spaces, including a single model that works for all
+progressions of a given length.
+
+\begin{definition}\label{def:pol}
+For $h\ge1$ take $h$ independent pairs $z_a=(X_a,Y_a)$.
+A \emph{polarized relation} is a polynomial identity
+\begin{equation}\label{eq:rel}
+ \sum_{j=0}^t R_j\big(P_j(z_1),\ldots,P_j(z_h)\big)=0,
+ \qquad R_j\in (U_1\cdots U_h)\Q[U_1,\ldots,U_h].
+\end{equation}
+The \emph{polarized complexity} $\pol_i$ is the largest total
+degree of $R_i$ in any such identity, over all $h$. The answer
+is zero if $R_i$ always vanishes. Restricting to $h=1$ gives
+the algebraic complexity $\alg_i$.
+\end{definition}
+
+The ideal condition only removes repetitions. Setting some
+$z_a=0$ and subtracting isolates the terms using any prescribed
+subset of the variables. Rational and real coefficients give
+the same answer by elimination. In particular this definition
+uses ordinary polynomial identities with independent copies
+of the \emph{parameters}.
+The answer is unchanged under translating every $Q_j$ by the
+same polynomial with zero constant term. This is an invertible
+change of $X_a$ in each sample.
+
+\parhead{The two analytic tests}
+We follow \cite[Definitions 1.5--1.8 and \S4]{K2}, using the
+explicit total ergodicity convention of
+\cite[Definition 6.17]{K3} for Weyl systems. In the algebraic test every argument includes $X$,
+as in \cite[(61)]{K3}. Write $\cc$ for complex conjugation
+and use probability averages. Let $\tru_i$ be the least $s\ge0$
+such that, along any primes $p\to\infty$, for functions
+$|f_j|\le1$ on $\F_p$,
+\begin{equation}\label{eq:true}
+ \|f_i\|_{U^{s+1}}\to0\quad\Longrightarrow\quad
+       \av{x,y\in\F_p}\prod_j f_j(P_j(x,y))\longrightarrow0 .
+\end{equation}
+Here $\|f\|_{U^k}^{2^k}=\av{x,\mathbf h}
+ \prod_{\omega\in\{0,1\}^k}\cc^{|\omega|}f(x+\omega\cdot\mathbf h)$
+and we omit primes dividing fixed denominators.
+Let $\host_i$ be the least $s\ge0$ such that, for every invertible
+totally ergodic probability system $(\mathcal X,\mu,T)$ and bounded
+functions, one has
+\begin{equation}\label{eq:hk}
+ \E(f_i\mid Z_s)=0\quad\Longrightarrow\quad
+ \lim_{N\to\infty}\av{1\le y\le N}\int
+      \prod_j T^{Q_j(y)}f_j\,d\mu=0 .
+\end{equation}
+The Host--Kra factor $Z_s$ is characterized by vanishing of the
+order $s+1$ Gowers--Host--Kra seminorm on its orthogonal complement,
+in both directions. We use $Z_0$ trivial in the ergodic case.
+Restricting \eqref{eq:hk} to totally ergodic Weyl systems gives
+$\weyl_i$. The equality $\weyl_i=\alg_i$ is the Weyl
+comparison in \cite[Theorem 1.18]{K2}. We prove it directly
+under the convention above. We need no assertion for disconnected
+ergodic rotations with finite obstructions at order zero.
+
+\begin{theorem}\label{thm:main}
+For every progression above and every position,
+\[
+             \boxed{\quad\tru_i=\host_i=\pol_i\le t-1.\quad}
+\]
+In Definition~\ref{def:pol} it suffices to take at most
+$t-1$ samples and total degrees at most $t-1$.
+\end{theorem}
+
+\parhead{One model for every progression of a given length}
+One can ask a finer question. What is the least amount of
+noncommutativity needed for an obstruction? For $h\ge1$ write
+$\pol_i^{(h)}$ for the same test with at most $h$ samples.
+An affine nilsystem here means a connected simply connected
+nilpotent group $N$ with lattice $\Lambda$, Haar probability on
+$N/\Lambda$ and $T(b\Lambda)=u A(b)\Lambda$ with
+$A\Lambda=\Lambda$ and $N\rtimes_A\Z$ nilpotent. We count
+the step of $N$ itself. This keeps the step one class equal to
+affine unipotent tori while allowing arbitrarily long skew shifts.
+
+\begin{theorem}\label{thm:model}
+Fix $t,h\ge1$. There is a single totally ergodic affine
+nilsystem with $N$ of step at most $h$ on which the least $s$
+in \eqref{eq:hk} is exactly $\pol_i^{(h)}$, simultaneously for
+all the progressions with $t+1$ positions and every $i$. This
+is also the largest such $s$ over all totally ergodic affine
+nilsystems with $N$ of step at most $h$.
+
+There is likewise a fixed compact nilmanifold of step at most
+$h$ and one sequence of maps $\sigma_p$ to it indexed by primes,
+independent of the progression, on which this same complexity
+is attained in \eqref{eq:true} by testing with fixed continuous
+functions of $\sigma_p$. The upper bound applies even to
+arbitrary bounded input at $i$ if the other inputs are periodic
+nilsequences of bounded complexity on groups of step at most $h$.
+\end{theorem}
+
+Thus $h=1$ recovers the Weyl test. Already at $h=2$ this
+hierarchy can change the answer.
+
+\begin{theorem}\label{thm:gap}
+There exists a finite progression with $Q_j\in\Z[Y]$ for which
+at \emph{every} position
+\[
+                 \alg_i=\weyl_i=3,\qquad
+                 \pol_i=\tru_i=\host_i=4 .
+\]
+It has a relation \eqref{eq:quartic} with all $c_j\in\{1,-1\}$.
+The lower bounds can hold with all the order-four uniformity
+seminorms simultaneously tending to zero, or zero in dynamics.
+\end{theorem}
+
+Thus the equalities in \cite[Conjecture 1.12]{K1} and
+\cite[Conjecture 1.9]{K2} fail, even on taking maxima.
+This also answers Problem 33 in \cite{K3} negatively. Indeed
+the mean version for the nonzero shifts follows by testing
+against the unshifted function and using existence of the
+$L^2$ limit. The proposed length bound in
+Problem 34 there holds. Section~\ref{sec:finite} proves it
+independently of the analytic theory. With the Weyl indexing
+shifted by one it was asked in \cite[remark after Proposition
+5.3]{BLL}.
+
+\parhead{Where the distinction enters}
+The standard lower bound realizes a scalar relation by an
+exponential phase. We realize \emph{any} polarized relation by
+the top coordinate of an iterated integral. Its value on the
+joint progression is constrained. Its value at the last corner
+of a uniformity cube can move freely. The integral also enforces
+exact periodicity, a constraint that is easy to lose on passing
+to a noncommutative group. For the upper bound we read this
+argument backwards. In the Lie algebra of a joint distribution
+every bracket can be tested on independent inputs. If there
+is no high-degree relation, that bracket is available at one
+position alone. We combine this observation with a two-sample
+argument to handle an arbitrary function at the tested position.
+No quantitative rate is asserted in Theorem~\ref{thm:main}.
+
+\section{The sharp length bound}\label{sec:finite}
+
+We give a polynomial proof of Problem 34 in \cite{K3}.
+Group the shifts by their highest coefficient. A group
+of size $r$ can lose at most $r-1$ powers of $X$ internally.
+The powers it retains become consecutive derivative conditions
+at a single point when the groups are put back together.
+
+\begin{lemma}\label{lem:weight}
+Over a field of characteristic zero, let $Q_1,\ldots,Q_n$
+be distinct polynomials in $Y$ with zero constant term.
+Let the $f_j$ be nonzero polynomials in one variable of
+maximum degree $M\ge n-1$. Then
+\[
+                     H(X,Y)=\sum_{j=1}^n f_j(X+Q_j(Y))
+\]
+is nonzero. For every $d>\max(0,\max_j\deg Q_j)$, every
+monomial of $H$ of largest weight, giving $X^kY^l$ weight
+$dk+l$, has $k\ge M+1-n$. The same holds in characteristic
+greater than $M$.
+\end{lemma}
+
+\begin{proof}
+Induct on $D=\max(0,\max_j\deg Q_j)$. If $D=0$ there is only
+one shift. Otherwise group the indices by $a=[Y^D]Q_j$.
+Write $n_a$ for group size, $M_a$ for its largest input degree,
+and set
+\[
+        H_a(X,Y)=\sum_{j\ \text{in group }a}
+                          f_j(X+Q_j(Y)-aY^D).
+\]
+If $M_a\ge n_a-1$, induction at weight $D$ gives $H_a\ne0$,
+and every monomial of largest weight in $H_a$ has $X$ exponent
+at least $M_a+1-n_a$. If $M_a<n_a-1$, the exponent bound
+holds automatically whenever $H_a\ne0$.
+
+Let $W$ be the largest weight among the $H_a$ and
+$q=\lfloor W/D\rfloor$. A group $g$ with $M_g=M$ survives
+and gives $q\ge M+1-n_g$. For each group attaining $W$
+write its leading part as
+\[
+           Y^W P_a(X/Y^D),\qquad
+           M_a+1-n_a\le p_a:=\operatorname{ord}_0 P_a
+                          \le\deg P_a\le q\le M_a .
+\]
+The final inequality uses that each summand of $H_a$ has
+weight at most $DM_a$. Translating back by $aY^D$,
+the candidate at weight $W$ in $H$ is thus $Y^W$ times
+$\sum_a P_a(U+a)$ at $U=X/Y^D$, summing over the attaining
+groups. The number of available powers $(U+a)^r$ for
+$p_a\le r\le q$ satisfies
+\[
+              m=\sum_a(q-p_a+1)
+                \le\sum_a\big(n_a-(M_a-q)\big)
+                \le n-(M-q)\le q+1 .
+\]
+Indeed if $g$ occurs it subtracts $M-q$, and if it is
+absent it removes $n_g\ge M-q+1$ terms.
+
+These $m$ powers are independent on the top $m$ coefficients
+of degree $q$ down to $q-m+1$. To see this, obtain them
+up to nonzero factors by differentiating $(U+a)^q$ in $a$
+through order $q-p_a$. The indicated coefficients of the
+undifferentiated power are nonzero multiples of
+$1,a,\ldots,a^{m-1}$. The resulting square matrix of evaluations
+and derivatives is invertible since a polynomial of degree
+less than $m$ cannot have zeros of total multiplicity $m$
+unless it vanishes. All factorials used here are invertible
+since $q\le M$.
+
+Consequently weight $W$ survives with some $X$ exponent at
+least $q-m+1\ge M+1-n$. At every weight $d>D$ this monomial
+strictly beats every term of smaller $X$ exponent.
+\end{proof}
+
+\begin{cor}\label{lem:finite}
+On $t+1$ positions every scalar or polarized relation has
+total degree at most $t-1$ in each test. The bound is sharp.
+\end{cor}
+\begin{proof}
+The scalar assertion follows by discarding zero tests and
+applying Lemma~\ref{lem:weight}. Any constants in essentially
+distinct shifts can first be absorbed into the tests. The
+scalar assertion also holds for several $Y$ variables by
+restriction to a generic line, extending the field if necessary.
+
+For a polarized term $U_1^{r_1}\cdots U_h^{r_h}$ at position
+$i$ with $\sum r_l\ge t$, partition the other $t$ positions
+into groups of sizes $m_l\le r_l$. In sample $l$ there is
+a linear functional taking value one on $P_i^{r_l}$ and
+zero on all other powers at $i$ and all powers at the
+$m_l$ assigned positions, up to any required finite cutoff.
+Failure would give a scalar relation of degree at least
+$r_l$ on at most $m_l+1$ positions. Empty groups use only
+independence of powers at one position. The product of
+these functionals isolates the indicated term in the
+relation, a contradiction. Finally the $t$th finite difference
+of $X^{t-1}$ with step $Y$ gives equality on $X+jY$,
+$0\le j\le t$, with the zero bound understood when $t=1$.
+\end{proof}
+
+\parhead{The dual spaces and prior work}
+For an arbitrary cutoff $B$ set $v(n)=(n,n^2,\ldots,n^B)$
+and let $L$ be the span of the coefficient vectors of
+$(v(P_j(z)))_j$ in $(\Q^B)^{t+1}$. For $a$ samples form the
+space
+\begin{equation}\label{eq:tensors}
+ L^{[a]}=\Span\{(l_{1,j}\otimes\cdots\otimes l_{a,j})_j:
+                                  l_1,\ldots,l_a\in L\}.
+\end{equation}
+Because the samples are independent, its annihilator consists
+exactly of the relations in Definition~\ref{def:pol} with
+$a$ variables and individual degrees at most $B$. For $B$
+at least the bound of Corollary~\ref{lem:finite} we lose no relations.
+In particular if $\sum r_l>\pol_i^{(h)}$ and $a\le h$, then
+\begin{equation}\label{eq:slot}
+     (0,\ldots,0,e_{r_1}\otimes\cdots\otimes e_{r_a},
+           0,\ldots,0)\in L^{[a]}
+       \quad\text{with the tensor at position }i
+\end{equation}
+for $1\le r_l\le B$. This implication holds for every cutoff.
+
+The spaces \eqref{eq:tensors} are the coordinatewise tensor
+powers used by Leibman \cite[(9.3), \S\S13.1--13.7]{Lei}.
+For the dictionary, replace $n^r$ by $\binom nr$. The coefficient
+of $\binom Xl$ in $\binom{X+Q_j(Y)}r$ is
+$\binom{Q_j(Y)}{r-l}$ for $r\ge l$ and zero otherwise.
+This gives the columns of his Weyl span upon varying $Y$.
+The triangular change of basis preserves the weight tails in
+the primal space, equivalently the degree cutoffs in its dual.
+Leibman also uses the multilinearity of brackets, obtaining
+an upper bound that combines several thresholds
+\cite[Theorem 13.13]{Lei}. His \S0.10 asks whether the Weyl
+answer always suffices. The key distinction here is that we
+realize every individual failure of \eqref{eq:slot} by a common
+model, with exact periodic approximants, and recover the matching
+upper bound directly in a rational Lie algebra. In particular
+the higher tensor tests are necessary.
+
+\section{A model with exact periodic approximants}\label{sec:model}
+
+We recall two standard tools for distribution on nilmanifolds.
+Use a connected simply connected nilpotent real group $G$ with
+a cocompact lattice $\Gamma$. We use the exponential coordinates
+of its Lie algebra and its rational structure from $\Gamma$.
+A rational Lie subalgebra exponentiates to a subgroup $K$ whose
+quotient by $K\cap\Gamma$ embeds as a compact submanifold.
+Images in rational quotients are treated with the projected
+lattice. In fixed rational coordinates, $\log\Gamma$ has bounded
+denominators and contains a fixed integral multiple of the
+coordinate lattice. These standard Mal'cev facts
+\cite[\S\S5,7 and Appendix A]{GT} can also be read from the
+rational triangular changes between first and second kind
+coordinates. A horizontal character is a real homomorphism
+integer valued on the lattice. In log coordinates it is a
+rational linear functional killing brackets.
+
+\begin{lemma}\label{lem:equid}
+Let $g_m$ be polynomial sequences in a fixed such $G$ with a
+fixed number of integer variables and bounded degree in log
+coordinates. Each of the following hypotheses gives convergence
+of averages of continuous tests to Haar probability.
+\begin{enumerate}
+\item For each nonzero horizontal character $\eta$, some
+coefficient of top positive total degree of $\eta g_m$ tends
+to an irrational number, with the degree fixed for all large $m$.
+Average over integer rectangles with minimum side tending to
+infinity.
+\item The sequences modulo $\Gamma$ are $p_m$-periodic in every
+variable, for primes $p_m\to\infty$. For each nonzero horizontal
+character some nonconstant monomial coefficient of $\eta g_m$
+has denominator tending to infinity, counting irrationals as
+having infinite denominator. Average over a period.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Use the equal-side quantitative Leibman theorem of Green and
+Tao with its correction \cite[Theorem 8.6]{GT}, \cite[\S3]{GTc}.
+One may repeat each lower central layer a fixed number of times
+to give all these sequences a common polynomial filtration.
+Indeed a monomial in a fixed Lie direction of degree at most
+that repetition count is allowed, and the general assertion
+follows by collecting terms successively modulo the lower
+central layers. Equivalently one can apply the degree rule
+for log coordinates, recalled below.
+Failure of convergence on cubes of growing side yields a
+bounded nonzero horizontal character with nonconstant binomial
+coefficients of the phase tending to integers modulo one.
+After passing to a subsequence the character is fixed.
+Translation of the cube does not change the top homogeneous
+part, which gives a contradiction in case 1 by rational change
+of basis. This works uniformly over translations. Tile the
+rectangles by cubes of side the integer part of the square
+root of the minimum length and discard a vanishing remainder.
+
+In case 2, for each period with a fixed discrepancy apply the
+same theorem on arbitrarily large multiples of that period.
+Some bounded nonzero character has all nonconstant binomial
+coefficients integral, by the pigeonhole principle and taking
+the multiple to infinity. Thus all its nonconstant monomial
+coefficients have bounded denominators. A fixed such character
+recurs on a subsequence, a contradiction. In both cases
+Lipschitz tests suffice by uniform approximation.
+\end{proof}
+
+\parhead{The group}
+Fix $h\ge1$ and $B\ge\max(1,t-1)$. Use the real space
+$V=\R^B$ with its usual basis. Consider strictly upper triangular
+arrays with rows and columns $0,\ldots,h$, with
+\[
+                 C_{ab}\in V^{\otimes(b-a)},\qquad a<b .
+\]
+Multiply as matrices using tensor concatenation. The group
+$G$ of such arrays with ones on the diagonal is nilpotent of
+step $h$. Its integer arrays give a lattice $\Gamma$, as
+one sees by reduction in order of increasing interval length
+$b-a$. The last entry $Z=V^{\otimes h}$ is central. Projection
+onto the first $a$ edges, $a\le h$, respects the groups and
+lattices. We call $(a-1,a)$ edge $a$.
+
+\parhead{The observation}
+For $\alpha=(\alpha_1,\ldots,\alpha_h)$ let $A_\alpha(t)$
+have $\alpha_a v(t)$ on edge $a$ and zero elsewhere. Let
+\begin{equation}\label{eq:path}
+ \sigma_\alpha(0)=1,\qquad
+   \sigma_\alpha(t)^{-1}\sigma_\alpha'(t)=A_\alpha'(t).
+\end{equation}
+This is the truncated path signature with successive
+integrators forced to occupy successive edges. Entry $(a,b)$
+is the ordered iterated integral of the differentials on
+edges $a+1,\ldots,b$. It is polynomial of degree at most
+$B(b-a)$ and is the product of the corresponding $\alpha$'s
+times a rational polynomial. The ordinary signature construction
+is classical \cite{Chen}. Its use here makes the following
+two requirements compatible.
+
+\begin{lemma}\label{lem:path}
+Choose $\alpha_a$ algebraically independent over $\Q$. There
+are vectors $\alpha(p)\to\alpha$ with
+$\sigma_{\alpha(p)}(n)\Gamma$ exactly $p$-periodic.
+For every finite list $n_j(\mathbf z)$ of rational polynomials
+vanishing at zero, the joint observations
+$(\sigma_\alpha(n_j(\mathbf z))\Gamma)_j$ on growing integer
+rectangles converge in distribution to the following law.
+Take the rational Lie algebra generated by the coefficient
+vectors of
+\[
+             \big(v(n_j(\mathbf z))\big)_j
+\]
+placed separately on each edge across all positions. Exponentiate
+and use Haar measure on the quotient by the intersection lattice.
+The same conclusion holds along growing rectangles with $\alpha$
+replaced by $\alpha(p)$ as $p\to\infty$.
+\end{lemma}
+\begin{proof}
+The quotient $\sigma_{\alpha(p)}(n)^{-1}\sigma_{\alpha(p)}(n+p)$
+is the iterated integral over $0\le u\le1$ driven by
+$A_{\alpha(p)}(n+pu)-A_{\alpha(p)}(n)$. Choose
+$\alpha_a(p)\in(D/p)\Z$ tending to $\alpha_a$ with a fixed
+positive integer $D$. All coefficients of this driver are
+multiples of $D$ at every integer $n$. Choose $D$ divisible
+by the finitely many denominators from iterating integrals of
+integer monomials of the bounded degrees for at most $h$ edges.
+All entries of the quotient are integral. This proves periodicity.
+
+Let $\frw$ be the indicated Lie algebra. Follow the segment
+$u\mathbf z$ from $0$ to $\mathbf z$. The joint logarithmic
+derivative along this segment belongs to $\frw$ by construction.
+Thus the joint point lies in $\exp\frw$. The algebra is graded
+by interval length, generated by its length-one part.
+Consequently every nonzero horizontal character sees a nonzero
+linear combination of the generating coefficients. Its phase
+has coefficients that are rational linear combinations of the
+$\alpha_a$. At least one top positive degree coefficient is
+irrational, with every higher coefficient formally zero,
+since $1,\alpha_1,\ldots,\alpha_h$ are rationally independent.
+The same coefficient tends to this value for $\alpha(p)$.
+Lemma~\ref{lem:equid} proves the assertion.
+\end{proof}
+
+The proof works verbatim with coefficients in a finite-dimensional
+space of polynomials in a further indeterminate $l$, with
+pointwise multiplication and degree bounds additive under
+concatenation. The drivers on different edges may use any
+vector polynomials in $\mathbf z$ with rational polynomial
+coefficients in $l$, vanishing at $\mathbf z=0$, multiplied
+by their respective $\alpha_a$. Only rational independence
+with $1$ will be needed.
+
+
+\section{Realizing a relation}\label{sec:lower}
+
+Consider a polarized relation on $a\le h$ samples with a
+nonzero coefficient at $i$ of multiindex
+$\mathbf r=(r_1,\ldots,r_a)$, $k=\sum r_l$. By
+Corollary~\ref{lem:finite} we may take all individual degrees
+at most $B$. Project to the first $a$ edges and work in that
+smaller group, using $Z$ for its top entry. Clearing denominators,
+regard each $R_j$ as an integral functional on $Z$, so that
+\[
+ R_j(v(t_1)\otimes\cdots\otimes v(t_a))=R_j(t_1,\ldots,t_a).
+\]
+Write $e(x)=\exp(2\pi\mathrm i x)$.
+
+\parhead{The joint constraint}
+In Lemma~\ref{lem:path} take $n_j=P_j$ and put $W=\exp\frw$.
+Every length-$a$ bracket has top entry in the space
+$L^{[a]}$ of \eqref{eq:tensors}. Indeed every ordered product
+that reaches the top uses exactly one entry from each edge.
+By duality,
+\begin{equation}\label{eq:top}
+                 \sum_j R_j((\log w_j)_{0a})=0
+                          \qquad(w\in W).
+\end{equation}
+There are continuous functions $F_j$ of modulus at most one
+on $G/\Ga$ whose product on $W/(W\cap\Ga^{t+1})$ is nonnegative
+and positive near the identity, and such that
+\begin{equation}\label{eq:vertical}
+             F_j(\exp z\,x)=e(DR_j(z))F_j(x)
+                \qquad (z\in Z)
+\end{equation}
+for a fixed positive integer $D$. Here we have reused $D$
+independently of the periodicity construction.
+
+To see this, project off $Z$ using $\pi$ and take a small
+identity chart in $\pi G/\pi\Ga$. Over it use representatives
+$\exp(C+z)$ with $C$ small in the lower entries and $z$
+arbitrary modulo the integral top lattice. Use a nonnegative
+bump in $C$, supported inside the chart and positive at zero,
+times $e(DR_j(z))$, extended by zero. There is no restriction
+on the central coordinate. For a tuple of points of $W$ where
+all bumps occur, the tuple $\pi\exp C$ lies in $\pi W$,
+by compact embeddedness of its rational quotient and
+choice of a sufficiently small chart. Hence the tuple of
+projected right lattice corrections is in
+$\pi W\cap(\pi\Ga)^{t+1}$. Its logarithm lifts to $\frw$ by
+setting the top entry to zero, since $\frw$ is graded.
+Exponentiating gives a lift in $W$ differing from the actual
+lattice corrections only by central entries of bounded
+denominator. This follows from the finite log and exponential
+series on integral arrays. Choose $D$ clearing these denominators.
+Now \eqref{eq:top} in the corrected representatives shows that
+the product of the phases is one. This argument also covers
+$a=1$ with trivial projected chart.
+
+\parhead{The free corner}
+In the same model take $n_\omega=x+\sum_{l=1}^k\omega_l y_l$
+for $\omega\in\{0,1\}^k$. On any edge, in the $r$th component,
+the coefficient of $x^{r-|I|}\prod_{l\in I} y_l$ is a nonzero
+multiple of the mask $\prod_{l\in I}\omega_l$, for $|I|\le r$.
+It has no other components since their degrees differ. Partition
+$\{1,\ldots,k\}$ into sets of sizes $r_1,\ldots,r_a$. Take
+the corresponding masks on successive edges and form the
+left-nested bracket, or just the mask if $a=1$. Only the
+forward matrix products survive. The result is
+\[
+ e_{r_1}\otimes\cdots\otimes e_{r_a}
+       \quad\text{at the all-ones corner alone}.
+\]
+Thus the limiting cube law is invariant under translation by
+any real multiple of this central vector at that one corner.
+The alternating integral of $F_i$ on the cube is zero by
+\eqref{eq:vertical}, since the indicated coefficient is nonzero.
+
+For primes use the single sequence of maps
+$\sigma_p(n)=\sigma_{\alpha(p)}(n)\Ga$ in the original
+$h$-edge group and pull the tests back by the projection.
+These maps have polynomial representatives of bounded degree
+on this fixed group. Lemma~\ref{lem:path} on boxes of side $p$
+and exact periodicity show
+\begin{equation}\label{eq:counter}
+ \lim_{p\to\infty}\av{x,y\in\F_p}\prod_j
+     F_j(\sigma_p(P_j(x,y)))>0,\qquad
+             \lim_{p\to\infty}\|F_i\circ\sigma_p\|_{U^k}=0.
+\end{equation}
+Integer-valued polynomials here reduce correctly modulo all
+large primes. Every position with such a coefficient in the
+same relation satisfies the norm conclusion simultaneously.
+
+\parhead{One affine system}
+We give the details ensuring that the same construction yields
+a totally ergodic system of the specified step. Work in the
+original group on $h$ edges and write $\sigma=\sigma_\alpha$.
+Let $\mathcal G$ be the group of arrays polynomial in $l$ with
+the entry of length $b-a$ of degree at most $B(b-a)-1$,
+with pointwise multiplication. Integer-valued arrays give a
+lattice $\mathcal L$ by use of binomial coordinates entry by
+entry. Put
+\[
+       b_n(l)=\sigma(l)^{-1}\sigma(l+n),\qquad
+       (Sf)(l)=f(l+1).
+\]
+The driver for $b_n$ is $\alpha_a(v(l+n)-v(l))$ on edge $a$,
+with $n$ the path variable. Hence $b_n\in\mathcal G$.
+Let $N$ be generated in the Lie sense by the coefficients in
+$n$ of $v(l+n)-v(l)$ placed on each edge. This is rational.
+It is preserved in both directions by $S$, since
+\[
+ v(l+c+n)-v(l+c)=(v(l+n+c)-v(l))-(v(l+c)-v(l)).
+\]
+Thus $S$ preserves $\Lambda=N\cap\mathcal L$ as well.
+The semidirect product $N\rtimes_S\Z$ is nilpotent. Indeed
+give a monomial $l^r$ in length $d$ weight $Bd-r\ge1$.
+Products add weights and $S-I$ raises them by at least one,
+so taking a commutator with $S$ raises the filtration.
+The group $N$ has step at most $h$.
+
+On $N/\Lambda$ let $T(f\Lambda)=b_1 S(f)\Lambda$.
+The cocycle identity gives $T^n(1\Lambda)=b_n\Lambda$.
+By the polynomial-coefficient version of Lemma~\ref{lem:path}
+this sequence equidistributes for Haar probability $\mu$.
+For each positive integer $r$ the pair
+$(b_n,b_{n+rm})$ equidistributes on the product quotient
+as both side lengths grow. Indeed on the horizontal space
+the substitution $(n,m)\mapsto(n,n+rm)$ is rationally invertible.
+In independent variables the two coefficient spans form a
+direct sum, since the two drivers vanish at zero.
+For continuous $F,H$ it follows that
+\[
+    \lim_{M\to\infty}\av{1\le m\le M}
+       \int F\, T^{rm}H\,d\mu = \int F\,d\mu\int H\,d\mu.
+\]
+Here we first average in $n$ at fixed $m$ using equidistribution
+of $b_n$. Taking this iterated limit gives the rectangular limit
+since convergence holds as the minimum side tends to infinity.
+Density and the mean ergodic theorem give total ergodicity.
+
+The observation $f\Lambda\mapsto f(0)\Ga$ takes $T^n(1\Lambda)$
+to $\sigma(n)\Ga$. Pull $F_j$ back by this observation.
+The integral in \eqref{eq:hk} is obtained by averaging first
+over $n$ at fixed $y$. For the order $k$ seminorm to the power
+$2^k$ one similarly averages the alternating cube first over
+$n$, then in the $k$ increments in succession
+\cite[(9)]{FK}. All these inner limits exist by unique values of
+the stated orbit averages and the seminorm recursion.
+The rectangular arguments for the progression and cube give
+respectively a positive limit and zero. This proves both
+lower bounds, including the simultaneous assertion, with the
+same system for all lists of the given length.
+
+
+\section{Separating the rational part}\label{sec:log}
+
+In the opposite direction an arbitrary polynomial sequence
+will be used on a fixed rational nilmanifold. Its group need
+have no grading. Write $\frg$ for its Lie algebra. We use
+a rational filtration $\frf_1=\frg\supseteq\frf_2\supseteq\cdots$
+ending in zero with $[\frf_r,\frf_s]\subseteq\frf_{r+s}$.
+A sequence $g$ starting at the identity is adapted when
+\[
+                   \log g(n)=\sum_{j\ge1} n^j C_j,\qquad
+                                C_j\in\frf_j .
+\]
+This is equivalent to the usual Taylor description
+$\prod_{j\ge1}g_j^{\binom nj}$, $g_j\in\exp\frf_j$.
+One direction follows by the finite Baker--Campbell--Hausdorff
+formula. Conversely difference lowers the degree, with
+$\log(g(n)^{-1}g(n+u))$ in degree $j$ taking values in
+$\frf_{j+1}$, by cancellation of the terms with no shift.
+Iteration gives the polynomial condition. The same argument
+with total degree works in several variables.
+
+\begin{lemma}\label{lem:split}
+Let $g_m$ be a sequence of such adapted maps, all with
+$g_m(0)=1$. After passing to a subsequence there is a
+factorization
+\begin{equation}\label{eq:split}
+ g_m(n)=h_m(n)\rho_m(n),\qquad
+ \log h_m(n)=\sum_{b=1}^u \theta_{b,m} X_b(n),\qquad
+ X_b(n)=\sum_{j\ge1} n^j X_{bj},
+\end{equation}
+where $X_{bj}$ are fixed rational elements of $\frf_j$.
+Both factors start at the identity and are adapted.
+The coefficients of $\log\rho_m$ are rational with a uniformly
+bounded common denominator. Every fixed nonzero rational
+combination of the $\theta_{b,m}$ has denominator tending to
+infinity. For a single fixed $g$, one may take fixed factors
+and $1,\theta_1,\ldots,\theta_u$ rationally independent.
+\end{lemma}
+\begin{proof}
+Proceed in increasing degree $j$. At degree $j$ subtract the
+nonlinear Baker--Campbell--Hausdorff terms built from earlier
+degrees. All are in $\frf_j$ and known already since the
+constants vanish. Express the residual in a rational basis
+of $\frf_j$ and append its coordinate sequences to the
+previous list of $\theta$'s. By a diagonal subsequence every
+rational combination of this finite list has convergent
+denominator in $\N\cup\{\infty\}$, with the convention in
+Lemma~\ref{lem:equid}. In their rational span modulo sequences
+with eventually bounded denominators, extend the old independent
+list to a basis using the new entries. This quotient makes
+sense since bounded denominators are closed under rational
+linear combinations. Express each residual coordinate in
+this basis. Assign its basis part to $\log h_m$ and the
+remainder to $\log\rho_m$. The old independence persists
+under subsequences. Discard finitely many initial indices
+and take a common denominator over the finitely many
+coefficients. For a single map the same proof uses $\R/\Q$.
+\end{proof}
+
+\parhead{Period of the right factor}
+In particular $\rho_m(n)\Ga$ has a fixed common period $q$.
+Indeed all coefficients of
+$\log(\rho_m(n)^{-1}\rho_m(n+q))$ expressed as a polynomial
+in $n,q$ have bounded denominators and every monomial contains
+$q$. Use the integral multiple of the lattice in log coordinates.
+The choice of a \emph{right} factor means that on multiples
+of $q$ one can simply erase it before testing the sequence.
+
+\parhead{The two Lie algebras}
+Let $\frh$ be generated by the $X_{bj}$, with $H=\exp\frh$.
+Put
+\[
+ \frh_l=\Span\{\text{brackets of the }X_{bj}
+       \text{ of total weight at least } l\},\qquad
+                      \mathrm{wt}(X_{bj})=j ,
+\]
+including one-letter brackets, and $H_l=\exp\frh_l$.
+This is a rational filtration and $\frh_l\subseteq\frf_l$.
+Let $\frw\subseteq\frh^{t+1}$ be the Lie algebra generated
+by the coefficient vectors in $z$ of the arrays
+\begin{equation}\label{eq:gens}
+                       (X_b(P_j(z)))_{j=0}^t
+                               \qquad(1\le b\le u).
+\end{equation}
+Write $W=\exp\frw$. It contains the diagonal copy of $H$
+by setting $Y=0$.
+
+\begin{lemma}[One-position invariance]\label{lem:isolate}
+If $H$ has step at most $h$ and $s=\pol_i^{(h)}$, then $W$
+contains $H_{s+1}$ at position $i$ alone. One may always use
+$s=\pol_i$.
+\end{lemma}
+\begin{proof}
+Consider any bracket with $a\le h$ entries $X_{b_l r_l}$
+and $\sum_l r_l>s$. Form the same bracket of
+$X_{b_l}(P_j(z_l))$ with independent inputs $z_l$ and take
+the array over $j$. Its coefficients belong to $\frw$ by
+multilinearity. For each $l$ apply the linear map
+$e_r\mapsto X_{b_l r}$ to tensor factor $l$ of
+\eqref{eq:slot}, with cutoff large enough for all $X_b$.
+Bracketing the outputs gives precisely the desired single-position
+bracket in $\frw$. Longer brackets vanish.
+\end{proof}
+
+\begin{lemma}[The joint law]\label{lem:law}
+The arrays $(h_m(P_j(z)))_j$ lie in $W$. In the single-map
+case they equidistribute on
+$W/(W\cap\Ga^{t+1})$ on growing rectangles and on each fixed
+product of residue classes. One may replace the lattice by a
+conjugate under a rational element of the ambient product.
+In the varying case the same Haar conclusion holds over a
+period if the arrays are periodic modulo the lattice.
+Both assertions allow a fixed invertible rational affine
+substitution of the parameters, with periodicity required
+after substitution in the second assertion.
+\end{lemma}
+\begin{proof}
+The logarithms belong to $\frw$ by definition. A horizontal
+character on $W$ annihilates brackets. If nonzero it detects
+some generating coefficient in \eqref{eq:gens}. Invertible
+affine substitution preserves the span of the nonconstant
+coefficients, as seen by substituting back. The character
+is rational on the original structure even for the indicated
+lattice change. Hence some nonconstant coefficient of the
+phase is a fixed nonzero rational combination of the
+$\theta_{b,m}$. For a fixed map every nonzero such coefficient
+is irrational. Apply Lemma~\ref{lem:equid}.
+\end{proof}
+
+\section{Prime-field upper bound}\label{sec:prime}
+
+We first assume that, apart from $f_i$, the functions are
+$F_{j,m}(g_m(n)\Gamma)$ on a fixed filtered nilmanifold
+with a common $p_m$-periodic polynomial orbit, $g_m(0)=1$.
+By periodicity we mean $g_m(n+p_m)\Ga=g_m(n)\Ga$ for all
+integers $n$. Assume the uniformly bounded tests converge
+uniformly to continuous $F_j$. We may replace them by $F_j$. Bounded-complexity
+periodic nilsequences yield these hypotheses after passing
+to a subsequence. Indeed take products of the finitely many
+spaces, absorb initial values on the left, and use compactness
+of a bounded Lipschitz family. The rational Mal'cev data
+of bounded complexity have finitely many choices up to
+identification in fixed coordinates. In absorbing initial
+values one may first normalize modulo the lattice, conjugating
+the remaining polynomial by a lattice element. Product groups
+preserve the maximum step.
+
+Change $x$ to make $P_i=x$, subtracting $Q_i$ from all shifts.
+Use Lemma~\ref{lem:split} and choose $q$ sufficiently divisible
+that $P_j(qx,qy)$ is a multiple of the common period of the
+right factor at all integral $x,y$. This change is bijective
+in each variable over all sufficiently large prime fields.
+Hence on these inputs we can use $h_m$ in place of $g_m$.
+The new joint arrays modulo the lattice are $p_m$-periodic.
+Since they lie in $W$, this is also periodicity modulo the
+intersection lattice.
+
+Let $\Lambda=H\cap\Ga$, $X=H/\Lambda$ and
+$Y_W=W/(W\cap\Ga^{t+1})$. Haar probability on $Y_W$ projects
+under the $i$th coordinate to Haar probability on $X$.
+Write
+\begin{equation}\label{eq:A}
+ D((x_j)_j)=\prod_{j\ne i}F_j(x_j),\qquad
+ A(v)=\E_{Y_W}(D\mid x_i=v).
+\end{equation}
+The restrictions of all tests to $X$ are understood.
+The conditional expectation has a continuous version. Indeed
+write $K=\ker(W\to H)$ for projection at $i$. A lift $v=b\Lambda$
+gives the fiber by diagonal left translation of
+$K/(K\cap\Ga^{t+1})$ by $b$. To check surjectivity in this
+description, remove an element of $\Lambda$ in the projected
+coordinate by a diagonal lattice element on the right.
+Translations by different lifts give the same fiber measure,
+since conjugation by a diagonal lattice element preserves
+the lattice of $K$. These measures disintegrate Haar by left
+invariance. Continuity now follows from the fiber integral.
+Lemma~\ref{lem:isolate} implies that $A$ descends to
+$H/(H_{s+1}\Lambda)$, since left translation at $i$ alone
+by $H_{s+1}$ fixes $D$ and preserves the joint law.
+
+\begin{lemma}\label{lem:glue}
+For
+\[
+ D_m(x)=\av{y\in\F_{p_m}}\prod_{j\ne i}
+       F_j(h_m(P_j(qx,qy))\Ga),
+\]
+one has
+\[
+          \|D_m-A(h_m(q\,\cdot)\Lambda)\|_{L^2(\F_{p_m})}
+                                \longrightarrow0 .
+\]
+\end{lemma}
+\begin{proof}
+Sample twice, using $(x,y)$ and $(x,y')$.
+The group in Lemma~\ref{lem:law} for the two samples is
+\[
+         W\times_H W=\{(w,w'):w_i=w'_i\}.
+\]
+Indeed the $x$-only coefficients supply the simultaneous
+diagonal. Each coefficient involving $y$ is available with
+zero in the second sample and conversely for $y'$. In one
+sample the ideal generated by the $y$-coefficients is exactly
+$\Lie K$, since they vanish at $i$ and the remaining diagonal
+maps isomorphically onto $\frh$. Bracketing with the simultaneous
+diagonal supplies both full ideals separately. This proves the
+identity at Lie algebra level, hence at group level by
+exponential coordinates.
+
+In the two-sample quotient the same diagonal argument as
+above gives two independent Haar fiber measures at a common
+$v\in X$. Lemma~\ref{lem:law}, whose proof applies unchanged
+to these polynomial arrays, now gives
+$\av{x}|D_m|^2\to\int_X |A|^2$. The mixed term against $A$
+and the square of the $A$ term have this limit by the one-sample
+law. Expand the square.
+\end{proof}
+
+
+\parhead{The converse uniformity test}
+For clarity we spell out why \eqref{eq:A} cannot correlate
+with a function tending to zero in $U^{s+1}$. On the quotient
+group $H/H_{s+1}$ use the image filtration of $H_l$.
+It has degree at most $s$, and $h_m(qn)$ projects to an
+adapted polynomial sequence. The case $s=0$ is a constant.
+For $k=s+1\ge2$ the values on a $k$-cube of integers, projected
+to the quotient nilmanifold, belong to a fixed compact set
+of cubes where the all-ones corner is a continuous function
+of the others.
+
+Here is a direct verification. In the group of arrays on
+$\{0,1\}^k$ take the subgroup generated by arrays constant
+$u$ on the face $\omega_l=1$ for $l\in I$, identity elsewhere,
+with $u$ in layer $|I|$, taking layer zero to be the whole
+group. Its Lie algebra is the span of these face arrays,
+since intersections give unions of the index sets and weights
+add under brackets. This is rational, so its image modulo
+the product lattice is compact. The polynomial cube lies in
+it by expanding its log in Boolean masks. In any order
+refining inclusion every group cube is a product of one
+factor for each face in that order. Indeed collecting
+commutators only uses unions, or equivalently one can solve
+in order at each vertex $I$ for the corresponding factor,
+using that an array in the Lie algebra vanishing at all
+proper subsets of $I$ takes a value in layer $|I|$ at $I$.
+If the nonfinal vertices are lattice points, all proper-face
+factors are lattice elements by this recursion. The last
+layer is trivial. Apply this to the ratio of two lifts
+agreeing modulo the lattice at the nonfinal vertices.
+The final values agree there too. Compactness gives continuity.
+
+Uniformly approximate $A$ of the last corner on that compact
+set by finite sums of products of continuous tests on the
+other corners, by Stone--Weierstrass. Cubes over $\F_{p_m}$
+can be lifted to integers by periodicity. Average the target
+correlation at the last corner over a uniform cube. Gowers
+Cauchy--Schwarz applied to each product bounds its correlation
+by a constant times $\|f_i(q\,\cdot)\|_{U^k}=\|f_i\|_{U^k}$.
+Take the approximation error to zero. With
+Lemma~\ref{lem:glue} this proves \eqref{eq:true} for the
+structured inputs with $s=\pol_i^{(h)}$ when their groups have
+step at most $h$. This includes the fixed continuous tests on
+the model of Section~\ref{sec:model}.
+
+\parhead{Removing the hypothesis on the other inputs}
+Suppose \eqref{eq:true} fails with $s=\pol_i$, with discrepancy
+at least $\epsilon>0$ on a sequence of primes. Finite-field
+polynomial exhaustion gives a fixed order $d$ such that
+an error small in $U^d$ in any position contributes
+$O(\|\mathrm{error}\|_{U^d}^{\,c}+p^{-c})$ for some $c>0$
+on uniformly bounded inputs \cite[Proposition 2.2]{Pel}.
+The shifts are distinct with nonconstant differences in
+all sufficiently large characteristics. Increase $d$ to
+at least four by monotonicity. Apply the periodic arithmetic
+regularity lemma \cite[Lemma 2.13]{K1} to the other inputs
+only, padding the list with a zero input if necessary, at
+degree $d-1$ with sufficiently small fixed tolerances.
+It writes them as a common periodic nilsequence model with
+bounded Lipschitz complexity plus $L^2$-small and $U^d$-small
+errors, with all three parts uniformly bounded. The $L^2$
+errors cost at most a constant times their norms since each
+form has uniform marginal. By telescoping, the discrepancy
+remains at least $\epsilon/2$ for the structured tests.
+This contradicts the preceding argument on a subsequence.
+No approximation of $f_i$ was used, so this step does not
+require a relation between the complexity of the model and
+the decay rate of the original $U^{s+1}$ norm.
+
+\section{Totally ergodic upper bound}\label{sec:erg}
+
+We give the details for affine systems to keep track of the
+step of the connected group. Write the system as in
+Theorem~\ref{thm:model}, write $\frn=\Lie N$, and let
+$D=\log A_*$, where $A_*$ acts on $\frn$. This is a rational
+nilpotent derivation. Indeed $A_*-I$ is nilpotent by
+differentiating iterated commutators with the generator
+of the $\Z$ action. The maps $\exp(rD)$ preserve the bracket
+for integer $r$ and thus for all real $r$ by polynomiality.
+Differentiating at zero gives the derivation law.
+Set
+\begin{equation}\label{eq:fil}
+ \frf_1=\frn,\qquad
+ \frf_{j+1}=D\frf_j+[\frn,\frf_j].
+\end{equation}
+These are the intersections with $\frn$ of the lower central
+series in $\frn\rtimes_D\R$. They terminate in zero. To see
+this directly, an iterated application of $A_*-I$ and
+$\operatorname{ad}(X)$, $X\in\frn$, to $Y\in\frn$ is a mixed
+derivative at zero of the corresponding nested group
+commutator, using the generator for $A_*-I$ and $\exp(tX)$
+for $\operatorname{ad}(X)$. Long enough commutators vanish
+by the semidirect product assumption, and $D$ is a polynomial
+without constant term in $A_*-I$.
+
+For $b\in N$ set $u_b=b^{-1}u A(b)$, $C=\log u_b$, and
+\[
+             g(n)=(u_b,1)^n(1,-n)\in N
+                       \quad\text{in } N\rtimes_A\Z.
+\]
+Then $T^n(b\Lambda)=b g(n)\Lambda$. The projection of $C$
+on $\frn/\frf_2$ is totally irrational relative to its rational
+structure. A nonzero rational row taking rational value there,
+multiplied by a suitable integer, would give a nonconstant
+invariant character of the torus factor, since the action
+there is translation by $C$.
+
+\begin{lemma}\label{lem:fill}
+The sequence $g$ is adapted to \eqref{eq:fil}. In the fixed-map
+splitting of Lemma~\ref{lem:split}, its generated filtration
+satisfies $\frh_j=\frf_j$ for all $j$.
+\end{lemma}
+\begin{proof}
+In the real semidirect product write $(u_b,1)=\exp C\exp V$
+with $\operatorname{ad}(V)|_{\frn}=D$. We have
+\[
+   \log g(n)=\log\big(\exp(n\log(\exp C\exp V))\exp(-nV)\big).
+\]
+The coefficient of $n^j$ has bracket length at least $j$ in
+$C,V$ and lies in $\frf_j$, by Baker--Campbell--Hausdorff. Modulo
+\[
+     B_j=\frf_{j+1}+\sum_{\substack{r+l=j\\ r,l\ge1}}
+                                          [\frf_r,\frf_l]
+\]
+the coefficient is
+\begin{equation}\label{eq:leading}
+                         D^{j-1}C/j! .
+\end{equation}
+Indeed the terms with two or more occurrences of $C$ of length
+$j$ lie in the displayed brackets by the derivation law.
+The part linear in $C$ of $\log g(n)$ is
+$\sum_{r=0}^{n-1}\exp(rD)C$ for positive $n$ by expanding
+the product of the $A^r(u_b)$. Its coefficient at $n^j$
+is \eqref{eq:leading} modulo $\frf_{j+1}$.
+
+The map $D^{j-1}$ takes $\frn/\frf_2$ onto $\frf_j/B_j$
+by \eqref{eq:fil} and the derivation law. Thus no nonzero
+rational row on this last quotient takes rational value at
+\eqref{eq:leading}. In the splitting, the same coefficient
+modulo $B_j$ is $\sum_b\theta_b X_{bj}$ plus a rational vector,
+since cross-brackets at degree $j$ lie in $B_j$. The rational
+vectors $X_{bj}$ must therefore span the quotient.
+Increasing induction gives $\frf_j=\frh_j+\frf_{j+1}$.
+Indeed in each bracket of $B_j$ use this assertion for its
+two smaller indices and discard the errors in $\frf_{j+1}$.
+Descending from the last nonzero layer now gives equality.
+\end{proof}
+
+Let $s=\pol_i^{(h)}$ if $N$ has step at most $h$, or take
+$s=\pol_i$. Fix $b$ and form the arrays $g(P_j(x,y))$.
+On each residue class of $x,y$ modulo a sufficiently divisible
+integer the right factors $\rho(P_j(x,y))\Lambda$ are constant,
+say $c_j\Lambda$ with $c_j$ rational. Lemma~\ref{lem:law}
+applies to the left factors with lattice conjugated by the
+tuple $(c_j)_j$. Thus the limiting law after restoration of
+the right factors is invariant under left translation by
+$\exp\frf_{s+1}$ at $i$ alone by Lemmas~\ref{lem:isolate}
+and \ref{lem:fill}. The same holds after restoring $b$ in
+every position by normality, including $s=0$.
+
+Now integrate over $b\Lambda$ with Haar probability. For
+continuous tests the limit can be integrated by bounded
+convergence. Averaging over $x$ is redundant after this
+integration by invariance of the system under $T^x$.
+Hence the resulting joining computes \eqref{eq:hk}.
+It has Haar marginals and the same one-position invariance.
+The measure at position $i$, conditionally on the others,
+is invariant under $\exp\frf_{s+1}$, by disintegration and
+a countable dense set of translations. It consequently
+averages along the fibers of
+\[
+    N/\Lambda\longrightarrow N/((\exp\frf_{s+1})\Lambda)
+\]
+with their unique invariant probabilities. Equivalently
+one may replace $f_i$ by its conditional expectation on this
+quotient. This remains valid for bounded measurable tests
+by $L^1$ approximation with uniformly bounded continuous tests,
+using the marginals. For $s=0$ the quotient is trivial.
+Otherwise it is a nilsystem of step at most $s$ by
+\eqref{eq:fil}, using the quotient semidirect product with
+$\Z$. It is therefore a factor of $Z_s$ by the Host--Kra
+structure theorem. This proves the desired vanishing.
+
+Finally, the characteristic factor theorem for polynomial
+averages and the nilsystem inverse limit theorem
+\cite[Theorem 1.4 and \S\S2--3]{K2}, \cite{HK} reduce
+\eqref{eq:hk} for an arbitrary totally ergodic system to
+totally ergodic nilsystems. More explicitly, first project
+all inputs to one sufficiently high $Z_l$, $l\ge s$, then
+approximate there by conditional expectations on nilsystem
+factors. Orthogonality at $i$ passes to each factor because
+its $Z_s$ pulls back into the original $Z_s$. The errors
+are uniform in $L^1$ in the averages. A totally ergodic
+nilrotation has connected quotient. Write its translating
+element as $u\gamma$ with $u$ in the identity component and
+$\gamma$ in the lattice. On the connected component, lifted
+to its simply connected cover, this gives the affine
+description with $A$ induced by conjugation by $\gamma$.
+The extended group is nilpotent since its image lies in the
+original nilpotent group and the lifted commutators of
+sufficient length vanish by continuity from the identity
+component. More explicitly, with the discrete coordinates
+of a long commutator fixed its values lie in the discrete
+covering kernel and are constant as the connected coordinates
+vary, equal to the identity when these coordinates are trivial.
+This proves the upper bound and completes Theorems~\ref{thm:main}
+and \ref{thm:model}.
+
+
+\section{A strict gap at every position}\label{sec:gap}
+
+We now prove Theorem~\ref{thm:gap}. The construction has
+two independent tasks. First produce a signed sum in which
+a scalar fourth power survives but the two-input quartic
+\[
+                   B(u,v)=u^3v-2u^2v^2+uv^3
+\]
+disappears. Then add coordinates so that this signed sum
+is the only possible leading row of a scalar quartic relation.
+The fourth power that survived the first step will rule it out.
+
+\subsection*{A signed table}
+We seek finitely many integer polynomials $q(Y)$ of degree
+at most six, with $q(0)=0$, and an integer signed sum $L$
+over them. The requirements are
+\begin{align}
+ [Y^7]q^j&=0 \quad(1\le j\le3)\quad\text{on each row},
+                                                    \label{eq:low}\\
+ L\left(\prod_{l=1}^j q(Y_l)\right)&=0
+                       \quad(0\le j\le3),             \label{eq:lower}\\
+ L(B(q(Y),q(Y')))&=0,\qquad L([Y^7]q^4)\ne0 .          \label{eq:contrast}
+\end{align}
+Take
+\[
+ q_0(Y)=Y+bY^2+cY^3+dY^4+e_0Y^5+fY^6,\qquad
+ e_0=-2bd-c^2-b^2c,\quad f=-be_0-cd .
+\]
+Expansion gives \eqref{eq:low}, preserved for $q(Y)=u q_0(vY)$.
+Use the three rows
+\[
+\begin{array}{c|rrr}
+ (b,c,d)&(0,0,1)&(1,1,0)&(1,0,0)\\ \hline
+ \text{weight}&19/4&-13/4&34/4 .
+\end{array}
+\]
+For each row extract $[u^4v^7]$ by interpolation on
+$u=0,\ldots,4$ and $v=0,\ldots,24$. This is a rational signed
+sum on integer polynomials and already forces \eqref{eq:lower}.
+
+Only the three partitions of seven into four positive parts
+contribute. Their weights in $q^4$ are the signed means of
+$4d,12bc,4b^3$. For a partition, choose a singleton or a pair
+uniformly from its four entries. Fold its sum $j$ to
+$\min(j,7-j)$, with bins $1,2,3$. The table is
+\[
+\begin{array}{c|r|cc}
+ \text{partition}&\text{weight}&\text{singleton law}&\text{pair law}\\ \hline
+ 1114&19&(3,0,1)/4&(0,6,0)/6\\
+ 1123&-39&(2,1,1)/4&(0,2,4)/6\\
+ 1222&21&(1,3,0)/4&(0,0,6)/6 .
+\end{array}
+\]
+The folded coefficient vector of $B$ is twice the difference
+between these laws, by assigning either one or two of the
+four factors to $Y'$. Both signed laws give $(0,6,-5)$
+whereas the weights sum to one. Since $B$ is symmetric this
+gives \eqref{eq:contrast}. Clear the common denominator.
+
+Let $E=\F_2^e$ have sufficiently many points, take $0\ne h\in E$
+and put $\chi_s(x)=(-1)^{s\cdot x}$. This use of $h$ as a
+frequency is local to this section. The positive and negative
+weights have equal total mass by \eqref{eq:lower} at $j=0$.
+Represent the signed table by polynomials $q_x$, $x\in E$,
+with sign $\chi_h(x)$, repeating each row according to the
+absolute value of its weight. Fill remaining pairs of opposite
+signs with zeros.
+
+\subsection*{Keeping just one possible leading row}
+\begin{lemma}\label{walsh}
+For each fixed $E,h$ as above and sufficiently large $n$,
+put $H=E\oplus\F_2^n$, identifying $E$ with the first summand.
+There is $S\subset H$ with
+\[
+           S+S+S+S=H\setminus\{h\},
+\]
+and no sum of one, two, or three \emph{distinct} members
+of $S$ belongs to $E$.
+\end{lemma}
+\begin{proof}
+Write $M=|H|$, $p=M^{-3/4}$ and $J=\lceil C\log M\rceil$
+for a sufficiently large absolute $C$. Form the union $S'$
+of $J$ independent random subsets, each including every
+point independently with probability $p$. Thus membership
+in $S'$ is independent from point to point with probability
+at most $Jp$. With probability tending to one the blocks
+are pairwise disjoint, since $MJ^2 p^2=o(1)$. The probability
+of a forbidden sum in $E$ on $k\le3$ distinct members is at
+most
+\[
+              |E| M^{k-1}(Jp)^k=o(1).
+\]
+
+For $w\ne0$ call a set of four distinct points summing to
+$w$ a representation of $w$. In one block the number of
+such representations has expectation bounded above and
+below by positive absolute constants. Indeed one can choose
+three points freely except for $O(M^2)$ triples, and the
+last is determined. The second moment is bounded by an
+absolute constant. The disjoint contribution is
+$O(M^6 p^8)$, identical pairs contribute the first moment,
+and pairs sharing $k=1,2$ points contribute
+$O(M^{6-k}p^{8-k})$. For the latter count the two distinct
+four-set incidence rows have rank two over $\F_2$.
+Distinct representations cannot share three points.
+By Cauchy--Schwarz each block therefore has probability
+at least an absolute $c>0$ of containing a representation.
+With probability tending to one every $w\ne0$ occurs in
+at least seven blocks. Indeed the total failure probability
+is $O(MJ^6(1-c)^{J-6})=o(1)$. With the disjointness event
+this gives seven pairwise disjoint representations.
+
+Call representations of $h$ in $S'$ bad, and let $D$ be the
+union of all bad sets. With probability tending to one all
+bad sets are pairwise disjoint by the preceding overlap
+bound with $Jp$ in place of $p$. We need two further events.
+
+First, within the union of any $r\le8$ disjoint bad sets,
+every zero-sum subset is a union of whole bad sets.
+Indeed a violating subset gives a further incidence row
+independent of the $r$ disjoint bad rows. For given $r$
+and a choice of its marked positions, the number of possible
+ordered $4r$-tuples is at most $M^{3r-1}$ by that rank.
+The total failure probability is at most
+$\sum_{r=1}^8 2^{4r}M^{3r-1}(Jp)^{4r}=o(1)$.
+
+Second, for no $w$ are there five disjoint representations
+in $S'$ each meeting both $D$ and its complement.
+On the event that bad sets are disjoint, such a failure
+supplies at most five distinct disjoint witness bad sets,
+by choosing one for each of the five intersections with $D$.
+Counting $r\le5$ such witnesses and asking that they all
+occur costs $O(M^{3r}(Jp)^{4r})=O(J^{4r})$ in the union
+bound. For fixed witnesses and fixed $w$, each representation
+uses $k=1,2,3$ points of their union and $4-k$ additional
+points. The latter have prescribed sum, hence contribute
+at most
+\[
+             O\big(M^{3-k}(Jp)^{4-k}\big)
+                          =O(J^3 M^{-1/4}).
+\]
+Since the additional points are disjoint for the five
+representations, the fifth power applies. Even summed over
+all $M$ choices of $w$ and $1\le r\le5$, the bound is
+$O(J^{35}M^{-1/4})=o(1)$.
+
+Fix a realization satisfying all the events and delete $D$.
+For $w\ne0,h$, at most two disjoint representations can be
+entirely in $D$. Otherwise take three. The union of any two
+has sum zero and lies among at most eight bad sets, hence
+is a union of whole bad sets. Intersecting two such unions
+shows an individual representation is itself a bad set,
+a contradiction. At most four more of the seven disjoint
+representations meet both $D$ and its complement. Thus
+$S=S'\setminus D$ still represents every $w\ne0,h$.
+Zero is a sum by repetition. The excluded $h$ cannot be a
+sum with repeats since it is nonzero and a sum of two
+distinct members cannot be in $E$. This proves the lemma.
+\end{proof}
+
+
+
+\subsection*{The progression}
+Choose distinct powers of ten $d_s\ge100$ for $s\in S$.
+For each $a=(x,z)\in H$ put
+\[
+    \widetilde Q_a(Y)=q_x(Y)+\sum_{s\in S}\chi_s(a)Y^{d_s},
+    \qquad \widetilde P_a=X+\widetilde Q_a(Y),\qquad
+    c_a=\chi_h(a).
+\]
+These shifts are distinct since $S$ spans $H$ by
+Lemma~\ref{walsh}. We claim
+\begin{equation}\label{eq:concrete}
+       \sum_{a\in H} c_a B(\widetilde P_a(X,Y),
+                            \widetilde P_a(X',Y'))=0.
+\end{equation}
+Terms using no new powers vanish by \eqref{eq:lower}
+and \eqref{eq:contrast}. Terms using four new powers vanish
+since $h\notin4S$, where $mS$ denotes a sum of $m$ elements
+with repetition. For one to three new powers either the sum
+of the frequencies is outside $E$, so averaging in $z$ kills
+the term, or that sum is zero by cancellation in pairs and
+Lemma~\ref{walsh}. In the latter case use \eqref{eq:lower}.
+Taking $Y'=0$ and extracting $[X']$ in \eqref{eq:concrete}
+gives a cubic scalar relation at every position.
+
+Suppose now there is any scalar relation of maximum degree
+at least four. Differentiate in $X$ to make the maximum exactly
+four and write $b_a$ for its leading coefficient row.
+For $s_1,\ldots,s_4\in S$, extract
+$[Y^{d_{s_1}+\cdots+d_{s_4}}]$. Decimal digits force exactly
+these four new powers with the specified multiplicities.
+Indeed all lower exponents together contribute at most $24$
+and the higher digits cannot carry. Dividing by a nonzero
+multinomial coefficient gives
+\[
+              \sum_a b_a\chi_{s_1+\cdots+s_4}(a)=0 .
+\]
+By Lemma~\ref{walsh} and Walsh orthogonality we have
+$b_a=c\,\chi_h(a)$ for some $c$. But $[Y^7]$ in the same
+relation now gives, by \eqref{eq:low},
+\[
+                     0=c\,2^n\sum_{x\in E}
+                                \chi_h(x)[Y^7]q_x^4.
+\]
+This forces $c=0$ by \eqref{eq:contrast}, a contradiction.
+
+Finally $5S=H$, since $4S$ misses only one point and $|S|\ge2$.
+If a polarized relation has maximum total degree $D\ge5$,
+select a nonzero row at a multiindex of that degree.
+Differentiate in the $X_l$ in orders bounded by the corresponding
+exponents, of sum $D-5$. The new relation has a nonzero row
+at a multiindex $(k_1,\ldots,k_m)$ of weight five. Zero
+entries are harmless here. Set all $X_l=0$ and extract in
+each $Y_l$ the sum of any $k_l$ new exponents, using the
+constant term if $k_l=0$. The same decimal argument applies
+through degree five since the low contribution is at most
+$30$. Total degree forces exactly the indicated multiindex.
+The row must be orthogonal to every character in $5S$, which
+is impossible.
+
+Subtract $\widetilde Q_0$ from every shift to give the required
+zero shift. All identities and degree bounds persist under
+this common translation. We have proved
+$\alg_i=3$ and $\pol_i^{(2)}=\pol_i=4$ for every $i$.
+Theorems~\ref{thm:main} and \ref{thm:model}, with the single
+relation \eqref{eq:concrete}, give all the assertions of
+Theorem~\ref{thm:gap}. \hfill$\square$
+
+\begin{thebibliography}{99}
+\bibitem{BLL}
+V. Bergelson, A. Leibman and E. Lesigne,
+\emph{Complexities of finite families of polynomials, Weyl systems,
+and constructions in combinatorial number theory},
+\href{https://people.math.osu.edu/leibman.1/papers/wpe.pdf}{authors' version}.
+\bibitem{Chen}
+K.-T. Chen,
+\emph{Integration of paths, geometric invariants and a generalized
+Baker--Hausdorff formula}, Ann. of Math. (2) 65 (1957), 163--178.
+\bibitem{FK}
+N. Frantzikinakis and B. Kuca,
+\emph{Seminorm control for ergodic averages with commuting transformations
+and pairwise dependent polynomial iterates},
+\href{https://arxiv.org/abs/2209.11033}{arXiv:2209.11033}.
+\bibitem{GT}
+B. Green and T. Tao,
+\emph{The quantitative behaviour of polynomial orbits on nilmanifolds},
+\href{https://arxiv.org/abs/0709.3562}{arXiv:0709.3562}.
+\bibitem{GTc}
+B. Green and T. Tao,
+\emph{On the quantitative distribution of polynomial nilsequences,
+erratum}, \href{https://arxiv.org/abs/1311.6170}{arXiv:1311.6170}.
+\bibitem{HK}
+B. Host and B. Kra,
+\emph{Nilpotent Structures in Ergodic Theory}, Mathematical Surveys
+and Monographs 236, Amer. Math. Soc., 2018.
+\bibitem{K1}
+B. Kuca,
+\emph{True complexity of polynomial progressions in finite fields},
+\href{https://arxiv.org/abs/2001.05220}{arXiv:2001.05220}.
+\bibitem{K2}
+B. Kuca,
+\emph{On several notions of complexity of polynomial progressions},
+\href{https://arxiv.org/abs/2104.07339v2}{arXiv:2104.07339v2}.
+\bibitem{K3}
+B. Kuca, \emph{Joint ergodicity---40 years on},
+\href{https://arxiv.org/abs/2603.18974}{arXiv:2603.18974}.
+\bibitem{Lei}
+A. Leibman, \emph{Orbit of the diagonal in the power of a nilmanifold},
+\href{https://people.math.osu.edu/leibman.1/papers/pod.pdf}{author's version}.
+\bibitem{Pel}
+S. Peluse,
+\emph{On the polynomial Szemer\'edi theorem in finite fields},
+\href{https://arxiv.org/abs/1802.02200}{arXiv:1802.02200}.
+\end{thebibliography}
+\end{document}

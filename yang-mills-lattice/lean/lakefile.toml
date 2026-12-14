@@ -1,0 +1,14 @@
+name = "yang_mills_lattice"
+version = "0.1.0"
+defaultTargets = ["YangMillsLattice"]
+
+[leanOptions]
+warningAsError = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.28.0"
+
+[[lean_lib]]
+name = "YangMillsLattice"

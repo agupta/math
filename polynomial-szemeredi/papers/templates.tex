@@ -1,0 +1,1216 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,xcolor}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=1.06in]{geometry}
+\definecolor{deep}{RGB}{11,70,104}
+\usepackage[colorlinks=true,urlcolor=deep,linkcolor=deep,citecolor=deep]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\A}{\mathcal A}
+\newcommand{\hq}{\widehat}
+\newcommand{\qp}{\mathsf P}
+\newcommand{\Ex}{\mathsf E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\fg}{\mathfrak g}
+\newcommand{\fw}{\mathfrak w}
+\newcommand{\fk}{\mathfrak k}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tw}{\operatorname{twr}}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\J}{\mathcal J}
+\newcommand{\M}{\mathcal M}
+\newcommand{\HHH}{\mathscr H}
+\newcommand{\Pp}{\mathcal P}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\fru}{\mathfrak u}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frh}{\mathfrak h}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Acal}{\mathcal A}
+\newcommand{\BBd}{\mathcal B}
+\newcommand{\htn}{\operatorname{ht}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\yy}{\mathbf y}
+\newcommand{\ttt}{\mathbf t}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\ang}[1]{\left\langle #1\right\rangle}
+\newcommand{\parhead}[1]{\medskip\noindent\textbf{#1.}\ }
+\title[Linear templates for polynomial recurrence]{Linear templates for polynomial recurrence}
+\author{Anish Gupta}
+\date{December 13, 2026}
+\begin{document}
+\begin{abstract}
+We give a quantitative bound in the polynomial Szemer\'edi
+theorem for arbitrary fixed integer-valued polynomials in any
+number of parameters, with shifts taking values in the integers.
+We assume only the necessary common divisibility condition.
+A set in $[N]$ avoiding the pattern has density at most
+$C\exp(-(\log^{(5)}N)^c)$, where the logarithm is iterated
+five times. The main device is a fixed system of linear
+equations with surjective projections onto pairs of positions.
+Its tensor powers generate nilpotent sampling laws in arbitrary
+dimension. A factorization with two base variables selects a
+scale and a congruence on which this description applies.
+The resulting lower bound for the model count is independent
+of the complexity of the nilsequence.
+\end{abstract}
+\maketitle
+
+\section{Statement and strategy}
+
+Write $[N]=\{1,\ldots,N\}$. Call a family of integer-valued
+polynomials $Q_j$ on $\Z^m$ \emph{jointly intersective} if,
+for every positive integer $u$, there is a $\yy\in\Z^m$
+such that $u$ divides every $Q_j(\yy)$.
+
+\begin{theorem}\label{main}
+Let $Q_0=0,Q_1,\ldots,Q_{k-1}$ be distinct, jointly
+intersective integer-valued rational polynomials in $m$
+variables, $k\ge2$. There are $c,C>0$ depending only on
+these polynomials such that a set $A\subseteq [N]$
+with no $k$ distinct elements of the form
+\begin{equation}\label{pattern}
+                   x+Q_j(\yy)\qquad(0\le j<k),
+                         \quad \yy\in\N^m ,
+\end{equation}
+satisfies, for all sufficiently large $N$,
+\[
+          |A|/N \le C\exp\big(-(\log^{(5)} N)^c\big).
+\]
+Here $\N=\{1,2,\ldots\}$ and the superscript denotes iteration.
+\end{theorem}
+
+The divisibility condition is necessary even for a qualitative
+statement, by considering a single residue class. The qualitative
+theorems are due to Bergelson and Leibman \cite{BL} for
+polynomials vanishing at zero, and Bergelson, Leibman and Lesigne
+\cite{BLL} for jointly intersective polynomials. The quantitative
+question goes back to Gowers \cite{Gowers}. Our target group is
+$\Z$ throughout. In particular, parameters of arbitrary dimension
+here do not give the corresponding theorem for several commuting
+transformations.
+
+There are stronger bounds for important special families,
+including lists of distinct degrees \cite{Pel}, progressions
+with polynomial common difference \cite{AS} and the list
+$x,x+y,x+2y,x+y^3$ \cite{BGS}. The square in place of
+the cube gives a difficulty identified in \cite[pp.~1--3]{BGS}.
+The identity
+\[
+ (x^2+2x)+(x+2y)^2=2(x+y)^2+2(x+y^2)
+\]
+ties a linear observation at the distant point to quadratic
+observations at the three near ones. A second issue occurs
+for $x,x+y,x+y^2,x+y^2+y$. Each position has a neighbour at
+a much shorter scale than the diameter. Our argument permits
+both features simultaneously, in any number of degrees.
+
+\subsection*{Which linear system?}
+Given a degree cutoff $s$, replace each value $n$ by the vector
+$v(n)=(n,n^2,\ldots,n^s)$. Take the rational span of
+the lists
+\[
+          \big(v(x+Q_j(\yy))\big)_{0\le j<k}
+\]
+with $x,\yy$ varying. This is our basic linear system.
+It records identities across different degrees. Every pair
+of positions can be prescribed freely. We take a fixed number
+of tensor powers, multiplying at matching positions only.
+Sampling laws of nilsequences can have arbitrarily large
+dimension, but the laws needed below can all be generated from
+this one finite system. A single sufficiently general solution
+of a fixed collection of these linear equations then samples
+the entire law. This gives a lower bound for a Haar integral
+which is uniform even in the dimension of the group.
+
+There are precedents for both parts of this construction.
+Leibman \cite[\S\S9,13]{Lei} uses coefficient spaces and
+tensor powers to describe polynomial orbits of the diagonal.
+Altman and Sawhney \cite{AS} transfer certain polynomial
+progressions to linear ones. Here the finite system is a
+system on vectors whose different components may be constrained
+together. We need a recurrence estimate with a genericity
+condition for that system, and a realization of its solutions
+which allows all Lie brackets and all quotient maps at once.
+
+\subsection*{Why two base variables?}
+The law of an individual sample on an interval need not
+determine a polynomial sampling law there. For example,
+$n\mapsto N^{-3/4}n\bmod1$ is asymptotically uniform
+on $[N]$, but at $x$ and $x+y$ it gives asymptotically
+equal values for $y\le\sqrt N$. Thus we must be able to
+freeze some directions. We introduce a long base $X$ and
+a shorter, independently movable base $Z$, and factor
+$g(X+Z)$ before imposing the pattern. We separate the powers
+of $X$ but keep all the positive powers of $Z$ together.
+Each time we detect a near relation we can shorten the
+second scale, so that the relation can be imposed at once
+on the whole polynomial in $Z$. The long base keeps its
+original distribution. On inserting the pattern in $Z$ we
+obtain the desired linear system even for laws with a
+frozen common coordinate.
+
+The return bound for the resulting model depends only on its
+mean and on the fixed list. Thus every failure to count the
+pattern gives an increment of fixed size. The inverse theorem
+of Leng, Sah and Sawhney \cite{LSS} supplies one new coordinate
+of the model on many subprogressions. The concatenation theorem
+of Kravitz, Kuca and Leng \cite{KKL} allows us to choose those
+subprogressions with enough control on their common differences
+to iterate. The scale and the divisibility conditions may
+depend strongly on the old model.
+
+\subsection*{Conventions and reductions}
+We can assume $Q_j\in\Z[\yy]$. Indeed, let $b$ clear all
+denominators. Among simultaneous roots modulo $n!$, one residue
+vector $\bb\bmod b$ occurs for arbitrarily large $n$.
+The polynomials $Q_j(\bb+b\yy)$ have integer coefficients
+and are jointly intersective. Use $0\le b_i<b$.
+
+There is a common zero $\yy_*$ over $\overline{\Q}$.
+Otherwise the Nullstellensatz would put a nonzero integer
+in the ideal of the $Q_j$ over $\Z$, by solving the resulting
+finite linear system over $\Q$ and clearing denominators.
+Taking a modulus larger than that integer in absolute value
+gives a contradiction. In particular every difference between
+distinct positions is nonconstant. Write $d=\max_j\deg Q_j$.
+
+For $0<\delta\le1/2$ let $E_i$ denote an upper bound of the
+form
+\[
+                    \exp^{(i)}\big((\log(2/\delta))^C\big).
+\]
+Take $\exp^{(0)}(t)=t$. Exponents $C$ can increase from line
+to line and may depend on the fixed system and fixed degrees.
+It suffices to prove recurrence above a threshold $E_5$ at
+density $\delta$. We specify the costs at each stage.
+
+
+\section{Quantitative tools}\label{tools}
+
+All nilmanifolds $G/\Gamma$ use connected, simply connected
+nilpotent groups and cocompact lattices. We use rational Mal'cev
+bases, the right-invariant chain metric and the conventions
+of \cite{Leng,LSS}. A rational degree filtration consists of
+connected rational subgroups $G=G_0=G_1,\ldots,G_{s+1}=1$
+with $[G_i,G_j]\subseteq G_{i+j}$. In exponential coordinates
+a polynomial sequence adapted to it has
+$\log g(n)=\sum_{i=0}^s n^i X_i$ with $X_i\in\fg_i=\log G_i$,
+and conversely. This follows from the Taylor product
+description and the Baker--Campbell--Hausdorff formula, or
+by taking consecutive differences. In several variables
+use total degree. An arbitrary map of log degree $a$ on a
+group of step $r$ is polynomial for the filtration whose
+$i$th layer, $i\ge1$, is the $\lceil i/a\rceil$th lower
+central layer, of degree $ar$. We only use bounded degrees,
+steps and numbers of variables.
+
+\parhead{Rational estimates}
+For dimension $l$, complexity and data bounds $R\ge2$,
+we will use costs $R^{(1+l)^C}$, allowing fixed factors
+in the exponent. Heights of rational data bound numerators
+and denominators in reduced form. In polynomial phases we
+will often bound denominators alone. The coordinate changes
+between logarithms and second-kind coordinates, the group
+laws and conjugation are polynomials of bounded degree and
+controlled height. For instance, iterating the product law
+in a Mal'cev chart only uses brackets up to the step of
+the group. At each fixed bracket length there are polynomially
+many coordinate terms in $l$, with bounded-degree products
+of structure constants. The inverse conversion follows by
+successive lower central layers.
+
+Kernels, images, brackets, rational sections and intersections
+of polynomially many rational spaces obey the same estimates
+by minors. In log coordinates the lattice lies between
+$b\Z^l$ and $b^{-1}\Z^l$ for some controlled $b$ by the two
+coordinate conversions. The estimates pass to rational
+subgroups with their intersection lattices and to rational
+quotients. We use \cite[Appendix B, especially
+Lemmas B.10--B.12]{Leng} to obtain adapted bases and metric
+comparisons. Rational inclusions and left translations
+by elements with bounded coordinates have controlled
+Lipschitz constants, by estimating small increments and
+passing to chains. The same estimates apply to bounded
+products with the maximum metric. In a Mal'cev basis
+adapted to the lower central series we can use the first
+coordinates as logarithmic coordinates on the abelianization
+with lattice $\Z^a$. Integer polynomial vectors in that
+quotient lift to lattice-valued polynomial maps by ordered
+products of lattice generators to integer polynomial powers.
+
+\parhead{Equidistribution}
+Here is the form of the quantitative character criterion
+we use. For a polynomial orbit of bounded degree on an
+integer box $\prod_i[N_i]$, a failure to match Haar measure
+to within $1/R$ on a test of supremum and Lipschitz norm
+at most $R$ implies the following alternative. Either some
+$N_i\le R^{(1+l)^C}$, or there is a nonzero horizontal
+character, a rational linear form on the Lie algebra killing
+brackets and integral on the log lattice, of height at most
+$R^{(1+l)^C}$. In the latter case each nonconstant
+coefficient of its phase in the binomial basis is within
+\[
+                 R^{(1+l)^C}\prod_i N_i^{-\nu_i}
+\]
+of an integer, where $\nu$ is the multi-index of that
+coefficient. To deduce this from \cite[Theorem 4]{Leng},
+expand in vertical frequencies of the last lower central
+torus by \cite[Lemma A.6]{Leng}, taking uniform error less
+than a quarter of the discrepancy. The number, sizes and
+Lipschitz costs of the pieces have the indicated bounds.
+On a nonzero frequency use Theorem 4 with complexity
+enlarged to cover the frequency. At least one nonzero
+horizontal character is obtained since full-length
+commutators generate the last layer. The zero frequency
+descends with the stated bounds to a quotient of smaller
+step. Iterate at most the step many times. In ordinary
+monomial coordinates the integer targets become rationals
+of bounded common denominator by change of basis.
+
+\parhead{Inverse theorem}
+For an interval $I$ the norm $U^r[I]$ is the ratio of the
+Gowers norm of the zero extension on $\Z$ to the norm of
+$\ind_I$. Equivalently one can embed the supported cubes
+in a sufficiently large cyclic group. For fixed $r\ge2$
+we use \cite[Theorem 1.2]{LSS}. A real $1$-bounded function
+on $I$ of $U^r[I]$ norm at least $\tau$, $0<\tau\le1/2$,
+correlates in normalized mean by at least
+$\exp(-(\log(2/\tau))^C)$ with a real $1$-bounded
+nilsequence of degree $r-1$, after rotation and rescaling.
+Its dimension is at most $(\log(2/\tau))^C$ and complexity
+and Lipschitz bound at most $\exp((\log(2/\tau))^C)$.
+We can keep the test itself $1$-bounded.
+
+
+\section{A finite linear recurrence lemma}\label{lin}
+
+Let $V\le(\Q^D)^k$ be a fixed rational subspace containing
+all diagonal tuples. Suppose its projection onto each pair
+of positions is onto $(\Q^D)^2$.
+
+\begin{prop}\label{linear}
+Fix an integer $b\ge1$. If $A\subseteq[T]^D$ has density
+at least $\delta$ and $P$ is any polynomial of degree $\le b$
+not identically zero on $V$, there is a tuple in $V\cap A^k$
+on which $P\ne0$, provided $T$ exceeds a threshold $E_3$.
+The threshold is uniform in the coefficients of $P$.
+\end{prop}
+
+We will use homothetic subgrids. The same multiplier in
+all coordinates is important since the equations can couple
+different coordinates. We give the needed approximation
+argument, including its dependence on dimension.
+
+\begin{lemma}\label{power}
+For fixed $j\ge1$, $l\ge1$ and $0<u\le1/4$, let
+$\alpha\in\R^l$. There is an integer $q\in[R]$ with
+$\|q^j\alpha_i\|_{\T}\le u$ for all $i$ if
+$R\ge u^{-A_j(l)}$, where $A_j(l)\le(C_jl)^{C_jl}$.
+\end{lemma}
+\begin{proof}
+If there is no such $q$, a product of periodic triangular
+tents $(1-\|t\|_{\T}/u)_+$ at the origin, of integral
+$u^l$ and Lipschitz norm $O(l/u)$, has zero average along
+$n^j\alpha$. The character criterion of Section~\ref{tools}
+on the torus gives, on increasing the exponent and clearing
+$j!$, a nonzero integer row $a$ with
+\[
+       |a|_\infty\le L=u^{-(2l)^{C_j}},\qquad
+       \|a\cdot\alpha\|_{\T}\le L R^{-j} .
+\]
+Here $R>L$ is required. Choose $a_i\ne0$. By induction
+in the other $l-1$ coordinates take $t\le\sqrt R$ with
+$\|t^j\alpha_h\|_{\T}\le u/(4lL^j)$ for $h\ne i$,
+taking $t=1$ when $l=1$. Put $q=|a_i|t\le R$.
+The other coordinates are small enough, and multiplication
+of the row relation by
+$\operatorname{sgn}(a_i)|a_i|^{j-1}t^j$ bounds the remaining
+error by $u/4+L^j R^{-j/2}\le u$. All conditions follow
+by taking $A_j(l)=(2l)^{C'_j}(1+A_j(l-1))$ with $C'_j$
+large enough and $A_j(0)=1$.
+\end{proof}
+
+\begin{lemma}\label{flatten}
+Suppose $\Psi(\xx)=F(g(\xx)\Gamma)$ on $[T]^D$ has fixed
+log degree and step, dimension $\le E_0$, complexity and
+Lipschitz constant $\le E_1$. Let $0<\tau<1/2$ with
+$\tau^{-1}\le E_1$. Outside a set of proportion $\le\tau$
+the box can be partitioned into grids
+$\bb+q[L]^D$ on each of which $\Psi$ has oscillation
+$\le\tau$. We may take $L\ge T^\sigma$ with
+$\sigma^{-1}\le E_1$ uniformly, for $T$ above a threshold
+$E_2$. Grid origins, lengths and steps may vary.
+\end{lemma}
+\begin{proof}
+First consider a vector polynomial into $\R^l/\Z^l$,
+$l\le E_0$. In local coordinates on a grid of side $U$,
+at the largest remaining degree $j$ apply Lemma~\ref{power}
+to the vector of all its degree-$j$ coefficients, of length
+$\le C l$. Use $R=\lfloor\sqrt U\rfloor$ and
+$u=U^{-1/(3A)}$, where $A$ bounds the corresponding
+$A_j$ and is at most $E_1$. Split each residue class
+modulo the resulting $q$ in each coordinate into grids of
+side $L=\lfloor U^{1/(6jA)}\rfloor$ in progression units.
+The discarded fraction is $O_D(qL/U)$. On each grid the
+top terms in the new variables are an integer polynomial
+plus an error of supremum norm $O_{D,j}(U^{-1/(6A)})$
+coordinatewise. Set these terms aside. Proceed in decreasing
+degree. Integer polynomials stay integral under restriction,
+and the errors already set aside retain their supremum bounds.
+At the end the abelian polynomial has the form
+\begin{equation}\label{abparts}
+                    c+e(\xx)+m(\xx),
+\end{equation}
+where $m$ has integer coefficients, $c$ can be taken bounded,
+and $e$ is uniformly small. Here and below this is a
+decomposition in real coordinates, with integer constants
+absorbed into $m$.
+
+For a nilpotent group perform this procedure in its
+abelianization. Lift $m$ by the ordered lattice product
+of Section~\ref{tools}, obtaining $\gamma(\xx)$. Lift $c$
+and $e$ separately by a linear section in the Lie algebra
+followed by the exponential, obtaining $c_0$ and
+$\varepsilon(\xx)$. Then
+\[
+ g(\xx)=c_0\varepsilon(\xx)h(\xx)\gamma(\xx),
+                      \qquad h(\xx)\in[G,G].
+\]
+The log degree of $h$ is bounded in terms of the previous
+degree and step by the coordinate laws. Erase the right
+lattice factor and replace $\varepsilon$ by the identity.
+The error is bounded by the size of $e$ times an $E_1$
+factor, by right invariance and bounded left translation.
+Pass to $[G,G]$ with its intersection lattice and the test
+$z\mapsto F(c_0z\Gamma)$, and repeat. Each such passage
+reduces the step. Rational and metric costs are $E_1$
+throughout by Section~\ref{tools}.
+
+There are boundedly many degree and subgroup stages.
+At each we can require that the discarded proportion and
+all test errors are below any prescribed sufficiently
+small $1/E_1$, including the losses in the following
+stages. Indeed $A\le E_1$, and each side retained is at
+least the previous side to a power $\ge1/E_1$. A threshold
+$E_2$ therefore suffices. Taking the combined errors below
+$\tau/2$ and combined losses below $\tau$ gives the result.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{linear}]
+Put $v=\dim V$. There are at least $c_V T^v$ tuples in
+$V\cap([T]^D)^k$ by taking a central diagonal tuple
+and adding small integer combinations of a fixed integral
+basis of the space. At most $O_{b,V}(T^{v-1})$ such tuples
+satisfy $P=0$. Indeed project isomorphically onto $v$
+ambient coordinates and use the polynomial zero count
+on a grid.
+
+Take a prime $p$ between $C_V T$ and $2C_V T$ with
+$C_V$ sufficiently large. A fixed integral defining matrix
+for $V$ gives the correct equations in the box modulo $p$,
+since their values have size $<p$. The dimension and
+pair projection conditions pass to this prime field by
+fixed nonzero minors. Let $\pi_j$ denote its position maps.
+For $1$-bounded $f_j$ on $\F_p^D$ we have
+\[
+ \left|\E_{z\in V(\F_p)}\prod_j f_j(\pi_j z)\right|
+                       \le \|f_i\|_{U^{k-1}(\F_p^D)}
+                       \qquad(0\le i<k).
+\]
+Indeed apply Cauchy--Schwarz successively along
+$\ker\pi_j$ for $j\ne i$, averaging on its cosets.
+The factors at $j$ are constant there, and the increments
+at $i$ are independent uniform vectors by pair surjectivity.
+We may increase the order to $r=\max(2,k-1)$.
+
+Suppose there is no required solution and write $\alpha$
+for the actual density. Compare the count of $\ind_A$
+with that of $\alpha\ind_{[T]^D}$, extending both by zero.
+The two grid counts above, divided by $p^v$, show by
+telescoping that $f=\ind_A-\alpha\ind_{[T]^D}$ has
+$U^r$ norm at least $c'_V\delta^k$ for $T\gg_{V,b}\delta^{-k}$.
+
+For the inverse theorem encode the grid by
+$n(\xx)=\sum_{a=1}^D x_a B^{a-1}$ with $B=5T$, on
+$[B^D]$, putting zero off the image. There is a bijection
+of cubes supported in the grid with cubes supported in its
+image. Every two-face equation modulo $p$ lifts to an
+integer equation in each digit since $p>4T$. Conversely
+the same equation among the encoded values holds digitwise
+since $B>4T$. The two-face equations characterize cubes
+of order $r\ge2$. Thus the unnormalized sums of cube
+products agree exactly. Since $p^D$ and $B^D$ are comparable
+the interval norm is $\gg_V\delta^k$.
+
+The inverse theorem in Section~\ref{tools} gives correlation
+in mean over $[T]^D$ of $f$ with a $1$-bounded nilsequence
+evaluated at $n(\xx)$, of size at least $\kappa$ with
+$\kappa^{-1}\le E_1$. Its log degree is bounded,
+dimension $\le E_0$ and remaining bounds $\le E_1$.
+Apply Lemma~\ref{flatten} with $\tau=\kappa/10$.
+Replacing the nilsequence on each retained grid by a constant
+and discarding the exceptional set leaves correlation
+at least $4\kappa/5$. Hence the weighted sum of the
+absolute grid means of $f$ is at least $4\kappa/5$.
+Their signed sum has magnitude at most $\kappa/10$ since
+$f$ has mean zero on the original box. Some grid therefore
+has density at least $\alpha+\kappa/4$.
+
+Regridding preserves the equations and acts on $V$
+by an invertible affine transformation since $V$ contains
+the diagonal. The pulled-back polynomial stays nonzero
+on $V$ and has the same degree bound. We may thus repeat
+with the original lower bound $\delta$ throughout.
+There are at most $4/\kappa+1$ increments. Starting with
+$\log T$ at least $\sigma^{-(4/\kappa+1)}$ times the
+logarithm of the largest required side threshold suffices.
+This costs at most $E_3$ in $T$.
+\end{proof}
+
+
+\section{A dimension-free lower bound on nilmanifolds}\label{law}
+
+Fix a rational space $E$ and a subspace
+$V\le E^k$ containing all diagonal tuples and projecting
+onto every pair of positions. Use the same letters over
+$\R$ by extension of scalars. For $r\ge1$ put
+\begin{equation}\label{tensor}
+ V_r=\Span\left\{\left(u^1_j\otimes\cdots\otimes u^r_j\right)_j
+                  : u^1,\ldots,u^r\in V\right\}
+                         \ \le\ (E^{\otimes r})^k .
+\end{equation}
+The diagonal and pair conditions pass to $V_r$ by taking
+pure tensors, prescribing zero at either member of a pair
+when desired.
+
+\begin{definition}
+We say that $V$ \emph{generates} a Lie algebra
+$\fw\le\fk^k$ if $\fw$ is generated as a Lie algebra
+by some diagonal vectors and some subspaces
+$A^k V$, with $A:E\to\fk$ linear. The superscript in
+$A^k$ means applying the same $A$ at each position.
+We call $V$ a linear template for such algebras.
+\end{definition}
+
+If the common ambient algebra is initially larger, let
+$\fk$ be the projection of $\fw$ at any one position.
+All projections agree and $\diag\fk\subseteq\fw$, since
+this holds on the generators and passes to brackets.
+
+\begin{theorem}\label{universal}
+Let $K/\Lambda$ be a nilmanifold of step at most $s$,
+and $W\le K^k$ connected rational with all projections
+equal to $K$. Suppose $V$ generates $\fw=\log W$.
+If $\psi:K/\Lambda\to[0,1]$ is continuous with Haar mean
+at least $\delta$, then
+\begin{equation}\label{dimensionfree}
+ \int_{W/(W\cap\Lambda^k)}
+       \prod_{j=0}^{k-1}\psi(w_j\Lambda)\,dw
+                           \ \ge\ \lambda(\delta)>0,
+\end{equation}
+where $\lambda^{-1}\le E_3$ depends only on $V,s,\delta$.
+There is no dependence on the dimension, the maps $A$,
+the lattice or the modulus of continuity.
+\end{theorem}
+\begin{proof}
+Consider the rational vector spaces
+\[
+ \Acal_r=\{A:E^{\otimes r}\to\fk:
+                            A^k V_r\subseteq\fw\}.
+\]
+Rationality follows from that of $V_r$ and $\fw$ in the
+lattice coordinates. The generating maps themselves can
+be real and need no height bound. Then
+\begin{equation}\label{spanning}
+           \fw=\diag\fk+
+                \sum_{r=1}^s\ \sum_{A\in\Acal_r} A^k V_r .
+\end{equation}
+Indeed a Lie word with $r$ nondiagonal inputs is
+multilinear in those inputs. Fix the diagonal inputs.
+The word induces a linear map on $E^{\otimes r}$ at
+each position, the same at all positions. It is admissible
+by \eqref{tensor} since the brackets belong to $\fw$.
+Words with more than $s$ inputs vanish. This proves
+\eqref{spanning}.
+
+Write $b_r=\dim V_r$. Use the fixed linear system
+\[
+     V_*=\bigoplus_{r=1}^s V_r^{\oplus b_r}
+       \quad\text{on}\quad
+     E_*=\bigoplus_{r=1}^s (E^{\otimes r})^{\oplus b_r}
+                          \simeq\Q^D .
+\]
+Fix rational coordinates. A solution is \emph{generic}
+if its $b_r$ blocks span $V_r$ for every $r$.
+The product of the corresponding determinants is a
+polynomial nonzero on $V_*$. Thus Proposition~\ref{linear}
+gives a side $T\le E_3$ forcing a generic solution at
+density $\delta/4$.
+
+For $z=(z_{r,a})\in[T]^D$ form
+\[
+     w(z)=\exp\left(X+\sum_{r=1}^s\sum_{a=1}^{b_r}
+                                   A_{r,a}z_{r,a}\right)
+\]
+with $X\in\fk$, $A_{r,a}\in\Acal_r$. For any generic
+solution $(z_j)_j$, the linear map from these parameters
+to $(\log w(z_j))_j$ is onto $\fw$, by \eqref{spanning}
+and the spanning condition on the blocks. Indeed any
+vector of $V_r$ is a combination of its blocks, and we
+can apply the corresponding multiples of any given map
+to them independently. For a single $z$ the parameter
+$X$ alone gives surjectivity onto $\fk$.
+
+Give every parameter independent coordinates $\sqrt2\,n$
+in fixed rational bases, with $n$ uniform in $[R]$.
+As $R\to\infty$ each single evaluation tends in law to
+Haar on $K/\Lambda$ and each generic tuple to Haar on
+$W/(W\cap\Lambda^k)$. These log-linear orbits are polynomial.
+Every nonzero horizontal character has a nonzero irrational
+linear coefficient by rationality and surjectivity.
+This is the qualitative character criterion, which also
+follows from Section~\ref{tools} with the groups fixed,
+by taking a subsequence with a fixed character and using
+continuous approximation by Lipschitz tests. No rate
+in $R$ enters the argument.
+
+For large $R$ the expected grid mean of $\psi(w(z)\Lambda)$
+is at least $3\delta/4$. With probability at least
+$\delta/4$ that mean is at least $\delta/2$, so at least
+a fraction $\delta/4$ of the grid has values $\ge\delta/4$.
+On this event some generic tuple has product at least
+$(\delta/4)^k$. Sum over the at most $T^{Dk}$ generic
+tuples and pass to the limit in their continuous tests.
+This proves \eqref{dimensionfree} with
+$\lambda=(\delta/4)^{k+1}T^{-Dk}$.
+\end{proof}
+
+For the rest of the proof use $E=\Q^s$,
+$v(z)=(z,\ldots,z^s)$ and
+\begin{equation}\label{ourV}
+           V=\Span_{\Q}\left\{\big(v(x+Q_j(\yy))\big)_j:
+                          x\in\Z,\ \yy\in\Z^m\right\}.
+\end{equation}
+Equivalently take the span of the coefficient vectors of
+this array of polynomials, by interpolation. This contains
+the diagonal. Indeed setting $\yy=\yy_*$ gives the diagonal
+values $v(x)$ over $\overline{\Q}$, and the rational
+vectors so obtained already lie in the rational space.
+For any two positions the polynomials $x+Q_i(\yy)$,
+$x+Q_j(\yy)$ are algebraically independent. After changing
+$x$ to make the first one $x$, their difference is a
+nonconstant polynomial in the other variables. Thus
+the projection onto that pair is full, since any linear
+relation would give a polynomial relation with no constant
+terms in the two separate tests. Hence Theorem~\ref{universal}
+applies.
+
+
+\section{Factoring with two base variables}\label{factor}
+
+Consider an arithmetic progression of step $p\ge1$,
+which need not be prime, and length $H$. One unit in its
+coordinates is $p$ original units. Fix an integer matrix
+$A$ of size $m\times m$ with positive entries and nonzero
+determinant whose first column avoids the zeros of the
+highest forms of all $Q_i-Q_j$, $i\ne j$. This is possible
+since the positive integer lattice is Zariski dense.
+For a positive integer $q$, choose
+$\bb\in\{0,\ldots,pq-1\}^m$ with $pq\mid Q_j(\bb)$
+for every $j$. Use the shifts
+\begin{equation}\label{shifts}
+        S_j(\ttt)=\frac{Q_j(\bb+pq A\ttt)}{p}.
+\end{equation}
+All these shifts are multiples of $q$.
+
+\begin{theorem}[A scale for counting the model]\label{scale}
+Fix the degree $s$ and a density $0<\xi\le1/2$.
+There is $\lambda_0=\lambda_0(\xi)>0$ with reciprocal
+at most $E_3$ in the convention with $\delta=\xi$.
+Let $b(n)=F(g(n)\Gamma)$ be a degree-$s$ nilsequence
+with $0\le F\le1$, of mean at least $\xi$ on $[H]$.
+Take $B\ge2$ bounding the dimension, complexity, Lipschitz
+constant, $\xi^{-1}$ and $\lambda_0^{-1}$. There is
+\[
+                            G_B=B^{B^C}
+\]
+such that, for $H\ge (Bp)^{G_B}$, there are $q,T\ge1$
+with
+\begin{equation}\label{scales}
+  q\le(Bp)^{G_B},\qquad
+  T\ge H^{1/G_B}/(Bp)^{G_B},\qquad
+                     (pq)^d T^{2d}\le H,
+\end{equation}
+for which the shifts \eqref{shifts} satisfy
+\begin{equation}\label{modelcount}
+ \E_{x\in[H],\,\ttt\in[T]^m}
+                   \prod_j (b\ind_{[H]})(x+S_j(\ttt))
+                                        \ \ge\ \lambda_0 .
+\end{equation}
+Here $C$ depends only on $Q,s$. The choice of $\bb$ among
+the simultaneous roots modulo $pq$ is arbitrary.
+\end{theorem}
+
+The uniformity in $B$ of the lower bound in
+\eqref{modelcount} will be essential. We prove the theorem
+in this and the next section. Take
+$\lambda_0=\xi\lambda(\xi/4)/100$ using Theorem~\ref{universal}
+for \eqref{ourV}. We may take $g(0)=1$ by moving $g(0)$
+to a bounded fundamental domain by a right lattice
+translation and absorbing the resulting left constant
+in the test. The change in bounds is at most $B^{B^C}$.
+
+\subsection*{The algebra of the two bases}
+Start with the polynomial $g(X+Z)$, with $X$ on scale
+$H$ and $Z$ on a smaller scale $L$, initially $H^{1/3}$.
+Use the Lie algebra
+\[
+  \frp=\left\{\sum_{1\le a+b\le s}X^aZ^b C_{ab}:
+                         C_{ab}\in\fg_{a+b}\right\}
+\]
+under pointwise bracket. Grade its monomials by
+\[
+             (a,e),\qquad e=\ind_{b>0}.
+\]
+The bracket adds the first indices and takes the maximum
+of the second indices. In particular the degree of $Z$
+beyond positivity is deliberately left unspecified.
+
+Maintain a rational graded Lie subalgebra $\fru\le\frp$
+and an exact factorization
+\begin{equation}\label{factorid}
+     g(X+Z)=\varepsilon(X,Z)h(X,Z)\rho(X,Z),
+       \qquad \log h\in\fru,\quad
+                \log\varepsilon,\log\rho\in\frp .
+\end{equation}
+Initially $\fru=\frp$ and both outside factors are trivial.
+At a stage use $R\ge B+p$ to bound the rational algebra
+data, the common denominator of the coefficients of
+$\log\rho$, and the weighted smoothness bounds
+\begin{equation}\label{smooth}
+     |[X^a Z^b]\log\varepsilon|\le R H^{-a}L^{-b}.
+\end{equation}
+Here $[X^a Z^b]$ denotes coefficient extraction in the
+fixed coordinates. The initial bound can be taken to be
+$(Bp)^{B^C}$. At one stage a cost written $R^+$ is
+$R^{B^C}$ for a fixed $C$ which can be enlarged a fixed
+number of times. The dimensions are $O_{Q,s}(B)$.
+Section~\ref{tools} permits the coordinate operations,
+linear algebra and metric estimates below at this cost.
+Even though the rational numerators in $\log\rho$ need
+not be bounded, common denominators under product and
+inversion still obey this bound.
+
+\subsection*{A restriction}
+Choose a test threshold $R_1=R^{B^{C_1}}$ with $C_1$
+a sufficiently large fixed constant, specified by the
+requirements of the next section. Look for a nonzero
+rational linear form $\ell$ on $\fru$ of height at most
+$R_1$ killing $[\fru,\fru]$, supported on a single
+component $(a,e)$, such that for some $r\in\Q$
+of denominator at most $R_1$,
+\begin{equation}\label{test}
+             |\ell(\log h)-r|
+                    \le R_1 H^{-a}L^{-e/d}.
+\end{equation}
+Here $\log h$ is one vector in the polynomial Lie
+algebra, so the left side is a scalar. Heights can be
+measured by rational extensions to the ambient coefficient
+space. If no such form exists, stop.
+
+Otherwise replace $L$ by $L'=L^{1/(2sd)}$. Pick
+$U\in\fru$ in the same component with $\ell(U)=1$,
+of height $R^+$, by a rational section. Put
+\[
+        D=(\ell(\log h)-r)U,\qquad C_0=rU .
+\]
+For every monomial in $D$ its coefficient is bounded by
+$R^+H^{-a}(L')^{-b}$. For $b>0$ this follows from
+$(L')^b\le L^{1/d}$, and for $b=0$ directly from the test.
+The coefficients of $C_0$ have controlled common denominator.
+Set
+\[
+ h'=\exp(-D)\,h\,\exp(-C_0),\qquad
+ \varepsilon'=\varepsilon\exp D,\qquad
+ \rho'=(\exp C_0)\rho .
+\]
+Then $\log h'\in\fru\cap\ker\ell$ because all bracket
+terms are killed. The new subalgebra is graded and has
+strictly smaller dimension. Bounds \eqref{smooth} persist
+at cost $R^+$ on the new scales since the weights multiply
+under products of monomials. This completes one restriction.
+
+There are at most $\dim\frp=O_s(B)$ restrictions.
+Consequently all stage costs, including any final $R^+$,
+are bounded by $(Bp)^{B^{B^{C'}}}$, and
+$L\ge H^{1/B^{B^{C'}}}$ for fixed $C'$. We can require
+$L$ and $L^{1/d}$ to exceed all the final costs by any
+needed fixed power by enlarging the exponent $C$ in
+the threshold for $H$. The form $B^{B^C}$ absorbs products
+and fixed powers of these exponents.
+
+
+\section{From the stopped algebra to a sampling law}\label{stop}
+
+Given $U\in\fru$, form the array
+\begin{equation}\label{pull}
+             \left(U\left(X,V'+Q_j(\yy)/p\right)\right)_j
+\end{equation}
+where $V'$ is a new scalar variable. Let $\fw\le\fg^k$
+be the rational Lie algebra generated by all coefficient
+vectors of these arrays, including constants. Put
+$W=\exp\fw$.
+
+\begin{lemma}\label{stopped}
+The space \eqref{ourV} generates $\fw$.
+For any nonzero rational horizontal form $\eta$ on $\fw$
+there is a monomial $X^a(V')^i\yy^\nu$ of positive total
+degree whose coefficient in $\eta$ applied to \eqref{pull}
+defines a nonzero linear form $\ell$ on $\fru$ killing
+$[\fru,\fru]$, supported on the component
+$(a,\ind_{i+|\nu|>0})$.
+\end{lemma}
+\begin{proof}
+Consider the homogeneous components separately. A vector
+in $(a,0)$ gives a diagonal generator. For a vector
+$X^a\sum_{b\ge1}Z^b C_b$ in $(a,1)$ the span of its
+coefficient vectors in \eqref{pull} is exactly the image
+of \eqref{ourV} under the coordinatewise map
+$e_b\mapsto p^{-b}C_b$. Indeed one can replace $x$ in
+\eqref{ourV} by $pV'$ without changing the coefficient
+span. This proves the first assertion.
+
+If $\eta$ detects any generator of type $(a,1)$, it
+detects one with $i+|\nu|>0$. In fact at $V'=0$ and
+$\yy=\yy_*$ the entire type $(a,1)$ polynomial vanishes,
+so a nonzero polynomial after applying $\eta$ cannot be
+constant in $V',\yy$ after removing $X^a$. The coefficient
+chosen this way receives no contributions from type $(a,0)$.
+Otherwise $\eta$ annihilates every generator of type $(a,1)$,
+including their constant terms in $V',\yy$. Since it kills
+brackets and is nonzero, it detects a pure $X^a$ generator
+of type $(a,0)$, necessarily $a>0$. The resulting row
+is homogeneous also in this case. Every coefficient of
+a bracket after substitution is a sum of brackets of
+coefficient vectors. Hence the row kills $[\fru,\fru]$.
+\end{proof}
+
+\subsection*{Lattices and the sampling box}
+Write $\fk$ for the common projection algebra, $K=\exp\fk$.
+All subgroup and basis data have cost $R^+$, by fixed
+bracket lengths and Section~\ref{tools}. Write $c_X=\rho(X,0)$.
+There is a lattice $\Lambda\le K$ of controlled complexity
+commensurable with $K\cap\Gamma$ such that
+\begin{equation}\label{lattice}
+                 c_X^{-1}\Lambda c_X\subseteq\Gamma
+                         \qquad (X\in\Z).
+\end{equation}
+Indeed the matrices of $\operatorname{Ad}(c_X^{-1})$
+in rational bases have a common denominator of cost
+$R^+$ by the finite adjoint expansion. In rational
+coordinates on $\fk$ take a sufficiently divisible integer
+grid, with spacing still of cost $R^+$. Its exponential
+is a subgroup by the product law after clearing bracket
+denominators, and it is a lattice by successive lower
+central quotients. The spacing can force membership
+in $\log\Gamma$ after every indicated conjugation.
+At $X=0$ this gives $\Lambda\subseteq K\cap\Gamma$ since
+$c_0=1$. This proves \eqref{lattice}. The scaled basis gives
+a weak basis description of $\Lambda$ in log coordinates,
+so rational basis adaptation gives the asserted complexity.
+
+Choose $q\le R^+$ sufficiently divisible that
+\[
+       \rho(X,Z)\Gamma=c_X\Gamma\quad(q\mid Z),
+           \qquad c_{X+q}\Gamma=c_X\Gamma .
+\]
+In fact the logarithms of $c_X^{-1}\rho(X,Z)$ and
+$c_X^{-1}c_{X+u}$ have controlled common denominator
+and vanish at $Z=0$ and $u=0$, respectively. Now choose
+$\bb$ as in \eqref{shifts}.
+
+Take $D$ a sufficiently large integer of cost $R^+$ and put
+\[
+         S=\lfloor L/(Dq)\rfloor,\qquad
+         T=\lfloor L^{1/d}/(Dpq)\rfloor .
+\]
+Partition $[H]$ into $D$ intervals of nearly equal length
+and then by residues modulo $q$. In each resulting
+progression choose $X$ uniformly, independently of
+$v\in[S],\ \ttt\in[T]^m$, also uniform. Put
+\[
+             V'=qv,\qquad \yy=\bb+pq A\ttt,\qquad
+                 Z_j=qv+S_j(\ttt).
+\]
+Thus $q\mid Z_j$ and $|Z_j|\le C_Q L/D$ since
+$|\yy|_\infty\ll_Q L^{1/d}/D$.
+For $X_0$ any one point of this progression,
+\eqref{smooth} gives
+\[
+        d_G(\varepsilon(X,Z_j),\varepsilon(X_0,0))
+                                        \le R^+/D .
+\]
+The constant in the numerator uses only the current
+smooth and coordinate data. By choosing $D$ sufficiently
+large, right invariance and \eqref{lattice} show that
+each $b(X+Z_j)$ differs by at most $\lambda_0/(20k)$ from
+\begin{equation}\label{frozen}
+     \psi(h(X,Z_j)\Lambda),\quad
+     \psi(z\Lambda)=F(\varepsilon(X_0,0) z c_{X_0}\Gamma).
+\end{equation}
+The common test takes values in $[0,1]$ with Lipschitz
+norm of cost $R^+$. The potentially unbounded right
+translation cancels from the metric estimate.
+
+\subsection*{Equidistribution after restriction}
+The tuple $(h(X,Z_j))_j$ lies in $W$ by construction.
+On each of the boxes just described, its averages of
+the product of the tests \eqref{frozen} and of single
+tests differ from the corresponding Haar averages on
+$W/(W\cap\Lambda^k)$ by at most $\lambda_0/10$.
+We give the argument to specify the order of the bounds.
+
+If the assertion fails, Section~\ref{tools} supplies a
+nonzero rational horizontal form $\eta$ of height $R^+$
+with phase coefficients close to rationals. The number
+of variables and log degree are bounded in terms of
+$Q,s$. Returning to the variables $X,V',\yy$ gives, on
+each nonconstant monomial $X^a(V')^i\yy^\nu$, a rational
+of denominator $R^+$ or less plus an error of size
+\begin{equation}\label{phase}
+                     R^+ H^{-a}L^{-i-|\nu|/d}.
+\end{equation}
+Indeed in units $H,L,L^{1/d}$ on the respective coordinates,
+the box side lengths in progression units are at least
+the corresponding scales divided by $R^+$. Undo the
+binomial change, the translations, the fixed matrix $A$
+and the dilations. In the inverse substitution a translation
+costs at most the corresponding scale to the power lost
+from the monomial, and the rational denominators are
+controlled. Constant phase terms never contribute to
+positive degrees.
+
+Apply Lemma~\ref{stopped} to $\eta$ and take its stated
+coefficient row. Its height has cost $R^+$ by substitution
+and rational bases. Its value on $\log h$ satisfies
+\eqref{test} by \eqref{phase}, since positive $i+|\nu|$
+implies $i+|\nu|/d\ge1/d$. This contradicts the stopping
+rule. All bounds needed here were taken in order from the
+current data $R$, first for the group and lattice, then
+$q$, the freezing precision and $D$, then the character
+estimate and substitution. A single $R_1=R^{B^{C_1}}$
+dominates them, with no dependence on the cost of a future
+restriction. This justifies the threshold used in
+Section~\ref{factor}.
+
+\begin{proof}[Completion of Theorem~\ref{scale}]
+Average the boxes with their proportions of $[H]$.
+The Haar single marginal in each is Haar on $K/\Lambda$
+by the diagonal inclusion. At position zero the sampled
+argument is $X+qv$. Its average of $b$ differs from
+the original mean by at most $2L/H$ since $X$ after
+averaging is uniform on the full interval. Thus the
+average of the Haar means of the tests $\psi$ is at
+least $\xi/2$ by the preceding errors, for $H$ large.
+A proportion at least $\xi/4$ has Haar mean $\ge\xi/4$.
+On these boxes Theorem~\ref{universal} gives the lower
+bound $\lambda(\xi/4)$ for the Haar product. All other
+products are nonnegative. After the freezing and
+equidistribution errors we have a lower bound
+$\xi\lambda(\xi/4)/4-\lambda_0/5$ for the sampled product.
+
+Finally, for each $v,\ttt$ translate the base $X$ by $qv$
+in the full average. This changes it by $O(L/H)$.
+Imposing the support restrictions $X+S_j(\ttt)\in[H]$
+costs another $O_Q(L/H)$. This proves \eqref{modelcount}.
+The definitions of $q,T$, the lower bound on $L$ and
+$L\le H^{1/3}$ give \eqref{scales} on enlarging $C$.
+In particular the largest size and smallest scale
+requirements can all be ensured by one threshold
+$(Bp)^{G_B}$.
+\end{proof}
+
+
+\section{Local uniformity with a changing step}\label{local}
+
+For the shifts \eqref{shifts} and $1$-bounded functions
+supported on $[H]$ write
+\[
+  \mathcal L(u_0,\ldots,u_{k-1})
+       =\frac1H\sum_{x\in\Z}\E_{\ttt\in[T]^m}
+                                    \prod_j u_j(x+S_j(\ttt)).
+\]
+Put $P=pq$. We require an estimate in which the loss
+in the uniformity parameter is independent of $P$.
+
+\begin{lemma}\label{shortcells}
+There exist $s\ge1$ and $C$, depending only on the fixed
+list, with the following property. Suppose $P^dT^{2d}\le H$,
+$0<\eta\le1/2$ and $T\ge C(P/\eta)^C$. If
+$|\mathcal L(u_0,\ldots,u_{k-1})|\ge\eta$, then for any
+specified $j$ there is a partition of $[H]$ into
+progressions of step $q P^{d-1}$ and lengths comparable
+to $T/P^{d-1}$ such that on a union of cells of proportion
+at least $\eta^C/C$ one has
+\[
+                       \|u_j\|_{U^{s+1}[I]}\ge\eta^C/C.
+\]
+The norm on a progression $I$ uses its own interval
+coordinates. Proportions are measured by counting points.
+\end{lemma}
+\begin{proof}
+Split $x$ into residues modulo $q$. Use progression units
+on each class, of length $H'\asymp H/q$. Hold all but
+$t_1$ fixed. The new shifts
+\[
+                     Q_j(\bb+P A\ttt)/P
+\]
+are polynomials in $t_1$ with integer coefficients. All
+coefficients are bounded by $C_Q P^{d-1}T^d$ by expansion,
+including the constant term, and integrality follows
+from $P\mid Q_j(\bb)$. A difference of degree $a$ in
+the original list still has degree $a$ in $t_1$ with
+leading coefficient $cP^{a-1}$, $c$ a fixed nonzero
+integer, by the choice of $A$. By averaging, residues
+of total proportion at least $\eta/2$ have some choice
+of the held parameters giving a normalized count of
+absolute value $\ge\eta/2$.
+
+On these residues apply Kravitz--Kuca--Leng
+\cite[Theorem 1.6]{KKL}, in dimension one with summation
+length $T$. The separate upper length constant denoted by
+$T$ in that theorem is fixed and sufficiently large depending
+only on the list. The upper length condition follows from
+$T^d(C_Q P^{d-1}T^d)\ll_Q H'$, since
+$qP^{d-1}\le P^d$. The lower length requirement is
+included in the hypotheses. For $u$ the reindexed
+restriction of $u_j$, this gives
+\begin{equation}\label{box}
+ \sum_x\E_{h_1,\ldots,h_a}
+       \prod_{\omega\in\{0,1\}^a}\cc^{|\omega|}
+                   u(x+\omega\cdot h)\ge c_1\eta^{C_1}H' .
+\end{equation}
+Here $\cc$ is conjugation and we now use $a$ for the
+fixed number of directions. The independent increments
+are differences of two uniform elements of progressions
+\[
+             c P^{l-1}[-T^l,T^l],\qquad 1\le l\le d ,
+\]
+with fixed nonzero $c$. The base sum is counting measure
+on the integers. If there is only one direction, translate
+the base by an independent uniform $t\in[T]$ and average.
+Cauchy--Schwarz over the base and first increment, leaving
+the $t$-average inside the square, gives a second direction
+from $[T]$. The support in the translated base has size
+at most $2H'$. Thus after changing constants we have
+$a\ge2$.
+
+Put $W_0=P^{d-1}$, $L_0=\lfloor T/W_0\rfloor$,
+$\rho=c_2\eta^{C_1}$, and $R=\lfloor\rho L_0\rfloor$,
+where $c_2$ is small and $T$ is large enough that
+$R\ge\rho L_0/2$. Replace each direction progression by
+$cW_0[R]$. The powered form after replacement is at least
+the previous form minus $O_Q(\rho H')$.
+In fact fix the other increments. Writing $v$ for the
+product on the face $\omega_i=0$, the expression for
+a direction progression $J$ becomes
+\[
+                         \sum_x|\E_{t\in J}v(x+t)|^2.
+\]
+Split the indices of $J$ into classes modulo $P^{d-l}$
+and each class into pieces of $R$ terms with at most one
+remainder. The total relative remainder size is
+$O(P^{d-l}R/T^l)=O(\rho)$. Convexity bounds the last
+display by the length-weighted average for the pieces.
+All full pieces have the same value by translation, and
+a remainder costs at most $H'$ before weighting, since
+$|v|\le\ind_{[H']}$. This proves the replacement.
+The appended direction, if any, uses $l=1$.
+
+Partition $[H']$ in each residue class modulo $W_0$ into
+progressions of lengths between $L_0$ and $2L_0$ in
+progression units. The size hypotheses ensure that each
+class has at least $L_0$ terms. The shifted cubes stay
+in the same residue class and have diameter at most
+$C_Q\rho L_0$ in its units. Discard crossing cubes,
+at cost $O_Q(\rho H')$ by the base points near the ends.
+Take $c_2$ sufficiently small to retain at least half
+the lower bound in \eqref{box}.
+
+On each cell $I$ in its own units we have the powered
+box form of the restriction with increments given by
+differences from $c[R]$. Each increment law is bounded
+pointwise by $1/R$ times counting measure. We may use
+this domination successively for an upper bound. For
+each fixed value of that increment the sum over the
+others and the base is nonnegative, since a different
+direction can be summed as an absolute square. This
+holds also for directions already changed to counting
+measure. The supported cube sums are finite. Counting
+interval cubes therefore gives
+\[
+   c_1\eta^{C_1}H'/2
+      \le R^{-a}\sum_I O_a(|I|^{a+1})\|u\|_{U^a[I]}^{2^a}
+      \ll_Q \rho^{-a}\sum_I |I|\|u\|_{U^a[I]}^{2^a}.
+\]
+All interval norms are at most one. A fixed power of
+$\eta$ thus suffices both for the proportion and for the
+norm. Take $s=a-1$ and combine the residues, partitioning
+all remaining ones in the same way. The number of
+directions from the quoted theorem is common to every
+position.
+\end{proof}
+
+\section{The iteration}\label{iteration}
+
+Take $s$ from Lemma~\ref{shortcells}. Let $f$ be the
+indicator of a set of density $\alpha\ge\delta$ in $[N]$
+avoiding \eqref{pattern}. We maintain a partition into
+arithmetic progressions. On each cell $a+p[H]$ use a
+model $b$ valued in $[0,1]$ in progression coordinates,
+of degree $s$. Use the same letter for the assembled
+function. Initially use one cell and the constant
+$\alpha$. We only decrease the mean squared error,
+so that at every stage
+\[
+ \E_{[N]}(f-b)^2\le\alpha-\alpha^2,\qquad
+          \E_{[N]} b\ge\E_{[N]}fb\ge\alpha^2/2 .
+\]
+Thus cells on which the mean model is at least
+$\xi=\delta^2/4$ have total proportion at least $\delta^2/4$.
+
+On each of these cells use Theorem~\ref{scale}.
+The actual count for $f$ in these coordinates is
+$O_Q(1/T)$ because a nonzero contribution requires a collision,
+since $x+S_j(\ttt)$ represents the original integer
+$a+px+Q_j(\bb+pq A\ttt)$. Each collision has at most
+$d$ choices of $t_1$ after fixing all other parameters,
+by the choice of $A$. Take $T$ large enough for this count
+to be less than $\lambda_0/2$.
+By telescoping, some count of absolute value at least
+$\eta=\lambda_0/(2k)$ has $f-b$ as one input, all
+inputs being restricted to the cell and extended by zero.
+The previous lemma and the inverse theorem give subcells
+of relative total proportion at least $\tau$, each with
+a real degree-$s$ nilsequence $\psi$, of test bounded by
+one, satisfying
+\[
+                    \E_I(f-b)\psi\ge\tau .
+\]
+Here $\tau^{-1}$, and the dimensions, complexities and
+Lipschitz constants of the new nilsequences are all at
+most $E_3$. Indeed $\lambda_0^{-1}\le E_3$ and
+exponentiating a fixed power of its logarithm preserves
+this bound. None of these choices depends on the old
+model complexity.
+
+Replace $b$ on each successful subcell by
+$\min(1,\max(0,b+\tau\psi))$. The mean squared error
+there drops by at least $\tau^2$ since the clipping
+can only improve the approximation. On the other
+subcells just restrict the old model. Leave the cells
+with mean below $\xi$ unchanged. Thus the global error
+drops by at least $\delta^2\tau^3/4$. There can be
+fewer than $J=\lceil 8/(\delta^2\tau^3)\rceil\le E_3$
+rounds.
+
+Here are the uniform size checks. Each model is a nested
+clipping of a constant and at most $J$ nilsequences, each
+reindexed by integer affine substitutions. Such a
+substitution preserves polynomial degree and requires
+no change of test. Use the original constituent spaces
+in a single product with the maximum metric. The
+Lipschitz bounds add, as every clipping is $1$-Lipschitz.
+Product Mal'cev bases can be ordered by filtration layer
+and have the original structure constants within blocks,
+with zero across blocks. Thus one bound $B\le E_3$
+works throughout for Theorem~\ref{scale}, including
+$\xi^{-1}$ and $\lambda_0^{-1}$. In particular
+$G_B=B^{B^C}\le E_4$.
+
+For a single $G=B^{B^{C'}}\le E_4$, each subdivision
+can be performed when $H\ge (Bp)^G$ and has
+\[
+            p'\le(Bp)^G,\qquad H'\ge H^{1/G}/(Bp)^G .
+\]
+Indeed $p'=P^d$ and $H'\gg T/P^{d-1}$, so
+\eqref{scales} suffices after enlarging $C'$.
+This enlargement also ensures $T\ge C(P/\eta)^C$
+and the collision bound. Unchanged cells satisfy the
+same inequalities. To check all thresholds set
+$u=\log(Bp)$ and $v=\log H$. At each step
+\[
+              u'\le 2G u,\qquad v'\ge v/G-G u .
+\]
+Writing $u_i,v_i$ for the successive values, this gives
+\[
+ u_i\le(2G)^i\log B,\qquad
+ G^i v_i\ge\log N-G^2\log B\sum_{j=0}^{i-1}(2G^2)^j.
+\]
+To keep $v_i\ge Gu_i$ for $0\le i\le J$, it suffices to take
+$\log N\ge(4G)^{3J+3}\log B$. This last bound is $E_4$
+because $J\le E_3$ and $\log G\le E_3$. The iteration
+would then give a negative mean squared error. This
+contradiction establishes Theorem~\ref{main}.
+\hfill$\square$
+
+
+\begin{thebibliography}{99}
+\bibitem{AS} D. Altman and M. Sawhney,
+\emph{On polynomial progressions via transference},
+\href{https://arxiv.org/abs/2506.13010}{arXiv:2506.13010}.
+\bibitem{BL} V. Bergelson and A. Leibman,
+\emph{Polynomial extensions of van der Waerden's and Szemer\'edi's theorems},
+J. Amer. Math. Soc. \textbf{9} (1996), 725--753.
+
+\bibitem{BLL} V. Bergelson, A. Leibman and E. Lesigne,
+\emph{Intersective polynomials and the polynomial Szemer\'edi theorem},
+\href{https://arxiv.org/abs/0710.4862}{arXiv:0710.4862}.
+\bibitem{BGS} B. Bychawski, B. G\l owacki and I. Spyrydonov,
+\emph{Further bounds in the polynomial Szemer\'edi theorem},
+\href{https://arxiv.org/abs/2610.12032}{arXiv:2610.12032}.
+\bibitem{Gowers} W. T. Gowers,
+\emph{A new proof of Szemer\'edi's theorem},
+Geom. Funct. Anal. \textbf{11} (2001), 465--588,
+\href{https://www.cs.umd.edu/~gasarch/TOPICS/vdw/sz-thm-gowers-proof.pdf\#page=122}{concluding remarks}.
+\bibitem{KKL} N. Kravitz, B. Kuca and J. Leng,
+\emph{Quantitative concatenation for polynomial box norms},
+\href{https://arxiv.org/abs/2407.08636}{arXiv:2407.08636}.
+\bibitem{Lei} A. Leibman, \emph{Orbit of the diagonal in the power of a nilmanifold},
+\href{https://people.math.osu.edu/leibman.1/papers/pod.pdf}{author's version}.
+\bibitem{Leng} J. Leng,
+\emph{Efficient equidistribution of nilsequences},
+\href{https://arxiv.org/abs/2312.10772}{arXiv:2312.10772}.
+\bibitem{LSS} J. Leng, A. Sah and M. Sawhney,
+\emph{Quasipolynomial bounds on the inverse theorem for the Gowers
+$U^{s+1}[N]$-norm},
+\href{https://arxiv.org/abs/2402.17994}{arXiv:2402.17994}.
+\bibitem{Pel} S. Peluse, \emph{Bounds for sets with no polynomial progressions},
+\href{https://arxiv.org/abs/1909.00309}{arXiv:1909.00309}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,582 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,xcolor}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=1.06in]{geometry}
+\definecolor{deep}{RGB}{11,70,104}
+\usepackage[colorlinks=true,urlcolor=deep,linkcolor=deep,citecolor=deep]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\A}{\mathcal A}
+\newcommand{\hq}{\widehat}
+\newcommand{\qp}{\mathsf P}
+\newcommand{\Ex}{\mathsf E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\lcm}{\operatorname{lcm}}
+
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\W}{\mathfrak w}
+\newcommand{\Sy}{\mathcal S}
+\newcommand{\U}{\mathcal U}
+\newcommand{\la}{\lambda}
+\newcommand{\pp}{\partial}
+\newcommand{\sect}[1]{\medskip\noindent\textbf{#1.}\ }
+\title[Every step is necessary]{Every step is necessary\\
+Polynomial identities and the action of high vector fields}
+\author{Anish Gupta}
+\date{December 13, 2026}
+\begin{document}
+\begin{abstract}
+For every $h\ge2$ we construct a polynomial progression whose
+true complexity is detected for the first time at step $h$,
+simultaneously at every position. In dynamics the step refers to
+the connected group of an affine nilsystem. The algebraic input
+is a support theorem for maps out of submodules of tensor
+densities. If a polynomial vanishes to second order at every
+collision and vanishes at every coordinate zero, its cyclic
+module under arbitrarily high vector fields cannot map the
+polynomial to a single power absent from all the coordinates.
+This lets us keep a prescribed identity on $h$ samples while
+ruling out every identity of the same degree on fewer samples.
+\end{abstract}
+\maketitle
+\section{The first step at which an obstruction is visible}
+
+For distinct integer polynomials $Q_0=0,Q_1,\ldots,Q_t$
+vanishing at zero, put $P_j(X,Y)=X+Q_j(Y)$. Write $s_k(i)$
+for the largest total degree at position $i$ in identities
+\begin{equation}\label{eq:rel}
+ \sum_{j=0}^t R_j(P_j(z_1),\ldots,P_j(z_k))=0,
+ \qquad z_l=(X_l,Y_l), \quad R_j\in\Q[U_1,\ldots,U_k].
+\end{equation}
+The samples $z_l$ are independent variables. Unused variables
+are allowed. The first order $s_1(i)$ is the ordinary algebraic
+test from \cite{K}. By the realization theorem of \cite{P},
+$s_k(i)$ is precisely the characteristic order at $i$ for
+totally ergodic affine nilsystems with connected group of
+step at most $k$. The supremum over $k$ equals both the
+totally ergodic Host--Kra and prime-field true complexities.
+We use that dictionary only to interpret the following
+algebraic result.
+
+\begin{theorem}\label{thm:step}
+Fix $h\ge2$. Take any positive even $b>(h-1)(h-2)$ and set
+$D=h(b+h-1)$. There exists a finite progression such that at
+every position $i$,
+\[
+        s_k(i)=
+        \begin{cases}
+                D-1 & 1\le k<h,\\
+                D   & k\ge h .
+        \end{cases}
+\]
+One signed row $c_j\in\{-1,1\}$ gives \eqref{eq:rel}
+at $k=h$ with $R_j=c_j B$, where
+\begin{equation}\label{eq:B}
+            B(U_1,\ldots,U_h)=
+                \prod_{a=1}^h U_a^b\prod_{a<l}(U_a-U_l)^2 .
+\end{equation}
+\end{theorem}
+
+Thus no fixed bound on the step of the connected group can
+suffice, even if the affine map is allowed to have arbitrarily
+high unipotence order. This is a strict hierarchy across
+examples. We do not assert that all steps give different
+answers for any one fixed finite progression.
+
+\sect{How to separate the numbers of samples}
+Put $m=b+2(h-1)+1$. Every exponent in $B$ is smaller than $m$.
+In contrast, every monomial of degree $D$ on fewer than $h$
+samples uses some input at least $m$ times since
+\begin{equation}\label{eq:size}
+                    D>(h-1)(m-1).
+\end{equation}
+We need a change of variable which can see a repeated input
+of order $m$ while missing the entire polynomial $B$.
+One substitution by itself will never annihilate $B$.
+We will take a signed sum of homogeneous parts of substitutions
+that agree with the identity to any required order.
+The obstruction to this procedure would be a linear map
+commuting with every sufficiently high polynomial vector
+field. The next section shows why such a map cannot exist.
+
+\section{Where equivariant maps to one variable can be supported}
+
+Fix an integer $N\ge1$. Let $\W_N$ be the Lie algebra with
+basis $V_k=x^{k+1}\pp_x$, $k\ge N$.
+On $R=\Q[x_1,\ldots,x_d]$ allow the tensor density action
+\begin{equation}\label{eq:density}
+         V_k=\sum_{i=1}^d x_i^k(E_i+\la_i(k+1)),\qquad
+                     E_i=x_i\pp_{x_i}.
+\end{equation}
+Here $\la_i\in\{0,2,3,\ldots\}$. The absence of weight one
+matters because a one-form admits a primitive. Call $I$ the
+set of indices of weight zero. Use the graded submodule
+\begin{equation}\label{eq:space}
+     R_*=\left(\prod_{i\in I}x_i
+         \prod_{\substack{i<j\\i,j\in I}}(x_i-x_j)^2\right)R.
+\end{equation}
+Indeed the derivation part of $V_k$ preserves each of the
+principal ideals in this product. The target $x\Q[x]$ always
+uses the ordinary vector fields, of weight zero.
+
+\begin{theorem}[Support on the coordinate axes]\label{thm:support}
+Let $U\subseteq R_*$ be any graded $\W_N$-submodule and let
+$\varphi:U\to x\Q[x]$ be a homogeneous module map of degree
+shift $c$. For a homogeneous $f\in U$ of degree $n$, if
+$\varphi(f)\ne0$, some monomial of $f$ has exponent $n+c$
+at a coordinate in $I$.
+\end{theorem}
+
+The result concerns submodules, even when no extension of the
+map to the ambient tensor product is known. We first explain
+precisely what part of the argument comes from the
+Noetherianity theorem for tensor modules. Feigin, Kanel-Belov
+and Khoroshkin \cite[\S2, especially Lemmas 2.13--2.17 and
+Proposition 2.18]{FKK} construct operators using singletons
+and pairs, and use them to control a submodule away from
+coordinate zeros and collisions. We adapt this argument to
+$\W_N$, recording that the operators kill the target.
+This first localization is their method. We then follow
+the weights through collisions all the way to one-variable
+quotients, retaining the possible exponents of an individual
+source vector. This last restriction is what we need.
+
+
+\begin{lemma}\label{lem:open}
+Suppose $d\ge2$, or $d=1$ and $I$ is empty.
+For
+\[
+                 H_0=\prod_i x_i^2\prod_{i<j}(x_i-x_j)^2
+\]
+there exists $a$ with $U\cap H_0^aR\subseteq\ker\varphi$.
+\end{lemma}
+\begin{proof}
+Let $S=R^{\mathfrak S_d}$ and $\Phi=\prod_{i\in I}E_i$.
+We first show that for a fixed symmetric product $H$ of
+positive powers of the coordinate and difference factors,
+\begin{equation}\label{eq:op}
+                 HS\Phi f\subseteq\ker\varphi
+                              \quad(f\in U).
+\end{equation}
+We detail the operator because the vanishing on the target
+is essential.
+
+Use $d$ blocks of auxiliary variables, $|I|$ singletons and
+$d-|I|$ pairs, with $p$ variables $z_1,\ldots,z_p$ in all.
+A symbol monomial $z_1^{k_1}\cdots z_p^{k_p}$ with every
+$k_l\ge N$ denotes the ordered product
+$V_{k_1}\cdots V_{k_p}$, extended linearly. On a monomial
+$x^{\mathbf r}$ in $R$ sum over assignments $\iota$ of each
+auxiliary variable to an index in $\{1,\ldots,d\}$. The
+contribution for one assignment is $x^{\mathbf r}$ times
+the value of the symbol at $z_l=x_{\iota(l)}$, with each
+symbol monomial first multiplied by
+\begin{equation}\label{eq:weight}
+ \prod_{l=1}^p \left(r_{\iota(l)}+
+      \la_{\iota(l)}(k_l+1)+
+      \sum_{\substack{a>l\\\iota(a)=\iota(l)}}k_a\right).
+\end{equation}
+This factor acts by a polynomial of degree at most $p$ in the
+operators $z_l\pp_{z_l}$ before specialization.
+
+For each pair of distinct blocks of sizes $u,v$, insert
+$(z_l-z_a)^{8p/(uv)}$ for each cross pair of variables.
+All exponents are even and exceed $p$. Hence different
+blocks must use disjoint sets of indices, and since there
+are $d$ blocks each uses one index. Inside a double block
+insert $(z_l-z_a)^2$, $l<a$. When assigned to index $i$,
+this produces the factor
+\[
+                      2\la_i(1-\la_i)x_i^2
+\]
+times the remaining symbol evaluated with both variables
+equal to $x_i$. Indeed the relevant factor in
+\eqref{eq:weight} is
+$(r_i+\la_i(k_l+1)+k_a)(r_i+\la_i(k_a+1))$.
+Its second difference with shifts $(2,0),(1,1),(0,2)$
+has the displayed constant coefficient, independent of the
+remaining exponents. Thus pairs must use all indices of
+positive weight, leaving singletons the factors $r_i$
+for $i\in I$.
+
+Multiply the symbol by $z_l^{2N+2}$ for each singleton
+and by $(z_lz_a)^N$ in each pair. Also insert an arbitrary
+element of $S$ applied to one representative per block.
+All surviving assignments yield the same product, a nonzero
+constant times the selected symmetric polynomial times
+\[
+              H=\prod_i x_i^{2N+2}\prod_{i<j}(x_i-x_j)^{8p}
+\]
+and $\Phi$ on the original monomial. On the one-variable
+target the symbol acts as zero. Either two blocks must use
+the same index or the sole block is a pair at weight zero.
+This proves \eqref{eq:op}.
+
+Let $K=\ker\varphi$, $A=SU$, and let $A_0$ be the largest
+$S$-submodule in $K$, that is, the set of $g$ with $Sg\subset K$.
+Both $A$ and $A_0$ are stable under $V_k$, by the Leibniz rule
+and preservation of $S$ by the derivation part. They are
+finite modules over $S$ since $R$ is finite over the
+Noetherian ring $S$. Put $F=\operatorname{Frac}(S)$ and take
+spans in $\Q(x_1,\ldots,x_d)$.
+
+By \eqref{eq:op}, $FA_0$ contains $\Phi U$ and is stable
+under $\Phi$. For the stability, if $g\in FA_0$, choose
+$0\ne s\in S$ with $sg\in A_0$. For all integers $l\ge1$,
+$s^{-l}\Phi(s^l g)\in FA_0$ by \eqref{eq:op} applied to
+$s^l g$. This is polynomial in $l$, by conjugating each
+Euler derivative, so its value at zero is in $FA_0$.
+On every monomial of $f\in U$ the eigenvalue of $\Phi$
+is nonzero by \eqref{eq:space}. Polynomial interpolation
+on this finite set of eigenvalues recovers $f$ from its
+positive iterates under $\Phi$. Therefore $FA_0=FA$.
+
+The annihilator $J$ of $A/A_0$ in $S$ is now nonzero
+and is stable under all $\sum_i x_i^{k+1}\pp_{x_i}$,
+$k\ge N$. Extend $J$ to $R[1/H]$. Taking $k=N,\ldots,N+d-1$
+gives an invertible Vandermonde matrix there, so the ideal
+is stable under every partial derivative. It contains a
+nonzero polynomial and hence one. Clearing denominators
+and averaging the coefficients over permutations gives
+$H^l\in J$ for some $l$. Finally the ascending chain of
+$S$-submodules $(A:H^j)=\{f\in R:H^jf\in A\}$ stabilizes,
+say at $j_0$. Thus
+\[
+ U\cap H^{j_0+l}R\subseteq H^l A\subseteq A_0.
+\]
+A sufficiently large power of $H_0$ is divisible by
+$H^{j_0+l}$, proving the lemma.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{thm:support}]
+For $M\ge1$ write
+\[
+    J_M=\bigcap_{i\in I}(x_1,\ldots,\widehat{x_i},\ldots,x_d)^M
+\]
+with empty intersection $R$. The hat indicates omission.
+This is an invariant space. We first prove by induction on
+$d$ that
+\begin{equation}\label{eq:jets}
+                  \varphi(U\cap J_M)=0
+                           \quad\text{for some }M .
+\end{equation}
+In dimension one at weight zero $J_1=0$. At positive weight
+Lemma~\ref{lem:open} gives vanishing at sufficiently high
+powers. Applying $V_k$ with $k$ large and using injectivity
+on $x\Q[x]$ gives vanishing everywhere.
+
+For $d\ge2$ filter $U$ by imposing successive orders of
+divisibility by the factors $x_i$ and $x_i-x_j$ of $H_0^a$,
+one factor at a time, allowing repetitions. These are
+submodules. The last submodule is killed by
+Lemma~\ref{lem:open}. At a step imposing the next power
+of a factor already required to order $l$, map to its
+leading coefficient of order $l$. The kernel is precisely
+the next submodule. Each nonzero image is a graded submodule
+of the type \eqref{eq:space} in $d-1$ variables.
+\begin{itemize}
+\item At $x_i=0$ drop the $i$th coordinate. Its term in
+\eqref{eq:density} increases the power of $x_i$.
+\item At $x_i=x_j$ merge the two coordinates with new weight
+$\la_i+\la_j+l$. Indeed
+$(x_i^{k+1}-x_j^{k+1})/(x_i-x_j)$ restricts to
+$(k+1)x_j^k$. If both weights are zero, a nonzero image
+requires $l\ge2$. Thus a merged coordinate has weight at
+least two.
+\end{itemize}
+In both cases all remaining zero-weight variables retain
+their required divisibilities. The map lowers total degree
+by $l$. For $M>l$ it takes $J_M$ in the submodule into
+$J_{M-l}$ of the smaller space. This follows by counting
+degrees outside each surviving zero-weight coordinate,
+which is always an unmerged coordinate.
+
+To be explicit about passing from the last submodule back
+to the first, suppose that $\varphi$ vanishes on the next
+submodule intersected with $J_M$. On the present submodule
+intersected with $J_M$, the map therefore factors through
+its leading coefficient image. Apply the induction hypothesis
+to this image with the degree shift adjusted by $l$. Its
+map vanishes on intersection with $J_{M'}$ for some $M'$.
+Taking the original threshold at least
+$\max(M,M'+l)$ suffices on the present submodule. Backwards
+induction proves \eqref{eq:jets}.
+
+Now fix homogeneous $f$ of degree $n$ and suppose its image
+is a nonzero multiple of $x^q$ with $q=n+c>0$. For
+$K,L\ge\max(M,N)$ consider
+\[
+                 V_KV_L-(a+L)V_{K+L}.
+\]
+On $x^r$ it acts by $r(r-a)x^{r+K+L}$. Modulo the $M$th
+power of the ideal of any one axis indexed by $i\in I$,
+only the term at $i$ in each $V$ contributes. Thus on this
+axis with its retained transverse coefficients the same
+formula holds with $r$ the exponent at $i$.
+List all exponents at the indices in $I$ occurring in $f$.
+For each in turn apply the displayed operator with $a$ equal
+to that exponent plus the accumulated shift from earlier
+operators. The composite takes $f$ into $J_M$. If $q$ were
+absent from the list, the composite would have nonzero value
+on $\varphi(f)$, contradicting \eqref{eq:jets}.
+\end{proof}
+
+\section{A signed substitution with a prescribed missing moment}
+
+Here and below a signed sum has finite rational support and
+rational coefficients.
+
+\begin{lemma}\label{lem:moment}
+For $B,m,D$ of Section 1 there are an integer $J>D$ and
+a signed sum over polynomials $q\in\Q[Y]$,
+written as a functional $\mathcal L$, with the following
+properties. On each row
+\begin{equation}\label{eq:low}
+ q(Y)=a_qY+O(Y^{D+2}),\qquad [Y^J]q^l=0\quad(0\le l<m),
+\end{equation}
+where the first condition is divisibility of the remainder.
+The signed sum satisfies
+\begin{align}
+ \mathcal L\left(\prod_{l=1}^r q(Y_l)\right)&=0
+                                  &&(0\le r<D),\label{eq:moment}\\
+ \mathcal L\big(B(q(Y_1),\ldots,q(Y_h))\big)&=0,
+                                         \label{eq:annihilate}\\
+        \mathcal L\left(a_q^{D-m}[Y^J]q^m\right)&\ne0 .
+                                         \label{eq:nonzero}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Use $\W_N$ with $N=D+1$, acting in weight zero on $h$
+variables and separately on one variable. In the first
+module $B$ lies in $R_*$. Its exponents never reach $m$.
+There exists a rational linear combination $F$ of words
+in the $V_k$, of a single total weight $\delta$ with
+$\mathrm{wt}(V_k)=k$, such that
+\begin{equation}\label{eq:word}
+                       FB=0,\qquad F x^m\ne0 .
+\end{equation}
+Otherwise the rule $GB\mapsto Gx^m$ for arbitrary combinations
+of words, including the empty word, would be a well-defined
+homogeneous module map on the cyclic submodule generated by
+$B$. Indeed any dependence splits by weight. This contradicts
+Theorem~\ref{thm:support} applied to $B$ itself. Necessarily
+$\delta\ge N$.
+
+The action of a single $V_k$ is the linear coefficient in $t$
+of the simultaneous substitution $Y\mapsto Y+tY^{k+1}$.
+Compose the substitution operators in the indicated word
+order, using separate parameters, and extract the product
+of the parameters, each to the first power. This realizes
+the word exactly. Interpolation on finite rational grids gives
+a fixed signed sum of substitutions $g$ acting on both
+polynomials in \eqref{eq:word}. For a homogeneous input of
+degree $l$ keep only total degree $l+\delta$. This depends
+only on $g$ through degree $\delta+1$. Truncate there, so
+\[
+                  g(Y)=Y+\sum_{r=N}^{\delta}b_rY^{r+1}.
+\]
+Denote the resulting signed sum on $g$ by $\mathcal M$.
+In particular
+\begin{equation}\label{eq:pre}
+ \begin{split}
+ [\deg D+\delta]\mathcal M(B(g(Y_1),\ldots,g(Y_h)))&=0,\\
+               [Y^{m+\delta}]\mathcal M(g(Y)^m)&\ne0 ,
+ \end{split}
+\end{equation}
+where the first bracket takes a homogeneous part.
+
+Set $J=m+\delta$. On each row extend $g$ through degree $J$,
+successively solving $[Y^J]g^l=0$ for $l=m-1,\ldots,1$.
+At stage $l$ the new coefficient $[Y^{J-l+1}]g$ has multiplier
+$l$, and all other coefficients needed have been chosen.
+None of this changes \eqref{eq:pre}. Finally put
+$q(Y)=u g(vY)$ and extract $[u^D v^{D+\delta}]$ by rational
+interpolation through degrees $D$ in $u$ and $DJ$ in $v$,
+after taking $\mathcal M$. Scaling preserves \eqref{eq:low}.
+Extraction of the $u$ power proves \eqref{eq:moment}.
+Since $a_q=uv$, the two lines of \eqref{eq:pre} give
+\eqref{eq:annihilate} and \eqref{eq:nonzero}.
+\end{proof}
+
+
+\section{One progression for all positions}
+
+To convert moments into identities on a single progression we
+need to control every possible leading coefficient row. We use
+the even-order version of the finite construction in \cite{P}.
+The notation $rS$ allows repetitions.
+
+\begin{lemma}\label{lem:walsh}
+Fix an even integer $D\ge4$, a binary vector space $E$ of
+finite dimension, and $0\ne\eta\in E$. For all sufficiently
+large $n$ there is $S\subset G=E\oplus\F_2^n$ with
+\[
+                 DS=G\setminus\{\eta\},\qquad (D+1)S=G,
+\]
+and no sum of between one and $D-1$ distinct elements
+of $S$ is in $E$.
+\end{lemma}
+\begin{proof}
+Write $M=|G|$, $p=M^{-1+1/D}$ and $L=\lceil C\log M\rceil$.
+Take the union $S'$ of $L$ independent Bernoulli subsets
+with parameter $p$. In the union distinct points have
+independent membership with probability at most $Lp$.
+With probability tending to one the blocks are disjoint
+since $ML^2p^2=o(1)$, and there is no forbidden sum in $E$
+since $|E|M^{k-1}(Lp)^k=o(1)$ for $1\le k<D$.
+
+Call a set of $D$ distinct points summing to $w$ a
+representation of $w$. For $w\ne0$ a single block has
+expected number of representations bounded above and below
+by positive constants depending only on $D$. Choose $D-1$
+points freely and solve for the last, with $O_D(M^{D-2})$
+exceptions. The second moment is bounded, since distinct
+representations sharing $k$ points contribute
+$O_D(M^{2D-k-2}p^{2D-k})$ by independence of the two linear
+sum constraints. Thus each block has a uniformly positive
+probability of supplying a representation. Choose $C$ large.
+By the binomial tail for a fixed number of successes and
+a union bound, with probability tending to one every
+$w\ne0$ has at least $D+3$ disjoint representations.
+
+Mark every representation of $\eta$ in $S'$ and let $U$
+be their union. They are disjoint with high probability by
+the preceding overlap count for $k\ge1$ with $Lp$ in place
+of $p$. We record two more events of probability tending
+to one.
+\begin{enumerate}
+\item In any union of $r\le2D$ disjoint marked sets every
+zero-sum subset consists of whole marked sets. Otherwise
+its incidence vector is independent of the $r$ marked
+incidence vectors. For fixed $r$ the union bound costs at
+most $2^{Dr}M^{(D-1)r-1}(Lp)^{Dr}=o(1)$.
+\item No $w$ has $D+1$ disjoint representations each meeting
+both $U$ and $G\setminus U$. On the disjointness event,
+choose a witness marked set for each intersection with $U$.
+Counting $r\le D+1$ distinct witnesses and requiring membership
+costs $O_D(L^{Dr})$. For fixed witnesses and $w$, a
+representation using $k$ points of their union, $1\le k<D$,
+has its remaining sum prescribed. Its additional cost is
+$O_D(M^{D-k-1}(Lp)^{D-k})=O_D(L^D M^{-1/D})$.
+The additional points are disjoint, so the power $D+1$
+applies. Summing over $M$ choices of $w$ still gives $o(1)$.
+\end{enumerate}
+Fix an outcome satisfying the events. For $w\ne0,\eta$,
+at most two disjoint representations can lie wholly in $U$.
+Otherwise take three. Each pair has zero-sum union inside
+at most $2D$ marked sets, hence is a union of whole marked
+sets. Intersection forces an individual representation to
+be marked, impossible. After deleting $U$, at least one of
+the $D+3$ representations remains. The excluded $\eta$ is
+impossible even with repetitions by the shorter-sum condition.
+Zero is represented since $D$ is even. Finally $|S|\ge2$
+and the translates of $DS$ by any two distinct members cover
+$G$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:step}]
+Clear denominators of the polynomials in
+Lemma~\ref{lem:moment} by a common scaling, and of the
+signed sum by another common scaling. All zero and nonzero
+conditions persist. The total weight is zero. Choose
+$E=\F_2^e$ large enough to represent every unit of weight
+by a separate point with the prescribed sign under one
+nontrivial character $\chi_\eta(x)=(-1)^{\eta\cdot x}$.
+Give remaining pairs of opposite signs the zero polynomial.
+Denote the resulting polynomials by $q_x$. Extend to
+$G=E\oplus\F_2^n$ by ignoring the second coordinate.
+Let $S$ be as in Lemma~\ref{lem:walsh} and choose distinct
+powers $d_s$ of an integer radix larger than $D+1$,
+all exceeding $(D+1)J$. For $a=(x,z)\in G$ put
+\[
+    \widetilde Q_a(Y)=q_x(Y)+\sum_{s\in S}\chi_s(a)Y^{d_s},
+    \qquad \widetilde P_a=X+\widetilde Q_a(Y),\qquad
+    c_a=\chi_\eta(a).
+\]
+The shifts are distinct since $S$ spans $G$.
+
+In the signed sum of $B$ evaluated on the forms, terms
+without added powers vanish by \eqref{eq:moment} and
+\eqref{eq:annihilate}. With fewer than $D$ but at least
+one added power, their frequency sum is either outside $E$,
+giving zero by averaging over $z$, or zero by cancellation
+in pairs. In the second case use \eqref{eq:moment} on the
+remaining fewer than $D$ factors. With exactly $D$ added
+powers use $\eta\notin DS$. The same proof for the test
+$U_1^{D-1}$ gives a scalar identity of degree $D-1$ at
+every position.
+
+In any relation of maximum total degree $D$, the row of
+coefficients of a fixed multiindex $\mathbf r$ of weight $D$
+is proportional to $(c_a)_a$. Indeed set the $X_l$ to zero
+and in each $Y_l$ extract the sum of $r_l$ added exponents,
+chosen arbitrarily with repetitions. Digit uniqueness and
+the bound on old exponents force exactly these powers,
+up to a nonzero multinomial factor. Thus the row is
+orthogonal to all Walsh characters with frequency in $DS$.
+For maximum degree $D+1$ the same argument gives a zero
+leading row since $(D+1)S=G$. Any still higher relation
+could be differentiated in the $X_l$ to bring a chosen
+nonzero leading row to degree $D+1$.
+
+Suppose now there is a relation of maximum degree $D$
+using $k<h$ samples. Choose a multiindex $\mathbf r$ of weight $D$
+with nonzero coefficient row. After permuting variables we
+have $r_1\ge m$ by \eqref{eq:size}. Differentiate
+$r_1-m$ times in $X_1$, then set every $X_l=0$ and extract
+\[
+                         Y_1^J \prod_{l=2}^k Y_l^{r_l}.
+\]
+No added powers occur. For $l>1$ the coefficient forces
+exactly the exponent $r_l$ in the test polynomial, since
+$q_x(Y)$ is linear through degree $D$ by \eqref{eq:low}.
+At the first sample every power below $m$ gives zero
+by \eqref{eq:low}. Total degree now forces exactly $m$
+there. Only the selected leading row contributes, and its
+contribution is a nonzero multiple of \eqref{eq:nonzero}.
+This is a contradiction.
+
+Subtract $\widetilde Q_0$ from all shifts, an invertible
+translation of the $X_l$ in every identity. The resulting
+progression has all the required properties.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{FKK}
+B. Feigin, A. Kanel-Belov and A. Khoroshkin,
+\emph{On Noetherianity of tensor modules and homology of
+subalgebras of vector fields},
+\href{https://arxiv.org/abs/2211.08510}{arXiv:2211.08510}.
+\bibitem{K}
+B. Kuca, \emph{Joint ergodicity---40 years on},
+\href{https://arxiv.org/abs/2603.18974}{arXiv:2603.18974},
+Definitions 6.17--6.18.
+\bibitem{P}
+\emph{What polynomial progressions see.
+Polarization and true complexity}, private companion draft,
+December 2026, Theorems 1.2--1.3, file \texttt{polarized.tex}.
+\end{thebibliography}
+\end{document}

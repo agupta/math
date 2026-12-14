@@ -1,0 +1,1211 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1.12in,letterpaper]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage{xcolor}
+\definecolor{deepblue}{RGB}{25,62,101}
+\usepackage[colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+pdftitle={The second gamma coefficient of flag spheres, face differences and equality}]{hyperref}
+\setlist[enumerate]{leftmargin=*,topsep=4pt,itemsep=3pt}
+\setlength{\parindent}{1.4em}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\lk}{lk}
+\newcommand{\lkv}[1]{\lk_{\Delta} #1}
+\newcommand{\F}{\mathbb F}
+\newcommand{\idc}{\mathbf 1}
+\newcommand{\tH}{\widetilde H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv~#1}}
+\newcommand{\Ga}{\Gamma}
+\newcommand{\Del}{\Delta}
+\newcommand{\sm}{\setminus}
+\newcommand{\N}{\mathcal N}
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+\title{\bfseries The second \texorpdfstring{$\gamma$}{gamma} coefficient of flag spheres\\[2pt]
+\large Face differences and equality}
+\author{Anish Gupta}
+\date{December 13, 2026}
+\begin{document}
+\maketitle
+\vspace{-1.6em}
+\begin{abstract}
+We prove that the second gamma coefficient of a flag homology sphere is nonnegative
+under every alternating difference over the subfaces of a face.
+The empty face gives the sharp edge lower bound and single vertices give
+monotonicity on links. The same statement for the edge expression holds
+on closed flag normal pseudomanifolds. Equality in the edge bound forces a PL sphere
+reducible to a cross-polytope boundary by flag-preserving contractions along edges
+with octahedral links. We also obtain nonnegativity of the second local gamma
+coefficient for flag vertex-induced homology subdivisions of a simplex.
+The proof uses an edge count on moving vertex separators. For differences of higher
+order a second argument turns separator homology into independent graph cycles
+and characterizes the tight cases by two distinguished vertices of the given face.
+\end{abstract}
+
+\section{Results and scope}
+
+The rank of a simplicial complex of dimension $d-1$ is $d$.
+We use finite complexes, including the rank-zero complex $\{\varnothing\}$.
+A complex is \emph{flag} if every clique of its graph is a face.
+A \emph{closed normal pseudomanifold} of rank $d\ge 2$ is pure, has exactly
+two facets on each ridge, and has connected links of all faces whose links
+have positive dimension, including the empty face when applicable.
+We use the two-point complex in rank one. A homology sphere over a fixed
+field has the homology of a sphere in the indicated dimension in the link
+of every face, including the empty face. In particular it is a closed normal
+pseudomanifold in positive rank.
+
+For a rank-$d$ complex $X$, define
+\begin{equation}\label{eq:Phi}
+ \Phi(X)= f_1(X)-(2d-3)f_0(X)+2d(d-2).
+\end{equation}
+Here $f_i$ counts $i$-dimensional faces. For a homology sphere, write
+\[
+ h(X,t)=\sum_{F\in X}t^{|F|}(1-t)^{d-|F|}
+       =\sum_{j=0}^{\lfloor d/2\rfloor}
+          \gamma_j(X)t^j(1+t)^{d-2j}.
+\]
+The expansion exists by the Dehn--Sommerville relations. Comparing
+coefficients gives $\gamma_1=f_0-2d$ and $\gamma_2=\Phi$, with missing
+coefficients taken to be zero. The expression \eqref{eq:Phi} may be used
+even in the absence of symmetry of $h$.
+
+\begin{theorem}[Face differences]\label{thm:main}
+Let $\Delta$ be a flag closed normal pseudomanifold of rank $d$.
+For every face $\sigma\in\Delta$ one has
+\begin{equation}\label{eq:diff}
+ \Lambda(\Delta,\sigma):=
+ \sum_{\tau\subseteq\sigma}(-1)^{|\tau|}\Phi(\lkv{\tau})\ge 0.
+\end{equation}
+In particular $f_1(\Delta)\ge(2d-3)f_0(\Delta)-2d(d-2)$ and
+$\Phi(\Delta)\ge\Phi(\lkv{v})$ for each vertex $v$.
+\end{theorem}
+
+Equivalently, on the subsets $A$ of each face $F$, set
+\[
+     \mu_F(A)=\sum_{A\subseteq B\subseteq F}
+                        (-1)^{|B|-|A|}\Phi(\lkv B).
+\]
+Applying \eqref{eq:diff} in $\lkv A$ makes all these weights nonnegative.
+They sum to $\Phi(\Delta)$ and are compatible under restriction.
+Indeed $\sum_{A\supseteq B}\mu_F(A)=\Phi(\lkv B)$ by inversion, so for
+$E\subseteq F$ the image of $\mu_F$ under $A\mapsto A\cap E$ is
+$\mu_E$. Thus each face carries a nonnegative integer measure, and its
+marginals on subfaces are determined by links.
+
+An edge is \emph{admissible} if it lies in no induced four-cycle.
+The octahedral sphere of rank $k$ is the join of $k$ two-point complexes,
+including $\{\varnothing\}$ for $k=0$.
+
+\begin{theorem}[Equality]\label{thm:eq}
+Under the hypotheses of Theorem~\ref{thm:main}, $\Phi(\Delta)=0$
+if and only if $\Delta$ reduces to the octahedral sphere by a sequence
+of admissible edge contractions with octahedral edge links, all terms
+being flag PL spheres. More precisely, if $\Phi(\Delta)=0$ and a vertex
+$v$ has at least two nonneighbors, there is an admissible edge
+with both endpoints among the nonneighbors of $v$.
+\end{theorem}
+
+\begin{theorem}[Local coefficients]\label{thm:local}
+The second local gamma coefficient of every flag vertex-induced homology
+subdivision of a simplex is nonnegative. If $\Delta'$ is a flag
+vertex-induced homology subdivision of a flag homology sphere $\Delta$,
+then $\gamma_2(\Delta')\ge\gamma_2(\Delta)$.
+\end{theorem}
+
+Theorem~\ref{thm:main} gives the second coefficient in Gal's conjecture
+\cite[Conjecture 2.1.7]{Gal}. The higher coefficients, beginning with
+the Charney--Davis problem for flag $5$-spheres, are outside the scope
+of these theorems. Davis and Okun \cite{DO} proved the Charney--Davis
+inequality for flag triangulations of the $3$-sphere. In higher dimensions,
+edge lower bounds using independent sets and stresses include
+\cite[Theorem 1.3]{CNstable} and \cite[Theorem 5.1]{NZ}.
+For example, the latter gives
+$f_1-d f_0+\binom{d+1}{2}\ge(d-4)\alpha$
+for flag normal pseudomanifolds of rank $d\ge5$, with $\alpha$ the
+independence number. The ranks here are one more than the dimensions
+used in \cite[Conjectures 5.2 and 5.3]{BGG}. The connectedness
+convention there matters, as discussed below.
+
+The single-vertex case gives the second coefficient in the link and
+equator conjectures of Chudnovsky and Nevo
+\cite[Conjectures 1.2 and 1.3]{CN} and in Athanasiadis's theta conjecture
+\cite[Conjecture 5.4]{Atheta}. Theorem~\ref{thm:eq} gives the characterization
+in Lutz and Nevo \cite[Conjecture 6.1]{LN}.
+Theorem~\ref{thm:local} concerns the second coefficient of
+\cite[Conjectures 1.4 and 5.4]{Asub}. In that work the local conjecture
+was established for a $3$-simplex and the subdivision inequality for
+spheres of dimensions three and four.
+
+There is a specific obstacle to an induction by contracting edges or
+cutting spheres along induced equators. Venturello \cite{V} constructed
+a flag $3$-sphere which is not a suspension, has no admissible edge,
+and has only vertex links as equators. Our separators need not be spheres,
+or even pure. The edge argument uses only their interaction with the two
+sides. For the full difference inequality we use a mod-two cycle on such
+a separator, whose class cannot be represented after removing any vertex
+of the separator.
+
+\begin{remark}\label{rem:connected}
+The recursive graph definition of \cite[Definition 2.1]{BGG}, when read
+as a neighborhood recursion alone, needs connectedness at each positive
+dimension for the intended normal class. Without this convention the edge
+bound fails. Identify a vertex of each of two octahedral $3$-spheres to a
+single vertex and take their union. Every neighborhood except the
+identified one is unchanged. Its neighborhood is a disjoint union of two
+octahedral $2$-spheres, which passes the condition that all its vertex
+neighborhoods be cycles. The connected union has $15$ vertices, $48$
+edges and $\Phi=48-5\cdot15+16=-11$.
+\end{remark}
+
+\section{Cuts and links}\label{sec:prelim}
+
+Let $G$ be the graph of $\Delta$, with vertex set $V$. We write $N(v)$
+for the open neighborhood, $N[v]=N(v)\cup\{v\}$,
+$N(S)=\bigcup_{v\in S}N(v)$ and $\Delta[S]$ for an induced subcomplex.
+Write $N_U(v)=N(v)\cap U$. Set
+\[
+ L_v=N(v),\qquad I_v=V\sm N[v].
+\]
+By flagness a face link is induced on its common neighborhood. Every
+positive-rank link is in the same normal class. Facets of a normal
+pseudomanifold are connected by ridge paths. Indeed the assertion holds
+in rank one using the empty ridge, and inductively the facets through
+each vertex are connected in this manner. A path in the graph then
+connects any two such families.
+
+We use elementary simplicial homology with coefficients in $\F_2$
+for the cut arguments, independently of any field in a homology
+sphere or subdivision hypothesis.
+
+\begin{lemma}\label{lem:size}
+A flag complex with $\tH_j\ne0$, $j\ge0$, needs at least $2j+2$ vertices.
+At equality it is the octahedral sphere of rank $j+1$. In particular a
+vertex cut in $G$, for $d\ge2$, has at least $2d-2$ vertices.
+\end{lemma}
+\begin{proof}
+Pass to a vertex-minimal induced subcomplex with the indicated homology.
+For $j=0$ the bound and the equality case are immediate. For $j\ge1$,
+Mayer--Vietoris for deletion and star at any vertex gives nonzero
+$\tH_{j-1}$ in its link. Count at least $2j$ vertices of that link, the
+vertex itself and a nonneighbor, which exists since a flag complex
+with a universal vertex is a cone. At equality every vertex has exactly
+one nonneighbor, which gives the stated complex.
+
+For the cut assertion take a partition into nonempty sides $S,R$ without
+edges between them and a cut $C$ comprising the other vertices. Let $K$
+be the mod-two chain consisting of the facets meeting $S$. Its boundary
+is supported on $\Delta[C]$. A ridge containing a vertex of $S$ occurs
+twice, and one containing a vertex of $R$ does not occur. If $\partial K$
+bounded in $\Delta[C]$, adding a filling to $K$ would give a top cycle
+with coefficient one on facets meeting $S$ and zero on facets meeting
+$R$. This is impossible, as top-cycle coefficients are constant across
+shared ridges. Thus $\tH_{d-2}(\Delta[C])\ne0$, proving the bound.
+\end{proof}
+
+This proves the connectivity estimate of \cite[Theorem 1.1]{Aconn}
+in the normal case used here. The same elementary count of a vertex,
+its link and a nonneighbor gives at least $2d$ vertices in $\Delta$.
+A universal vertex would make $\Delta$ a cone and contradict the
+two-facets condition. Equality at $2d$ forces the octahedral sphere.
+For every edge $vx$ the vertex $v$ has a nonneighbor in $\lk_\Delta x$,
+so each $x\in L_v$ has a neighbor in $I_v$.
+
+\begin{lemma}\label{lem:I}
+For every vertex $v$, $G[I_v]$ is connected.
+\end{lemma}
+\begin{proof}
+Ranks one and two give a singleton or a nonempty path, as a flag
+normal complex of rank two is a cycle of length at least four.
+For $d\ge3$, each facet $F$ of $\lk_\Delta v$ extends in $\Delta$
+by $v$ and by one other vertex $u_F\in I_v$, the latter by flagness.
+For adjacent facets $F,F'$ of $\lk_\Delta v$, the link in $\Delta$ of
+$F\cap F'$ is an induced cycle. Deleting $v$ and its two neighbors
+in that cycle leaves a path from $u_F$ to $u_{F'}$, allowing equality.
+Ridge connectivity of the link puts all $u_F$ in one component of $G[I_v]$.
+
+Every facet avoiding $v$ contains a vertex of $I_v$, or it could be
+extended by $v$. Any two adjacent facets avoiding $v$ share a vertex
+of $I_v$, since otherwise their common ridge would have a third
+extension by $v$. A ridge path from a facet through a given vertex
+of $I_v$ to a facet through $v$ meets some $u_F$ just before its first
+facet through $v$. This proves the assertion.
+\end{proof}
+
+
+\section{A relative edge inequality}\label{sec:edges}
+
+Write $E(T)$ for the number of edges of $G$ with at least one endpoint
+in $T$, each edge counted once. For $T\subseteq I_v$ put
+\[
+ a_v(T)=\#\{x\in L_v:N(x)\cap I_v\subseteq T\},\qquad r=2d-3.
+\]
+In particular $a_v(\varnothing)=0$. Set $r$ using the rank of the
+ambient complex when passing to a link.
+
+\begin{theorem}\label{thm:edges}
+For $d\ge2$ and $\varnothing\ne T\subsetneq I_v$ one has
+\begin{equation}\label{eq:proper}
+ E(T)\ge r|T|+\max\{1,a_v(T)\}.
+\end{equation}
+For the full set one has
+\begin{equation}\label{eq:full}
+ E(I_v)\ge r(|I_v|-1)+|L_v|.
+\end{equation}
+\end{theorem}
+
+Two immediate consequences will also be used in the proof at smaller
+ranks or for smaller selected sets. First, for any nonempty $T$ with
+a vertex outside its closed neighborhood one has
+\begin{equation}\label{eq:weak}
+ E(T)\ge r|T|+1,
+\end{equation}
+since $|L_v|\ge2d-2=r+1$. Second, flagness gives the identity
+\begin{equation}\label{eq:link}
+ \Phi(\Delta)-\Phi(\lkv v)=E(I_v)-r(|I_v|-1)-|L_v|.
+\end{equation}
+Indeed the edges avoiding $I_v$ consist of the edges at $v$ and
+the edges in its link. Thus \eqref{eq:full} proves single-vertex
+monotonicity and, by descent to cycles, $\Phi(\Delta)\ge0$.
+
+\subsection{Moving the separator}
+
+Fix $v$ and choose $w\in I_v$. Maintain a partition
+$V=S\sqcup C\sqcup R$ with
+\begin{enumerate}[label=(\roman*)]
+\item $w\in S\subseteq I_v$, $v\in R$, and no edges between $S$ and $R$,
+\item $G[R]$ connected, and every vertex of $C$ adjacent to both sides.
+\end{enumerate}
+Initially $(S,C,R)=(\{w\},L_w,I_w)$, valid by Lemma~\ref{lem:I}.
+If $S\ne I_v$, some $x\in C\cap I_v$ exists by connectedness of $G[I_v]$.
+For each such $x$ let $R_x$ be the component containing $v$ in
+$G[R\sm N(x)]$. Choose $x$ with $R'=R_x$ inclusion-maximal. Define
+\[
+ \begin{aligned}
+ J&=\{z\in R\sm R':N(z)\cap R'\ne\varnothing\},&
+ Q&=R\sm (R'\cup J),\\
+ P&=\{y\in C:N(y)\cap R'=\varnothing\},&
+ B&=C\sm P .
+ \end{aligned}
+\]
+We have $x\in P$ and $\varnothing\ne R'\subsetneq R$, so $P,J$ are
+nonempty. Crucially, \emph{every vertex of $P$ neighbors every vertex
+of $J$}. Indeed for $y\in P$ we have $y\in I_v$ and $R'\subseteq R_y$.
+By maximality $R_y=R'$. Every vertex of $J$ must have been removed in
+forming $R_y$, proving the complete adjacency.
+The new partition is
+\begin{equation}\label{eq:step}
+ S'=S\cup P\cup Q,\qquad C'=B\cup J,\qquad R'.
+\end{equation}
+It satisfies (i) and (ii). In particular each vertex of $J$ sees $P$
+and $R'$. The process ends with $S=I_v$. Since every vertex in $L_v$
+has a neighbor in $I_v$, the last boundary is $L_v$ and $R=\{v\}$.
+
+\subsection{The count in one step}
+
+We prove Theorem~\ref{thm:edges} by induction on rank. Within each rank
+we prove \eqref{eq:proper} in increasing order of $|T|$, then
+\eqref{eq:full}. In rank two $I_v$ is a nonempty path in a cycle.
+For a nonempty $T\subseteq I_v$ one has $E(T)=|T|+c$ for $c$ the
+number of components of the induced subgraph on $T$.
+If $T$ is proper, $a_v(T)$ counts included ends of the path and is
+at most $c$. The full path gives equality in \eqref{eq:full}.
+
+Suppose $d\ge3$. For \eqref{eq:proper} choose $w\in I_v\sm T$ adjacent
+to $T$, possible by Lemma~\ref{lem:I}. For \eqref{eq:full} put $T=I_v$
+and choose any $w\in I_v$. At every step,
+\begin{equation}\label{eq:smaller}
+                    |Q\cap T|<|T|.
+\end{equation}
+Indeed $Q$ is disjoint from $S$ and has no edges to $S$, which contains
+$w$. Either a neighbor of $w$ is in $T$ or $w$ itself is in $T$.
+
+Write $D=P\cap T$, $U=Q\cap T$, $p=|P|$, $b=|J|$.
+Let $M$ count the edges of $G[V\sm S]$ incident to $D\cup U$.
+We claim that, when $D\cup U$ is nonempty,
+\begin{equation}\label{eq:M}
+ M\ \ge\ (r-1)|D|+r|U|+
+ \begin{cases}
+ b,&D=P,\\
+ 1,&D\ne P.
+ \end{cases}
+\end{equation}
+
+\paragraph{Case 1.} Suppose $D=\varnothing$.
+All edges at $U$ avoid $S$. Apply \eqref{eq:weak} to $U\subseteq I_v$,
+available by \eqref{eq:smaller} and the same-rank induction.
+
+\paragraph{Case 2.} Suppose $D=P$ and $p\le2b$.
+Every $y\in P$ has neighbors in both $S$ and $R$. In $\lk_\Delta y$
+the set $N_C(y)$ separates those two sets of neighbors. By
+Lemma~\ref{lem:size} in rank $d-1$ it has size at least $2d-4=r-1$.
+Count the edges within $C$ incident to $P$ once and add the $pb$ edges
+to $J$. The result is at least
+\begin{equation}\label{eq:surplus1}
+ (r-1)p-\binom p2+pb
+ =(r-1)p+b+(p-1)(b-p/2).
+\end{equation}
+These edges avoid $Q$. If $U\ne\varnothing$, add
+$E(U)\ge r|U|+1$ by \eqref{eq:smaller}. This proves \eqref{eq:M}
+in this case.
+
+\paragraph{Case 3.} Suppose $D\ne\varnothing$. The next estimate applies
+regardless of the size conditions in Case 2. Fix $j\in J$, and put
+\[
+ Y=N(j),\qquad U_1=U\cap Y,\qquad U_0=U\sm Y,\qquad Z=D\cup U_1 .
+\]
+All of $D$ lies in $Y$. A neighbor of $j$ in $R'$ lies outside the closed
+neighborhood of $Z$ in the graph of $\lk_\Delta j$. Count the edges
+there incident to $Z$ using \eqref{eq:weak} in rank $d-1$, and the
+$|Z|$ edges from $j$ to $Z$. This gives at least $(r-1)|Z|+1$.
+All avoid $S$ since $j$ has no neighbor there.
+
+Next $U_0\subsetneq I_j$ because $w\in I_j\sm U_0$. All edges incident
+to $U_0$ avoid $S$ and are disjoint from the preceding count.
+By \eqref{eq:smaller} and \eqref{eq:proper} these add at least
+$r|U_0|+a_j(U_0)$, also valid when $U_0$ is empty.
+
+Each $u\in U_1$ has a neighbor in $I_j$. If all such neighbors are in
+$U_0$, $u$ contributes one to $a_j(U_0)$. Otherwise count one new edge
+from $u$ to $I_j\sm U_0$. It avoids $S$ because $u\in Q$.
+These extra edges are distinct, lie outside both preceding counts,
+and together with $a_j(U_0)$ contribute at least $|U_1|$. We have
+\begin{equation}\label{eq:baseline}
+             M\ge (r-1)|D|+r|U|+1 .
+\end{equation}
+
+If $D=P$ and $b\ge2$, there are at least $p$ more edges.
+Choose $h\in J\sm\{j\}$. Each $y\in P$ has a neighbor in
+$I_j\sm(S\cup U_0)$. If $h$ is nonadjacent to $j$, use $h$.
+Otherwise $y,h,j$ form a face. In the link of $\{y,h\}$ the vertex
+$j$ has a nonneighbor $t$, which by flagness belongs to $I_j$.
+Also $t\notin S$ since $t$ neighbors $h$. If $t\in U_0$, use
+Lemma~\ref{lem:I} on the nonneighbors of $j$ in $\lk_\Delta y$.
+They include $t$ and a neighbor of $y$ in $S$. With no edges from
+$S$ to $U_0$, a path in this set between the two has a vertex outside
+both, as required. Count one such edge for each $y\in P$. They are
+distinct and disjoint from all preceding counts since their endpoint
+in $Y$ belongs to $P$ and the other endpoint lies in $I_j\sm U_0$.
+Thus
+\begin{equation}\label{eq:surplus2}
+              M\ge (r-1)p+r|U|+1+p
+              \qquad(D=P,\ b\ge2).
+\end{equation}
+For $p>2b$ this supplies the $b-1$ remaining after \eqref{eq:baseline}.
+Together the three cases prove \eqref{eq:M}.
+
+\subsection{Accumulation and marked boundary vertices}
+
+Write $T_S=T\cap S$ and $A_S=\{x\in C:N_S(x)\subseteq T_S\}$.
+Throughout the process we have
+\begin{equation}\label{eq:invariant}
+ E(T_S)-r|T_S|\ \ge\
+ \begin{cases}
+ \max\{|A_S|,\idc_{\{T_S\ne\varnothing\}}\},&\text{for \eqref{eq:proper}},\\
+ |A_S|-r,&\text{for \eqref{eq:full}}.
+ \end{cases}
+\end{equation}
+Initially in the proper case both sets are empty. In the full case
+$T_S=\{w\}$ and $A_S=L_w$, giving equality.
+
+At a step $A_{S'}\cap B\subseteq A_S\cap B$, and
+$A_{S'}\cap J=\varnothing$ unless $D=P$ by complete adjacency.
+If $D\cup U=\varnothing$, the invariant persists.
+Otherwise $E(T_{S'})-E(T_S)\ge M+|D\sm A_S|$.
+Indeed each $y\in D\sm A_S$ has an edge to $S\sm T_S$, distinct for
+each $y$ and uncounted by $M$ and $E(T_S)$. Put $\eta=b$ when $D=P$
+and $\eta=1$ otherwise. By \eqref{eq:M},
+\[
+ \begin{split}
+ E(T_{S'})-r|T_{S'}|
+ &\ge E(T_S)-r|T_S|+\eta-|D\cap A_S|\\
+ &\ge |A_S\cap B|+\eta-\epsilon ,
+ \end{split}
+\]
+where $\epsilon=0$ in the proper case and $\epsilon=r$ in the full
+case. Here $D\subseteq P$, so subtracting $|D\cap A_S|$ leaves at least
+$|A_S\cap B|$ marks. Since $\eta\ge1$ and $\eta\ge|A_{S'}\cap J|$,
+this proves \eqref{eq:invariant}. At termination $|A_S|=a_v(T)$, which
+equals $|L_v|$ for the full set. Both inductions and the proof of
+Theorem~\ref{thm:edges} are complete. \hfill$\square$
+
+
+\section{Connected sides and caps}\label{sec:sides}
+
+For $d\ge2$ and a nonempty vertex set $W$ write $C_W=N(W)\sm W$ and define
+\[
+             D(W)=E(W)-r(|W|-1)-|C_W|.
+\]
+This $D(W)$ is a number, distinct from the selected set $D$ in the
+preceding single-step count. On each step of the full selection,
+$D(S')\ge D(S)$ by \eqref{eq:M}, since $|C'|-|C|=b-p$.
+We will need the following restricted form.
+
+\begin{lemma}\label{lem:reach}
+Suppose $G[W]$ is connected and there is a nonempty connected set
+$R_0$ disjoint from $W\cup C_W$ such that every vertex of $C_W$ sees
+$R_0$. Then $D(W)\ge0$. If $W\cup C_W\cup R_0=V$, the partition
+$(W,C_W,R_0)$ occurs in a process of Section~\ref{sec:edges} from any
+$w\in W$ toward any $v\in R_0$.
+\end{lemma}
+\begin{proof}
+Work on $G[W\cup C_W\cup R_0]$, with the indicated $w,v$. The
+initial boundary is the entire ambient neighborhood of $w$.
+The initial right side contains $R_0$ and every remaining vertex
+of $C_W$ sees $R_0$. Each remaining vertex of $W$ has an ambient
+path in $I_w$ to $v$ by Lemma~\ref{lem:I}. Its first exit from $W$
+lies in $C_W\cap I_w$, which proves connectedness of the right side.
+
+At each step take as candidates the vertices of $C\cap W$ only.
+Such a vertex exists while $S\subsetneq W$ by connectedness.
+Every candidate retains $R_0\subseteq R_x$. Thus $P,Q\subseteq W$,
+as every other vertex is in $R_0$ or sees $R_0$. All of $P$ was eligible
+for maximality, proving the same complete adjacency between $P,J$.
+When the working graph is the whole graph this is a permitted choice
+even among all candidates from Section~\ref{sec:edges}. Indeed any
+candidate with a larger $R_x$ would also retain $R_0$ and therefore
+belong to $W$.
+
+For $d=2$ the set $W$ is a proper interval in a cycle with at least
+two vertices outside the interval, so $D(W)=0$ directly. For $d\ge3$
+apply the single-step argument for \eqref{eq:M} with $D=P$ and $U=Q$.
+For clarity, every vertex of $P\cup Q$ retains all its ambient neighbors.
+In Case 2 the cut in the link of a vertex in $P$ is consequently an
+ambient cut. In Case 3 take the link at $j$, the marks $a_j$ and all
+nonneighbor sets in the ambient complex. Every counted edge is incident
+to $P\cup Q$ and so remains in the working graph.
+The proper-set bound for $Q\subseteq I_v$ and $U_0\subseteq I_j$
+is available whenever needed, since both omit $w$.
+We obtain
+\[
+ E(S')-E(S)\ge(r-1)|P|+r|Q|+|J|.
+\]
+Here the increment counts precisely the edges incident to $P\cup Q$
+avoiding $S$. Thus $D(S)$ never decreases, beginning at $D(\{w\})=0$.
+The process reaches $W$ with boundary $C_W$, as required.
+\end{proof}
+
+For an induced graph on $A$ write
+$\Phi_k[A]=e(G[A])-(2k-3)|A|+2k(k-2)$, whether or not its clique
+complex has rank $k$. For a partition $(S,C,R)$ with no edges between
+$S,R$ and each vertex of $C$ seeing both sides, direct counting gives
+\begin{equation}\label{eq:two}
+ \Phi(\Delta)=D(S)+D(R)+\Phi_{d-1}[C].
+\end{equation}
+If both sides are connected, Lemma~\ref{lem:reach} gives nonnegativity
+of both $D$ terms. Furthermore, when $\Phi(\Delta)=0$,
+\begin{equation}\label{eq:bothzero}
+                    D(S)=D(R)=\Phi_{d-1}[C]=0 .
+\end{equation}
+Indeed the process reaching $S$ can continue to $I_v$ for $v\in R$.
+By \eqref{eq:link} and link nonnegativity, $D(I_v)=0$. Hence $D(S)=0$,
+and reversal gives $D(R)=0$. This uses no assumption on the topology
+of $\Delta[C]$.
+
+\begin{lemma}\label{lem:cap}
+Let $E$ be an induced closed normal pseudomanifold of rank $d-1$ in
+$\Delta$, with $d\ge2$. If $G[V\sm V(E)]$ is disconnected, it has
+exactly two components. Every facet of $E$ extends to a facet of $\Delta$
+on each side. Capping either side by a new cone over $E$ gives a
+flag closed normal pseudomanifold of rank $d$.
+\end{lemma}
+\begin{proof}
+Each facet $F$ of $E$ has two extensions in $\Delta$, by vertices
+outside $E$ because it is induced. The multiset of components containing
+these two vertices is constant as $F$ varies. For adjacent facets of
+$E$, their common ridge has link in $\Delta$ an induced cycle,
+and its link in $E$ consists of the two exchanged vertices. These are
+nonadjacent in that cycle, so the two remaining paths, each nonempty,
+join the corresponding extensions within the same components. Now use
+ridge connectivity of $E$.
+
+Every component occurs among these extensions. In fact each facet of
+$\Delta$ has outside vertices and they all belong to the same component.
+On a ridge path to a facet belonging to a different component, a change
+of component requires the intervening ridge to be a facet of $E$.
+This proves the first two assertions.
+
+For a side $P$ and new vertex $z$ the cap is
+$\Delta[P\cup V(E)]\cup (z*E)$. It is flag by inducedness.
+Purity follows by extending faces through $P$ on their own side and
+faces of $E$ by the extension property. The two-facets condition holds
+on the old ridges outside $E$, on the facets of $E$ extended once
+on the side and once by $z$, and on the new ridges by normality of $E$.
+Links through $P$ are unchanged and those through $z$ are links in $E$.
+For $\tau\in E$ with link in $\Delta$ of rank at least two,
+$\lk_E\tau$ has a vertex. In $\lk_\Delta\tau$ every outside component
+meets an extension of a facet of $\lk_E\tau$, by the same ridge-path
+argument, since extensions on both sides exist. Thus the retained
+components meet the cone on $\lk_E\tau$ by edges. This proves
+connectedness in the capped link, also for $\tau=\varnothing$.
+\end{proof}
+
+\begin{corollary}\label{cor:equator}
+If $E$ is an induced codimension-one homology sphere in a flag homology
+sphere $\Delta$ over the same field, then
+$\gamma_2(E)\le\gamma_2(\Delta)$.
+\end{corollary}
+\begin{proof}
+The assertion is immediate in low rank. Otherwise the complementary
+induced graph is disconnected, as follows directly by bounding
+a fundamental cycle of $E$ by a top
+chain of $\Delta$. Relative to a fundamental cycle of $\Delta$,
+coefficients of the chain are constant on facets containing a given
+outside vertex by ridge connectivity there. If the outside graph were
+connected, these constants would coincide, and every facet has an
+outside vertex. The boundary would then vanish.
+Lemma~\ref{lem:cap} supplies the two connected sides, and every
+vertex of $E$ sees both. Apply \eqref{eq:two} and Lemma~\ref{lem:reach}.
+\end{proof}
+
+
+\section{Equality forces an admissible edge}\label{sec:eq}
+
+We prove Theorem~\ref{thm:eq} by induction on rank, with a second
+induction on vertex count at fixed rank. In rank one the complex is
+already octahedral. In rank two, if $|I_v|\ge2$ the cycle has length at
+least five and the path on $I_v$ contains an admissible edge.
+Contractions reduce such cycles to the square.
+
+Let $d\ge3$, $\Phi(\Delta)=0$ and $|I_v|\ge2$. Start with any
+$w\in I_v$ and take the first step toward $v$,
+\[
+       S=\{w\},\qquad C=L_w=P\sqcup B,\qquad
+       R=I_w=J\sqcup Q\sqcup R'.
+\]
+Since $D(S)$ begins at zero and $D(I_v)=0$, this step is tight.
+We first show
+\begin{equation}\label{eq:single}
+                   p=1\ \text{or}\ b=1,\qquad Q=\varnothing .
+\end{equation}
+Indeed if $p,b\ge2$ and $p<2b$, the last summand of
+\eqref{eq:surplus1} is positive. For $p,b\ge2$ and $p\ge2b$,
+\eqref{eq:surplus2} gives the positive surplus $p+1-b$.
+Either contradicts tightness.
+
+If $p=1$ a nonempty $Q$ gives the extra one in Case 2 of the
+single-step count. Suppose $J=\{j\}$ and let $H$ be a component
+of $G[Q]$. Its only external neighbor in $R$ is $j$, which it sees
+by connectedness of $R$. It has no edge to $w$. If $y\in C$
+sees $H$, the graph on $N(y)\cap R$ is connected by
+Lemma~\ref{lem:I} in $\lk_\Delta y$ at $w$.
+For $y\in P$ we already know $y$ sees $j$. For $y\in B$ the connected
+graph just described joins $H$ to $R'$ through $j$, so $y$ also
+sees $j$. It follows that the external neighborhood of $H$ induces a
+cone with apex $j$. But this neighborhood separates $H$ from $w$,
+contrary to the nonzero cut homology in the proof of
+Lemma~\ref{lem:size}. This proves \eqref{eq:single}.
+
+Since $S'=\{w\}\cup P$ is connected and $R'$ is connected, we may
+apply \eqref{eq:bothzero} at both separators to obtain
+\begin{equation}\label{eq:boundaryeq}
+               \Phi_{d-1}[B\cup J]=\Phi_{d-1}[C]=0.
+\end{equation}
+
+\subsection{A single vertex in \texorpdfstring{$P$}{P}}
+
+Let $P=\{x\}$. Tightness gives $|A|=r-1$ where $A=N_C(x)$.
+Indeed the neighbors of $x$ in $R$ are exactly $J$ and
+$|C'|-|C|=b-1$. By \eqref{eq:boundaryeq} the number of edges
+in $G[B\cup J]$ incident to $J$ is
+\[
+                        |A|+(r-2)(b-1).
+\]
+In $\lk_\Delta x$, the nonneighbors of $w$ are $J$ and its neighbors
+are $A$. The full bound \eqref{eq:full} there requires at least
+$|A|+(r-2)(b-1)$ edges at $J$ within that link.
+All these edges occur in $G[B\cup J]$. Thus no edge joins $J$ to
+$B\sm A$. Any induced four-cycle through $wx$ would require just such
+an edge between exclusive neighbors of $w$ and $x$. Hence $wx$ is
+admissible, with both endpoints in $I_v$.
+
+\subsection{A single vertex in \texorpdfstring{$J$}{J}}
+
+It remains that $p\ge2$ and $J=\{j\}$. Every $y\in P$ has precisely
+two neighbors outside $C$, namely $w$ and $j$. Every neighbor $z$
+of $y$ in $C$ sees $j$. In fact $w$ belongs to $\lk_\Delta\{y,z\}$
+and must have a nonneighbor there, for which only $j$ is possible.
+Put $A=N_B(j)$. In particular all edges from $P$ to $B$ end in $A$.
+
+The equality $D(S')=0$ gives, with $e(P,B)$ the number of crossing
+edges,
+\begin{equation}\label{eq:P}
+                 e(G[P])+e(P,B)=(r-2)p+1.
+\end{equation}
+Together with \eqref{eq:boundaryeq} this gives
+$|A|=(r-2)p+1+(r-2)(1-p)=r-1=2d-4$.
+Also $B\sm A$ is nonempty. Otherwise $j$ sees all of $C$, and
+the suspension of $\Delta[C]$ by $w,j$ is a closed pseudomanifold of
+full dimension in $\Delta$. This would exhaust all facets by ridge
+connectivity, contradicting $v\in R'$.
+
+In the normal complex $\Delta[C]=\lk_\Delta w$, removal of $A$ separates
+$P$ from $B\sm A$. The cut homology and equality case of
+Lemma~\ref{lem:size} show that $\Delta[A]$ is octahedral of rank $d-2$.
+By Lemma~\ref{lem:cap}, the cap
+\[
+                K=\Delta[P\cup A]\cup(z*\Delta[A])
+\]
+is a flag closed normal pseudomanifold of rank $d-1$.
+In $K$ the new vertex $z$ has nonneighbor set $P$ and octahedral link.
+Equations \eqref{eq:link} and \eqref{eq:P} give
+\[
+ \Phi(K)-\Phi(\lk_K z)
+     =(r-2)p+1-(r-2)(p-1)-|A|=0 .
+\]
+Thus $\Phi(K)=0$. By induction on rank there is an admissible edge
+inside $P$ in $K$. All neighbors of its endpoints in $\Delta$ belong
+to $P\cup A\cup\{w,j\}$, and $w,j$ are common neighbors.
+An induced four-cycle through the edge would have its other two vertices
+in $P\cup A$, where the induced graph is unchanged. Consequently the
+edge remains admissible in $\Delta$ and lies in $I_v$.
+
+\subsection{Contraction and PL type}
+
+If every vertex has just one nonneighbor, flagness gives the octahedral
+sphere. Otherwise the preceding argument supplies an admissible edge
+$ab$. We explain why the PL contraction theorem applies in the
+present generality. Every vertex link has $\Phi=0$ by \eqref{eq:link},
+Theorem~\ref{thm:edges} and nonnegativity. By the lower-rank induction
+all these links are PL spheres. Hence $\Delta$ is a compact PL manifold
+without boundary. Flagness gives
+$\lk_\Delta a\cap\lk_\Delta b=\lk_\Delta\{a,b\}$.
+By Nevo's link-condition theorem \cite[Theorem 1.4]{N},
+contracting $ab$ preserves the PL type.
+
+The contraction is flag. A clique containing the new vertex could fail
+to lift to a face only if it contained both an exclusive neighbor of $a$
+and an exclusive neighbor of $b$. Adjacency of such vertices gives an
+induced square through $ab$. Conversely an induced square would become
+a missing triangle. This is the flag criterion in
+\cite[proof of Corollary 6.2]{LN}.
+Counting lost edges gives
+\begin{equation}\label{eq:contract}
+ \Phi(\Delta)-\Phi(\Delta/ab)
+       =|V(\lk_\Delta\{a,b\})|-(2d-4)\ge0 .
+\end{equation}
+The contraction is again a flag closed normal pseudomanifold, so its
+$\Phi$ is nonnegative. Equality therefore holds in \eqref{eq:contract},
+its edge link before contraction was octahedral, and the new complex
+again has $\Phi=0$. Induction on the number of vertices completes the
+contraction sequence and proves $\Delta$ was a PL sphere. The same
+identity proves the converse. This finishes Theorem~\ref{thm:eq}.
+\hfill$\square$
+
+
+\section{The graph associated to a face}\label{sec:graph}
+
+We now prove the remaining cases of Theorem~\ref{thm:main}.
+If $d\le3$ all nonempty face links have $\Phi=0$, so the result follows
+from nonnegativity of $\Phi(\Delta)$. For larger $d$ the empty face and
+single vertices were handled in Section~\ref{sec:edges}. Henceforth set
+\[
+                      d\ge4,\qquad s=|\sigma|\ge2.
+\]
+For each $y\in V\sm\sigma$ let $L_y^\sigma=N(y)\cap\sigma$ be its
+\emph{label}. Partition the outside vertices into sets $H,Z,Y$ for
+label sizes zero, one and at least two, respectively.
+The color of $z\in Z$ is the sole member of $L_z^\sigma$.
+Let $K$ be the set of outside edges with \emph{disjoint nonempty}
+endpoint labels.
+
+\begin{lemma}\label{lem:expansion}
+With this notation the face difference is
+\begin{equation}\label{eq:L}
+        \Lambda=E(H)-r|H|+|K|-|Z|+\idc_{\{s=2\}} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a rank-$k$ complex $X$ put $F_X(x)=\sum_{\eta\in X}x^{|\eta|}$
+and set $u=x(1+x)/(1+2x)^2$. Expand with $x=u+3u^2+O(u^3)$.
+Direct multiplication gives
+$[u^2]\big(F_X(x)/(1+2x)^k\big)=\Phi(X)$, without any symmetry requirement.
+For an outside face $\eta$ write $L_\eta=\bigcap_{y\in\eta}L_y^\sigma$,
+with $L_\varnothing=\sigma$. Then
+\begin{equation}\label{eq:enum}
+ \sum_{\tau\subseteq\sigma}
+       \frac{(-1)^{|\tau|}F_{\lkv\tau}(x)}{(1+2x)^{d-|\tau|}}
+  =\frac{1}{(1+2x)^d}\sum_{\eta\in\Delta[V\sm\sigma]}
+                                  x^{|\eta|}(-x)^{|L_\eta|}.
+\end{equation}
+Indeed each member of $L_\eta$ can be unused, adjoined to $\eta$,
+or placed in $\tau$, with total factor $1+x-(1+2x)=-x$.
+Flagness makes these choices independent. The numerator on the
+right has zero constant term, linear term $|H|x$ and quadratic term
+$(E(H)+|K|-|Z|+\idc_{\{s=2\}})x^2$. Namely the contributing edges
+have disjoint labels, singleton labels contribute with negative sign,
+and the empty face contributes in degree two only for $s=2$.
+Taking $[u^2]$ proves \eqref{eq:L}.
+\end{proof}
+
+Let $W_1,\ldots,W_h$ be the components of $G[H]$ and put
+$C_i=N(W_i)\sm W_i$. Each vertex of $C_i$ is outside $\sigma$ and
+has nonempty label. Apply Lemma~\ref{lem:reach} with $R_0=\sigma$ to obtain
+\begin{equation}\label{eq:restricted}
+                    E(W_i)\ge r(|W_i|-1)+|C_i|.
+\end{equation}
+Since there are no edges between the $W_i$, the left sides sum to
+$E(H)$. We must compare the sizes $|C_i|$ and $|K|$ with $|Z|$.
+For this we require a stronger invariant than the size of a cut.
+
+Fix one $C=C_i$. Write $Y_0=C\cap Y$ and $Z_0=C\cap Z$. On $Z_0$
+use the graph with only its $K$-edges.
+Call a component \emph{rooted} when a $K$-edge joins it to $Y_0$.
+Let $R$ be the union of $Y_0$ and the rooted components.
+Let $U_\alpha$ be the remaining components of size $n_\alpha\ge2$,
+omitting unrooted isolated vertices. Define
+\begin{equation}\label{eq:rho}
+              \rho(C)=|R|+\sum_\alpha(n_\alpha-1).
+\end{equation}
+Equivalently $\rho(C)$ is $|C|$ minus the number of unrooted
+components, counting isolated ones. It measures how many vertices
+remain available after reserving a vertex in each such component.
+
+\begin{lemma}[Separator inequality]\label{lem:rho}
+For each $C_i$ one has $\rho(C_i)\ge 2d-4=r-1$. If $s\ge3$ and equality
+holds, two distinct colors $a,b\in\sigma$ satisfy the following conditions.
+Every singleton label on $C_i$ has color $a$ or $b$ and every label of
+size at least two on $C_i$ contains both $a,b$. In particular there
+are no rooted components in this equality case.
+\end{lemma}
+
+\section{Proof of the separator inequality}\label{sec:rho}
+
+Abbreviate $W=W_i$, $C=C_i$, $X=\Delta[C]$, and set $m=d-3\ge1$.
+All homology in this section uses $\F_2$.
+
+\subsection{A class requiring all vertices}
+
+Consider the subcomplex
+\[
+          B=\{\eta\in\Delta:\eta\cap W=\varnothing,\ 
+                                     \sigma\nsubseteq\eta\}.
+\]
+It contains $X$. Let $T_W$ be the mod-two chain of all facets meeting
+$W$. As in Lemma~\ref{lem:size}, $z=\partial T_W$ is a cycle on $X$.
+We claim
+\begin{equation}\label{eq:essential}
+ [z]\ne0\text{ in }H_{m+1}(B),\qquad
+ [z]\notin\operatorname{im}\big(H_{m+1}(X[C\sm\{c\}])
+       \longrightarrow H_{m+1}(B)\big)\quad(c\in C).
+\end{equation}
+Indeed, if the second assertion failed, there would be a top chain $T'$
+on $B$ such that $\partial(T_W+T')$ is supported on $X[C\sm\{c\}]$.
+The coefficients of $T_W+T'$ are one on all facets meeting $W$ and zero
+on all facets containing $\sigma$. For any vertex outside $C\sm\{c\}$,
+the coefficients must be constant on facets through it, by ridge
+connectivity of its star and vanishing of the boundary on such ridges.
+Choose $w\in W$ neighboring $c$ and $j\in L_c^\sigma$.
+The path $w,c,j$ forces these constants to be the same on facets
+through $w$ and on facets through $j$, a contradiction.
+Since $C$ is nonempty, this proves both assertions.
+
+For $j\in\sigma$ let $M_j$ be the subcomplex of $X$ induced on the
+vertices whose labels contain $j$. Every positive-dimensional homology
+class on $M_j$ dies in $B$, since $j*M_j$ lies in $B$ by flagness and
+$s\ge2$. When $s\ge3$ we may also join the edge on two distinct colors
+to their common labeled subcomplex inside $B$.
+
+\subsection{Faces covered by single colors}
+
+Assume $\rho(C)\le2m+2$. When $s=2$ we only need to rule out strict
+inequality, so in that case assume $\rho(C)<2m+2$. Let
+\[
+                 D=X[R]\ \cup\ \bigcup_{j\in\sigma}M_j .
+\]
+We show that $H_{m+1}(D)$ has zero image in $H_{m+1}(B)$.
+All pairwise intersections of distinct $M_j$ lie in $X[R]$.
+If every $M_j\cap X[R]$ has fewer than $2m+2$ vertices, then each has
+zero $H_m$ by Lemma~\ref{lem:size}, being induced and flag.
+By adjoining the $M_j$ one at a time, Mayer--Vietoris gives generation
+of $H_{m+1}(D)$ by the classes on the individual pieces.
+Those from $M_j$ die by coning, and $H_{m+1}(X[R])=0$ by size.
+
+Otherwise $|R|=2m+2$, all its vertices admit some $a\in\sigma$, and
+$s\ge3$. There are no $U_\alpha$. A rooted component would require a
+disjoint edge with both endpoints in $R$, impossible. Thus $R=Y_0$.
+All singleton vertices are unrooted and isolated in the graph of
+$K$-edges on $Z_0$. In a simplex containing singleton vertices they
+have just one color $j$, and all its other vertices admit $j$.
+First send each singleton vertex to its color, fixing $Y_0$.
+This map is contiguous in $B$ to the inclusion, as shown by adjoining
+$j$ to each such simplex. Then send all of $Y_0$ to $a$.
+The resulting map is contiguous to the first because the relevant
+vertices of $Y_0$ admit $a$ and $j$, and using at most two colors
+does not include $\sigma$. The image lies in a star graph on the colors
+with center $a$, giving the claimed vanishing.
+
+\subsection{Faces using different colors}
+
+For every $U_\alpha$ put $X_\alpha=X[U_\alpha\cup Y_0]$. Then
+\[
+           X=D\cup\bigcup_\alpha X_\alpha,\qquad
+           X_\alpha\cap X_\beta\subseteq D\quad(\alpha\ne\beta).
+\]
+A simplex outside $X[R]$ contains an unrooted singleton vertex. If all
+its singleton vertices have one color, that color is admitted by every
+vertex of the simplex in $Y_0$, since there is no disjoint edge to the
+unrooted vertex. The simplex then lies in an $M_j$. If there is more
+than one singleton color, all singleton vertices of the simplex are
+connected across distinct colors by $K$-edges. Thus they all belong
+to one $U_\alpha$.
+
+Let $Y_j$ and $R_j$ consist of the vertices of $Y_0$ and $R$,
+respectively, admitting $j$. Write $U_{\alpha j}$ for the vertices of
+$U_\alpha$ of color $j$. The overlap has the form
+\begin{equation}\label{eq:overlap}
+ E_\alpha=X_\alpha\cap D=X[Y_0]\cup\bigcup_j A_{\alpha j},
+       \qquad A_{\alpha j}=X[U_{\alpha j}\cup Y_j].
+\end{equation}
+Every $X_\alpha$ has at most $2m+3$ vertices by \eqref{eq:rho}, so
+$H_{m+1}(X_\alpha)=0$. Split the chain $z$ into a chain on $D$ and
+chains on the $X_\alpha$, assigning each simplex to one piece.
+For each $\alpha$ the latter chain has boundary $e_\alpha$ supported
+on $E_\alpha$, since all intersections with other pieces lie in $D$.
+Hence
+\begin{equation}\label{eq:relations}
+  [e_\alpha]\mapsto 0\ \text{in }H_m(X_\alpha),\qquad
+            \sum_\alpha[e_\alpha]=0\ \text{in }H_m(D),
+\end{equation}
+where the images under inclusion are understood. At least one
+$[e_\alpha]$ is nonzero in $H_m(E_\alpha)$. Otherwise fill all the
+$e_\alpha$ in their overlaps and use $H_{m+1}(X_\alpha)=0$ to move
+$[z]$ onto $D$, contrary to \eqref{eq:essential}.
+
+We record how the overlap classes can cancel. The relative chain groups
+split because in \eqref{eq:overlap} the $A_{\alpha j}$ intersect inside
+$X[Y_0]$. For each $j$ let $\lambda_{\alpha j}$ be the image of
+$[e_\alpha]$ under the composition
+\begin{equation}\label{eq:lambda}
+\begin{aligned}
+ H_m(E_\alpha)&\longrightarrow H_m(E_\alpha,X[Y_0])
+        =\bigoplus_k H_m(A_{\alpha k},X[Y_k])\\
+       &\longrightarrow H_m(A_{\alpha j},X[Y_j])
+          \xrightarrow{\ \partial\ }\tH_{m-1}(X[Y_j]).
+\end{aligned}
+\end{equation}
+Their sum over $j$ maps to zero in $\tH_{m-1}(X[Y_0])$ by exactness.
+The pair $(D,X[R])$ has the analogous direct sum decomposition with
+$M_j$ and $X[R_j]$. Naturality and the second relation in
+\eqref{eq:relations} give, for every $j$,
+\begin{equation}\label{eq:cancel}
+        \sum_\alpha\lambda_{\alpha j}=0
+        \quad\text{after mapping to }\tH_{m-1}(X[R_j]).
+\end{equation}
+The reduced groups are used also when $m=1$.
+
+
+\subsection{The tight cases}
+
+Choose an $\alpha$ with $[e_\alpha]\ne0$ in $H_m(E_\alpha)$.
+
+\paragraph{All its relative boundaries vanish.}
+Suppose $\lambda_{\alpha j}=0$ for every $j$. Then $[e_\alpha]$ comes
+from the sum of the $H_m(A_{\alpha j})$ and $H_m(X[Y_0])$.
+Indeed lift each component in \eqref{eq:lambda} to absolute homology
+and subtract these lifts. The remaining class comes from $X[Y_0]$
+by exactness. Since $|Y_0|\le2m+1$, this last group is zero.
+Some $A_{\alpha a}$ therefore has at least $2m+2$ vertices.
+Every $U_\alpha$ uses at least two colors, so
+\[
+             2m+2\le |U_{\alpha a}|+|Y_a|
+               \le n_\alpha-1+|Y_0|\le\rho(C)\le2m+2.
+\]
+All inequalities are equalities. We have $R=Y_0$, only one
+nontrivial unrooted component, $Y_a=Y_0$, and precisely one vertex
+of $U_\alpha$ outside color $a$. Let its color be $b$.
+
+If $H_m(A_{\alpha b})$ is nonzero it too needs $2m+2$ vertices,
+so $Y_b=Y_0$. Otherwise the class of $e_\alpha$ comes entirely from
+a nonzero class on $A_{\alpha a}$, since pieces of colors other than $a,b$ are
+subcomplexes of $X[Y_0]$ of size at most $2m+1$.
+This class dies in $X_\alpha$ by \eqref{eq:relations}. The only new
+vertex is the one of color $b$. Its link on $A_{\alpha a}$ must
+carry nonzero $H_m$ by the exact sequence for adjoining its star.
+That link is induced, so the minimum size $2m+2$ forces it to contain
+every vertex of $A_{\alpha a}$. In particular the vertex of color $b$
+sees all of $Y_0$, and since it is unrooted every member of $Y_0$
+admits $b$.
+
+\paragraph{Some relative boundary is nonzero.}
+Suppose $\lambda_{\alpha a}\ne0$. Then $|Y_a|\ge 2m$.
+If $n_\alpha+|Y_0|=2m+3$ there would be only one nontrivial unrooted
+component and $R=Y_0$, forcing $\lambda_{\alpha a}=0$ by
+\eqref{eq:cancel}. Hence $n_\alpha+|Y_0|\le2m+2$,
+so $n_\alpha=2$ and $|Y_a|=|Y_0|=2m$. The component is an edge of
+colors $a,b$. Its two relative boundaries sum to zero in
+$\tH_{m-1}(X[Y_0])$, since other colors have zero relative groups.
+As $Y_a=Y_0$, this forces $\lambda_{\alpha b}\ne0$ and $Y_b=Y_0$.
+
+At most one rooted singleton vertex can be present by \eqref{eq:rho}.
+If present it needs a disjoint edge to $Y_0$, so its color is neither
+$a$ nor $b$. Thus $R_a=R_b=Y_0$. Equation~\eqref{eq:cancel}
+requires another nontrivial unrooted component to cancel each of
+the two nonzero boundaries. Only one further edge fits in the bound
+on $\rho(C)$, so that edge uses both $a$ and $b$. We again obtain
+$\rho(C)=2m+2$, $R=Y_0$, and every member of $Y_0$ admits both colors.
+
+\paragraph{Excluding other colors.}
+In both cases strict inequality was impossible. If $s\ge3$ and
+equality holds, any singleton vertices of a third color $k$ must be
+unrooted and isolated in the graph of $K$-edges. All simplices involving
+them lie in $M_k$. That piece meets the induced complex on the remaining
+vertices in $X[Y_k]$, whose $H_m$ vanishes since $|Y_0|\le 2m+1$.
+By Mayer--Vietoris, $[z]$ comes from the sum of those two pieces.
+Since $M_k$ cones off in $B$, $[z]$ in $B$ would be represented without
+the vertices of color $k$, violating \eqref{eq:essential}. This completes
+the proof of Lemma~\ref{lem:rho}. \hfill$\square$
+
+\section{Cycle rank and propagation across facets}\label{sec:cycles}
+
+Return to all $W_i,C_i$ at once. Form a multigraph $\mathcal T$ on
+$Z$ and one additional vertex $w_i$ for each $W_i$.
+\begin{enumerate}[label=(\roman*)]
+\item Use every edge of $K$ between two vertices of $Z$, and include
+$w_i z$ for every $z\in C_i\cap Z$.
+\item Add a loop at $w_i$ for each $y\in C_i\cap Y$.
+\item For each $K$-edge from $z\in Z$ to $y\in Y$, add a loop at $z$.
+\end{enumerate}
+Let $k_{YY}$ count the remaining edges of $K$, those internal to $Y$.
+Thus $|E(\mathcal T)|=\sum_i |C_i|+|K|-k_{YY}$ and
+$|V(\mathcal T)|=h+|Z|$. Let $c$ be the number of components of
+$\mathcal T$. For each component $P$, write $h_P$ for the number of
+vertices of the form $w_i$ in it and $\beta(P)=|E(P)|-|V(P)|+1$.
+Combining \eqref{eq:L} and \eqref{eq:restricted} gives
+\begin{equation}\label{eq:total}
+ \Lambda\ge \sum_P\big(\beta(P)-(r-1)h_P\big)-c+k_{YY}+\idc_{\{s=2\}} .
+\end{equation}
+
+\subsection{Independent cycles}
+
+We claim that $\beta(P)\ge(r-1)h_P$, with at least one extra whenever
+$P$ contains a loop at a vertex of $Z$. In the latter case replace
+all loops at vertices of $Z$ in $P$ by edges from their respective
+vertices to a single new vertex $o$. The resulting graph is connected
+and its cycle rank is $\beta(P)-1$. In the absence of such loops leave
+the graph unchanged.
+
+In this modified graph each $w_i\in P$ supplies at least $r-1$
+independent cycles, independent also of the cycles counted at all
+other $w_j$. Each loop at $w_i$ gives one. For each unrooted component
+on $C_i\cap Z$ of size $n_\alpha\ge2$, use paths of $K$-edges within
+the component to join the endpoints of pairs of edges from $w_i$.
+Taking one fixed edge from $w_i$ and each of the others in turn gives
+$n_\alpha-1$ cycles. If any rooted components occur at $w_i$, their
+union is connected by paths using only $K$-edges on $Z$ and edges
+through $o$. Use the same construction once on their union, giving
+one less than the total number of their vertices.
+
+These cycles are independent over $\F_2$ by restriction to the loops
+and edges incident to the various $w_i$, since the connecting paths
+use none of them. The count at $w_i$ is $\rho(C_i)$ in the absence of
+rooted components, and $\rho(C_i)-1$ otherwise. The latter case
+requires $s\ge3$, since at $s=2$ every vertex of $Y$ admits both
+colors. By Lemma~\ref{lem:rho} that case also requires
+$\rho(C_i)>r-1$. This gives the claim.
+
+Consequently, if $\beta(P)=(r-1)h_P$, then
+\begin{enumerate}[label=(\roman*)]
+\item no vertex of $Z$ in $P$ has a loop,
+\item the $K$-edges on the vertices in $Z\cap V(P)$ form a forest,
+\item each $w_i\in P$ satisfies $\rho(C_i)=r-1$.
+\end{enumerate}
+For (ii) any cycle entirely on singleton vertices would be independent
+of the cycles already counted at the $w_i$.
+
+\subsection{The complementary facets}
+
+Put $A=\Delta[V\sm\sigma]$. We verify that $A$ is pure of rank $d$ with
+connected facet adjacency graph. The link in $A$ of a face $F$ is
+obtained from its normal link in $\Delta$ by deleting a clique,
+possibly empty, from $\sigma$. If the ambient link has positive rank
+$k$, it retains a vertex by the $2k$ vertex bound. If $k\ge3$ it stays
+connected since at most $k<2k-2$ vertices are deleted. For $k=2$
+deleting a clique from a cycle of length at least four also leaves it
+connected. This gives purity and connected facet adjacency by the
+induction on links described at the start of Section~\ref{sec:prelim}.
+
+For a facet of $A$, or a ridge shared by two facets of $A$, the
+intersection of the vertex labels is empty. A common color would
+extend the facet, or give a third extension of the ridge in $\Delta$.
+Say that a face of $A$ meets $P$ if it contains a vertex of $Z$ in
+$P$, or a vertex from a $W_i$ with $w_i\in P$.
+
+For $s=2$, every facet or shared ridge meets a unique component of
+$\mathcal T$. In fact either it meets $H$, necessarily in a single
+$W_i$ with all its singleton vertices attached to $w_i$, or else it
+contains singleton vertices of both colors, joined across the colors
+by $K$-edges. Thus every facet meets the same component by facet
+adjacency. All vertices of $Z\cup H$ occur in facets, and every facet
+meets some component. Hence $c=1$, as required in \eqref{eq:total}.
+
+Suppose $s\ge3$ and $\beta(P)=(r-1)h_P$ for some component $P$.
+Consider any facet of $A$ meeting $P$. Such a facet exists by purity.
+We associate two distinct colors $a,b$ to it.
+\begin{enumerate}[label=(\roman*)]
+\item If the facet contains vertices in $H$, they lie in a single
+$W_i$ with $w_i\in P$. All other vertices lie in $C_i$. Fix for this
+$W_i$ a pair $a,b$ given by Lemma~\ref{lem:rho}. Every singleton label
+of the facet has color $a$ or $b$, and all larger labels contain both.
+\item If the facet avoids $H$, it contains a singleton vertex in $P$.
+Every larger label in the facet must admit that singleton color, or
+there is a loop at this vertex. Since the label intersection is empty,
+there must be a second singleton color. All singleton vertices then
+belong to $P$, since they are connected across colors. Three distinct
+singleton colors give a triangle of $K$-edges in the forest. Thus
+there are precisely two colors $a,b$ and all larger labels contain
+both, by the absence of loops at singleton vertices.
+\end{enumerate}
+Any ridge shared with another facet must retain a vertex of the same
+$W_i$ or else singleton vertices of both $a,b$, by empty intersection
+of its labels. In either case the next facet meets $P$ and has the
+same pair. Facet adjacency now forces every facet to meet $P$ with
+this pair. In particular every larger label outside $\sigma$ contains
+both $a,b$.
+
+Extend $\sigma$ to a facet of $\Delta$ and take the other facet at
+its ridge obtained by dropping $a$. The new vertex is outside $\sigma$
+and has label exactly $\sigma\sm\{a\}$. Adjacency also to $a$ would
+violate flagness and dimension. This label has size at least two and
+omits $a$, a contradiction.
+
+For $s\ge3$ each component in \eqref{eq:total} therefore contributes
+at least one extra cycle. This suffices also when $\mathcal T$ is empty.
+For $s=2$ we have $c=1$ and the initial cycle bound suffices.
+This proves Theorem~\ref{thm:main}. \hfill$\square$
+
+
+\section{Subdivisions and local gamma coefficients}\label{sec:local}
+
+We use the homology subdivision conventions of \cite[Section 2.3]{Asub}.
+Over a fixed field, a homology subdivision assigns to each face of
+$\Delta'$ a carrier in $\Delta$. For $F\in\Delta$, the faces with
+carrier contained in $F$ form a restriction $\Delta'_F$ which is a
+homology ball of rank $|F|$, with interior faces precisely those of
+carrier $F$. The empty restriction is $\{\varnothing\}$. The subdivision
+is vertex-induced if each restriction is induced on its vertices, and
+flag if each restriction is flag.
+
+For a subdivision $\Gamma$ of the simplex on $[d]=\{1,\ldots,d\}$ write
+\[
+ \ell_{[d]}(\Gamma,t)=
+ \sum_{S\subseteq[d]}(-1)^{d-|S|}h(\Gamma_S,t)
+ =\sum_{j=0}^{\lfloor d/2\rfloor}\xi_j(\Gamma)t^j(1+t)^{d-2j}.
+\]
+Local symmetry and the corresponding gamma expansion are as in
+\cite[Sections 3 and 5]{Asub}. For $d>0$ the constant term is zero.
+For $d\ge2$ the linear term counts vertices whose carrier is all of
+$[d]$, by inclusion-exclusion on $f_0(\Gamma_S)-|S|$.
+For $d=1$ the local polynomial vanishes.
+
+\begin{proof}[Proof of Theorem~\ref{thm:local}]
+Let $\Gamma$ be a flag vertex-induced homology subdivision of the simplex.
+Use the construction of Athanasiadis \cite[Proposition 4.6]{Asub}.
+Take a disjoint copy $\sigma$ of $[d]$ and form the complex
+$\Delta$ with faces
+\[
+       \tau\cup F,\qquad \tau\subseteq\sigma,\quad
+                        F\in\Gamma_{[d]\sm\tau},
+\]
+identifying the index sets in restrictions.
+The cited proposition makes this a flag homology sphere of rank $d$.
+The same face formula in the link of $\tau\subseteq\sigma$ gives
+\[
+ h(\lkv{\tau},t)=
+     \sum_{\eta\subseteq\sigma\sm\tau}
+          t^{|\eta|}h(\Gamma_{[d]\sm(\eta\cup\tau)},t).
+\]
+Multiply by $(-1)^{|\tau|}(1+t)^{|\tau|}$ and sum over $\tau$.
+For fixed $\eta\cup\tau$ the total weight is a power of $t-(1+t)=-1$,
+so
+\[
+ \sum_{\tau\subseteq\sigma}(-1)^{|\tau|}(1+t)^{|\tau|}
+                   h(\lkv{\tau},t)=\ell_{[d]}(\Gamma,t).
+\]
+The factor $(1+t)^{|\tau|}$ puts every summand into the same gamma
+basis of rank $d$. Consequently $\xi_2(\Gamma)=\Lambda(\Delta,\sigma)$,
+which is nonnegative by Theorem~\ref{thm:main}.
+
+For a flag vertex-induced homology subdivision of a flag homology
+sphere use the local decomposition in the gamma basis
+\cite[Proposition 5.3]{Asub}. At index two it reads
+\[
+ \gamma_2(\Delta')-\gamma_2(\Delta)
+   =\sum_{\varnothing\ne F\in\Delta}
+        \big(\xi_2(\Delta'_F)+
+                \xi_1(\Delta'_F)\gamma_1(\lkv F)\big).
+\]
+All terms are nonnegative by the simplex result, the description of
+$\xi_1$, and the vertex bound in links.
+\end{proof}
+
+Finally let $B$ be a flag homology ball of rank $d$ with induced boundary.
+Capping it by a new cone over $\partial B$ gives a flag homology sphere
+$\Delta$ with a vertex $v$ of link $\partial B$. As in
+\cite[Proposition 5.6]{Atheta} the theta polynomial is
+\[
+ h(B,t)-h(\partial B,t)=h(\Delta,t)-(1+t)h(\lkv v,t).
+\]
+Its second gamma coefficient is therefore the single-vertex instance
+of Theorem~\ref{thm:main}.
+
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{Aconn}
+C.~A. Athanasiadis, \emph{Some combinatorial properties of flag simplicial
+pseudomanifolds and spheres}, \arx{0807.4369}.
+
+\bibitem{Asub}
+C.~A. Athanasiadis, \emph{Flag subdivisions and $\gamma$-vectors},
+\arx{1106.4520}.
+
+\bibitem{Atheta}
+C.~A. Athanasiadis, \emph{Triangulations of simplicial complexes and
+theta polynomials}, \arx{2209.01674}.
+
+\bibitem{BGG}
+B.~Basak, D.~Ghosh and R.~K.~Gupta, \emph{A complete classification of
+discrete $d$-pseudomanifolds with at most $2d+7$ vertices},
+\arx{2606.29753}.
+
+\bibitem{CN}
+M.~Chudnovsky and E.~Nevo, \emph{Induced equators in flag spheres},
+\arx{1908.08727}.
+
+\bibitem{CNstable}
+M.~Chudnovsky and E.~Nevo, \emph{Stable sets in flag spheres},
+\arx{2110.14394}.
+
+\bibitem{DO}
+M.~W. Davis and B.~Okun, \emph{Vanishing theorems and conjectures for the
+$\ell^2$-homology of right-angled Coxeter groups}, \arx{math/0102104}.
+
+\bibitem{Gal}
+S.~R. Gal, \emph{Real root conjecture fails for five- and
+higher-dimensional spheres}, \arx{math/0501046}.
+
+\bibitem{LN}
+F.~H. Lutz and E.~Nevo, \emph{Stellar theory for flag complexes},
+\arx{1302.5197}.
+
+\bibitem{N}
+E.~Nevo, \emph{Higher minors and van Kampen's obstruction},
+\arx{math/0602531}.
+
+\bibitem{NZ}
+I.~Novik and H.~Zheng, \emph{Lower bounds on the $g$-numbers of spheres
+without large missing faces}, \arx{2604.16905}.
+
+\bibitem{V}
+L.~Venturello, \emph{On flag spheres with few equators},
+\arx{2203.10003}.
+\end{thebibliography}
+\end{document}

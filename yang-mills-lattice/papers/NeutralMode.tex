@@ -1,0 +1,1425 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1.05in,footskip=.5in,headheight=14pt]{geometry}
+\usepackage{xcolor,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{142B44}
+\definecolor{teal}{HTML}{00625E}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ pdftitle={An exponentially small neutral transfer gap near the fundamental SU(2) action}]{hyperref}
+\usepackage{bookmark}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Wilson lattice gauge fields}}
+\fancyhead[R]{\small\color{ink}A slow neutral mode at weak bare coupling}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1.5em}
+\setlist{nosep,leftmargin=2.0em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\lla}{\langle}
+\newcommand{\rra}{\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\su}{\mathrm{SU}(2)}
+\newcommand{\Tt}{\mathbb T}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsf{PREPRINT \quad / \quad DECEMBER 13, 2026}}
+\par\medskip
+\noindent{\color{ink}\LARGE\bfseries
+An exponentially small neutral transfer gap\\[3pt]
+near the fundamental $\su$ action\par}
+\medskip
+\noindent{\normalsize\color{ink}Anish Gupta\par}\medskip
+\noindent\color{teal}\rule{\linewidth}{.6pt}\color{black}
+\begin{abstract}
+On a spatial three-torus of side $n$, at any prescribed logarithmic
+bare coupling $\beta$, there are faithful Wilson representations
+for which a scalar zero-electric-flux transfer energy is at most
+$\exp(-cn^3)$. The normalized plaquette function differs from the
+fundamental one by $O(1/\beta)$ in sup norm and tends to it in
+every $C^{1,\alpha}$ with $\alpha<1$. Its Hessian stays bounded.
+Plaquette angles have uniform Gaussian tails on the scale
+$\beta^{-1/2}$, and the charged transfer energies stay above
+$c/\beta$. One may use the same representation on all plaquettes
+or keep the temporal plaquettes exactly fundamental.
+
+The proof separates two scales of small plaquettes. A local exchange
+of independent Haar variables controls the entropy of spatial
+interfaces. For transitions in time, a tensor estimate for positive
+superpositions of Gaussian translates gives exponential separation
+from a difference of empirical means, allowing arbitrary correlations
+within a superposition. This estimate applies to the fundamental
+kinetic transfer with any spatial potential.
+
+A second construction uses isotropic analytic plaquette weights
+with positive character coefficients. It matches any prescribed
+finite Taylor order of the fundamental action and approximates
+its character distribution in weighted total variation, while
+retaining the slow mode. Both constructions are tuned to size
+and coupling. The fixed fundamental gap remains open.
+\end{abstract}
+
+\section{Statement}\label{sec:main}
+
+Identify $G=\su$ with the unit quaternions. Write
+\[
+ w(g)=\tfrac12\Tr g=\cos\theta(g),\qquad 0\le\theta(g)\le\pi,
+ \qquad w_\rho(g)=\frac{\Re\Tr\rho(g)}{\dim\rho}.
+\]
+The round metric is bi-invariant. The lattice is
+$\Tt_n^3\times\Z$ with $\Tt_n=\Z/n\Z$. An oriented edge carries
+$U_e\in G$ with $U_{-e}=U_e^{-1}$. For a geometric elementary
+square $p$, $U_p$ is its ordered boundary product. The product Haar
+law on a finite torus is weighted by
+\begin{equation}\label{eq:law}
+ \exp\left\{\beta\sum_{p\ {\rm spatial}} w_{\rho}(U_p)
+       +\beta\sum_{p\ {\rm temporal}} w_{\sigma}(U_p)\right\}.
+\end{equation}
+A temporal square has one time direction. We take infinite time
+at each fixed $n,\beta,\rho,\sigma$.
+
+Let $S$ be the temporal-gauge transfer divided by its leading
+eigenvalue and $T$ its restriction to the gauge-invariant space.
+Both are positive operators with simple top eigenvalue $1$ and unit strictly
+positive eigenvector $\Omega$. We give the construction in
+Section~\ref{sec:transfer}. A center twist multiplies all spatial
+edges crossing one of the three periodic seams by $-1$. It acts
+on the gauge-invariant space independently of the position of the
+seam. Write $T_0$ for the restriction fixed by all three twists.
+Write $T_{\mathrm{sc}}$ for its further restriction fixed by spatial
+translations, coordinate permutations and sign changes. Define
+\[
+ E_{\mathrm{sc}}=-\log\|T_{\mathrm{sc}}|_{\Omega^\perp}\|.
+\]
+
+\begin{theorem}\label{thm:smallgap}
+Let $n$ tend to infinity through even integers and prescribe
+$\beta=\beta_n\to\infty$ with $\log\beta_n=o(n)$. For each of the
+choices
+\[
+ \textup{(a)}\quad \sigma=\rho,\qquad
+ \textup{(b)}\quad \sigma=\text{fundamental},
+\]
+there exist faithful finite-dimensional unitary representations
+$\rho=\rho_n$ such that for all sufficiently large $n$,
+\begin{equation}\label{eq:main}
+        0<E_{\mathrm{sc}}\le e^{-c n^3}.
+\end{equation}
+The following estimates hold with constants independent of $n$.
+\begin{enumerate}[label=(\roman*)]
+\item For $0\le\alpha<1$,
+\begin{align}
+ \|w_\rho-w\|_\infty &\le C/\beta,&
+ \|w_\rho-w\|_{C^{1,\alpha}} &\le C_\alpha\beta^{-(1-\alpha)/2},
+ \label{eq:norms}\\
+ \|\Hess w_\rho\|_\infty &\le C,&
+ c\theta^2 &\le 1-w_\rho\le C\theta^2 . \notag
+\end{align}
+\item Every elementary plaquette, including a temporal one, obeys
+\begin{equation}\label{eq:tails}
+ \Prb\{\sqrt\beta\,\theta(U_p)>s\}\le C e^{-cs^2}\quad(s\ge0).
+\end{equation}
+\item If $P_v$ is Haar averaging over gauge rotations at a vertex
+$v$ and $A$ is any collection of pairwise nonadjacent vertices,
+then
+\begin{equation}\label{eq:charge}
+ \left\|S\big|_{\bigcap_{v\in A}\ker P_v}\right\|
+       \le (1-c/\beta)^{|A|}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Thus for every positive integer $N=N_n$ with $\log N=o(n^3)$,
+\begin{equation}\label{eq:thermal}
+ \liminf_{n\to\infty}
+ \left(1-\frac{1}{\Tr T_0^N}\right)\ \ge\ \frac12 .
+\end{equation}
+Indeed the trace contains $1$ and $e^{-N E_{\mathrm{sc}}}$.
+The same conclusion holds using only the scalar subspace.
+
+\subsection{An isotropic obstruction with exact Taylor coefficients}
+
+We distinguish positivity of a plaquette weight from positivity
+of a character used in its logarithm. Define
+\[
+     F_a(g)=e^{a(w(g)-1)},\qquad
+     B(g)=\sum_{j\ge0}\mu_j(B)\frac{\chi_j(g)}{j+1},
+            \qquad \lambda_j=j(j+2),
+\]
+where $\chi_j$ has highest weight $j$, dimension $j+1$ and
+Laplacian eigenvalue $-\lambda_j$ for the round metric.
+A smooth central positive definite function $B$ with $B(1)=1$
+has a probability distribution $\mu(B)$ in this expansion.
+The next theorem concerns positive, real analytic central
+weights $B$ on every plaquette, with
+$W_B=1+\beta^{-1}\log B$ in place of both normalized characters
+in \eqref{eq:law}.
+
+\begin{theorem}\label{thm:jets}
+Fix an integer $k\ge2$ and $\xi>0$. For any prescribed $n,\beta_n$
+as in Theorem~\ref{thm:smallgap} there exist isotropic weights
+$B=B_n$ with $B(1)=1$, $B(g)>0$ and every $\mu_j(B)>0$,
+obeying \eqref{eq:main}--\eqref{eq:charge} with $W_B$ in place
+of $w_\rho$. In addition,
+\begin{align}
+ \nabla^i(W_B-w)(1)&=0 \quad(0\le i\le 2k),\label{eq:jet}\\
+ \sum_{j\ge0}(1+\lambda_j/\beta)^k
+          |\mu_j(B)-\mu_j(F_\beta)|&\le \xi .\label{eq:freq}
+\end{align}
+The constants in \eqref{eq:main}--\eqref{eq:charge} may depend
+on $k,\xi$. One may simultaneously prescribe any fixed finite
+lower bound on $\mu_0(B)/\mu_0(F_\beta)$, with constants also
+depending on that bound.
+\end{theorem}
+
+The estimate \eqref{eq:freq} also implies
+$\|\nabla^i(B-F_\beta)\|_\infty\le C_i\xi\beta^{i/2}$
+for $i\le 2k$. In fact the generators of a unit-speed
+one-parameter subgroup in representation $j$ have operator norm
+at most $\sqrt{\lambda_j}$ by the Casimir identity. Differentiating
+the normalized trace in an invariant frame proves the claim,
+including the lower-order terms in covariant derivatives.
+
+The weights in Theorem~\ref{thm:jets} have reflection positivity
+in each coordinate direction. Site reflections use conditioning
+on the common links. For a reflection across links, tests use
+only their respective half-lattices, omitting the crossing links.
+In each of the two cuts of an even torus, integrating the crossing
+links gives the positive, Haar-projected transfer kernel of
+Section~\ref{sec:transfer}, taking that direction as time.
+Pairing the two halves therefore gives a positive form.
+
+The change in hypothesis is necessary. If a normalized character
+$w_\rho$ has the second and fourth derivatives of $w$ at the
+identity, restrict to $\operatorname{diag}(e^{is},e^{-is})$.
+There the real normalized character is $\E\cos(Ms)$ for
+an integer weight $M$ sampled with its multiplicity. The two
+derivatives give $\E M^2=\E M^4=1$. Hence
+$\E(M^2-1)^2=0$ and $w_\rho=w$ by conjugacy. In
+Theorem~\ref{thm:jets} it is $B$ that has positive character
+coefficients. The logarithm is allowed to have signed
+nonconstant coefficients.
+
+\begin{corollary}\label{cor:diag}
+Let $h_n\to\infty$ be any prescribed rate. One may choose
+isotropic analytic weights as above so that every fixed Taylor
+order matches eventually, the left side of \eqref{eq:freq} tends
+to zero for each fixed $k$, and
+\[
+  E_{\mathrm{sc}}\le e^{-n^3/h_n},\qquad
+  \beta\|W_B-w\|_\infty+\sqrt{\beta}\|\nabla(W_B-w)\|_\infty
+             +\|\Hess W_B\|_\infty\le h_n .
+\]
+The tail bound can be taken as $h_n e^{-s^2/h_n}$ and the charged
+bound as $(1-1/(\beta h_n))^{|A|}$. We can also require
+$W_B\to w$ in every $C^{1,\alpha}$ for $\alpha<1$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:jets} successively with $k=j,\xi=1/j$
+for $j=2,3,\ldots$. Increase the threshold for using any one
+choice until its constants and reciprocal positive exponents
+are bounded by $h_n$, and its $C^{1,1-1/j}$ distance is at most
+$1/j$, for every subsequent $n$. Increase the thresholds strictly
+and use the last eligible choice. The fixed lower-order
+conclusions follow by monotonicity and the Hölder inclusions.
+\end{proof}
+
+\paragraph{Scope.}
+The norms in \eqref{eq:norms} are for the plaquette function
+\emph{before} multiplication by $\beta$. For fixed theorem parameters the
+perturbation of the exponent per plaquette is bounded and can be substantial on the
+scale $\theta\asymp\beta^{-1/2}$. Theorem~\ref{thm:smallgap}
+uses increasing representation size and variable curvature at the
+identity. Theorem~\ref{thm:jets} keeps the same curvature and
+allows more general plaquette weights. The lower bound for the fixed fundamental theory
+remains open. We do not construct a continuum theory for these
+families or assert absence of a gap above the space of all
+limiting vacua.
+
+\paragraph{Relation to nonlinear gauge models.}
+Van Enter and Shlosman \cite[Theorem 5]{vES} proved first-order
+transitions for sufficiently nonlinear gauge interactions, using
+a narrow well and chessboard estimates. That work motivates the two competing
+scales here. Both angular scales shrink to zero with increasing
+fundamental coupling.
+We keep track of the entropy of both scales for arbitrary
+patterns of plaquettes and obtain a finite-cylinder transfer
+estimate in a specified symmetry sector. In (b) the narrow well
+does not act on a temporal plaquette. The suppression of changes
+of phase in time then requires a separate argument, given by
+Theorem~\ref{thm:gaussian}. The chessboard principle and its use
+to suppress mixed regions have extensive precedents, including
+\cite{BK}.
+
+\section{A tensor estimate for positive Gaussian superpositions}
+\label{sec:gauss}
+
+Let $X$ be a compact metric space with a finite positive Borel
+measure. A kernel inequality in the positive semidefinite order
+will be denoted by $\preceq$. We distinguish this order from
+pointwise comparison. Use continuous kernels, and let $H$ be both pointwise
+nonnegative and positive semidefinite. For continuous coordinate
+maps $x_j:X\to\R^D$ put
+\begin{equation}\label{eq:K}
+ K(u,v)=H(u,v)\prod_{j=1}^m k(x_j(u),x_j(v)),\qquad
+ k(x,y)=\exp(-|x-y|^2/2).
+\end{equation}
+We use the same symbol for a kernel and its integral operator.
+The coordinates can share variables. No product assumption on
+$X$ or its law is needed.
+
+\begin{theorem}\label{thm:gaussian}
+Fix $D,L<\infty$ and $0<\eta\le1$. Let $f_j:\R^D\to[-1,1]$
+be $L$-Lipschitz. Suppose
+\begin{equation}\label{eq:sep}
+ \frac1m\sum_j f_j(x_j(u))\ge\eta\quad(u\in A),\qquad
+ \frac1m\sum_j f_j(x_j(v))\le-\eta\quad(v\in B).
+\end{equation}
+Then with $a=a(D,L,\eta)>0$, for $F,G\in L^2$ supported on
+$A,B$, respectively,
+\begin{equation}\label{eq:super}
+ |\lla F,KG\rra|
+ \le e^{-a m}\lla |F|,K|F|\rra^{1/2}
+              \lla |G|,K|G|\rra^{1/2}.
+\end{equation}
+In particular $\|\ind_A K\ind_B\|\le e^{-am}\|K\|$.
+\end{theorem}
+
+The issue is the normalization in \eqref{eq:super}. A pointwise
+bound on $K$ across the two supports leaves open the size of
+each self-overlap. Positivity of the two amplitudes after taking
+absolute values will allow us to compare approximation errors in
+the semidefinite order.
+
+\subsection{A bounded operator on a single Gaussian factor}
+
+Use real unit vectors $\varphi_x(z)=c_D\exp(-|z-x|^2)$ in
+$L^2(\R^D)$, with $\lla\varphi_x,\varphi_y\rra=k(x,y)$.
+Write $k_*(x,y)=\exp(-|x-y|^2/4)$. Gaussian Fourier transforms give
+\begin{equation}\label{eq:wide}
+          k_*\preceq 2^{D/2} k .
+\end{equation}
+The ratio of Fourier densities has maximum $2^{D/2}$ at zero.
+This proof works on all subsets and after pullback by any maps.
+
+\begin{lemma}\label{lem:approx}
+For each $\epsilon>0$ there is $B_0<\infty$ depending only on
+$D,L,\epsilon$ such that every $L$-Lipschitz $f:\R^D\to[-1,1]$
+has a real selfadjoint operator $A_f$ of norm at most $B_0$ with
+\begin{equation}\label{eq:approx}
+ \left|\lla\varphi_x,A_f\varphi_y\rra
+       -\tfrac12(f(x)+f(y))k(x,y)\right|\le\epsilon k_*(x,y).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $0<\delta<1$ use the space of continuous functions $h$ with
+$e^{\delta|t|^2}h(t)$ vanishing at infinity, equipped with the
+corresponding weighted sup norm. Translates of
+$\varphi_0$ span a dense subspace. Indeed a finite signed measure
+annihilating the translates after multiplication by the weight
+would make
+\[
+             \int e^{-(1-\delta)|t|^2} e^{2t\cdot b}\dd\mu(t)
+\]
+zero for all real $b$. This entire function of $b\in\mathbb C^D$
+would vanish also on the imaginary axes, forcing $\mu=0$ by
+Fourier uniqueness. The claim follows by duality with $C_0$.
+
+Set $\delta=1/2$. All functions
+$t\mapsto f(z+t)\varphi_0(t)$, as $f$ and $z$ vary, form a
+precompact family in this norm by equicontinuity on compact sets
+and uniform Gaussian tails. Hence a fixed finite list of finite
+linear combinations of translates approximates them to within
+$\epsilon'$ in this norm. For each $z$ choose the first such
+combination, a Borel choice since the weighted sup norm can be
+taken over rational $t$. Write it as
+$\sum_b a_b(z)\varphi_0(t-b)$ using the finite union of translation
+sets. The coefficients are uniformly bounded. The operator
+\[
+                    (Dh)(z)=\sum_b a_b(z)h(z+b)
+\]
+is bounded independently of $f$ and satisfies
+\[
+       |(D\varphi_y)(z)-f(y)\varphi_y(z)|
+                     \le\epsilon' e^{-|z-y|^2/2}
+\]
+by substituting $t=y-z$. Pairing against $\varphi_x$ gives an
+error at most $C_D\epsilon'e^{-|x-y|^2/3}$. Use
+$A_f=(D+D^*)/2$ and take $\epsilon'$ small enough.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:gaussian}}
+
+It suffices to take $F,G\ge0$ because $K\ge0$ pointwise.
+Realize $H$ as a Gram kernel, using the completion of the span
+of symbols $h_u$ with inner products $H(u,v)$. Thus $K$ is the
+Gram kernel of
+\[
+     \Phi_u=h_u\otimes\bigotimes_{j=1}^m\varphi_{x_j(u)}.
+\]
+For a function $F$ let $\Phi_F$ be the integral of $F(u)\Phi_u$.
+Continuity and compactness justify this Hilbert-space integral.
+
+Use Lemma~\ref{lem:approx} on every factor, with
+$\epsilon>0$ so small that $2^{D/2}\epsilon e\le\eta/2$.
+Write $A_j=A_{f_j}$ and enlarge $B_0$ to at least one. For
+$0<s\le 1/(2B_0)$ define
+\[
+ Q_\pm=I\otimes\bigotimes_j(I\pm s A_j).
+\]
+These are strictly positive. We claim
+\begin{equation}\label{eq:tilt}
+ \lla\Phi_F,Q_-\Phi_F\rra\le e^{-s\eta m/2}\|\Phi_F\|^2,\qquad
+ \lla\Phi_G,Q_+\Phi_G\rra\le e^{-s\eta m/2}\|\Phi_G\|^2 .
+\end{equation}
+For the first claim put $b_j=(f_j(x_j(u))+f_j(x_j(v)))/2$.
+On $A\times A$, $\sum b_j\ge \eta m$. The $j$th matrix element
+for $I-sA_j$ equals $(1-s b_j)k_j$ up to an error bounded in
+absolute value by $s\epsilon k_{*,j}$, using subscripts for the
+pulled-back kernels. Expand the product. In terms using errors
+on $R\subseteq\{1,\ldots,m\}$,
+\[
+        0\le\prod_{j\notin R}(1-s b_j)
+                  \le \exp(-s\eta m+s|R|).
+\]
+After this pointwise estimate, a nonnegative integrand $F(u)F(v)$
+allows us to integrate the error bound against
+$H\prod_{j\notin R}k_j\prod_{j\in R}k_{*,j}$. By
+\eqref{eq:wide} and the Schur product theorem this kernel is
+bounded above by $2^{D|R|/2}K$ in semidefinite order. Summing the
+integrated bounds gives at most
+\[
+ e^{-s\eta m}(1+2^{D/2}s\epsilon e^s)^m\|\Phi_F\|^2 .
+\]
+This proves the first inequality. Reversing signs proves the
+second.
+
+By scalar calculus on each factor,
+\[
+ Q_-^{-1}\ \preceq\ (1-s^2 B_0^2)^{-m} Q_+ .
+\]
+Cauchy--Schwarz with $Q_-$ and $Q_-^{-1}$ and \eqref{eq:tilt}
+give \eqref{eq:super} on choosing $s>0$ with
+$-\log(1-s^2 B_0^2)\le s\eta/2$. For example the resulting
+exponent is at least $s\eta/4$. \qed
+
+\section{Choice of weight and the transfer}\label{sec:transfer}
+
+Fix $d=4$ in case (a) and $d=3$ in case (b). The first three
+directions are spatial and the fourth is time. Call a plaquette
+active when both directions are among the first $d$. Let
+\[
+     K_0>e^2,\quad \ell=\log K_0,\quad p=\lceil K_0\beta\rceil,
+     \qquad u_p(g)=w(g)^{2p+1},\qquad 0\le t\le2\ell.
+\]
+We take $K_0$ to be a sufficiently large \emph{fixed} number and
+$\beta\ge4\ell$. Additive constants in a log weight are immaterial.
+The single-plaquette log weights are
+\begin{align}
+ W_t(g)&=(\beta-t)(w(g)-1)+t u_p(g)
+       &&\text{on active plaquettes},\label{eq:weight}\\
+ W_{\rm f}(g)&=\beta(w(g)-1)
+       &&\text{on other plaquettes}. \notag
+\end{align}
+In particular the two quadratic costs have a common broad part.
+For rational $t/\beta$ in this range,
+\begin{equation}\label{eq:normalized}
+     w_\rho=(1-t/\beta)w+(t/\beta)u_p
+\end{equation}
+is a faithful normalized character. In fact $u_p$ is the normalized
+character of $\mathbf2^{\otimes(2p+1)}$, with $\mathbf2$ the
+fundamental representation. Take a direct sum of copies of the
+fundamental and copies of this tensor power. The dimension ratio of
+the two summands can realize any required rational proportion,
+including zero copies of the latter. All bounds will first be
+proved for real $t$.
+
+We have $u_p\le e^{-p\theta^2}$, since
+$\cos\theta\le e^{-\theta^2/2}$ up to $\pi/2$ and $u_p\le0$
+beyond. The first two derivatives of $u_p$ have respective sup
+bounds $C\sqrt p,Cp$, using $|\nabla w|^2=1-w^2$ and the chain
+rule. Thus
+\eqref{eq:norms} follows from \eqref{eq:normalized}, using
+interpolation of the gradient sup and Lipschitz bounds, and
+$1-w\asymp\theta^2$. All constants here can depend on the fixed
+$K_0$. We shall use the full exponent in \eqref{eq:weight}
+when controlling the two competing length scales.
+
+\subsection{Transfer and infinite time}
+
+Let $X$ be the space of spatial configurations with product Haar
+measure. Set
+\[
+ M(x)=\exp\!\left(\tfrac12\sum_{p'\ {\rm spatial}}
+                      W_t(U_{p'}(x))\right),\qquad
+ \mathcal K(x,y)=\prod_{e\ {\rm spatial}}\exp W_{\rm time}
+                             (x_e y_e^{-1}),
+\]
+where $W_{\rm time}$ is $W_t$ for $d=4$ and $W_{\rm f}$ for
+$d=3$. The temporal-gauge operator before normalization is
+$M\mathcal K M$. The time kernel is positive semidefinite, since
+each factor is a positive constant times the exponential of
+a nonnegative linear combination of positive definite characters.
+It is also positive pointwise and smooth. The operator is compact
+and positive with a strictly positive continuous kernel. Its norm
+$\lambda$ is a simple eigenvalue with a strictly positive unit
+eigenfunction $\Omega$. Indeed the absolute value improves the
+Rayleigh quotient strictly for any real function with both signs.
+A nonnegative top eigenfunction is strictly positive by its
+equation. These facts also exclude a second top eigenvector.
+It follows that $\Omega$ is invariant under all the symmetries
+in Section~\ref{sec:main}.
+
+Put $S=\lambda^{-1}M\mathcal K M$. Haar averaging over the vertex
+gauge rotations gives an orthogonal projection $P$ commuting with
+$S$. Integrating the temporal links between consecutive slices
+amounts to applying this averaging to the next slice. Thus the
+transfer on all spatial functions is $SP$, with physical
+restriction $T$. This is the usual transfer construction
+\cite{Lu,OS}. In particular for an even time period $m\ge 2$ the
+partition function, with the indicated choices of constants, is
+$\lambda^m\Tr (SP)^m$. Local cylinder probabilities have limits
+as $m\to\infty$ by the simple leading eigenvalue and
+Hilbert--Schmidt compactness. For observations of spatial slices
+alone the limiting law is a stationary Markov chain with marginal
+$\Omega^2\dd x$ and transition
+\begin{equation}\label{eq:Markov}
+                 F\ \longmapsto\ \Omega^{-1}SP(\Omega F).
+\end{equation}
+A finite local observation involving temporal links can be
+integrated inside its finite transfer segment before taking this
+limit. For fixed $\beta,n,p$ probabilities of fixed cylinder events
+are continuous in $t$. The transfer is norm continuous with
+simple isolated top eigenvalue at each $t$, and any finite
+bounded insertion is continuous as a kernel by dominated
+convergence.
+
+\subsection{Charged energies}
+
+We verify \eqref{eq:charge} now. Under independent rotations of
+$y$ at the vertices of $A$, the conditional integration against
+$\mathcal K(x,y)$ on that orbit factors over $v\in A$, because no
+edge joins two such vertices. Each single density $f$ relative to
+Haar has $|\Delta\log f|\le C\beta$ by \eqref{eq:norms}.
+Consequently
+\[
+        \int |\nabla\log f|^2 f\dd g
+               =-\int(\Delta\log f)f\dd g\le C\beta .
+\]
+Integration along a translation and Cauchy--Schwarz imply
+$\int|f(g)-f(gu)|\dd g\le C\sqrt\beta\,\theta(u)$.
+For $\theta(u)\le c/\sqrt\beta$ the two densities have common
+mass at least $1/2$. In any unitary representation $\pi$ without
+invariant vectors put $A_f=\int f(g)\pi(g)\dd g$. For a unit
+vector $v$,
+\[
+      \int f(g)\|\pi(g)v-A_fv\|^2\dd g=1-\|A_fv\|^2 .
+\]
+Compare $\pi(g)v,\pi(gu)v$ using the common part of the densities.
+This gives $\|v-\pi(u)v\|^2\le8(1-\|A_fv\|^2)$. Any group element
+is a product of at most $C\sqrt\beta$ such $u$'s. Since the Haar
+mean of $\|v-\pi(g)v\|^2$ is $2$, telescoping yields
+$\|A_f\|\le1-c/\beta$.
+
+For completeness, take an eigenspace of $S$ with eigenvalue
+$\nu>0$ in $\bigcap_{v\in A}\ker P_v$. It is finite dimensional
+and invariant under $G^A$. Its continuous eigenfunctions, in an
+orthonormal basis of that space, form an equivariant column $F$
+under a unitary representation with no fixed vectors under any
+one factor. Inserting the Haar rotations of $y$ in the integral
+for $SF$ and using the preceding norm bound successively gives
+\[
+         \nu |F(x)|\le(1-c/\beta)^{|A|}\,(S|F|)(x).
+\]
+The $L^2$ norm proves \eqref{eq:charge}. Here $|F|$ is the
+Euclidean length of the column. This argument applies throughout
+the real interpolation \eqref{eq:weight}.
+
+\subsection{A consequence for derivative identities}
+
+For each spatial edge $e$ let $D_e$ differentiate along
+$x_e\mapsto\exp(sX)x_e$ for a fixed Lie algebra element $X$.
+Write $V_e=D_e\log M$. Simultaneous left invariance of the
+kinetic kernel and integration by parts give
+\begin{equation}\label{eq:grad}
+                 (D_e-V_e)S=S(D_e+V_e).
+\end{equation}
+Thus if $Sf=\nu f$ is physical, $\nu>1-c/\beta$, then
+\begin{equation}\label{eq:res}
+         D_e f=(\nu-S)^{-1}(\nu+S)V_e f
+\end{equation}
+on the subspace charged at the source of $e$. Both $D_e f$ and
+$V_e f$ lie there since the adjoint representation has no
+invariant vector. Eigenfunctions of positive eigenvalue are
+smooth. Products of the two sides of the intertwining rule,
+in the sense of composing the differential operators in order,
+give
+\[
+    \left(\prod_e(D_e-V_e)\right)S
+                 =S\left(\prod_e(D_e+V_e)\right).
+\]
+For distinct pairwise nonadjacent source vertices, the resulting
+differentiated vectors from a physical vector have zero mean at
+each of those vertices by adjoint covariance. Estimate
+\eqref{eq:charge} applies with the full number of sources.
+In case (b) the kinetic operator in these identities is exactly
+the fundamental one. The identities, the charged estimates and
+the bounds $\|V_e\|_\infty+\|D_eV_e\|_\infty=O(\beta)$ therefore
+hold even in the presence of the mode \eqref{eq:main}.
+
+\section{Two small-angle scales and a Haar count}\label{sec:entropy}
+
+For the estimates in this section take even periods $n,n,n,m$ with
+$m\ge n\ge4$. Let $V=n^3m$ be the number of vertices and
+$b=d(d-1)/2$, so that there are $bV$ active plaquettes.
+All constants in error bounds in this section will be numerical
+unless explicitly indexed by $K_0$. Set
+\[
+               r=\sqrt{\ell/p}.
+\]
+An active plaquette is ordered if $\theta\le r$, disordered if
+$\theta\ge 2r$ and intermediate otherwise. Denote the corresponding
+sets in a prescribed pattern by $O,D,I$ and set $B=O\cup I$.
+Write $Z_{O,D,I}$ for its restricted partition function and $Z$
+for the full one. A spatial elementary three-cube at a fixed
+time has six faces. Call it mixed if some are in $B$ and some
+are outside $B$, and let $J$ be the number of such cubes. Call
+it bad if it is neither entirely ordered nor entirely disordered.
+The total number of bad spatial cubes is at most
+\begin{equation}\label{eq:badcount}
+                          J+2|I|.
+\end{equation}
+
+\begin{lemma}\label{lem:pivot}
+There is a family of at least $3V-3V/n$ plaquettes with
+independent Haar products under the unweighted link measure,
+of which at least
+\begin{equation}\label{eq:piv}
+             2|B|/d+\kappa J-CV/n
+\end{equation}
+belong to $B$, for a numerical $\kappa>0$.
+\end{lemma}
+\begin{proof}
+Fix a signed direction $i$ among the $2d$ choices. Cut its
+periodic coordinate at one layer, declaring it the initial
+layer. For every transverse edge $e$ in every later layer
+take the plaquette arriving from the preceding layer with $e$
+as its final transverse edge. These are $3V-3V/n_i$ plaquettes,
+where $n_i$ is the corresponding period. Conditional on all
+longitudinal edges, one can expose the transverse edges layer by
+layer. The product on each arriving plaquette is Haar conditional
+on preceding layers, since it uses one new independent Haar
+edge, its pivot. On averaging over $i$, the number selected
+in $B$ is at least $2|B|/d-3V/n$, since every such plaquette
+uses two active directions before accounting for the cuts.
+
+There is an improvement at mixed cubes. In each choose two
+edge-adjacent faces $F\in B$ and $F'\notin B$. Such a pair exists
+because the face adjacency graph is connected. There is a signed
+direction $i$ perpendicular to $F$ such that $F'$ is the face
+arriving at their common edge. Assign this opportunity to that
+choice of $i$. Unless $F$ lies in the initial layer, replace the
+arriving $F'$ by $F$, keeping the common edge as its pivot.
+For simultaneous replacements choose target faces $F$ that are
+edge-disjoint. The number of conflicting opportunities for any
+one choice is bounded by a numerical constant, since each of
+four edges lies in boundedly many spatial cubes. Greedy selection
+therefore retains a fixed fraction. At most $CV/n$ opportunities
+across all choices of $i$ are discarded at the cuts.
+
+In each layer expose the unchanged pivots first, followed by the
+pivots of the replacements. Each unchanged plaquette uses only
+its own transverse edge in that layer. A replacement has all
+three of its other edges already exposed, since it shares no
+edge with another replacement. This verifies the independent Haar
+claim also after the exchanges. They each add one to the count
+in $B$ without changing the total. Averaging the improved count
+over $i$ proves that some choice gives \eqref{eq:piv}.
+\end{proof}
+
+\begin{lemma}\label{lem:pattern}
+With $\alpha_d=3/d$ and a numerical $\kappa_1>0$,
+\begin{align}
+ \log\frac{Z_{O,D,I}}{Z}
+ &\le C V\left(1+\log\ell+\frac{\log\beta+\ell}{n}\right)
+          -\kappa_1\ell J-\alpha_d\ell |I| \notag\\
+ &\hspace{12mm}+(t-\alpha_d\ell)|O|
+          - bV(t-\alpha_d\ell)_+ .\label{eq:pattern}
+\end{align}
+\end{lemma}
+\begin{proof}
+The broad part of the weight is at most
+$\exp(-c\beta\theta^2)$ on every plaquette. Its Haar integral is
+at most $C\beta^{-3/2}$, and when restricted to $\theta\le2r$ it
+is at most $C\beta^{-3/2}(\ell/K_0)^{3/2}$ by the volume bound.
+For the other part of the exponent in \eqref{eq:weight}, use
+$t u_p\le t$ on $O$ and $t u_p\le 2\ell e^{-\ell}\le C$
+elsewhere. Drop the broad factors off the selected plaquettes of
+Lemma~\ref{lem:pivot}. If $j$ of the selected plaquettes are in
+$B$, we obtain
+\begin{align}
+ \log Z_{O,D,I}
+ &\le -\tfrac92 V\log\beta+t|O|-\tfrac32 j\ell
+     + C V(1+\log\ell+(\log\beta)/n) \notag\\
+ &\le -\tfrac92 V\log\beta+t|O|-\alpha_d\ell |B|
+       -\kappa_1\ell J
+       + C V\left(1+\log\ell+\frac{\log\beta+\ell}{n}\right).
+ \label{eq:upper}
+\end{align}
+
+For a lower bound gauge fix a spanning tree. Conditional on its
+edges, a vertex rotation making them all identities leaves the
+other $3V+1$ edges independent Haar. Restrict those edges to
+angles at most $\beta^{-1/2}$. Each plaquette has angle at most
+$4\beta^{-1/2}<\pi/2$ for large $\beta$, so the narrow contribution is nonnegative.
+The Haar measure of a ball of small radius $u$ is at least
+$cu^3$. Thus
+\[
+    \log Z\ge-\tfrac92 V\log\beta-C(V+\log\beta).
+\]
+For a second lower bound first span each active $d$-dimensional
+torus by a tree and connect the trees with inactive edges.
+There are $s=1$ such tori for $d=4$ and $s=m$ for $d=3$. Exactly
+$(d-1)V+s$ active-direction edges remain free. Restrict these to
+angles at most $(p\ell)^{-1/2}$ and the other free edges to the
+previous broad ball. The broad cost is again at most $C$ per
+plaquette. Every active plaquette now satisfies
+$u_p\ge1-C/\ell$ by $1-w\le\theta^2/2$ and Bernoulli's inequality.
+Its narrow contribution is at least $t-C$. The additional
+logarithmic volume cost is at most
+\[
+       \tfrac32((d-1)V+s)\ell+C V(1+\log\ell).
+\]
+Since $\tfrac32(d-1)=b\alpha_d$ and $s\le V/n^3$, taking the
+better of the two bounds gives
+\[
+ \log Z\ge-\tfrac92 V\log\beta+bV(t-\alpha_d\ell)_+
+              - C V\left(1+\log\ell+\frac{\log\beta+\ell}{n}\right).
+\]
+Together with \eqref{eq:upper} this proves the lemma.
+\end{proof}
+
+\subsection{Disseminating a local event by reflection}
+
+Here are the precise chessboard estimates used below. Index spatial
+cubes by their lower coordinate corner and time. A site reflection
+in any spatial direction maps them to spatial cubes. For time use
+reflections at half-integers. If $A_x$ is the same event on each
+cube, invariant under coordinate reversals of the cube, then for
+any set $R$ of distinct cubes,
+\begin{equation}\label{eq:chess}
+      \Prb\Big(\bigcap_{x\in R}A_x\Big)
+        \le\Prb\Big(\bigcap_x A_x\Big)^{|R|/V}.
+\end{equation}
+There is also a version on the full elementary four-cubes, using
+site reflections in every direction and events invariant under
+their coordinate reversals.
+
+For clarity, under a site reflection the two halves of the torus
+meet at two parallel planes. Conditional on their common links,
+the two interior laws are independent mirror images. Indeed no
+plaquette uses interior links on both sides. Cauchy--Schwarz
+bounds the square of a pattern probability by the product of the
+probabilities of the patterns obtained by copying each half by
+reflection. For the half-integer time reflections, integrate
+temporal links first. The two crossing bonds of the resulting
+slice chain have positive semidefinite kernels $SP$ up to
+normalization. Representing each as an inner product gives the
+same Cauchy--Schwarz bound for the two halves. This argument only
+requires events on spatial slices for those reflections.
+
+To see the dissemination directly, divide each pattern probability
+by $z^{|R|}$ with $z>\Prb(\bigcap_x A_x)^{1/V}$. The doubling
+inequality is unchanged. If the maximum of these ratios exceeded
+one, a nonempty maximizing pattern could be reflected from either
+half and would still maximize. Starting with a single occupied
+cell, one can double a solid rectangle of occupied cells in any
+coordinate by reflecting across its end from the half containing
+it, until the length reaches at least half the period. Then copy
+a full occupied half in that coordinate. Other solid lengths
+are preserved. This would give a full maximizing pattern, a
+contradiction. Letting $z$ decrease proves \eqref{eq:chess}.
+
+\begin{proposition}\label{prop:bad}
+Given $q>0$ sufficiently small, one can choose $K_0$ large and
+then $n$ sufficiently large so that for all $0\le t\le2\ell$,
+all even $m\ge n$ and all sets $R$ of spatial cubes,
+\begin{equation}\label{eq:bad}
+       \Prb\{\text{every cube in }R\text{ is bad}\}\le q^{|R|}.
+\end{equation}
+The same estimate applies to cubes that fail to be entirely
+disordered at $t=0$, and to cubes that fail to be entirely ordered
+at $t=2\ell$. All these bounds persist in infinite time.
+\end{proposition}
+\begin{proof}
+The last line of \eqref{eq:pattern} is nonpositive. If every
+spatial cube is bad then $J+2|I|\ge V$. At $t=0$, if every cube
+fails to be entirely disordered then $|O|+|I|\ge V/2$. At
+$t=2\ell$, if every cube fails to be entirely ordered then
+$bV-|O|\ge V/2$. The corresponding negative terms in
+\eqref{eq:pattern} therefore give at least $cV\ell$ suppression
+in each case. There are at most $3^{bV}$ patterns. Since
+$(\log\beta)/n\to0$, first choose $\ell$ large and then $n$
+large. The probability of the full pattern is at most $q^V$.
+Apply \eqref{eq:chess} and take infinite time for each fixed
+finite set $R$.
+\end{proof}
+
+\subsection{Uniform small-angle tails}
+
+For \eqref{eq:tails} disseminate the event that a four-cube
+contains a plaquette with angle greater than $s/\sqrt\beta$.
+In the full pattern at least $V/4$ plaquettes have this property,
+as each belongs to four four-cubes. Use half of the broad
+exponent to obtain a factor $e^{-cVs^2}$ and keep the other half
+on the incoming plaquettes for a single cut in Lemma~\ref{lem:pivot}.
+Their independent Haar integrals give the bound
+\[
+     \log Z_{\rm event}\le
+      -\tfrac92 V\log\beta -cVs^2
+                 + C V(1+\ell+(\log\beta)/n).
+\]
+Here the narrow contribution is bounded by $2bV\ell$.
+The broad lower bound for $Z$ and \eqref{eq:chess} prove
+\eqref{eq:tails} with $C$ depending on the chosen $K_0$,
+also after taking infinite time.
+
+
+\section{The cost of two macroscopic regions}\label{sec:clusters}
+
+We record an elementary consequence of \eqref{eq:bad} for use
+in dimensions $D=3$ and $D=4$. A rectangular box in $\Z^D$
+carries arbitrary labels $+,-,*$. Call $*$ bad. Suppose opposite
+signs cannot be nearest neighbors. Assume the probability that
+every point of $R$ is bad is at most $q^{|R|}$ for every finite
+$R$. This is the only probabilistic hypothesis.
+
+\begin{lemma}\label{lem:clusters}
+Given $D\ge2$, $\delta\in(0,1/2)$ and $C_0\ge1$, for sufficiently
+small $q$ the following holds. In a box $Q$ of side lengths
+between $L$ and $C_0 L$, the probability that neither sign
+occupies more than $(1-\delta)|Q|$ points is at most
+$\exp(-cL^{D-1})$. For $k$ disjoint such boxes the probability
+of this failure in all of them is at most
+$\exp(-ckL^{D-1})$. The boxes may lie in separate slices if the
+bad set bound holds jointly across slices.
+\end{lemma}
+\begin{proof}
+Use nearest-neighbor connectivity for signed points and adjacency
+in the sup norm at distance one for clusters of bad points. Work
+inside a single box with the edges of the box graph, ignoring
+any exterior identifications.
+
+We first show that a pair of opposite signed points is separated
+by one bad cluster. Take the nearest-neighbor component $U$ of
+the first point in the set of nonbad points and let $W$ be the
+component of $Q\setminus U$ containing the second point. Both
+$W$ and $Q\setminus W$ are connected. In fact each other
+component of $Q\setminus U$ touches $U$. Every cut edge
+between $W$ and its complement has its $W$ endpoint bad, since
+the other endpoint is in $U$.
+
+The cut edges are connected by adjacency of lying on a common
+elementary square. To check this, the cut is a minimal edge cut,
+since both sides are connected. If it had more than one such
+adjacency component, a nonempty proper component would meet
+every elementary square in an even number of edges. The square
+boundaries generate the binary cycle space of a rectangular
+grid, as follows by filling cycles in the contractible cubical
+box. Thus this component would meet every cycle evenly. Counting
+its edges modulo two along paths from a root then defines a
+vertex coloring whose cut is exactly the component. This
+contradicts minimality. The bad endpoints of the cut edges are
+therefore in a single bad cluster, proving separation.
+
+For a bad cluster $C$ of size $j$, let $U_C$ be a largest
+nearest-neighbor component after removing $C$ from the entire
+box, with $U_C$ empty if the box is exhausted. We claim
+\begin{equation}\label{eq:iso}
+          |Q\setminus U_C|\le C_D' j^{D/(D-1)}
+\end{equation}
+with the constant also depending on $C_0$. For a set
+$A\subset Q$ of at most half the box volume, let $\pi_i A$
+be the coordinate projection omitting direction $i$ and $L_i$
+the corresponding side length. By the Loomis--Whitney inequality
+$\prod_i|\pi_i A|\ge |A|^{D-1}$. Consequently some $i$ satisfies
+\[
+      |\pi_i A|\ge |A|^{(D-1)/D}|Q|^{1/D}/L_i .
+\]
+At most $|A|/L_i$ columns are full, so the number of edges of
+the internal boundary is at least
+$(1-2^{-1/D})|A|^{(D-1)/D}/C_0$. Apply this to every component
+other than $U_C$. The sum of their edge boundaries is at most
+$2Dj$. This proves \eqref{eq:iso}, including the $j$ removed
+points.
+
+All points in $\bigcap_C U_C$ have the same sign if nonempty,
+by the separation just proved. They are nonbad. With
+$\gamma=D/(D-1)$ and $\phi(j)=\min(j^\gamma,L^D)$, failure of
+the claimed predominance of one sign implies
+\begin{equation}\label{eq:sum}
+                  \sum_C\phi(|C|)\ \ge\ c_0 L^D
+\end{equation}
+by \eqref{eq:iso} and a union bound on the omitted volumes.
+Here the intersection over no clusters is $Q$.
+
+For the probabilistic bound, expand
+$\prod_C[1+(e^{\phi(|C|)/L}-1)]$ over the actual clusters,
+using clusters internal to each box for several disjoint boxes.
+A selected list always consists of disjoint connected sets.
+Its probability is at most the product of $q^{|C|}$ over the
+list. Summing these bounds and then dropping disjointness gives
+\[
+ \E\exp\left(\frac1L\sum_C\phi(|C|)\right)
+ \le\exp\left\{k(C_0 L)^D\sum_{j\ge1}
+            D_0^j q^j(e^{\phi(j)/L}-1)\right\}.
+\]
+A bounded-degree depth-first traversal of a spanning tree gives
+the count $D_0^j$ for connected sets of size $j$ through a fixed
+vertex. Since $\phi(j)/L\le j$, the sum is at most
+$L^{-1}\sum_{j\ge1}(eD_0q)^j j^\gamma$. Choose $q$ small enough
+that this last series without $L^{-1}$ is below
+$c_0/(2C_0^D)$. Markov's inequality applied to \eqref{eq:sum}
+for all $k$ boxes proves the result.
+\end{proof}
+
+\section{Time transitions between spatial regions}\label{sec:time}
+
+From now on work in the infinite-time cylinder law. Fix
+$\delta=10^{-3}$. Choose $q$ for Lemma~\ref{lem:clusters} in
+dimension three with $C_0=4$ and this $\delta$, decreasing it
+below $1/20$ if necessary. Choose $K_0$ once for
+Proposition~\ref{prop:bad}. Label each spatial three-cube at each
+time by $+$ if entirely ordered and by $-$ if entirely disordered.
+The other cubes are bad. Opposite signs cannot be neighbors
+within a slice because adjacent cubes share a face.
+
+Choose a spatial length $L\ge4$ to be fixed after $K_0$.
+Partition each spatial coordinate into $a=\lfloor n/L\rfloor$
+consecutive intervals of lengths between $L$ and $2L$, and
+form the resulting rectangular blocks of spatial cubes. We
+assume $n$ large enough that $a\ge4$. Mark a block at a time by
+a sign if more than $1-\delta$ of its cubes have that sign,
+and leave it unmarked otherwise.
+
+\begin{lemma}\label{lem:jump}
+For any collection of $k$ distinct pairs consisting of a spatial
+block and a time $j$, prescribe a sign at $j$ and the opposite
+one at $j+1$ for that block. The probability of all these marks
+is at most $\exp(-c_{K_0} k L^3)$.
+\end{lemma}
+\begin{proof}
+First consider a single interface from time $j$ to $j+1$, with
+$k_j$ prescribed blocks. In each of these blocks choose
+edge-disjoint $12$-plaquettes as follows. Use as origins every
+second lower corner starting from the first coordinate of the
+block in each of directions $1,2,3$, requiring that the next
+coordinate in each direction is still in the block. There are
+at least $1/27$ as many origins as cubes in the block and the
+plaquettes in different blocks are edge-disjoint. The chosen
+plaquette is a face of the cube with that lower corner.
+A block marked $+$ has at least $1-27\delta$ of these plaquettes
+ordered, and one marked $-$ has at least this fraction disordered.
+
+Let $b_0$ be the coefficient of $w-1$ in $W_{\rm time}$, so
+$\beta/2\le b_0\le\beta$. As unit quaternions $u,v$ satisfy
+$w(uv^{-1})=1-|u-v|^2/2$, the fundamental kinetic factor on
+four spatial edges is precisely the kernel $k$ of
+\eqref{eq:K} in dimension $16$ with coordinate the four
+quaternions scaled by $\sqrt{b_0}$. Use one such coordinate per
+selected plaquette, with the fixed positive orientation of the
+edges. The residual kernel in $S$ is pointwise nonnegative and
+positive semidefinite. It includes all other fundamental kinetic
+factors, any remaining exponential of $t u_p$, both factors
+of $M$ and the scalar normalization.
+
+The angle of the plaquette product is Lipschitz in the four
+unscaled quaternions with an absolute constant. This follows
+from bi-invariance and the comparison of chord and arc lengths
+on the sphere, including after inversion. A function equal to
+$1$ for $\theta\le r$, linear in $\theta$ down to $-1$ at $2r$
+and $-1$ thereafter is Lipschitz in the scaled coordinates with
+constant at most $C/(r\sqrt{b_0})\le C_{K_0}$. Extend from the
+scaled spheres to $\R^{16}$ by the Lipschitz extension formula
+and clip to $[-1,1]$. Reverse this function on blocks prescribed
+to be negative on the earlier slice. Its empirical average on the
+earlier constraints is at least $1-54\delta$ and on the later
+constraints at most $-1+54\delta$.
+
+Let $P_j$ denote multiplication by the indicator of all prescribed
+marks at slice $j$, including any from the preceding interface.
+Contradictory prescriptions give zero probability. Otherwise
+Theorem~\ref{thm:gaussian}, applied to these
+$m'\ge k_j L^3/27$ coordinates, gives
+\begin{equation}\label{eq:jump}
+             \|P_j S P_{j+1}\|\le e^{-c_{K_0} k_j L^3}.
+\end{equation}
+This also holds for $SP$ since the indicators are gauge
+invariant. If $k_j=0$ use the contraction bound. Finally the
+probability of a list of slice constraints in \eqref{eq:Markov}
+is the matrix element between $\Omega$ and itself of the chain
+of these projected transfers. Intermediate projections can be
+squared, allowing the use of \eqref{eq:jump} at every interface.
+Multiplication gives the assertion.
+\end{proof}
+
+\subsection{Joint control on the coarser lattice}
+
+On the grid of spatial blocks and integer times, call a site
+defective if it has no mark or if it has an opposite marked
+neighbor in space or time. Give every other site its mark.
+Adjacent nondefective sites cannot have opposite signs.
+
+\begin{lemma}\label{lem:coarse}
+For any $q_1>0$ we can choose $L$ sufficiently large, independent
+of $n$, so that for every set of $k$ distinct sites of this grid,
+the probability that all are defective is at most $q_1^k$.
+\end{lemma}
+\begin{proof}
+An unmarked block fails the predominance condition of
+Lemma~\ref{lem:clusters}. A pair of spatial neighbors with
+opposite marks has the same failure in the union of the blocks.
+Indeed these rectangles differ only in the length of the
+coordinate of adjacency, by a factor at most two, and each
+sign occupies at least $(1-\delta)/3$ of the union. A periodic
+seam can be cut outside that rectangle. Its lengths are between
+$L$ and $4L$.
+
+For each site specify a reason for being defective, choosing
+among absence of a mark or a direction of disagreement and its
+orientation in sign. There are at most $17^k$ specifications.
+If at least half are spatial reasons, including absence of a mark,
+one can select at least $c k$ disjoint space-and-slice rectangles
+among them by bounded degree. The joint assertion of
+Lemma~\ref{lem:clusters} and \eqref{eq:bad} bound the probability
+by $\exp(-ckL^2)$. In the other case at least $k/4$ distinct
+temporal interfaces of blocks have prescribed opposite marks.
+Lemma~\ref{lem:jump} gives $\exp(-c_{K_0}kL^3)$ up to a fixed
+change in the constant. Taking $L$ sufficiently large absorbs the
+number of specifications and proves the lemma.
+\end{proof}
+
+
+\section{Tuning a scalar observable}\label{sec:tuning}
+
+Choose $q_1$ as required by Lemma~\ref{lem:clusters} in dimension
+four with $\delta=10^{-3}$ and $C_0=3$. Fix $L$ by
+Lemma~\ref{lem:coarse}. All subsequent constants are independent
+of $n,\beta,t$. Apply Lemma~\ref{lem:clusters} on the coarser
+grid to the box of all $a^3$ spatial blocks and times
+$0,\ldots,3a-1$, ignoring the torus wrap edges in the lemma.
+Except with probability at most $\exp(-c a^3)$, one sign
+occupies more than $1-\delta$ of these sites as a nondefective
+mark.
+
+For each $j$ let $F_j$ be the indicator that more than half of
+all spatial three-cubes in the $a$ slices
+$j,\ldots,j+a-1$ are entirely ordered. These are functions of
+spatial configurations alone. If the predominant sign on the
+coarser box is $+$, both $F_0$ and $F_{2a}$ are one. If it is
+$-$, both are zero. In fact at most $3\delta a^4$ coarse sites
+in either window can fail to have that sign. Each block
+contains at most $(2L)^3$ cubes and the window has at least
+$a^4 L^3$ cubes, so the fraction of cubes with that sign is
+at least $(1-24\delta)(1-\delta)>1/2$. We have proved,
+uniformly in the interpolation parameter,
+\begin{equation}\label{eq:same}
+              \Prb(F_0\ne F_{2a})\le e^{-c a^3}.
+\end{equation}
+
+At $t=0$ the expectation of $F_0$ is at most $2q$ by
+Proposition~\ref{prop:bad} and Markov's inequality. At $t=2\ell$
+it is at least $1-2q$. This is a fixed cylinder event for the
+whole interpolation, since its threshold uses $\beta,p$ alone.
+By continuity there is an open interval on which
+\[
+                    1/3<\E F_0<2/3 .
+\]
+Choose $t$ in that interval with $t/\beta$ rational.
+In fact we can require $t>\ell/2$. The endpoint estimate for
+$t=0$ in Proposition~\ref{prop:bad} extends to $0\le t\le\ell/2$,
+since $\alpha_d\ell-t\ge\ell/4$ there in \eqref{eq:pattern}. The action
+is now of the form \eqref{eq:law}, with the asserted choice of
+representations. This finite-volume tuning is the only choice
+depending on the unknown ground-state probabilities.
+
+Let $v=\operatorname{Var}(F_0)\ge2/9$. By stationarity and
+\eqref{eq:same},
+\[
+            \Cov(F_0,F_{2a})\ge v-\tfrac12 e^{-c a^3}.
+\]
+Condition the first centered test on its final slice and the
+second on its initial slice in the stationary chain
+\eqref{eq:Markov}. The resulting functions have mean zero and
+$L^2$ norms at most $\sqrt v$. They are gauge invariant and fixed
+by the center twists, spatial translations and cubic group.
+Indeed the observables have these symmetries simultaneously in
+all their slices and the chain is equivariant. Multiplying the
+conditional functions by $\Omega$ gives vectors in the scalar
+subspace orthogonal to $\Omega$. The Markov property therefore
+gives
+\[
+             |\Cov(F_0,F_{2a})|\le v e^{-(a+1)E_{\mathrm{sc}}}.
+\]
+Together these imply $E_{\mathrm{sc}}\le C a^{-1}e^{-c a^3}$.
+Since $a=\lfloor n/L\rfloor$ and $L$ is fixed this gives
+\eqref{eq:main}. Strict positivity follows from the simple top
+eigenvalue and compactness. This completes the proof of
+Theorem~\ref{thm:smallgap}.
+
+\section{Matching the fundamental Taylor coefficients}
+\label{sec:jets}
+
+We now prove Theorem~\ref{thm:jets}. The construction adds a
+broader scale of small plaquettes to $F_\beta$. Its amplitude
+will be small. We compensate the first $k$ spectral moments
+exactly by a signed change to the Fourier distribution. The
+negative part is confined to a region where $F_\beta$ can
+absorb it. We keep a common Gaussian factor to use
+Theorem~\ref{thm:gaussian}.
+
+\subsection{A broad positive definite function}
+
+Use a new large constant $K_0$, again writing $\ell=\log K_0$.
+Set
+\[
+       R=\sqrt{K_0/\beta},\qquad
+       \alpha=(2K_0)^{-1},\qquad \nu=1-\alpha,\qquad
+       z=\beta(1-w).
+\]
+Throughout this section $K_0\ge e^2$ and $\beta$ will be large
+compared with $K_0$.
+
+\begin{lemma}\label{lem:bump}
+There is a nonnegative central polynomial $b$ in $w$ with
+$b(1)=1$ and nonnegative character coefficients, such that
+\begin{align}
+ b(g)&\ge c\quad\text{for }\theta(g)\le cR, \label{eq:blow}\\
+ \|\nabla^i b\|_\infty&\le C_i R^{-i}
+                     \quad(0\le i\le 2k+2),\label{eq:bd}\\
+ |\nabla^i b(g)|&\le e^{-10\beta}
+             \quad\text{for }\theta(g)\ge C R,\quad
+                        0\le i\le2k+2 .\label{eq:bhigh}
+\end{align}
+The constants are independent of $\beta,K_0$.
+\end{lemma}
+\begin{proof}
+Choose a smooth nonnegative function $\phi$ equal to one on
+$[0,1/4]$ and zero on $[1,\infty)$. Use
+$u(g)=\phi((1-w(g))/R^2)^2$ and form the normalized
+autocorrelation
+\[
+                 b_u(g)=
+       \frac{\int u(x)u(xg)\dd x}{\int u(x)^2\dd x}.
+\]
+This is pointwise nonnegative and positive definite, by the
+right regular representation. It is central and supported in
+$\theta\le C R$. The denominator is comparable with $R^3$.
+Integrating over a small ball on which both factors equal one
+gives \eqref{eq:blow} for $b_u$. The derivatives of $u$ of order
+$i$ are bounded by $C_i R^{-i}$ by the chain rule, using
+$|\nabla w|\le C R$ on this cap. Differentiating the second
+factor proves the analogous bound for $b_u$.
+
+At fixed $\beta,K_0$, approximate $\phi((1-w)/R^2)$ in
+$C^{2k+2}([-1,1])$ by real polynomials, by approximating the top
+derivative and integrating. Use their squares for $u$. The
+corresponding autocorrelations converge in the indicated smooth
+norms and are central polynomials by the finite character
+expansion of a polynomial in $w$. Choose an approximation
+sufficiently close for all three bounds. The approximation
+degree need not be uniform.
+\end{proof}
+
+\subsection{A moment correction with positive total coefficients}
+
+Write $\mathcal D=-\Delta/\beta$ and use the normalized characters
+of Section~\ref{sec:main}. In particular
+\[
+        (\mathcal D^i f)(1)
+          =\sum_{j\ge0}\mu_j(f)(\lambda_j/\beta)^i .
+\]
+This identity is valid for the smooth central functions used
+here. Repeated integration by parts with the Laplacian gives
+arbitrarily rapid decay of their character coefficients at
+each fixed $\beta$. For functions of $z$ the radial formula
+$\Delta=(1-w^2)\partial_w^2-3w\partial_w$ gives
+\begin{equation}\label{eq:rad}
+        \mathcal D=-(2z-z^2/\beta)\partial_z^2
+                      -3(1-z/\beta)\partial_z .
+\end{equation}
+In particular $\mathcal D^i e^{-a z}$ is $e^{-a z}$ times a
+polynomial in $z$ with coefficients bounded for fixed $i$
+and $a$ in a fixed compact interval. At $z=0$ the limit as
+$\beta\to\infty$ is $a^i(2i+1)!!$, by applying the limiting
+operator to $z^i$ in the Taylor series.
+
+\begin{lemma}\label{lem:moment}
+There is a monic real polynomial $P$ of degree $k+1$ with
+coefficients bounded in terms of $k$ alone, such that
+\begin{equation}\label{eq:moment}
+    \big[\mathcal D^i(b+P(\mathcal D)F_{2\beta})\big](1)=0
+                  \quad(0\le i\le k).
+\end{equation}
+For $0<u\le u_k$ sufficiently small depending only on $k$, put
+\begin{equation}\label{eq:B}
+   B_u=F_{\alpha\beta}
+      \left[F_{\nu\beta}
+            +u\big(b+P(\mathcal D)F_{2\beta}\big)\right].
+\end{equation}
+The bracketed factor has value one at the identity, is strictly
+positive pointwise and has all character coefficients strictly
+positive. These assertions hold also for $B_u$.
+\end{lemma}
+\begin{proof}
+Set $m_i=(\mathcal D^i F_{2\beta})(1)$. The equations for the
+unknown coefficients of degrees $0,\ldots,k$ have matrix
+$(m_{i+j})_{0\le i,j\le k}$ and right-hand side
+$-(\mathcal D^i b)(1)-m_{i+k+1}$. This side is bounded by
+\eqref{eq:bd} and \eqref{eq:rad}. The limiting matrix is a
+positive definite moment matrix, since the limiting moments
+$2^i(2i+1)!!$ are those of the probability density proportional
+to $x^{1/2}e^{-x/4}$ on $(0,\infty)$. Thus the inverse is
+uniformly bounded for large $\beta$.
+
+By \eqref{eq:rad}, $P(\mathcal D)F_{2\beta}$ is $e^{-2z}$ times a
+polynomial of bounded degree and coefficients depending only on
+$k$ in the bounds. It follows for $u\le u_k$ that
+\begin{equation}\label{eq:point}
+  \tfrac12 F_\beta+u F_{\alpha\beta} b
+          \ \le\ B_u\ \le\ 2F_\beta+u F_{\alpha\beta} b .
+\end{equation}
+Here and below we can decrease $u_k$ by a constant factor as
+needed. The value at the identity follows from \eqref{eq:moment}.
+
+For coefficient positivity the monic polynomial $P$ is bounded
+below on $[0,\infty)$ by $-C_k$ and is nonnegative outside
+$[0,C_k]$. All coefficients of $F_{\gamma\beta}$ are positive
+for $\gamma>0$, since its power series in the fundamental
+character contains every highest weight with positive coefficient.
+For $\lambda_j/\beta\le C_k$ and $1/2\le\gamma\le2$,
+\begin{equation}\label{eq:pw}
+           c_k\beta^{-3/2}
+       \le \frac{\mu_j(F_{\gamma\beta})}{(j+1)^2}
+       \le C_k\beta^{-3/2}.
+\end{equation}
+Indeed $\chi_j(\theta)=\sin((j+1)\theta)/\sin\theta$ and the Haar
+angle density is $2\sin^2\theta/\pi$. Integration by parts
+gives the middle expression as
+\[
+ \frac{2}{\pi\gamma\beta}\int_0^\pi
+   e^{\gamma\beta(\cos\theta-1)}\cos((j+1)\theta)\dd\theta .
+\]
+After rescaling $\theta=x/\sqrt{\gamma\beta}$ the envelope
+converges in $L^1$ to $e^{-x^2/2}$ on the positive half-line,
+by the uniform Gaussian bound. The cosine frequencies remain
+in a fixed compact interval, where the Gaussian cosine transform
+has positive minimum. This proves \eqref{eq:pw}. Thus the
+negative contribution from $uP(\mathcal D)F_{2\beta}$ is
+absorbed by at most half the corresponding coefficient of
+$F_{\nu\beta}$ for small enough $u_k$. Multiplication by
+$F_{\alpha\beta}$ preserves positivity of the coefficients by
+tensor products of representations, and its constant coefficient
+is positive.
+\end{proof}
+
+\subsection{Verification of the local estimates}
+
+The analytic radial function in \eqref{eq:moment} has a zero at
+$z=0$ of order at least $k+1$. Indeed at zero the coefficient of
+the $i$th Taylor term in $\mathcal D^i$ is nonzero by
+\eqref{eq:rad}, and only lower terms can also contribute. Since
+$z$ vanishes quadratically in normal coordinates this gives
+\eqref{eq:jet} after multiplication and taking a logarithm.
+
+To prove \eqref{eq:freq}, choose $C_k$ with $P+C_k\ge0$ on
+$[0,\infty)$. The signed difference $(B_u-F_\beta)/u$ is the
+difference of two positive definite functions
+\[
+      F_{\alpha\beta}\big[b+(P+C_k)(\mathcal D)F_{2\beta}\big]
+                   \quad\text{and}\quad C_k F_{(2+\alpha)\beta}.
+\]
+Their spectral moments through degree $k$ agree by the just
+proved Taylor matching. The weighted mass with polynomial
+$(1+x)^k$ of the second is bounded by \eqref{eq:rad}. Thus
+the left side of \eqref{eq:freq} is at most $C_k' u$.
+
+Next, the bracket in \eqref{eq:B} is positive definite with value
+one at the identity, so $B_u\le F_{\alpha\beta}$. On the other
+hand
+\[
+        B_u/F_\beta
+           =1+u\big[e^{\nu z} b+e^{-(2-\nu)z}Q(z)\big],
+\]
+where $Q$ has bounded degree and coefficients in terms of $k$.
+This ratio is at least $1/2$ by \eqref{eq:point}. Its derivatives
+of order $i=0,1,2$ are bounded by $C_{k,K_0}\beta^{i/2}$.
+For the first term in brackets use $z\le C K_0$ in the cap of
+Lemma~\ref{lem:bump}, with \eqref{eq:bd}, and use
+\eqref{eq:bhigh} outside, where $z\le2\beta$. For the second
+term use $|\nabla z|\le C\sqrt{\beta z}$,
+$\|\Hess z\|\le C\beta$ and exponential decay. Taking a logarithm
+proves the three norm bounds in \eqref{eq:norms}. The quadratic
+lower bound for $1-W_{B_u}$ follows from $B_u\le F_{\alpha\beta}$,
+and the upper bound follows from the Hessian estimate and
+vanishing first derivative.
+
+\subsection{The two competing small-angle scales}
+
+We now apply the estimates of Sections~\ref{sec:entropy}--\ref{sec:tuning}
+to $B_u$. We give the modifications explicitly. All plaquettes
+are active, so $d=4$, $b_{\rm count}=6$ plaquettes per vertex
+and $\alpha_d=3/4$ in \eqref{eq:pattern}. Use
+\[
+         t\in[\ell/2,\ell],\qquad u=e^{-t},\qquad
+         \beta_{\rm broad}=\beta/K_0,\qquad r=4\sqrt{\ell/\beta}.
+\]
+Take $K_0$ sufficiently large that $u\le u_k$ and $C_k'u\le\xi$
+throughout. We can further increase $K_0$ at will. Divide every
+plaquette weight by $u$, which leaves probabilities and normalized
+transfers unchanged.
+
+There are numerical $c,C$ independent of $k,K_0$ such that
+\begin{align}
+ B_u/u&\le C e^{t\ind_{\{\theta\le r\}}}
+                         e^{-c\beta_{\rm broad}\theta^2},
+       \label{eq:broadup}\\
+ B_u/u&\ge c
+        &&\text{for }\theta\le c/\sqrt{\beta_{\rm broad}},
+       \label{eq:broaddown}\\
+ B_u/u&\ge c e^t &&\text{for }\theta\le c/\sqrt\beta .
+       \label{eq:narrowdown}
+\end{align}
+In the first estimate, the broad term of \eqref{eq:point} uses
+$b\le1$. For $\theta>r$ keep half of the narrow exponent, using
+$1-w\ge 2\theta^2/\pi^2$ on the other half to absorb
+$e^t\le K_0$, since $16/\pi^2>1$. The second estimate uses
+\eqref{eq:blow} and the third uses the narrow term of
+\eqref{eq:point}.
+
+Use the ordered, intermediate and disordered labels of
+Section~\ref{sec:entropy} at the new radius $r$. By
+\eqref{eq:broadup} the Haar cost for a selected plaquette is
+at most $C\beta_{\rm broad}^{-3/2}$ after extracting the rewards
+$e^{t|O|}$, and an additional factor $C(\ell/K_0)^{3/2}$ is
+available for one in $O\cup I$. Thus \eqref{eq:upper} holds with
+$\beta_{\rm broad}$ replacing $\beta$. For the lower bounds use
+tree balls of radii $c/(4\sqrt{\beta_{\rm broad}})$ and
+$c/(4\sqrt\beta)$, respectively, applying
+\eqref{eq:broaddown} and \eqref{eq:narrowdown}. There are $3V+1$
+free edges. The second cost exceeds the first by
+$\tfrac32(3V+1)\ell$ in the negative logarithm of the Haar
+volume and gains $6Vt$ in the exponent up to $O(V)$.
+Consequently \eqref{eq:pattern} holds with the same replacement,
+with numerical constants. The full-pattern estimates in
+Proposition~\ref{prop:bad} now use the endpoint values $\ell/2$
+and $\ell$. Both are at distance $\ell/4$ from the crossing
+value $3\ell/4$, which gives the same $cV\ell$ suppression.
+The tail proof uses \eqref{eq:broadup} and gives
+$C_{K_0}\exp(-c\beta_{\rm broad}\theta^2)$ as an upper tail
+at angle $\theta$. The charged proof uses the uniform Hessian
+bound already established.
+
+In Lemma~\ref{lem:jump} the Gaussian coefficient is
+$b_0=\alpha\beta$. The remaining factor on every kinetic link
+is pointwise positive and positive definite by
+Lemma~\ref{lem:moment}. The Lipschitz constant in the rescaled
+coordinates is bounded by $C/(r\sqrt{\alpha\beta})\le C_{K_0}$.
+All arguments from that lemma through the scalar covariance
+bound therefore apply. The dependence on $t$ is continuous,
+and we choose the probability in $(1/3,2/3)$ as in
+Section~\ref{sec:tuning}, with no rationality condition.
+This proves \eqref{eq:main}.
+
+Finally, the coefficient of the trivial representation is the
+Haar integral of the function. By \eqref{eq:broaddown},
+\[
+   \frac{\mu_0(B_u)}{\mu_0(F_\beta)}
+       \ge c u\frac{\beta_{\rm broad}^{-3/2}}{\beta^{-3/2}}
+       = c u K_0^{3/2}\ge c\sqrt{K_0}.
+\]
+Thus even the weighted estimate \eqref{eq:freq} need not control
+this relative coefficient. This proves the last assertion of
+Theorem~\ref{thm:jets} and completes its proof.
+
+\section{What the obstruction tests}
+
+The argument permits either full Euclidean lattice symmetry or
+an unchanged fundamental time transfer before inserting the
+spatial weight. In both versions the conditional field on a
+single link has log density of Hessian size $O(\beta)$. The
+competing local fluctuations occur at angles of order
+$\beta^{-1/2}$ in the sense of \eqref{eq:tails}.
+The estimate at charged vertices coexists with a much slower
+mode fixed by every local gauge rotation and every center twist.
+
+For comparison, define $R_\rho=(1-w_\rho)/(1-w)$ away from
+the identity. In the family \eqref{eq:normalized},
+\[
+     R_\rho(g)=1+\frac{t}{\beta}w(g)(1+w(g))
+                        \sum_{j=0}^{p-1}w(g)^{2j}.
+\]
+The coefficient at the identity by continuity is
+$1+2tp/\beta$. Since $t>\ell/2$, the second derivative of
+$w_\rho$ stays separated from the fundamental value. The last
+term can vary on angles
+of order $p^{-1/2}$. A proof using uniform higher derivatives
+of a fixed representation, or using the exact linear dependence
+of the exponent on $w$ for the fundamental theory, can thus
+have materially stronger information than the bounds in
+Theorem~\ref{thm:smallgap}. The tensor estimate of
+Theorem~\ref{thm:gaussian} is valid for that fixed fundamental
+theory as well. Its effect is to bound transitions between
+already separated empirical constraints. Ruling out separate
+regions of large stationary probability is a different problem.
+
+\begin{thebibliography}{9}
+\bibitem{vES} A. C. D. van Enter and S. B. Shlosman.
+\emph{Provable first-order transitions for nonlinear vector
+and gauge models with continuous symmetries}.
+Commun. Math. Phys. \textbf{255} (2005), 21--32.
+\href{https://doi.org/10.1007/s00220-004-1286-1}{DOI
+10.1007/s00220-004-1286-1}, especially Theorem 5.
+
+\bibitem{BK} M. Biskup and R. Koteck\'y.
+\emph{Forbidden gap argument for phase transitions proved by
+means of chessboard estimates}.
+\href{https://arxiv.org/abs/math-ph/0505011}{arXiv:math-ph/0505011}.
+
+\bibitem{Lu} M. L\"uscher.
+\emph{Construction of a selfadjoint, strictly positive transfer
+matrix for Euclidean lattice gauge theories}.
+Commun. Math. Phys. \textbf{54} (1977), 283--292.
+\href{https://doi.org/10.1007/BF01614090}{DOI 10.1007/BF01614090}.
+
+\bibitem{OS} K. Osterwalder and E. Seiler.
+\emph{Gauge field theories on a lattice}.
+Ann. Phys. \textbf{110} (1978), 440--471.
+\href{https://doi.org/10.1016/0003-4916(78)90039-8}{DOI
+10.1016/0003-4916(78)90039-8}.
+\end{thebibliography}
+\end{document}

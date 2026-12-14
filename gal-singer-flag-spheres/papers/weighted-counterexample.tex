@@ -1,0 +1,396 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=1.13in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{25,61,100}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Infinitely many pieces for a weighted Atiyah kernel}]{hyperref}
+\setlength{\emergencystretch}{1.4em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\op}{op}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\tp}{\varepsilon}
+\title{\bfseries Infinitely many pieces for a weighted Atiyah kernel}
+\author{Anish Gupta}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the right-angled Coxeter group of $K_{4,4}$ we give a single
+positive integral group-ring element whose weighted kernel dimension
+cannot be represented by a locally finite list of rational functions.
+This holds with all generator weights equal. The infinitely many
+changes of formula accumulate at the ordinary group trace. The proof
+uses a comparison principle for free projections and a decomposition
+of a partially defined shift into finite chains with real multiplicities.
+The example distinguishes the piecewise assertion in the algebraic
+weighted Atiyah problem from its pointwise arithmetic consequence.
+\end{abstract}
+
+\section{The element and its dimension}
+
+Write $W$ for the direct product of two free products of four groups
+of order two. Denote the generators of the factors by
+$s_1,\dots,s_4$ and $t_1,\dots,t_4$ respectively. Put
+\[
+ U=s_3s_4,\qquad V=t_3t_4,\qquad
+ A_i=(1-s_i)(V-U^{-1})(t_2-t_1)\quad(i=1,2),\qquad
+ A=A_1^*A_1+A_2^*A_2 .
+\]
+The involution on $\ZZ W$ inverts group elements.
+Use the right-angled Hecke identification of Okun and Scott
+\cite[\S2]{OS}, with every generator having the same weight $q>0$.
+Write $f(q)$ for the von Neumann dimension of the kernel of right
+multiplication by $A$.
+
+\begin{theorem}\label{thm:main}
+For $0<q<1$ put $a=(1-q)/(1+q)$ and $n=\lfloor1/a\rfloor$.
+Then
+\begin{equation}\label{eq:formula}
+ f(q)=a+\big((n+1)a-1\big)(1-na)
+     =a+a^2\{1/a\}\big(1-\{1/a\}\big),
+\end{equation}
+where braces denote fractional part. For $q\ge1$ one has $f(q)=(q-1)/(q+1)$.
+\end{theorem}
+
+In particular $f$ has a different quadratic polynomial in $a$ on
+each of the intervals $1/(n+1)<a<1/n$. No finite list of rational
+functions can give its values on any one-sided neighborhood of $q=1$,
+even with an arbitrary rule for choosing a member of the list.
+Indeed on each open interval at least one member would have to agree
+identically by the finiteness of the zero set of a nonzero rational
+function.
+
+The right-angled weighted Atiyah conjecture of \cite[arXiv version, p.~9]{OS}
+asks for the dimension function of a fixed integral group-ring
+matrix in the form
+\[
+               \sum_{J\ {\rm clique}}\frac{n_J(\mathbf q)}{W_J(\mathbf q)},
+        \qquad  W_J(\mathbf q)=\prod_{j\in J}(1+q_j),
+\]
+with piecewise-constant integer numerators. In this example all
+cliques have size at most two. On the equal-weight line, a fixed
+choice of the integers gives a quadratic in $a$, since
+$(1+q)^{-1}=(1+a)/2$. The theorem rules out both finite and locally
+finite interpretations of the pieces. In fact even locally bounded
+integer numerators are impossible. The quoted formulation does not
+specify a finiteness convention. With arbitrary countably many
+pieces accumulating at an interior point, formula \eqref{eq:formula}
+and the remaining branch have the required arithmetic form on the equal-weight line. The example
+does not refute the assertion of membership in the additive group
+at each individual weight.
+
+\subsection*{Trace and dimension conventions}
+
+For the unnormalized Hecke generator $T_s$, the element
+\[
+           P_s=\frac{1-s}{2}=\frac{q-T_s}{1+q}
+\]
+is an orthogonal projection of trace $p=q/(1+q)$. The four
+projections $P_i=(1-s_i)/2$ are free in the tracial sense. Indeed
+the centered projections are scalar multiples of the $T_{s_i}$,
+and every nonempty alternating word in these letters has zero
+trace by the reduced-word basis. The same holds for
+$Q_i=(1-t_i)/2$. The two families have tensor product law by the
+same basis. We work over $\CC$, which preserves the real dimensions
+in the von Neumann normalization by complexification. We may compute
+the kernel of left multiplication by $A$ since it is self-adjoint
+and the trace involution exchanges the two actions.
+
+In a tracial von Neumann algebra $(M,\tau)$ we use left matrices
+on columns of $L^2(M)$, so the corresponding Hilbert modules are
+right modules. The dimension of the range of a projection is
+$\Tr\otimes\tau$ of that projection, with ordinary matrix trace.
+All subspace sums and images in a dimension calculation are closed
+by taking their closures. We use rank-nullity for bounded module
+maps, which follows from polar decomposition and the equality of
+the traces of the initial and final projections. Thus composition
+on the source side by a map with dense image preserves rank,
+and so does composition on the target side by an injective map.
+These conventions allow the proof to avoid any closed-range
+assumption.
+
+\section{Comparison with finite systems}
+
+We include the elementary comparison used for a single free factor.
+It works for every number of free projections and for arbitrary
+scalar matrix coefficients.
+
+\begin{lemma}\label{lem:free}
+Let $E_1,\dots,E_l$ be free projections in a tracial von Neumann
+algebra, with traces $p_1,\dots,p_l$. The kernel dimension of a
+fixed polynomial matrix in them is at most its kernel dimension
+on any tuple of ordinary projections of the same normalized traces
+on a common $\CC^N$, using dimension divided by $N$.
+\end{lemma}
+\begin{proof}
+We can work in the algebra generated by the free projections,
+since trace-preserving inclusions preserve kernel dimensions by
+spectral calculus. Write $E_{i+}=E_i$ and $E_{i-}=1-E_i$.
+By introducing a variable for each application of a projection
+one reduces to a system
+\begin{equation}\label{eq:constraints}
+              E_{i\tp}B_{i\tp}x=0,\qquad
+                    1\le i\le l,\quad \tp\in\{+,-\},
+\end{equation}
+where the $B_{i\tp}$ are ordinary complex matrices on a common
+finite-dimensional input space. Indeed $y=E_i z$ is equivalent to
+$E_i(y-z)=0$ and $(1-E_i)y=0$. Solve all purely scalar constraints
+first. The auxiliary variables are uniquely determined, so kernel
+dimensions are preserved.
+
+Let $Z$ be the projection on the kernel in \eqref{eq:constraints}.
+For every pair of indices let $L_{i\tp}$ be the smallest scalar
+subspace containing the image of $B_{i\tp}Z$ after tensoring with
+$L^2(M)$. Its projection is the support of the positive scalar matrix
+\[
+         (\mathrm{id}\otimes\tau)(B_{i\tp}ZB_{i\tp}^*).
+\]
+This follows by trace faithfulness applied to scalar linear
+combinations of the rows. Write $Y$ for the scalar space of inputs
+satisfying $B_{i\tp}x\in L_{i\tp}$ for every pair.
+
+We show that the row map in \eqref{eq:constraints} has dense image
+from $Y\otimes L^2(M)$ to
+$\bigoplus_{i,\tp} L_{i\tp}\otimes E_{i\tp}L^2(M)$.
+Let $F$ project onto the orthogonal complement of this image in the
+target, and let $F_{i\tp}$ be its block rows, extended by zero on
+the orthogonal complement of the target.
+
+Adjoin a freely independent centered self-adjoint unitary $h$ by
+a tracial free product. For a fixed $i$, conjugate $E_i$ by
+$e^{ith}$, leaving the other projections and $h$ fixed. These
+substitutions give trace-preserving automorphisms of the enlarged
+algebra. Indeed conjugating one free factor by a unitary in the
+algebra of the remaining factors preserves freeness, as is seen
+by expanding alternating centered words, and the substitution has
+the inverse obtained with $-t$. Write $E_{i\tp}(t), Z(t)$ for the
+images of the corresponding projections. The automorphisms are
+continuous in the trace $L^2$ norm on each fixed element, by
+approximation by polynomials. Since the range of $Z(t)$ lies in
+the extension of $Y$, we have
+\[
+       \sum_{\tp} F_{i\tp}^*
+       \big(E_{i\tp}(t)-E_{i\tp}\big) B_{i\tp} Z(t)=0.
+\]
+Indeed the full perturbed row map kills $Z(t)$, and $F$ annihilates
+the unperturbed row map on $Y$. Divide by $t$ and pass to the
+limit, using operator-norm differentiability of the projections
+$E_{i\tp}(t)$. The constraints and $E_{i\tp}F_{i\tp}=F_{i\tp}$
+give
+\[
+                        \sum_{\tp} F_{i\tp}^*h B_{i\tp}Z=0 .
+\]
+The two summands are orthogonal in trace $L^2$. In fact
+$\tau(hb h c)=\tau(b)\tau(c)$ for $b,c\in M$ by freeness,
+and the entrywise trace of $F_{i+}F_{i-}^*$ is zero by cyclicity
+and $E_{i-}E_{i+}=0$. Taking squared norms therefore gives
+\[
+    \Tr\left(
+      (\mathrm{id}\otimes\tau)(F_{i\tp}F_{i\tp}^*)
+      (\mathrm{id}\otimes\tau)(B_{i\tp} Z B_{i\tp}^*)\right)=0
+\]
+for each sign. The first factor is supported on $L_{i\tp}$ and
+the second has precisely that support. Thus $F_{i\tp}=0$ for all
+$i,\tp$, proving density.
+
+Consequently the free kernel dimension equals
+\[
+             \dim Y-\sum_{i,\tp}\tau(E_{i\tp})\dim L_{i\tp}.
+\]
+In the finite model the same scalar subspaces give a lower bound
+of this value by rank-nullity applied to the restricted row map.
+\end{proof}
+
+\section{Chains of a partial shift}
+
+Until the end of the proof take $p$ rational in $(0,1/2)$, so
+$a=1-2p$. In the first free factor write $P=P_1\vee P_2$,
+the projection on the closed sum of the two ranges. For a
+projection R and a unitary S in a tracial algebra define
+\[
+       D_m(R,S)=\bigcap_{j=0}^{m-1} S^{-j}\im R,\qquad
+       D_0(R,S)=L^2(M).
+\]
+
+\begin{lemma}\label{lem:chains}
+One has $\tau(P)=2p$ and
+\[
+                   d_m:=\dim D_m(P,U)=(1-ma)_+
+                           \qquad (m\ge0).
+\]
+The same formulas hold for $Q=Q_1\vee Q_2$ and $V$ in the
+second factor.
+\end{lemma}
+\begin{proof}
+Take $N$ with $pN$ integral. There is a finite model on $N$
+coordinates as follows. Divide the coordinates into $aN$ blocks
+of sizes differing by at most one. On each block let U be a cyclic
+shift and let the range of P consist of all coordinates except one.
+These retained coordinates have total size $2pN$ and can be divided
+into two disjoint sets of size $pN$ for the ranges of $P_1,P_2$.
+
+To realize U as $s_3s_4$ use the two reflections
+$j\mapsto 1-j$ and $j\mapsto -j$ on each cyclic block of size b.
+For b odd each reflection has negative eigenspace of dimension
+$(b-1)/2$. For b even these dimensions are $b/2$ and $b/2-1$.
+On an even block we can interchange the dimensions while keeping
+the same product by using $j\mapsto 2-j$ and $j\mapsto 1-j$.
+The number of even blocks is even, since the sum of $b-1$ is
+$2pN$. Distribute the two choices equally to give both negative
+eigenspaces total dimension $pN$. This realizes all four prescribed
+projection traces. On a block the intersection for $D_m$ has
+dimension $(b-m)_+$. Since the b's are consecutive or equal,
+their normalized sum gives $(1-ma)_+$.
+
+For the free model, applying Lemma~\ref{lem:free} to the two
+range constraints for a common vector gives
+$\dim(\im P_1\cap\im P_2)=0$. Hence $\tau(P)=2p$, giving the
+lower bound $d_m\ge(1-ma)_+$ by codimension. To obtain the reverse
+bound in spite of the possible nonclosed range sum, use the
+auxiliary system
+\[
+ U^j x=y_{j1}+y_{j2},\qquad P_i y_{ji}=y_{ji}
+                  \quad(0\le j<m,\ i=1,2).
+\]
+Its kernel dimension is $d_m$. In detail, after imposing the
+constraints on the y's, their output has dense range in the
+direct sum of m copies of $\im P$ and has dimension $2mp$.
+The remaining rank is the rank of
+$x\mapsto ((1-P)U^j x)_{0\le j<m}$, equal to $1-d_m$.
+Subtract these ranks from the input dimension $1+2mp$.
+The same computation holds in the finite model. The upper bound
+now follows from Lemma~\ref{lem:free}.
+\end{proof}
+
+Abbreviate $D_m=D_m(P,U)$. These spaces vanish for large m. Put
+\[
+       W_m=D_{m-1}\ominus\overline{D_m+UD_m},\qquad
+       c_m=d_{m-1}-2d_m+d_{m+1}\qquad(m\ge1).
+\]
+Since $D_m\cap UD_m=UD_{m+1}$, the dimension of $W_m$ is $c_m$.
+Write $w_m$ for its projection. Consider the two bounded maps
+\[
+ \begin{aligned}
+ B:\ \bigoplus_m\bigoplus_{j=0}^{m-1} W_m &\longrightarrow L^2(M),
+       & (\xi_{mj})&\longmapsto\sum_{m,j}U^j\xi_{mj},\\
+ B_P:\ \bigoplus_m\bigoplus_{j=0}^{m-2} W_m &\longrightarrow\im P,
+       & (\xi_{mj})&\longmapsto\sum_{m,j}U^j\xi_{mj}.
+ \end{aligned}
+\]
+Both have dense image. Indeed downward induction gives that $D_l$
+is spanned after closure by $U^j W_m$ with
+$0\le j\le m-1-l$, using the definition of $W_{l+1}$.
+Moreover $\sum_m m c_m=d_0$ and
+$\sum_m(m-1)c_m=d_1$ by telescoping. Thus both maps are also
+injective. This is a decomposition into chains in the sense of
+dimension, without a bounded inverse requirement.
+
+\section{The tensor product calculation}
+
+Write M and N for the first and second factor algebras. Identify
+the ambient algebra with $N\bar\otimes M^{\op}$ by applying inversion
+on the group basis in the first factor. This anti-isomorphism is
+trace preserving, since the Hecke trace is unchanged by reversing
+words in the real self-adjoint generators. On the corresponding
+$L^2$ space write
+\[
+                   b x c=(b\otimes c^{\op})x
+                             \quad(b\in N,\ c\in M).
+\]
+These are bounded maps commuting with the right module action.
+The notation satisfies $(xc)c'=x(cc')$.
+
+Left multiplication by $A_i$ sends $x$ to
+\[
+                4 (V y-y U)P_i,\qquad y=(Q_1-Q_2)x .
+\]
+Indeed $t_2-t_1=2(Q_1-Q_2)$ and the factor $U^{-1}$ in the
+definition becomes right action by U. The kernel of A is the
+common kernel for $i=1,2$. The image of $Q_1-Q_2$ is dense in
+the Q range, since its kernel consists of the common zero space
+of $Q_1,Q_2$ by their zero intersection. Also a vector annihilated
+on the right by $P_1$ and $P_2$ is annihilated by P. Consequently
+\begin{equation}\label{eq:F}
+ f(q)=1-\tau(Q)+\dim\ker F,\qquad
+             F:\{y:Qy=y\}\longrightarrow\{z:zP=z\},\qquad
+             F(y)=(Vy-yU)P .
+\end{equation}
+For example this follows by composing F on its source with the
+dense map $Q_1-Q_2$ and on its target with the injective map
+$z\mapsto(zP_1,zP_2)$, then using rank-nullity.
+
+Change coordinates in the source by the map
+\[
+                  y\longmapsto (yU^j w_m)_{m,\ 0\le j<m}.
+\]
+It maps into the direct sum of the spaces
+$\{x:Qx=x=xw_m\}$ and is injective with dense image. This is
+the transpose of B over the opposite algebra, tensored with the
+Q range. To verify the assertion, the products of the row matrix
+of B with its adjoint in both orders have full supports on the
+target and source, by the density and injectivity proved above.
+Passing to opposite transposes interchanges these two support
+statements. Tensoring with Q preserves them on the stated spaces.
+Use the corresponding change of coordinates in the target of F
+by $z\mapsto(zU^j w_m)_{m,\ 0\le j<m-1}$, with $B_P$ and no
+Q condition. These changes give a commuting square with the new
+map
+\[
+                 (x_{mj})_{m,j}\longmapsto
+                   (Vx_{mj}-x_{m,j+1})_{m,\ 0\le j<m-1}.
+\]
+Here $P U^j w_m=U^j w_m$ for the indicated output indices.
+Since both vertical maps are injective with dense image, the
+horizontal ranks agree, as do the kernel dimensions.
+
+For each m, a kernel vector now has $x_{mj}=V^j x_{m0}$ with
+$x_{m0}$ in the product of the projections onto $D_m(Q,V)$
+on the left and $W_m$ on the right. This gives dimension $d_m c_m$
+by the product trace. Hence
+\[
+                         f(q)=a+\sum_{m\ge1} c_m d_m .
+\]
+Only $m=n,n+1$ can have $c_m\ne0$, and $d_{n+1}=0$. Substituting
+$c_n=(n+1)a-1$ and $d_n=1-na$ proves \eqref{eq:formula} for
+rational p.
+
+For rational $p>1/2$, apply Lemma~\ref{lem:chains} to the
+complementary projections, which are free of trace $1-p$. Flipping
+both generators in either shift preserves the shift. In particular
+$P=1$ and the closure of the range of $Q_1-Q_2$ is now
+$Q'=(1-Q_1)\vee(1-Q_2)$, of trace $2(1-p)$. The equation on that
+range is $Vy=yU$. It implies $V^j y=yU^j$ for every $j\ge0$.
+Thus $y$ lies in the left ranges corresponding to $D_m(Q',V)$ for
+all m, so $y=0$ by the same lemma. This gives
+$f(q)=1-2(1-p)=(q-1)/(q+1)$.
+
+Finally the kernel dimension is continuous in p. To see this, take
+one diffuse abelian tracial algebra per generator, use interval
+projections of length p, form the free product in each family and
+then the tensor product of the two families. This realizes every
+required law in one finite tracial algebra. Each projection changes
+by rank $|p-p'|$, and telescoping the fixed polynomial A gives
+a rank change bounded by a constant times $|p-p'|$. Kernel dimensions
+differ by at most this rank. The expression in \eqref{eq:formula}
+is continuous at the interval endpoints and tends to zero as
+$q\to1$ from below. This completes the proof of
+Theorem~\ref{thm:main}.
+
+\begin{thebibliography}{9}
+\bibitem{OS} B. Okun and R. Scott,
+\emph{The Atiyah conjecture for the Hecke algebra of the infinite
+dihedral group}, Groups Geom. Dyn. \textbf{8} (2014),
+1161--1194. \href{https://arxiv.org/abs/1202.6285}{arXiv:1202.6285}.
+\end{thebibliography}
+\end{document}
+

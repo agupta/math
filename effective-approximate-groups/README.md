@@ -2,11 +2,11 @@
 
 Anish Gupta
 
-[Paper (PDF)](effective-approximate-groups.pdf) · [LaTeX](paper/main.tex) · [References](paper/refs.bib) · [Lean 4](lean/) · [Zenodo](https://doi.org/10.5281/zenodo.25110210)
+[Paper (PDF)](effective-approximate-groups.pdf) · [LaTeX](paper/main.tex) · [References](paper/refs.bib) · [Lean 4](lean/) · [Zenodo](https://doi.org/10.5281/zenodo.25217882)
 
 This repository contains an elementary proof of a quasipolynomial [Breuillard–Green–Tao local structure theorem](https://doi.org/10.1007/s10240-012-0043-9) in $A^4$ (avoiding ultraproducts and the Gleason–Yamabe theorem), together with sharp factorial obstructions showing that polynomial bounds fail in general, and an unconditional Lean 4 formalization over pure Mathlib.
 
-The `v2.0.0` manuscript ([effective-approximate-groups.pdf](effective-approximate-groups.pdf)) supersedes the singly exponential `v1` proof. A companion repository ([gromov-growth-gap](https://github.com/agupta/gromov-growth-gap)) develops one-radius log-squared and stretched-exponential growth gaps separately. (The earlier `v1.3.0` tag and Zenodo record preserve the nilpotent Marton formalization.)
+The `v2.0.0` manuscript ([effective-approximate-groups.pdf](effective-approximate-groups.pdf)) supersedes the singly exponential `v1` proof. A companion repository ([gromov-growth-gap](../gromov-growth-gap/)) develops one-radius log-squared and stretched-exponential growth gaps separately. (The earlier `v1.3.0` tag and Zenodo record preserve the nilpotent Marton formalization.)
 
 ## Results
 
@@ -55,7 +55,7 @@ The proof strategies, the manuscript and the Lean 4 code in this repository were
   author = {Gupta, Anish},
   title  = {Quasipolynomial structure of approximate groups},
   year   = {2026},
-  doi    = {10.5281/zenodo.25110210},
+  doi    = {10.5281/zenodo.25217882},
   url    = {https://github.com/agupta/effective-approximate-groups}
 }
 ```

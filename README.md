@@ -26,9 +26,8 @@ The four [recurrence manuscripts](polynomial-szemeredi/papers/2026-12-15/) are A
 | [Tuza’s conjecture for maximum degree seven](tuza-maximum-degree-seven/) | [bf8415fa](https://github.com/agupta/tuza-maximum-degree-seven/tree/bf8415fac44f4eeed6c0f7a2273b843d689b065e) |
 | [Uniform forests of complete graphs](uniform-forests-complete-graphs/) | [59438763](https://github.com/agupta/uniform-forests-complete-graphs/tree/59438763dede8393762731990c0d7a6b4ad348fd) |
 | [Random minimum spanning trees](random-mst-correlations/) | [01d926a8](https://github.com/agupta/random-mst-correlations/tree/01d926a80afe4a05446ae1196e7bf8a7709fde6d) |
-| [Bounded prime gaps (exploratory, target 236 remains open in this project)](prime-gap-236-ultra/) | [e4752de1](https://github.com/agupta/prime-gap-236-ultra/tree/e4752de1ced459ab0dee87f42b7bea6d0445c6b5) |
 
-Run project commands from the linked directory. Original tags and releases remain in the source repositories. Each imported project retains its own licensing terms. The prime-gap snapshot carries no new license.
+Run project commands from the linked directory. Original tags and releases remain in the source repositories. Each imported project retains its own licensing terms.
 
 ## December 14, 2026 · Archived collection
 

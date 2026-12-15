@@ -68,7 +68,7 @@ The proof strategy, the manuscript, the computational verification scripts and t
   title  = {Pointed chambers, Speyer's polynomial and the tropical $f$-vector conjecture},
   year   = {2026},
   doi    = {10.5281/zenodo.25133033},
-  url    = {https://github.com/agupta/speyer-g-positivity}
+  url    = {https://github.com/agupta/math/tree/main/speyer-g-positivity}
 }
 ```
 

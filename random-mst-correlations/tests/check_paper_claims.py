@@ -599,7 +599,7 @@ def block6_manuscript_sync() -> None:
         "Theorem C crossing": "first exceeding\n$8$ at $t=84$",
         "degree-weight identity": r"\frac{10(n-1)}n-4\,\E[L_n]",
         "harmonic bound": r"H_n-1",
-        "public data location": r"https://github.com/agupta/random-mst-correlations",
+        "public data location": r"https://github.com/agupta/math/tree/main/random-mst-correlations",
     }
     for label, literal in computed_literals.items():
         check(literal in tex, f"manuscript source drift: {label}")

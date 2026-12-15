@@ -1,0 +1,4 @@
+67cb57cde1a87bebed2e8ab07200b7200ca9cac55ff59002b94266add8c2fb64  README.txt
+ee47c59ae52e45a452f6788912a7415a6cbbf85b503ea9c8dd6b518a3fe7a598  gold-partition-conjecture-1.0.1.pdf
+93e9ba3ab988e6c7727f0619102ed4e81617205e919018fffa53a4b05f1ef1af  gold-partition-conjecture-1.0.1-source.tar.gz
+db18a9fa43d0b336aae207eb8f7bfc368e15a731fe937503ee6b41c378544279  gold-partition-conjecture-1.0.1-data.tar.gz

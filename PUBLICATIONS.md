@@ -37,8 +37,8 @@ Each row gives the manuscript, the directory with its source and code, and its a
 | :--- | :--- | :--- | :--- | :--- |
 | One-radius log-squared growth gap for finitely generated groups; stretched-exponential gaps under additional hypotheses | [PDF](gromov-growth-gap/gromov-growth-gap.pdf) · [LaTeX](gromov-growth-gap/paper/main.tex) | [Lean 4](gromov-growth-gap/lean/), formalized | Unconditional | [10.5281/zenodo.25223354](https://doi.org/10.5281/zenodo.25223354) (concept [25223353](https://doi.org/10.5281/zenodo.25223353)) |
 | Quasipolynomial structure of approximate groups (v2.0.0) | [PDF](effective-approximate-groups/effective-approximate-groups.pdf) · [LaTeX](effective-approximate-groups/paper/main.tex) | [Lean 4](effective-approximate-groups/lean/), formalized | Unconditional | [10.5281/zenodo.25217882](https://doi.org/10.5281/zenodo.25217882) (concept [25110209](https://doi.org/10.5281/zenodo.25110209)) |
-| Effective local structure theorem (v1.3.0), with a one-scale stretched growth gap and nilpotent Marton in Lean 4 | [Original repository releases](https://github.com/agupta/effective-approximate-groups/releases) | Lean 4 (v4.28.0), formalized for the results listed in the record | Manuscript superseded by v2.0.0 | [10.5281/zenodo.25137559](https://doi.org/10.5281/zenodo.25137559) |
-| Elementary effective local structure theorem with singly exponential bounds (v1.0.0) | [Original repository](https://github.com/agupta/effective-approximate-groups) | Lean 4: qualitative BGT Theorem 2.10 only, not the explicit bounds | Superseded by v2.0.0 | [10.5281/zenodo.25110210](https://doi.org/10.5281/zenodo.25110210) |
+| Effective local structure theorem (v1.3.0), with a one-scale stretched growth gap and nilpotent Marton in Lean 4 | [v1.3.0 release files](releases/effective-approximate-groups/v1.3.0/) | Lean 4 (v4.28.0), formalized for the results listed in the record | Manuscript superseded by v2.0.0 | [10.5281/zenodo.25137559](https://doi.org/10.5281/zenodo.25137559) |
+| Elementary effective local structure theorem with singly exponential bounds (v1.0.0) | [v1.0.0 release files](releases/effective-approximate-groups/v1.0.0/) | Lean 4: qualitative BGT Theorem 2.10 only, not the explicit bounds | Superseded by v2.0.0 | [10.5281/zenodo.25110210](https://doi.org/10.5281/zenodo.25110210) |
 
 ### Additive combinatorics and ergodic theory
 
@@ -81,23 +81,24 @@ Zenodo record [10.5281/zenodo.25208411](https://doi.org/10.5281/zenodo.25208411)
 
 The Lean 4 suites in that collection use `leanprover/lean4:v4.28.0` with Mathlib `v4.28.0` and `warningAsError = true`. They contain no `sorry`, `admit` or custom `axiom`. External theorems enter as explicit hypothesis structures (`Interfaces.lean`) or are documented as unformalized.
 
-## Original repositories
+## Imported projects
 
-These projects were developed in standalone repositories. Those repositories keep their commit history, tags and releases, and now point here.
+These projects were developed in standalone repositories. The table records the original Git commits used for the import and links to the archived release files.
 
-| Project | Snapshot imported |
-| --- | --- |
-| [Quasipolynomial structure of approximate groups](effective-approximate-groups/) | [9bd0b9c3](https://github.com/agupta/effective-approximate-groups/tree/9bd0b9c3c6b8d57fdb0c41245e0a76aa0a320671) |
-| [Speyer positivity and tropical face numbers](speyer-g-positivity/) | [ff86d9d1](https://github.com/agupta/speyer-g-positivity/tree/ff86d9d143c4331cc13af0acbfe1a3448f15efbf) |
-| [Gold Partition and poset balance](gold-partition-conjecture/) | [dd1d4461](https://github.com/agupta/gold-partition-conjecture/tree/dd1d44610be8cc2576cfeac333e45267ff349cda) |
-| [Tuza's conjecture for maximum degree seven](tuza-maximum-degree-seven/) | [bf8415fa](https://github.com/agupta/tuza-maximum-degree-seven/tree/bf8415fac44f4eeed6c0f7a2273b843d689b065e) |
-| [Uniform forests of complete graphs](uniform-forests-complete-graphs/) | [59438763](https://github.com/agupta/uniform-forests-complete-graphs/tree/59438763dede8393762731990c0d7a6b4ad348fd) |
-| [Random minimum spanning trees](random-mst-correlations/) | [01d926a8](https://github.com/agupta/random-mst-correlations/tree/01d926a80afe4a05446ae1196e7bf8a7709fde6d) |
+| Project | Original commit | Release files |
+| --- | --- | --- |
+| [Quasipolynomial structure of approximate groups](effective-approximate-groups/) | `9bd0b9c3c6b8d57fdb0c41245e0a76aa0a320671` | [Archive](releases/effective-approximate-groups/) |
+| [Speyer positivity and tropical face numbers](speyer-g-positivity/) | `ff86d9d143c4331cc13af0acbfe1a3448f15efbf` | [Archive](releases/speyer-g-positivity/) |
+| [Gold Partition and poset balance](gold-partition-conjecture/) | `dd1d44610be8cc2576cfeac333e45267ff349cda` | [Archive](releases/gold-partition-conjecture/) |
+| [Tuza's conjecture for maximum degree seven](tuza-maximum-degree-seven/) | `bf8415fac44f4eeed6c0f7a2273b843d689b065e` | [Archive](releases/tuza-maximum-degree-seven/) |
+| [Uniform forests of complete graphs](uniform-forests-complete-graphs/) | `59438763dede8393762731990c0d7a6b4ad348fd` | [Archive](releases/uniform-forests-complete-graphs/) |
+| [Random minimum spanning trees](random-mst-correlations/) | `01d926a80afe4a05446ae1196e7bf8a7709fde6d` | [Archive](releases/random-mst-correlations/) |
 
 Each imported project keeps its own license terms.
 
 ## Releases and checksums
 
+- [Standalone release archive](releases/) contains the original downloads and their SHA-256 checksums.
 - [v2026.12.15.1](https://github.com/agupta/math/releases/tag/v2026.12.15.1): current snapshot, with the Zenodo upload packages for the five preprints of 15 December.
 - [v2026.12.15](https://github.com/agupta/math/releases/tag/v2026.12.15): first public release of those preprints.
 - [`CHECKSUMS.sha256`](CHECKSUMS.sha256) lists the 42 files archived in [10.5281/zenodo.25208411](https://doi.org/10.5281/zenodo.25208411). [`CHECKSUMS-2026-12-15.sha256`](CHECKSUMS-2026-12-15.sha256) lists the growth-gap project and the four 15 December recurrence manuscripts.

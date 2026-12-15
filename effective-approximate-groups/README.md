@@ -56,7 +56,7 @@ The proof strategies, the manuscript and the Lean 4 code in this repository were
   title  = {Quasipolynomial structure of approximate groups},
   year   = {2026},
   doi    = {10.5281/zenodo.25217882},
-  url    = {https://github.com/agupta/effective-approximate-groups}
+  url    = {https://github.com/agupta/math/tree/main/effective-approximate-groups}
 }
 ```
 

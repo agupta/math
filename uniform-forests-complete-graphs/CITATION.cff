@@ -8,7 +8,7 @@ authors:
     given-names: Anish
     email: ag2269@cantab.ac.uk
     orcid: "https://orcid.org/0009-0008-8137-7729"
-repository-code: "https://github.com/agupta/uniform-forests-complete-graphs"
+repository-code: "https://github.com/agupta/math/tree/main/uniform-forests-complete-graphs"
 license: MIT
 identifiers:
   - type: doi

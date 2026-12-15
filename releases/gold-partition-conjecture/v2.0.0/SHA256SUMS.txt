@@ -1,0 +1,5 @@
+2d475ce1b57ca9a78f9c42cae26c6cf8bde1b28a5a6624cdabd16827b038271b  README.txt
+10329de042de19bcbad593f9b8b899192e8c6641c2d7eaef5cbfd1f966de16af  gold-partition-conjecture-2.0.0.pdf
+2e8538aa65efc924513ba9d1b2986bfb0679062e6ff053085a2db2d366ea7bb3  gold-partition-conjecture-2.0.0-source.tar.gz
+3e94998fb057d1dc2da47ed9d95299b3483af0a591b60820c85c7386902f2175  gold-partition-conjecture-2.0.0-gpc-data.tar.gz
+05dcfe2d9987f3d1292a22b31d9bc2e609daeab3be76b6a97715a31b5b1bcbbb  gold-partition-conjecture-2.0.0-census-data.tar.gz

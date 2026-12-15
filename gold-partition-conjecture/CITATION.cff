@@ -19,7 +19,7 @@ authors:
     given-names: Anish
     email: ag2269@cantab.ac.uk
     orcid: "https://orcid.org/0009-0008-8137-7729"
-repository-code: "https://github.com/agupta/gold-partition-conjecture"
+repository-code: "https://github.com/agupta/math/tree/main/gold-partition-conjecture"
 license: MIT
 preferred-citation:
   type: article

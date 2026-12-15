@@ -1,0 +1,3 @@
+4fa82d23a5f6b50d1dcd6b1c42d6078f5e9063def5900d5fa31e41d24b69eff2  tuza-maximum-degree-seven-v1.pdf
+636270d15e4cfc0620739dc50ed1f7e24ab452bfca8370a8e314bff931cc2314  tuza-maximum-degree-seven-v1-source.zip
+c51ad4aded53ca0ef7b20536a4008345d0f6f84e453441433e105d290319375f  B_codegree4_certificates.json

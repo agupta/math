@@ -1,4 +1,14 @@
-See also the [December 15 preprints](papers/2026-12-15/). Sampling and Anchored are conditional on a directional inverse estimate. The verification notes below concern the earlier collection.
+## December 15, 2026 preprints
+
+| Manuscript | Status | Zenodo |
+| :--- | :--- | :--- |
+| *A trace bound for polynomial triples and quantitative joint intersectivity* ([PDF](papers/2026-12-15/triples.pdf), [TeX](papers/2026-12-15/triples.tex)) | Unconditional. It does not use the directional inverse theorem. | [10.5281/zenodo.25223432](https://doi.org/10.5281/zenodo.25223432) |
+| *Directions at different scales and quantitative polynomial recurrence*, revised ([PDF](papers/2026-12-15/directions.pdf), [TeX](papers/2026-12-15/directions.tex)) | Unconditional. Revises [`papers/directions.pdf`](papers/directions.pdf) from [10.5281/zenodo.25208411](https://doi.org/10.5281/zenodo.25208411). | [10.5281/zenodo.25223436](https://doi.org/10.5281/zenodo.25223436) |
+| *Sampling a corner at polynomial times* ([PDF](papers/2026-12-15/sampling.pdf), [TeX](papers/2026-12-15/sampling.tex)) | **Conditional** on a directional inverse estimate. | [10.5281/zenodo.25223438](https://doi.org/10.5281/zenodo.25223438) |
+| *Resampling polynomial correlations of commuting transformations* ([PDF](papers/2026-12-15/anchored.pdf), [TeX](papers/2026-12-15/anchored.tex)) | **Conditional** on a weak directional inverse estimate. | [10.5281/zenodo.25223504](https://doi.org/10.5281/zenodo.25223504) |
+
+These four manuscripts are informal: they are not formalized in Lean, and the earlier Lean suite does not cover them. They were developed with substantial assistance from OpenAI Codex and have not undergone independent peer review. The verification notes below concern the 14 December collection.
+
 
 # Quantitative Polynomial Szemerédi Theorem and Polarized Complexity
 

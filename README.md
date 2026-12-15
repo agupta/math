@@ -1,123 +1,113 @@
-# Mathematics Preprints and Lean 4 Formalizations
+# Mathematics preprints and formalizations
 
-**Author:** Anish Gupta (Independent researcher, New York, NY, USA)  
-**ORCID:** [`0009-0008-8137-7729`](https://orcid.org/0009-0008-8137-7729)  
-**Contact:** `ag2269@cantab.ac.uk`  
+**Anish Gupta** · Independent researcher · ORCID [0009-0008-8137-7729](https://orcid.org/0009-0008-8137-7729) · `ag2269@cantab.ac.uk`
 
-## December 15, 2026 · New and revised preprints
+This repository collects my preprints, LaTeX sources, Lean 4 formalizations and verification code. Each subdirectory is self-contained; run project commands from inside it. Every manuscript listed has a public timestamp (Zenodo DOI or arXiv identifier) given below.
 
-| Manuscript | Scope |
-| --- | --- |
-| [One-radius growth gaps](gromov-growth-gap/gromov-growth-gap.pdf) · [proofs](gromov-growth-gap/) | Log-squared gap for general groups and stretched-exponential gaps under additional hypotheses. Lean 4.36.0. |
-| [A trace bound for polynomial triples](polynomial-szemeredi/papers/2026-12-15/triples.pdf) | Quantitative joint intersectivity for triples. |
-| [Directions at different scales](polynomial-szemeredi/papers/2026-12-15/directions.pdf) | Revised version. [Earlier archived text](polynomial-szemeredi/papers/directions.pdf). |
-| [Sampling a corner at polynomial times](polynomial-szemeredi/papers/2026-12-15/sampling.pdf) | **Conditional** on a directional inverse estimate. |
-| [Resampling polynomial correlations](polynomial-szemeredi/papers/2026-12-15/anchored.pdf) | **Conditional** on a directional inverse estimate. |
+**Status.** None of these manuscripts has undergone peer review. They were developed with substantial assistance from AI systems; each project README states the extent. Formalization status is reported per result. "Formalized" means the stated theorems are checked by the Lean 4 kernel using only the standard axioms (`propext`, `Classical.choice`, `Quot.sound`). "Partially formalized" means that only the listed components are checked, or that external results enter as explicit hypotheses. "Conditional" means the main conclusions assume a statement that the manuscript does not prove.
 
-The four [recurrence manuscripts](polynomial-szemeredi/papers/2026-12-15/) are AI-assisted preprints undergoing review. The earlier Lean suite does not certify them.
+## Newest preprints (15 December 2026)
 
-## Research projects
+| Manuscript | Directory | Zenodo | Status |
+| :--- | :--- | :--- | :--- |
+| *Log-squared and stretched-exponential one-radius growth gaps for finitely generated groups* ([PDF](gromov-growth-gap/gromov-growth-gap.pdf)) | [`gromov-growth-gap/`](gromov-growth-gap/) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25223354.svg)](https://doi.org/10.5281/zenodo.25223354) | Unconditional. Formalized in Lean 4 (v4.36.0): 343 modules, 4,926 audited declarations. |
+| *A trace bound for polynomial triples and quantitative joint intersectivity* ([PDF](polynomial-szemeredi/papers/2026-12-15/triples.pdf)) | [`polynomial-szemeredi/`](polynomial-szemeredi/) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25223432.svg)](https://doi.org/10.5281/zenodo.25223432) | Unconditional. Informal. |
+| *Directions at different scales and quantitative polynomial recurrence* (revised, [PDF](polynomial-szemeredi/papers/2026-12-15/directions.pdf)) | [`polynomial-szemeredi/`](polynomial-szemeredi/) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25223436.svg)](https://doi.org/10.5281/zenodo.25223436) | Unconditional. Informal. Revises the version in [10.5281/zenodo.25208411](https://doi.org/10.5281/zenodo.25208411). |
+| *Sampling a corner at polynomial times* ([PDF](polynomial-szemeredi/papers/2026-12-15/sampling.pdf)) | [`polynomial-szemeredi/`](polynomial-szemeredi/) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25223438.svg)](https://doi.org/10.5281/zenodo.25223438) | **Conditional** on a directional inverse estimate. Informal. |
+| *Resampling polynomial correlations of commuting transformations* ([PDF](polynomial-szemeredi/papers/2026-12-15/anchored.pdf)) | [`polynomial-szemeredi/`](polynomial-szemeredi/) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25223504.svg)](https://doi.org/10.5281/zenodo.25223504) | **Conditional** on a weak directional inverse estimate. Informal. |
 
-| Project | Original snapshot |
+The growth-gap theorem for arbitrary finitely generated groups is at the log-squared threshold. The stretched-exponential gaps apply to groups whose finitely generated perfect normal subgroups are finite, which includes residually soluble groups, and to groups separated by finite quotients with simple sections of bounded order. The gaps are not proved for arbitrary residually finite groups.
+
+## Results by subject
+
+Each row gives the manuscript, the directory with its source and code, and its archival record. For Zenodo, the version DOI identifies the exact deposit, and the concept DOI resolves to the latest version.
+
+### Group theory: growth and approximate groups
+
+| Result | Manuscript and source | Formalization | Status | Archive |
+| :--- | :--- | :--- | :--- | :--- |
+| One-radius log-squared growth gap for finitely generated groups; stretched-exponential gaps under additional hypotheses | [PDF](gromov-growth-gap/gromov-growth-gap.pdf) · [LaTeX](gromov-growth-gap/paper/main.tex) | [Lean 4](gromov-growth-gap/lean/), formalized | Unconditional | [10.5281/zenodo.25223354](https://doi.org/10.5281/zenodo.25223354) (concept [25223353](https://doi.org/10.5281/zenodo.25223353)) |
+| Quasipolynomial structure of approximate groups (v2.0.0) | [PDF](effective-approximate-groups/effective-approximate-groups.pdf) · [LaTeX](effective-approximate-groups/paper/main.tex) | [Lean 4](effective-approximate-groups/lean/), formalized | Unconditional | [10.5281/zenodo.25217882](https://doi.org/10.5281/zenodo.25217882) (concept [25110209](https://doi.org/10.5281/zenodo.25110209)) |
+| Effective local structure theorem (v1.3.0), with a one-scale stretched growth gap and nilpotent Marton in Lean 4 | [Original repository releases](https://github.com/agupta/effective-approximate-groups/releases) | Lean 4 (v4.28.0), formalized for the results listed in the record | Manuscript superseded by v2.0.0 | [10.5281/zenodo.25137559](https://doi.org/10.5281/zenodo.25137559) |
+| Elementary effective local structure theorem with singly exponential bounds (v1.0.0) | [Original repository](https://github.com/agupta/effective-approximate-groups) | Lean 4: qualitative BGT Theorem 2.10 only, not the explicit bounds | Superseded by v2.0.0 | [10.5281/zenodo.25110210](https://doi.org/10.5281/zenodo.25110210) |
+
+### Additive combinatorics and ergodic theory
+
+| Result | Manuscript and source | Formalization | Status | Archive |
+| :--- | :--- | :--- | :--- | :--- |
+| Trace bound for polynomial triples; quantitative joint intersectivity for all jointly intersective triples | [PDF](polynomial-szemeredi/papers/2026-12-15/triples.pdf) · [LaTeX](polynomial-szemeredi/papers/2026-12-15/triples.tex) | Informal | Unconditional; does not use the directional inverse theorem | [10.5281/zenodo.25223432](https://doi.org/10.5281/zenodo.25223432) (concept [25223431](https://doi.org/10.5281/zenodo.25223431)) |
+| Quantitative polynomial recurrence for jointly intersective vector polynomials with full differences (revised) | [PDF](polynomial-szemeredi/papers/2026-12-15/directions.pdf) · [LaTeX](polynomial-szemeredi/papers/2026-12-15/directions.tex) | Informal | Unconditional | [10.5281/zenodo.25223436](https://doi.org/10.5281/zenodo.25223436) (concept [25223435](https://doi.org/10.5281/zenodo.25223435)) |
+| Linear templates for polynomial recurrence | [PDF](polynomial-szemeredi/papers/templates.pdf) · [LaTeX](polynomial-szemeredi/papers/templates.tex) | [Lean 4](polynomial-szemeredi/lean/), partially formalized (selected algebraic steps) | Unconditional | [10.5281/zenodo.25208246](https://doi.org/10.5281/zenodo.25208246) |
+| Polarization and true complexity of polynomial progressions | [PDF](polynomial-szemeredi/papers/polarized.pdf) · [LaTeX](polynomial-szemeredi/papers/polarized.tex) | [Lean 4](polynomial-szemeredi/lean/), partially formalized (signed-table identities) | Unconditional | [10.5281/zenodo.25208353](https://doi.org/10.5281/zenodo.25208353) |
+| Polynomial sampling of multiple correlations of commuting transformations | [PDF](polynomial-szemeredi/papers/2026-12-15/sampling.pdf) · [LaTeX](polynomial-szemeredi/papers/2026-12-15/sampling.tex) | Informal | **Conditional** on a directional inverse estimate | [10.5281/zenodo.25223438](https://doi.org/10.5281/zenodo.25223438) (concept [25223437](https://doi.org/10.5281/zenodo.25223437)) |
+| Resampling polynomial correlations along arbitrary polynomial shifts | [PDF](polynomial-szemeredi/papers/2026-12-15/anchored.pdf) · [LaTeX](polynomial-szemeredi/papers/2026-12-15/anchored.tex) | Informal | **Conditional** on a weak directional inverse estimate | [10.5281/zenodo.25223504](https://doi.org/10.5281/zenodo.25223504) (concept [25223503](https://doi.org/10.5281/zenodo.25223503)) |
+| Five further manuscripts on complexity gaps, projected averages and mixed progressions (`gaps`, `steps`, `quotients`, `lifting`, `fibers`) | [`polynomial-szemeredi/papers/`](polynomial-szemeredi/papers/) | `gaps`: partially formalized; others informal | See [project README](polynomial-szemeredi/) | Collection [10.5281/zenodo.25208411](https://doi.org/10.5281/zenodo.25208411) |
+
+### Algebraic and geometric combinatorics
+
+| Result | Manuscript and source | Formalization | Status | Archive |
+| :--- | :--- | :--- | :--- | :--- |
+| Speyer's $g$-positivity conjecture and the tropical $f$-vector conjecture | [PDF](speyer-g-positivity/speyer-g-positivity.pdf) · [LaTeX](speyer-g-positivity/paper/main.tex) | [Lean 4](speyer-g-positivity/lean/), partially formalized (three classical inputs as explicit hypotheses) | Unconditional on paper | [10.5281/zenodo.25133033](https://doi.org/10.5281/zenodo.25133033) (concept [25133032](https://doi.org/10.5281/zenodo.25133032)) |
+| Gal's conjecture, Charney–Davis and Singer vanishing for flag $\mathbb{F}_2$-homology spheres (`tate-gal-cochains`) | [PDF](gal-singer-flag-spheres/papers/tate-gal-cochains.pdf) · [LaTeX](gal-singer-flag-spheres/papers/tate-gal-cochains.tex) | [Lean 4](gal-singer-flag-spheres/lean/), partially formalized (algebraic cores) | Unconditional | [10.5281/zenodo.25208164](https://doi.org/10.5281/zenodo.25208164) |
+| Seven further manuscripts on γ-positivity, Hughes-free division rings and weighted Atiyah/Singer problems | [`gal-singer-flag-spheres/papers/`](gal-singer-flag-spheres/papers/) | See [project README](gal-singer-flag-spheres/) | See project README | Collection [10.5281/zenodo.25208411](https://doi.org/10.5281/zenodo.25208411) |
+
+### Combinatorics and probability
+
+| Result | Manuscript and source | Verification | Status | Archive |
+| :--- | :--- | :--- | :--- | :--- |
+| Balance constants, majority cycles and the Gold Partition Conjecture through fourteen elements | [Directory](gold-partition-conjecture/) · [arXiv:2607.23926](https://arxiv.org/abs/2607.23926) | Exhaustive exact computation | Computer-assisted | Concept [10.5281/zenodo.21576029](https://doi.org/10.5281/zenodo.21576029); Release 2 [21696940](https://doi.org/10.5281/zenodo.21696940); Release 2.1 [21865430](https://doi.org/10.5281/zenodo.21865430) |
+| Tuza's conjecture for graphs of maximum degree at most seven | [Directory](tuza-maximum-degree-seven/) · [arXiv:2608.06538](https://arxiv.org/abs/2608.06538) | 1,144 machine-checked local certificates | Computer-assisted | arXiv only ([10.48550/arXiv.2608.06538](https://doi.org/10.48550/arXiv.2608.06538)) |
+| Pairwise negative correlation in the uniform random forest of $K_n$ | [Directory](uniform-forests-complete-graphs/) | Exact and analytic finite checks | Computer-assisted | [10.5281/zenodo.21833802](https://doi.org/10.5281/zenodo.21833802) (concept [21833801](https://doi.org/10.5281/zenodo.21833801)) |
+| Pairwise edge correlations in random minimum spanning trees | [Directory](random-mst-correlations/) · [arXiv:2608.06816](https://arxiv.org/abs/2608.06816) | Proofs in paper; optional exact checks | Unconditional | Concept [10.5281/zenodo.21780629](https://doi.org/10.5281/zenodo.21780629); v1 [21780630](https://doi.org/10.5281/zenodo.21780630); v2 [21866174](https://doi.org/10.5281/zenodo.21866174) |
+
+### Mathematical physics
+
+| Result | Manuscript and source | Formalization | Status | Archive |
+| :--- | :--- | :--- | :--- | :--- |
+| Gauge fixing, conditional independence and transfer-spectrum results for four-dimensional SU(2) Wilson lattice gauge theory (5 manuscripts). These do not address the Yang–Mills mass gap problem. | [`yang-mills-lattice/`](yang-mills-lattice/) | [Lean 4](yang-mills-lattice/lean/), partially formalized (finite lemmas) | See [project README](yang-mills-lattice/) | Collection [10.5281/zenodo.25208411](https://doi.org/10.5281/zenodo.25208411) |
+
+## Archived collection of 14 December 2026
+
+Zenodo record [10.5281/zenodo.25208411](https://doi.org/10.5281/zenodo.25208411) archives 21 preprints in three tracks ([`gal-singer-flag-spheres/`](gal-singer-flag-spheres/), [`polynomial-szemeredi/`](polynomial-szemeredi/), [`yang-mills-lattice/`](yang-mills-lattice/)), their Lean 4 (v4.28.0) suites and three `AUDIT.md` reports. The audits were conducted by an AI system (Claude Opus 5.5) and are not human peer review. Three manuscripts also have their own records: [25208164](https://doi.org/10.5281/zenodo.25208164) (`tate-gal-cochains`), [25208246](https://doi.org/10.5281/zenodo.25208246) (`templates`) and [25208353](https://doi.org/10.5281/zenodo.25208353) (`polarized`). Per-paper audit and formalization scope is given in each track README and in `lean/AUDIT.md` and `lean/FORMALIZATION.md`.
+
+The Lean 4 suites in that collection use `leanprover/lean4:v4.28.0` with Mathlib `v4.28.0` and `warningAsError = true`. They contain no `sorry`, `admit` or custom `axiom`. External theorems enter as explicit hypothesis structures (`Interfaces.lean`) or are documented as unformalized.
+
+## Original repositories
+
+These projects were developed in standalone repositories. Those repositories keep their commit history, tags and releases, and now point here.
+
+| Project | Snapshot imported |
 | --- | --- |
 | [Quasipolynomial structure of approximate groups](effective-approximate-groups/) | [9bd0b9c3](https://github.com/agupta/effective-approximate-groups/tree/9bd0b9c3c6b8d57fdb0c41245e0a76aa0a320671) |
 | [Speyer positivity and tropical face numbers](speyer-g-positivity/) | [ff86d9d1](https://github.com/agupta/speyer-g-positivity/tree/ff86d9d143c4331cc13af0acbfe1a3448f15efbf) |
 | [Gold Partition and poset balance](gold-partition-conjecture/) | [dd1d4461](https://github.com/agupta/gold-partition-conjecture/tree/dd1d44610be8cc2576cfeac333e45267ff349cda) |
-| [Tuza’s conjecture for maximum degree seven](tuza-maximum-degree-seven/) | [bf8415fa](https://github.com/agupta/tuza-maximum-degree-seven/tree/bf8415fac44f4eeed6c0f7a2273b843d689b065e) |
+| [Tuza's conjecture for maximum degree seven](tuza-maximum-degree-seven/) | [bf8415fa](https://github.com/agupta/tuza-maximum-degree-seven/tree/bf8415fac44f4eeed6c0f7a2273b843d689b065e) |
 | [Uniform forests of complete graphs](uniform-forests-complete-graphs/) | [59438763](https://github.com/agupta/uniform-forests-complete-graphs/tree/59438763dede8393762731990c0d7a6b4ad348fd) |
 | [Random minimum spanning trees](random-mst-correlations/) | [01d926a8](https://github.com/agupta/random-mst-correlations/tree/01d926a80afe4a05446ae1196e7bf8a7709fde6d) |
 
-Run project commands from the linked directory. Original tags and releases remain in the source repositories. Each imported project retains its own licensing terms.
+Each imported project keeps its own license terms.
 
-## December 14, 2026 · Archived collection
+## Releases and checksums
 
+- [v2026.12.15.1](https://github.com/agupta/math/releases/tag/v2026.12.15.1): current snapshot, with the Zenodo upload packages for the five preprints of 15 December.
+- [v2026.12.15](https://github.com/agupta/math/releases/tag/v2026.12.15): first public release of those preprints.
+- [`CHECKSUMS.sha256`](CHECKSUMS.sha256) lists the 42 files archived in [10.5281/zenodo.25208411](https://doi.org/10.5281/zenodo.25208411). [`CHECKSUMS-2026-12-15.sha256`](CHECKSUMS-2026-12-15.sha256) lists the growth-gap project and the four 15 December recurrence manuscripts.
 
-
-| Deposit | Scope | Zenodo DOI |
-| :--- | :--- | :--- |
-| **1** | *Tate squares, Singer vanishing and Gal's conjecture* (`tate-gal-cochains`) | [`10.5281/zenodo.25208164`](https://doi.org/10.5281/zenodo.25208164) |
-| **2** | *Linear templates for polynomial recurrence* (`templates`) | [`10.5281/zenodo.25208246`](https://doi.org/10.5281/zenodo.25208246) |
-| **3** | *What polynomial progressions see: Polarization and true complexity* (`polarized`) | [`10.5281/zenodo.25208353`](https://doi.org/10.5281/zenodo.25208353) |
-| **4** | Complete 21-Preprint & Lean 4 Verification Archive (all 3 tracks) | [`10.5281/zenodo.25208411`](https://doi.org/10.5281/zenodo.25208411) |
-
-This deposit collects 21 mathematical preprints together with AI-conducted proof audits (`AUDIT.md`, run by Claude Opus 5.5 — **not human peer review**) and companion Lean 4 (`v4.28.0`) formalizations across three tracks:
-
-1. **[`gal-singer-flag-spheres/`](gal-singer-flag-spheres/)** — Gal's conjecture, the Charney–Davis conjecture, characteristic-two and $\ell^2$ Singer vanishing, link/equator $\gamma$-monotonicity, and weighted Atiyah/Singer problems for flag spheres and right-angled Coxeter/Artin groups.
-2. **[`polynomial-szemeredi/`](polynomial-szemeredi/)** — Quantitative bounds for the general multidimensional polynomial Szemerédi theorem (Bergelson–Leibman–Lesigne) over $\mathbb{Z}$, and polarized complexity resolving open questions on algebraic vs. true / Weyl vs. Host–Kra complexity.
-3. **[`yang-mills-lattice/`](yang-mills-lattice/)** — Structural, gauge-fixing, conditional-independence, weak-coupling no-go, and transfer-spectrum theorems in four-dimensional $\mathrm{SU}(2)$ Wilson lattice gauge theory. *(Explicitly does **not** prove or claim the Yang–Mills mass gap.)*
-
----
-
-## Flagship Results & Verification Status
-
-> **Editorial transparency:** All `AUDIT.md` reports in this repository were conducted by **AI systems (Claude Opus 5.5)**, not by human peer referees. None of these manuscripts have undergone human journal refereeing yet. The Lean 4 suites verify algebraic/combinatorial cores and proof architectures (`AUDIT.md` and `FORMALIZATION.md` list per-step scope and external hypotheses explicitly).
-
-| Track | Flagship Manuscript | Main Theorem(s) | Pages | AI Audit (`AUDIT.md`) & Lean 4 (`v4.28.0`) Status |
-| :--- | :--- | :--- | :---: | :--- |
-| **Algebraic Topology & Combinatorics** | [`tate-gal-cochains`](gal-singer-flag-spheres/papers/tate-gal-cochains.pdf) ([TeX](gal-singer-flag-spheres/papers/tate-gal-cochains.tex), [DOI](https://doi.org/10.5281/zenodo.25208164)) | **Gal's conjecture** ($\gamma_j(X) \ge 0$), **Charney–Davis conjecture**, and **mod-$2$ & $\ell^2$ Singer vanishing** for finite aspherical $\mathbb{F}_2$-PD complexes whose $\pi_1$ embeds in a RAAG (including all flag $\mathbb{F}_2$-homology spheres). | 11 | AI audit ([`AUDIT.md`](gal-singer-flag-spheres/lean/AUDIT.md)): **MINOR CLARIFICATIONS**, zero logical gaps found (`Henneke–López-Álvarez` `arXiv:2006.08454` v2 Thm 4.2 checked verbatim for infinite-rank free $F$ in char 2). Lean 4: 9 modules, **41 `#print axioms` checks** passing `scripts/release.sh` with standard Lean axioms only. |
-| **Algebraic Topology & Combinatorics** | [`gamma-positivity`](gal-singer-flag-spheres/papers/gamma-positivity.pdf) ([TeX](gal-singer-flag-spheres/papers/gamma-positivity.tex)) | Unified proof of Gal's conjecture plus **link and equator monotonicity** ($\gamma(X) \ge \gamma(\operatorname{lk}_X v)$ and induced equators) for flag $\mathbb{F}_2$-homology spheres. | 29 | Algebraic cores of link and equator inequalities formalized in [`LinkGamma.lean`](gal-singer-flag-spheres/lean/GalSinger/LinkGamma.lean); full prose audit pending. |
-| **Additive Combinatorics & Ergodic Theory** | [`templates`](polynomial-szemeredi/papers/templates.pdf) ([TeX](polynomial-szemeredi/papers/templates.tex), [DOI](https://doi.org/10.5281/zenodo.25208246)) | **Quantitative Polynomial Szemerédi Theorem over $\mathbb{Z}$**: for any fixed jointly intersective integer-valued polynomials in any number of parameters, avoiding sets in $[N]$ have density $\le C\exp(-(\log^{(5)} N)^c)$. | 13 | AI audit ([`AUDIT.md`](polynomial-szemeredi/lean/AUDIT.md)): **MINOR CLARIFICATIONS**, zero failed steps (`Kravitz–Kuca–Leng` `arXiv:2407.08636` v3 Thm 1.6 growing-$V$ scaling & $E_5$ closure checked). Lean 4: 7 modules, **51 `#print axioms` checks** passing `scripts/release.sh` ([`FORMALIZATION.md`](polynomial-szemeredi/lean/FORMALIZATION.md)). |
-| **Additive Combinatorics & Ergodic Theory** | [`polarized`](polynomial-szemeredi/papers/polarized.pdf) ([TeX](polynomial-szemeredi/papers/polarized.tex), [DOI](https://doi.org/10.5281/zenodo.25208353)) | **Polarized complexity**: characterizes prime-field true complexity and Host–Kra complexity via finite rational linear algebra, and proves the **existence** of a finite polynomial progression separating algebraic/Weyl complexity ($3$) from true/Host–Kra complexity ($4$). | 15 | AI audit ([`AUDIT.md`](polynomial-szemeredi/lean/AUDIT.md)): algebra verified; counterexample uses a probabilistic existence lemma requiring $\ge 2^{87}$ positions (not written out explicitly). Underlying signed-table identities and `gaps` step-2 sharp bound formalized unconditionally in Lean 4. |
-| **Mathematical Physics (Lattice Gauge Theory)** | [`CoulombCubes`](yang-mills-lattice/papers/CoulombCubes.pdf) ([TeX](yang-mills-lattice/papers/CoulombCubes.tex)) | Slice Coulomb gauge, Polyakov order, and static potential asymptotics $3(G_3(0)-G_3(v))$ up to exponential scale $e^{c\beta}$ in 4D fundamental $\mathrm{SU}(2)$ Wilson theory. *(Does **not** claim a mass gap.)* | 51 | AI audit of all 5 papers ([`AUDIT.md`](yang-mills-lattice/lean/AUDIT.md)): `NeutralMode` **SOLID**; `PlaneEntropy`, `CoulombCubes`, `GaussianBridge`, `WindingTransfer` **MINOR FIXES**, zero fatal gaps found. Lean 4: 5 modules, **47 mathematical theorems** (**48 `#print axioms` checks** including `scaffold_ok`) passing `scripts/release.sh`. |
-
----
-
-## Complete Manuscript Index (21 Preprints)
-
-### 1. [`gal-singer-flag-spheres/`](gal-singer-flag-spheres/) (8 papers + Lean 4 suite)
-- [`tate-gal-cochains.pdf`](gal-singer-flag-spheres/papers/tate-gal-cochains.pdf) ([TeX](gal-singer-flag-spheres/papers/tate-gal-cochains.tex), 11 pp) — *Tate squares, Singer vanishing and Gal's conjecture* ([`10.5281/zenodo.25208164`](https://doi.org/10.5281/zenodo.25208164))
-- [`gamma-positivity.pdf`](gal-singer-flag-spheres/papers/gamma-positivity.pdf) ([TeX](gal-singer-flag-spheres/papers/gamma-positivity.tex), 29 pp) — *Gamma positivity for flag spheres, links and equators*
-- [`hughes-singer.pdf`](gal-singer-flag-spheres/papers/hughes-singer.pdf) ([TeX](gal-singer-flag-spheres/papers/hughes-singer.tex), 12 pp) — *Hughes-free division rings, integral lifts and Singer vanishing*
-- [`weighted-counterexample.pdf`](gal-singer-flag-spheres/papers/weighted-counterexample.pdf) ([TeX](gal-singer-flag-spheres/papers/weighted-counterexample.tex), 6 pp) — *Infinitely many pieces for a weighted Atiyah kernel*
-- [`weighted-singer.pdf`](gal-singer-flag-spheres/papers/weighted-singer.pdf) ([TeX](gal-singer-flag-spheres/papers/weighted-singer.tex), 4 pp) — *Coupling the weights in right-angled Singer vanishing*
-- [`weighted-atiyah.pdf`](gal-singer-flag-spheres/papers/weighted-atiyah.pdf) ([TeX](gal-singer-flag-spheres/papers/weighted-atiyah.tex), 6 pp) — *Free conjugation and weighted Atiyah ranks*
-- [`koszul-division.pdf`](gal-singer-flag-spheres/papers/koszul-division.pdf) ([TeX](gal-singer-flag-spheres/papers/koszul-division.tex), 11 pp) — *Division rings for Koszul duals of flag face rings*
-- [`flag-gamma-two.pdf`](gal-singer-flag-spheres/papers/flag-gamma-two.pdf) ([TeX](gal-singer-flag-spheres/papers/flag-gamma-two.tex), 17 pp) — *The second $\gamma$ coefficient of flag spheres: Face differences and equality*
-
-### 2. [`polynomial-szemeredi/`](polynomial-szemeredi/) (8 papers + Lean 4 suite)
-- [`templates.pdf`](polynomial-szemeredi/papers/templates.pdf) ([TeX](polynomial-szemeredi/papers/templates.tex), 13 pp) — *Linear templates for polynomial recurrence* ([`10.5281/zenodo.25208246`](https://doi.org/10.5281/zenodo.25208246))
-- [`directions.pdf`](polynomial-szemeredi/papers/directions.pdf) ([TeX](polynomial-szemeredi/papers/directions.tex), 19 pp) — *Directions at different scales and quantitative polynomial recurrence*
-- [`polarized.pdf`](polynomial-szemeredi/papers/polarized.pdf) ([TeX](polynomial-szemeredi/papers/polarized.tex), 15 pp) — *What polynomial progressions see: Polarization and true complexity* ([`10.5281/zenodo.25208353`](https://doi.org/10.5281/zenodo.25208353))
-- [`gaps.pdf`](polynomial-szemeredi/papers/gaps.pdf) ([TeX](polynomial-szemeredi/papers/gaps.tex), 6 pp) — *The sharp cost of the second step: Which polynomial identities can a torus miss?*
-- [`steps.pdf`](polynomial-szemeredi/papers/steps.pdf) ([TeX](polynomial-szemeredi/papers/steps.tex), 7 pp) — *Every step is necessary: Polynomial identities and the action of high vector fields*
-- [`quotients.pdf`](polynomial-szemeredi/papers/quotients.pdf) ([TeX](polynomial-szemeredi/papers/quotients.tex), 14 pp) — *The true complexity of projected polynomial averages*
-- [`lifting.pdf`](polynomial-szemeredi/papers/lifting.pdf) ([TeX](polynomial-szemeredi/papers/lifting.tex), 17 pp) — *Positive lifts for mixed polynomial progressions*
-- [`fibers.pdf`](polynomial-szemeredi/papers/fibers.pdf) ([TeX](polynomial-szemeredi/papers/fibers.tex), 15 pp) — *Displacing a common difference and a sharp Fourier bound for polynomial progressions*
-
-### 3. [`yang-mills-lattice/`](yang-mills-lattice/) (5 papers + Lean 4 suite)
-- [`CoulombCubes.pdf`](yang-mills-lattice/papers/CoulombCubes.pdf) ([TeX](yang-mills-lattice/papers/CoulombCubes.tex), 51 pp) — *Coulomb gauges on slices and exponential scales in Wilson lattice gauge theory*
-- [`GaussianBridge.pdf`](yang-mills-lattice/papers/GaussianBridge.pdf) ([TeX](yang-mills-lattice/papers/GaussianBridge.tex), 16 pp) — *A spacetime gauge at weak coupling for four-dimensional Wilson fields*
-- [`PlaneEntropy.pdf`](yang-mills-lattice/papers/PlaneEntropy.pdf) ([TeX](yang-mills-lattice/papers/PlaneEntropy.tex), 20 pp) — *Conditional independence at an infinite slice in Wilson lattice gauge theory*
-- [`NeutralMode.pdf`](yang-mills-lattice/papers/NeutralMode.pdf) ([TeX](yang-mills-lattice/papers/NeutralMode.tex), 18 pp) — *An exponentially small neutral transfer gap near the fundamental $\mathrm{SU}(2)$ action*
-- [`WindingTransfer.pdf`](yang-mills-lattice/papers/WindingTransfer.pdf) ([TeX](yang-mills-lattice/papers/WindingTransfer.tex), 34 pp) — *The Wilson transfer spectrum from a single four-link path*
-
----
-
-## Lean 4 Verification Standards
-
-Each Lean 4 suite in the December 14 collection (`gal-singer-flag-spheres/lean/`, `polynomial-szemeredi/lean/`, `yang-mills-lattice/lean/`, merged onto `main`) follows the same verification standard as [`agupta/speyer-g-positivity`](https://github.com/agupta/speyer-g-positivity):
-
-- **Toolchain:** `leanprover/lean4:v4.28.0` with `mathlib` pinned to `rev = "v4.28.0"`.
-- **Zero warnings / zero escapes:** `warningAsError = true` in `lakefile.toml`, zero occurrences of `sorry`, `admit`, or custom `axiom`s verified by `scripts/release.sh` and `#print axioms` in `Checks.lean` (every checked theorem depends only on standard Lean axioms `propext`, `Classical.choice`, `Quot.sound`).
-- **Explicit interfaces & honest scope:** Unformalized classical external theorems or analytic inputs are never introduced via `axiom`; they are passed explicitly as hypothesis structures in `Interfaces.lean` (or left explicitly unformalized and documented in `AUDIT.md` / `FORMALIZATION.md`).
-
----
-
-## Checksums
-
-All 42 curated source and compiled PDF files archived in Zenodo deposit [`10.5281/zenodo.25208411`](https://doi.org/10.5281/zenodo.25208411) are indexed in [`CHECKSUMS.sha256`](CHECKSUMS.sha256):
-
-```bash
-sha256sum -c CHECKSUMS.sha256
+```sh
+shasum -a 256 -c CHECKSUMS.sha256
+shasum -a 256 -c CHECKSUMS-2026-12-15.sha256
 ```
 
-## AI-Assistance Disclosure
+## Citation
 
-These manuscripts, their `AUDIT.md` proof audits (performed by Claude Opus 5.5), and their Lean 4 formalizations were developed by Anish Gupta with substantial assistance from frontier AI research and coding systems for proof exploration, drafting, automated auditing, and formalization. No manuscript here has yet undergone human peer review; readers should inspect the manuscripts, `AUDIT.md` / `FORMALIZATION.md` scope tables, and Lean 4 proofs directly.
+Cite the Zenodo version DOI of the specific manuscript, or the arXiv identifier where one exists. For example:
 
-## License for the December 14 collection
+> A. Gupta, *Log-squared and stretched-exponential one-radius growth gaps for finitely generated groups*, preprint (2026), Zenodo, [doi:10.5281/zenodo.25223354](https://doi.org/10.5281/zenodo.25223354).
 
-- **Manuscripts, PDFs, and audit documents:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- **Lean 4 formalizations and scripts:** [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0)
+## AI assistance
 
-See [`LICENSE`](LICENSE) for full terms.
+The proof strategies, manuscripts, audits and formal proofs were developed with substantial assistance from AI systems, under my problem selection, direction and checking. Each project README describes the extent. Lean 4 checks cover only the statements named in each project's formalization notes. Independent scrutiny is welcome.
+
+## License
+
+Unless a project states otherwise, manuscripts and documentation are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and Lean 4 code and scripts under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). See [`LICENSE`](LICENSE) and the license files in each project.

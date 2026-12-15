@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+
+# LaTeX build products.  Scoped to paper/ so that a saved checker transcript
+# (*.out) elsewhere in the tree is not silently ignored.
+# paper/main.pdf is a deliverable and is deliberately NOT ignored.
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.bbl
+paper/*.blg
+paper/*.synctex.gz
+paper/*.fls
+paper/*.fdb_latexmk

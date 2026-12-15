@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "Please cite the paper rather than this repository."
+title: "Pairwise edge correlations in random minimum spanning trees: companion materials"
+type: software
+abstract: "Companion materials, exact data, and optional standard-library verification software for Pairwise edge correlations in random minimum spanning trees: a universal bound and complete-graph negative correlation."
+authors:
+  - family-names: Gupta
+    given-names: Anish
+    email: ag2269@cantab.ac.uk
+    orcid: "https://orcid.org/0009-0008-8137-7729"
+repository-code: "https://github.com/agupta/random-mst-correlations"
+license: MIT
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.21780629"
+    description: >-
+      Zenodo all-versions DOI for the archived manuscript and companion
+      materials; resolves to the most recent deposit.
+preferred-citation:
+  type: article
+  title: "Pairwise edge correlations in random minimum spanning trees: a universal bound and complete-graph negative correlation"
+  authors:
+    - family-names: Gupta
+      given-names: Anish
+      orcid: "https://orcid.org/0009-0008-8137-7729"
+  doi: "10.48550/arXiv.2608.06816"
+  url: "https://arxiv.org/abs/2608.06816"
+  notes: "arXiv:2608.06816 [math.PR]"
+  year: 2026
+  month: 8
+keywords:
+  - minimum spanning trees
+  - negative correlation
+  - random graphs
+  - multiplicative coalescent

@@ -1,3 +1,5 @@
+See also the [December 15 preprints](papers/2026-12-15/). Sampling and Anchored are conditional on a directional inverse estimate. The verification notes below concern the earlier collection.
+
 # Quantitative Polynomial Szemerédi Theorem and Polarized Complexity
 
 **Author:** Anish Gupta (`0009-0008-8137-7729`)  

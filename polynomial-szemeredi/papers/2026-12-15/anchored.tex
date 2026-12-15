@@ -1,0 +1,1373 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,xcolor}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=1.06in]{geometry}
+\definecolor{deep}{RGB}{11,70,104}
+\usepackage[colorlinks=true,urlcolor=deep,linkcolor=deep,citecolor=deep]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\fg}{\mathfrak g}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ol}{\overline}
+\newcommand{\slim}{\lim_{T\to\U}}
+\newcommand{\tlim}{\lim_{h\to\V}}
+\newcommand{\boxav}{\mathsf B}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\card}[1]{|#1|}
+\newcommand{\parhead}[1]{\medskip\noindent\textbf{#1.}\ }
+\newcommand{\D}{\mathbb D}
+\newcommand{\ph}{\boldsymbol\Phi}
+\newcommand{\bn}{\mathbf n}
+\newcommand{\ZZ}{\widehat{\Z}}
+\newcommand{\res}{\mathcal R}
+\newcommand{\mlim}{\operatorname*{M}}
+\newtheorem{hyp}[theorem]{Hypothesis}
+\title[Polynomial resampling]{Resampling polynomial correlations\\ of commuting transformations}
+\author{Anish Gupta}
+\thanks{Developed with substantial assistance from OpenAI Codex in proof exploration, drafting and internal review. This preprint has not undergone independent peer review.}
+\date{Conditional preprint, 15 December 2026}
+\begin{document}
+\begin{abstract}
+The main conclusions are conditional on the directional inverse estimate stated below. We do not prove that estimate here.
+We reduce a sampling problem to a finite inverse theorem. Take a
+polynomial multiple correlation of arbitrary length on a system of
+commuting transformations. Suppose we know a nilsequence which
+approximates it in mean square. We give conditions under which
+the very same approximation works along every nonconstant polynomial
+in any number of variables, and also at polynomial images of primes.
+The finite input is a weak form of a directional inverse theorem
+proposed in December 2026. All results using it are conditional.
+Our method places time-dependent observations on rational spatial
+subspaces. An observation that interacts with the rest of a pattern
+can be replaced by products on strictly larger subspaces, on a
+suitable extension. A difficulty is that an inverse theorem on large
+boxes randomizes the time origin. We recover the specified origin
+of an entire countable array at once by lifting its orbit closure.
+\end{abstract}
+\maketitle
+
+\section{The same error on sparse sets}
+
+Let $T$ be a measure-preserving action of $\Z^r$ on a standard
+probability space $(X,\mu)$. For integer-valued polynomial maps
+$Q_i:\Z\to\Z^r$ and bounded measurable functions $f_i$ write
+\begin{equation}\label{C}
+ C(t)=\int_X\prod_{i=0}^\ell f_i(T^{Q_i(t)}x)\,d\mu(x),\qquad t\in\Z .
+\end{equation}
+Repeated degrees, constant terms and algebraic relations between
+the $Q_i$ are allowed. A nilsequence here means a uniform limit of
+basic nilsequences, with no prescribed step. Write
+\begin{equation}\label{ordinary}
+       C=\psi+e,\qquad \psi\text{ a nilsequence},\qquad
+           \lim_{N\to\infty}\E_{t\in[N]}|e(t)|^2=0 ,
+           \qquad [N]=\{1,\ldots,N\}.
+\end{equation}
+Existence follows from Andreevski--Hern\'andez
+\cite[Theorem 1.1]{AH}, with the residue convention below. It
+suffices to know the one-sided approximation in \eqref{ordinary}.
+
+\begin{theorem}\label{main}
+Assume Hypothesis~\ref{inverse}. Let $P:\Z^b\to\Z$ be a nonconstant
+integer-valued polynomial. For every F{\o}lner sequence
+$(\Phi_N)$ of finite sets in $\Z^b$ one has
+\begin{equation}\label{null}
+       \lim_{N\to\infty}\E_{\bn\in\Phi_N}|e(P(\bn))|^2=0 .
+\end{equation}
+For $b=1$ one also has
+$\lim_{N\to\infty}\E_{p\le N,\ p\ \mathrm{prime}}|e(P(p))|^2=0$.
+\end{theorem}
+
+Thus in the decomposition of $C\circ P$ the structured part is
+specified in advance. Existence of a decomposition for each $P$
+separately does not say this. The linear choice $Q_i(t)=v_i t$
+gives the polynomial and polynomial-at-primes assertions of
+Frantzikinakis--Kuca \cite[Conjecture 3]{FK} at all lengths.
+They establish a stronger set of conclusions for two moving
+positions. Nonintegral powers with integer parts are a separate
+question. See also \cite{L} for linear correlations.
+
+\begin{cor}\label{rec}
+Assume Hypothesis~\ref{inverse}. Suppose $P$ has a zero modulo
+every positive integer, $Q_i(0)=0$ for all $i$, and $f_i=\ind_A$
+with $\mu(A)>0$. Then
+\[
+          \lim_{N\to\infty}\E_{\bn\in\Phi_N} C(P(\bn))>0 .
+\]
+\end{cor}
+
+For instance, take $P(n)=(n^2-2)(n^2-17)(n^2-34)$ and the shifts
+$0,Pe_1,Pe_2,Pe_3,P^2 e_4,(P^3+P)e_5$ in $\Z^5$.
+Here $P$ has no integral zero. At $2$ use the square $17$ in
+$\Z_2$, at $17$ use $2$, and at every other prime at least one
+of the three units is a square. The equal-polynomial case already
+includes a question singled out in \cite[p.~3]{FS}. Corollary~\ref{rec}
+requires a common composition as stated. Joint zeros modulo all
+integers for an arbitrary list of shifts are a wider problem.
+
+\parhead{Finite input}
+Write $U_{\Z}=U\cap\Z^k$ for the lattice of a rational subspace
+$U\le\Q^k$ and $U_p$ for its reduction in $\F_p^k$.
+For a list $\mathcal L=(U_1,\ldots,U_s)$, with repetitions allowed,
+set
+\[
+ \boxav_{\mathcal L}(f)=
+ \E_{u\in\F_p^k,\ h_i\in(U_i)_p}
+ \prod_{\omega\in\{0,1\}^s}\cc^{|\omega|}
+               f(u+\textstyle\sum_i\omega_i h_i)
+\]
+with independent draws and complex conjugation $\cc$.
+
+\begin{hyp}[Weak directional inverse]\label{inverse}
+Fix $k,\mathcal L$ and $\delta>0$, with $s\ge 2$.
+For sufficiently large primes $p$, if $|f|\le1$ and
+$\boxav_{\mathcal L}(f)\ge\delta$, there are one-bounded
+functions $W_U$ for the distinct $U$ in $\mathcal L$ such that
+\[
+               \left|\E_u f(u)\prod_U W_U(u)\right|\ge c>0 .
+\]
+On every coset of $U_p$, lifted periodically using a basis of
+$U_\Z$, $W_U$ is a basic polynomial nilsequence of bounded
+complexity. Both $c$ and the complexity bound depend only on
+$k,\mathcal L,\delta$.
+\end{hyp}
+
+This follows from the proposed Theorem 2.1 in \cite{Hex}.
+Assign each factor there to one member of the sublist whose
+sum indexes that factor, restrict on the smaller cosets and
+multiply. The source describes its proof as AI-generated and
+unreviewed. We isolate the hypothesis so that the argument can
+be checked as a reduction independently. No quantitative
+dependence or prescribed degree is needed. In fact we need only
+lists of spaces containing one common nonzero subspace with
+codimension one in each.
+
+\parhead{How the reduction works}
+Compare $t=P(\bn)$ with a time sampled densely subject to finitely
+many congruences. At a single fixed site one can compare these
+laws on nilsequences. A general observable at a moving position
+need have no structure whatsoever in time. We allow it to become
+a function of both site and time. We then ask where in space its
+entire time series varies as a nilsequence. A dependence on other
+sites forces such structure along larger subspaces after passage
+to an extension. Splitting into products on these larger subspaces
+terminates by a dimension count. In particular, a highly degenerate
+family of shifts need never be made independent.
+
+Sections~\ref{sec:space}--\ref{sec:ind} give the comparison and
+deduce it from a detection statement. Sections~\ref{sec:box}--\ref{sec:lift}
+prove detection. Section~\ref{sec:app} proves the applications.
+
+
+\section{Whole time series on a spatial subspace}\label{sec:space}
+
+By a basic polynomial nilsequence on $\Z^a$ we mean
+$F(g(u)\Gamma)$ on a connected simply connected nilpotent Lie group
+$G$ with cocompact lattice $\Gamma$, with polynomial logarithmic
+coordinates for $g$ and Lipschitz observer $F$ on $G/\Gamma$.
+Bounded complexity means a finite list of such rational groups
+with lattices, a bound on the polynomial degrees and uniform bounds
+on the supremum and Lipschitz norms. There is no size bound on the
+real coefficients. Bounded rational Mal'cev data as in
+Hypothesis~\ref{inverse} leave only finitely many models up to
+the choice of basis. Products of bounded length, conjugation,
+bounded Lipschitz calculus and polynomial substitutions of bounded
+degree preserve bounded complexity. By enlarging the models we
+also allow complex multiples and sums with a fixed bound on the
+number and sizes of the coefficients.
+
+\parhead{Conventions on nilsequences}
+A fixed finite splitting into residue classes is harmless.
+Given such a sequence in divided coordinates on each cell, substitute
+the affine formula for the divided coordinates into the real log
+polynomials and use finite Fourier series as residue indicators.
+Also, a usual basic nilsequence $F(g^t x)$ on a possibly disconnected
+nilmanifold is a uniform limit of the sequences just described.
+The orbit visits components periodically. On each return component
+a power of $g$ acts on connected group coordinates by a translation
+and conjugation by an element fixing the base point. The latter
+acts by a unipotent linear map in log coordinates. Its iterates
+are polynomial there. The accumulated translation is polynomial
+as well, by summing on successive central layers using the group
+law. Lift the connected group to its simply connected cover and
+approximate continuous observers uniformly by Lipschitz ones.
+Conversely a polynomial nilsequence in one variable has the usual
+nilsequence representation by linearization, or one may throughout
+use the uniform closure of polynomial nilsequences. For the prime
+argument we indicate explicitly where the usual representation
+suffices.
+
+\parhead{Compactness}
+At any fixed rank the class with a fixed complexity bound is
+contained in a compact class of bounded complexity for pointwise
+convergence. In a rational Mal'cev basis with lattice coordinates
+of the second kind, the coordinates are polynomial by the
+Baker--Campbell--Hausdorff formula. In increasing triangular order,
+right multiply by a power of the corresponding lattice generator
+with integer-valued polynomial exponent. Choose the exponent to
+reduce every coefficient in the multivariate binomial basis modulo
+one. This leaves earlier coordinates unchanged and preserves every
+coset. Polynomial degrees stay bounded after the fixed number of
+group operations. Now the coefficients are bounded, and the observers
+form a precompact family by Arzel\`a--Ascoli. This proves the
+assertion. One may use the resulting closed class simultaneously
+on countably many parallel slices, with a fixed origin on each.
+
+\begin{definition}\label{field}
+For $K\le\Q^r$, let $\A_K(X)$ consist of bounded measurable
+$F:X\times\Z\to\C$ such that for almost every $x$ the array
+\begin{equation}\label{fieldarray}
+           (u,t)\longmapsto F(T^u x,t),\qquad u\in K_\Z,\ t\in\Z
+\end{equation}
+is a basic polynomial nilsequence of uniformly bounded complexity,
+using any fixed lattice basis. Call $F$ a field on $K$.
+\end{definition}
+
+The quantifier in \eqref{fieldarray} requires one joint sequence.
+Its parameters can vary without any coherence across slices.
+Every bounded $f(x)$ is a field on zero. Each $\A_K$ is an
+algebra closed under conjugation and bounded Lipschitz calculus.
+It becomes smaller when $K$ increases. Pullback to an extension
+preserves membership. For a polynomial $S:\Z\to K_\Z$ and
+$c\in\Z^r$ the field
+\[
+                  (x,t)\longmapsto F(T^{c+S(t)}x,t)
+\]
+still belongs to $\A_K$. This follows by substituting $u+S(t)$
+in \eqref{fieldarray} at $T^c x$. We may always intersect countably
+many conull sets to allow all integer translates.
+
+\parhead{Two means}
+For now $P\in\Z[\bn]$ is nonconstant and every $Q_i\in\Z[t]^r$.
+Fix two nonprincipal ultrafilters $\U,\V$ on the positive integers.
+For a bounded measurable function $G(x,t)$ write
+\begin{align}
+ \Lambda(G)&=\slim\E_{\bn\in\Phi_T}\int G(x,P(\bn))\,d\mu,\notag\\
+ D_q(G)&=\slim\E_{a\sim\pi_q,\ w\in[T]}\int G(x,a+qw)\,d\mu,
+          &D(G)&=\tlim D_{q_h}(G),\label{means}\\
+ \pi_q&=\text{law of }P(\mathbf b)\bmod q\text{ in }[0,q-1],
+       \quad\mathbf b\text{ uniform in }(\Z/q\Z)^b .\notag
+\end{align}
+The variables $a,w,x$ in the dense mean are independent.
+We use $q_h=(h!)^{B_h}$ with $B_h$ positive, increasing and deep
+enough as specified below. The letter $X$ in these definitions
+may denote any standard extension. On a field the inner limits are
+ordinary limits by Leibman's polynomial orbit theorem
+\cite[Theorems A, B$^*$]{Leim} and bounded convergence.
+Indeed the log polynomial convention gives polynomial maps in
+Leibman's sense by collection in Mal'cev coordinates and expansion
+in binomials. The limit is independent of the F{\o}lner sequence,
+by interlacing.
+
+\begin{theorem}[Comparison]\label{comp}
+Under Hypothesis~\ref{inverse}, for any finite list of fields
+$F_i\in\A_{K_i}(X)$ and any integral polynomial shifts $Q_i$,
+\[
+        \Lambda\left(\prod_i F_i(T^{Q_i(t)}x,t)\right)
+          =D\left(\prod_i F_i(T^{Q_i(t)}x,t)\right).
+\]
+\end{theorem}
+
+Even if every $K_i=0$, moving the sites inside the product can
+destroy the pointwise nilsequence property. We first treat a fixed
+site with a uniformity requirement that will also transfer a witness
+chosen \emph{after} $q$ is known.
+
+\section{The local comparison}\label{sec:local}
+
+Write $\mlim_v$ for averaging a fixed polynomial nilsequence over
+any F{\o}lner sequence in its variables. We need uniformity over
+these limiting means. No uniformity in the time required for empirical
+averages to converge is used.
+
+\begin{lemma}\label{primitive}
+Fix the dimension $b$, a degree bound and a complexity bound.
+For every $\epsilon>0$ there is $B$ such that
+\[
+       |\mlim_{\mathbf m}G(R(\mathbf m))-\mlim_w G(w)|\le\epsilon
+\]
+for every basic sequence $G$ of the given complexity, whenever
+$R\in\Z[\mathbf m]$ is within the degree bound and satisfies
+\begin{enumerate}
+\item $R$ is formally nonconstant modulo every prime,
+\item modulo every prime $p\le B$ it is formally affine with
+a nonzero linear part.
+\end{enumerate}
+There is no restriction on the height of $R$.
+\end{lemma}
+
+\begin{proof}
+Induct on the dimension of the nilmanifold, with dimension zero
+immediate. Write $G(w)=F(g(w)\Gamma)$. If the discrepancy exceeds
+$\epsilon$, one of the two orbit averages differs from the Haar
+integral by more than $\epsilon/2$. Apply the quantitative Leibman
+theorem \cite[Theorems 2.9 and 8.6]{GT} on arbitrarily large
+equal-side boxes, as permitted by \cite{GTe}. Polynomial maps of
+bounded log degree are adapted to a bounded-degree filtration,
+by repeating the lower central layers. For example, for degree
+$D\ge1$ use layer $\lceil i/D\rceil$ at index $i>0$. This follows
+by collecting commutators, or by using that a monomial sequence in
+one group element of degree at most $D$ is adapted and such maps
+are closed under products.
+
+There is a nonzero bounded integral horizontal character $\xi$
+such that the nonconstant coefficients of
+$\alpha(w)=\xi(\log g(w))$, or those of $\alpha\circ R$,
+are integers. Here we use the real linear lift of the character.
+Indeed choose a recurring character from the finite list given by
+that theorem and let the sidelength tend to infinity for the fixed
+orbit. Multiply by a bounded factorial to pass from binomial to
+ordinary coefficients. The conclusion for $\alpha\circ R$ implies
+the same conclusion for $\alpha$: the nonconstant coefficients of
+$\alpha$ are first rational by descending on degrees, using the
+highest homogeneous part of $R$. If their common least denominator
+had a prime divisor $p$, clearing the denominator and reducing modulo
+$p$ would make a nonconstant one-variable polynomial in the
+nonconstant polynomial $\bar R$ constant. This is impossible
+over the polynomial ring over $\F_p$.
+
+Choose a rational vector $Y$ with $\xi(Y)=1$, from a fixed finite
+list. Put $A(w)=\alpha(w)-\{\alpha(0)\}$. Then
+\[
+ g(w)=\exp(\{\alpha(0)\}Y)\,g_1(w)\,\exp(A(w)Y),\qquad
+                    g_1(w)\in H=\exp(\ker\xi).
+\]
+The rightmost factor has fixed coset on each progression modulo
+some bounded $r$ with $\exp(rY)\in\Gamma$, since $A$ has integral
+coefficients. For each resulting representative $\eta$ use
+$H/(H\cap\eta\Gamma\eta^{-1})$ with the observer induced by
+$h\mapsto\exp(\{\alpha(0)\}Y)h\eta\Gamma$. These are finitely many
+rational models, with bounded Lipschitz norms by compactness and
+bounded log degrees for $g_1$.
+
+Include in $B$ all prime divisors of the possible $r$. The map
+$R$ on residues modulo $r$ has uniform output by lifting the
+nonzero affine forms one prime power at a time. On
+$\mathbf m=\mathbf b+r\mathbf n$, write $c=R(\mathbf b)\bmod r$.
+The polynomial
+\[
+        R_{\mathbf b}(\mathbf n)=(R(\mathbf b+r\mathbf n)-c)/r
+\]
+inherits both conditions. At primes dividing $r$ use the gradient
+at $\mathbf b$ and the vanishing of the higher terms. Elsewhere
+the affine changes are invertible. Thus on each class we can
+compare with $w=c+rv$ by induction in the smaller group. Enlarge
+$B$ to meet all induction requirements, which depend only on the
+fixed bounds and $\epsilon$. Average over the classes. The uniform
+output gives the claimed comparison.
+\end{proof}
+
+\begin{lemma}\label{local}
+If $G_h(x,t)$ is a measurable bounded family such that
+$w\mapsto G_h(x,a+q_h w)$ is a basic polynomial nilsequence of
+bounded complexity uniformly in $h,a$ and almost every $x$, then
+\[
+                |\Lambda(G_h)-D_{q_h}(G_h)|=o(1).
+\]
+The error is uniform over all such families with fixed bounds,
+including the choice of $X$.
+\end{lemma}
+
+\begin{proof}
+Take $h$ larger than the prime divisors of some fixed nonzero
+top coefficient of $P$. At every $p\le h$ let
+$r_p(\mathbf n)=\min_j v_p(\partial_j P(\mathbf n))$.
+Choose $R_h$ so that a proportion at most $1/h$ of the inputs
+have any $r_p>R_h$. These are periodic events. Their measures
+decrease to zero at each $p$ since the zero set of a nonzero
+polynomial in $\Z_p^b$ is Haar null by induction and Fubini, and
+some partial derivative is nonzero. Take $B_h>2R_h+1$, increasing.
+For a remaining input $\mathbf b$ put
+\[
+        L=\prod_{p\le h}p^{v_p(q_h)-r_p(\mathbf b)}.
+\]
+The cells $\mathbf b+L\Z^b$ are disjoint or identical, since the
+valuations in question are fixed on each one. With
+$a=P(\mathbf b)\bmod q_h$, on this cell
+\[
+              P(\mathbf b+L\mathbf m)=a+q_h R(\mathbf m) .
+\]
+Taylor expansion gives $R\in\Z[\mathbf m]$. The linear part at
+$p\le h$ is nonzero modulo $p$ and higher coefficients vanish
+there by $2(v_p(q_h)-r_p)>v_p(q_h)$. At every larger prime a top
+coefficient is a unit. Apply Lemma~\ref{primitive} at fixed $x$
+to the divided sequence on this cell. The cell has its natural
+density on every F{\o}lner sequence and the divided inputs remain
+F{\o}lner. Before discarding cells the output law is exactly
+$\pi_{q_h}$. At a fixed $h$ all pointwise limiting means exist
+by the polynomial orbit theorem and finite residue splitting.
+Integrating gives the assertion.
+\end{proof}
+
+In particular the two means agree on $\A_0$ and on products of
+any fixed number of its spatial translates. For a given list this
+comparison of $\Lambda$ with $D_{q_h}$ is uniform in \emph{all}
+integer spatial translates. The bounds follow at almost every
+$x$ by countability, with no growth of the time complexity.
+
+
+\section{Splitting a moving position}\label{sec:ind}
+
+On $\A_K(X)$ take the common inner product
+$\langle F,G\rangle=\Lambda(F\bar G)=D(F\bar G)$ from
+Lemma~\ref{local}. After dividing out zero seminorm let $\HH_K(X)$
+be the Hilbert completion. All extensions act isometrically by
+pullback. For a finite nonempty list of nonzero vectors
+$v_j\in\Z^r\setminus K$, write $V_j=K+\Q v_j$ and set
+\begin{equation}\label{projspace}
+       \BB(X)=\ol{\Span}\left\{\prod_j W_j:
+                             W_j\in\A_{V_j}(X)\right\}
+                               \quad\text{in }\HH_K(X).
+\end{equation}
+The space depends on $K$ and the list. We may insert factors $1$
+and merge repeated spaces.
+
+\begin{prop}[Detection]\label{detect}
+Assume Hypothesis~\ref{inverse}. Let $F_m\in\A_K(X)$ be one-bounded
+and converge to $f$ in $\HH_K(X)$. Let $G_j\in\A_0(X)$ be
+one-bounded, and $R_j\in\Z[t]^r$ have positive degree and leading
+coefficient $v_j\notin K$. If for either $\Pi=\Lambda$ or $\Pi=D$
+\begin{equation}\label{corr}
+        \left|\lim_{m\to\infty}
+            \Pi\left(F_m(x,t)\prod_j G_j(T^{R_j(t)}x,t)\right)\right|>0,
+\end{equation}
+then $f$ has nonzero projection on \eqref{projspace} on some
+standard extension of $X$.
+\end{prop}
+
+The limit in \eqref{corr} exists by the marginal bound. Detection
+has no lower bound depending on the complexity of the \emph{last}
+approximant. This is why we use a Cauchy sequence in the statement.
+
+\begin{proof}[Proof of Theorem~\ref{comp} from Proposition~\ref{detect}]
+We induct in lexicographic order on the vector of counts of fields
+at dimensions $0,1,\ldots,r$, over all systems. One field suffices
+by invariance and Lemma~\ref{local}, and the empty product is
+constant. Choose a field $F$ on a subspace $K$ of least dimension.
+Recenter at its position by invariance. If another field has the
+same $K$ and its relative displacement lies in $K$ modulo a
+constant, absorb that displacement into the field and multiply it
+into $F$. This decreases the count.
+
+Otherwise arrange that all the other relative shifts have leading
+vectors outside $K$. For a field on the same $K$, remove all terms
+of its shift in $K$ above the first visible one, absorbing them
+into the field. For a field on a different $K'$ we have
+$K'\not\subseteq K$. Add a term of higher degree with coefficient
+in $K'_\Z\setminus K$ and compensate by the opposite shift in the
+field. These operations are exact by Definition~\ref{field}.
+This fixes the list for \eqref{projspace}. We can assume all
+functions one-bounded by scaling.
+
+Pass once to an extension on which the norm of the projection of
+$F$ onto $\BB$ is maximal among all standard extensions. Indeed,
+take a sequence approaching the supremum and its countable relatively
+independent joining over $X$, using conditional probabilities. It
+is standard and contains each of the pulled-back spaces. On every
+further extension the pullback of the projection is still the
+projection, by inclusion of the spaces and equality of norms.
+
+Write $p$ for this projection. It is a limit of one-bounded fields
+on $K$. To see this take finite linear combinations in
+\eqref{projspace} converging to $p$, and clip to the closed unit
+disk. The clipped fields also lie in $\BB$, by uniform polynomial
+approximation in the value and its conjugate on each bounded range.
+Clipping reduces squared distance to $F$ by at least the squared
+size of the change, so the change tends to zero. Apply
+Proposition~\ref{detect} to $(F-p)/2$, using these clipped
+approximants. Orthogonality on every further extension implies that
+we can replace $F$ by $p$ in \emph{both} means.
+
+Finally approximate $p$ in the common norm by finite sums of
+products in \eqref{projspace}. The cost in either mean is bounded
+by the approximation error. Regard each factor in each product
+as a separate position with shift zero, and retain the original
+subspace labels of the other fields. The number of positions of
+dimension $\dim K$ has decreased and none of smaller dimension
+has been introduced. This proves equality by induction, since
+lexicographic order on a fixed finite tuple of natural numbers is
+well founded.
+\end{proof}
+
+We now prove detection. First we remove the moving competitors to
+obtain a horizontal box involving just $F_m$. Next we transfer that
+box, at the same spatial origin, to a sufficiently deep dense law.
+There we apply the inverse hypothesis. The last step will recover
+the time origin in Definition~\ref{field}.
+
+\section{Boxes and nilsequence weights}\label{sec:box}
+
+On a probability space with a measure-preserving action $S$ of
+$\Z^d$ and finite probability laws $\sigma_i$ on that lattice put
+\begin{equation}\label{box}
+ \boxav_{\boldsymbol\sigma}(g)=
+ \int\E_{h_i,h'_i\sim\sigma_i}
+   \prod_{\omega\in\{0,1\}^s}\cc^{|\omega|}
+             g(S^{\sum_i\omega_i(h'_i-h_i)}z)\,d\mu(z).
+\end{equation}
+Draws are independent. We use the same formula on finite groups.
+An increment law indicated by a progression is uniform there,
+with multiplicities, and $[{\pm}H]=[-H,H]\cap\Z$.
+Write $\Delta_h g=g\cdot\ol{g\circ S^h}$. Fixing all differences
+but one, and denoting the corresponding iterated difference by $u$,
+the remaining average is
+\begin{equation}\label{boxid}
+               \left\|\E_{h\sim\sigma_i} u\circ S^h\right\|_2^2 .
+\end{equation}
+In particular the box is nonnegative. Convolution in one law
+can only decrease it, and for $s\ge2$ a pointwise domination of
+one \emph{difference} law costs at most the domination constant,
+using \eqref{boxid} in another direction. Adding a new direction
+gives at least the square of the previous box, by Jensen applied
+to \eqref{boxid}. The $2^s$-th root is a seminorm. Indeed use the
+ordinary product-space box Cauchy--Schwarz inequality on the
+functions $g(S^{\sum h_i}z)$ of the independent draws at fixed
+$z$, and then H\"older in $z$ and invariance. In particular
+averaging translates of $g$ contracts the box.
+
+\parhead{Corner completion}
+For a family of nilsequences of bounded complexity there is
+$r\ge2$ with the following property. For every $\eta>0$ and any
+cube $v+\omega\cdot h$ of dimension $r$, the value at $v$ can
+be approximated to error $\eta$ by a sum of a bounded number of
+products of bounded functions of the nilmanifold points at the
+noninitial vertices. The bounds are uniform in the orbit and
+increments. To recall the proof, for a filtration of degree $<r$
+the polynomial cubes on the compact nilmanifold form a compact set
+and the other vertices determine the initial vertex. Indeed the
+cube group consists of ordered products of face elements on upper
+faces $S\subseteq[r]$ with entries in layer $|S|$, by collecting
+brackets, or Taylor expansion in the Boolean variables. Its lattice
+intersection is cocompact by rationality. Reflect the missing vertex
+to the top. If two lifts agree modulo the lattice off the top,
+their pointwise quotient is a cube whose proper-face coefficients
+are lattice elements in increasing order by triangular solving.
+The top coefficient is trivial. This proves uniqueness. Thus
+completion is continuous on a compact domain. Partition each copy
+of the nilmanifold into sufficiently small Borel pieces and choose
+one compatible value per tuple of pieces. This proves the assertion,
+uniformly for Lipschitz observers, with bounded coefficients that
+may depend on the observer. The same argument applies when the
+nilsequence varies with a label fixed along the cube. The label and
+any coefficients can be read at any noninitial vertex.
+
+\begin{lemma}[Removal]\label{kill}
+Let $g,B_1,\ldots,B_k$ be one-bounded on a stationary system as
+above. Suppose that along almost every orbit of the line generated
+by $D_j$ the values of $B_j$ are basic polynomial nilsequences
+of bounded complexity. If $|\int g\prod_j B_j|\ge\delta>0$, then
+$\boxav_{\boldsymbol\sigma}(g)\ge c>0$ for a list consisting of
+a fixed number of copies of each line. Each copy may use any
+finitely supported probability on that line. The bounds depend
+only on $\delta,k$ and the complexities.
+\end{lemma}
+
+\begin{proof}
+Give each $j$ a block of indices of length sufficient for its
+corner completion. Draw an integer $h_i$ on every copy with its
+prescribed law in that direction. By stationarity evaluate the
+integrand at $S^{-\sum_i h_iD_{j(i)}}z$. Fix $z$. For the
+$j$th weight hold the outside draws fixed and use the nilsequence
+on the line through $S^{-\sum_{i:\,j(i)\ne j}h_iD_{j(i)}}z$.
+Complete its value from the other vertices using the increments
+$+h_iD_j$ of its block. Each other vertex omits at least one draw.
+Choose a single representation of the line for the entire block,
+so the coefficients, too, omit those draws. Multiplying the
+bounded expansions gives a pointwise approximation of the product
+with error $<\delta/2$. Each term is a product of functions each
+omitting at least one draw. The box Cauchy--Schwarz inequality in
+all draws bounds its pairing with the translated $g$ by a constant
+times the product-space box seminorm of that translate. This
+pointwise bound uses only $g$ and does not require a measurable
+choice of representations. Integrate and use H\"older and invariance.
+The $2^s$-th moment is \eqref{box} for $s$ copies in total.
+\end{proof}
+
+If a correlation is averaged over parameters before taking absolute
+values, or if the average of its absolute values is positive,
+the assertion holds in average by retaining a positive proportion
+of parameters. The same holds for laws of increments chosen
+separately on each parameter.
+
+\section{From moving sites to horizontal differences}\label{sec:pet}
+
+Use the hypotheses of Proposition~\ref{detect}. Denote by
+$u_j$ a primitive integer vector on the rational line of $v_j$.
+For a list of finite horizontal laws define
+$\boxav_{\boldsymbol\sigma}^X(F_m;t)$ by \eqref{box} on $X$,
+with $g=F_m(\cdot,t)$. We apply time means to this scalar function.
+
+\begin{lemma}\label{horizontal}
+There are $s\ge2$, indices $j(1),\ldots,j(s)$ and $\delta>0$
+independent of sufficiently large $m$ with the following property.
+For each such $m$ there are nonzero integers $d_1,\ldots,d_s$
+such that
+\begin{equation}\label{horizontalbound}
+             \Lambda\big(\boxav_{\boldsymbol\sigma}^X(F_m;t)\big)
+                    \ge\delta
+\end{equation}
+for every choice of finite laws on $d_i u_{j(i)}\Z$.
+\end{lemma}
+
+\begin{proof}
+We work either with $\Lambda$, or with $D_q$ for a sufficiently
+deep single $q=q_h$. In the latter case we specify below why the
+order of the choices is valid. We may use a fixed smaller positive
+lower bound for the correlation. We give the details of the
+polynomial exhaustion because we must retain the distinguished
+time series throughout.
+
+\parhead{Running variable}
+For $\Lambda$ choose a primitive integer vector on which the top
+homogeneous part of $P$ is nonzero and extend it to a unimodular
+basis. Write $\bn=(n,\mathbf y)$ in that basis. The running variable
+is $n$. Every original spatial shift $R_j(P(n,\mathbf y))$ has
+positive $n$-degree and leading vector a nonzero integer multiple
+of $u_j$, independent of $\mathbf y$. The averaging sets are
+F{\o}lner under each fixed shift of $n$. For $D_q$ use the running
+variable $n=w$ and the shifts $R_j(a+qn)$, averaging also in $a$.
+At a fixed spatial point the original weights are nilsequences in
+the running variable, uniformly over the frozen parameters for
+each fixed $m$. We use $t(n)$ for the current original time
+$P(n,\mathbf y)$ or $a+qn$.
+
+\parhead{Stationary arrays}
+For any countable collection of bounded arrays on $X$ and the
+running variables, record all their translates by
+$(z,l)\in\Z^r\times\Z$ in space and in $n$, leaving the other
+variables fixed. Take the weak ultralimit of their laws on the
+countable product of closed disks, including all $m$ and all fixed
+integer values of the auxiliary parameters needed. This is a
+standard probability law invariant under the shift action $S$ of
+$\Z^{r+1}$, by spatial invariance and the F{\o}lner property.
+Identities of averages of finite translated products hold by
+construction. Any nilsequence restriction with a uniform complexity
+bound passes to these orbits by compactness from
+Section~\ref{sec:space}. We use this convention also after
+recentering space by a polynomial in the running variables.
+Change of base is made in the original integral for each value of
+the parameters. Thus no polynomial map on a limiting space needs
+to be defined.
+
+
+\parhead{Exhaustion}
+Track the zero shift with the distinguished factor
+$F_m(x,t(n))$. Group other shifts differing by a constant in $n$,
+absorbing such constants into their spatial inputs. These constants
+may depend on the other parameters. Work with formal polynomials
+without regrouping at specializations. Choose a pivot $A_p(n)$ of
+maximal degree $D>1$ and change spatial base to $T^{A_p(n)}x$.
+The pivot product is nil in $n$ there, with the approximation
+convention below. Eliminate it by Lemma~\ref{kill} in the pure
+time direction $(0,1)$, taking each draw uniform on
+$[{\pm}\lfloor H/2\rfloor]$. The operation is on the stationary
+arrays just described. Open the resulting box and recenter space
+at the zero-index copy of the distinguished factor. The new shifts
+for each nonpivot, including the old zero shift, are
+\begin{equation}\label{op}
+       A_p(n)+(A_j-A_p)(n+\omega\cdot h_{\rm new}),
+                \qquad \omega\in\{0,1\}^a ,
+\end{equation}
+where $a$ is the number of copies used for this elimination.
+The new variables are independent differences of the draws.
+After each operation the mean over all auxiliary variables of the
+absolute value of the remaining correlation stays bounded below.
+This follows by opening the box and the triangle inequality, using
+the averaged version of Lemma~\ref{kill}. The original factor at
+index zero is unchanged.
+
+For termination, exhaust one nonzero class of the leading
+coefficient at degree $D$ at a time. Within a class split by the
+next coefficient and exhaust one subclass at a time down to degree
+one. In \eqref{op} the highest differing coefficient of a shift
+relative to the pivot is unchanged. Thus during the exhaustion of
+a subclass no sibling enters it, and the unfinished siblings retain
+their defining coefficients. At the bottom there is just one
+grouped shift. Induction up this finite hierarchy proves termination
+even when the number of copies created at each operation is chosen
+during the construction. After exhausting the nonzero degree-$D$
+classes lower $D$.
+
+We record carefully the leading vectors. A surviving shift of
+degree $D$ retains its top coefficient. In the zero top class the
+degree-$(D-1)$ coefficient changes by
+\begin{equation}\label{fresh}
+                   -D[n^D]A_p\,(\omega\cdot h_{\rm new}) .
+\end{equation}
+On branch zero the old shift is unchanged. On each other branch
+the fresh variables prevent cancellation by an earlier term.
+Consequently a lower-degree shift either survives unchanged until
+its own degree is reached, or first acquires a leading coefficient
+by \eqref{fresh}, possibly adding to its old leading coefficient.
+Once acquired, this degree cannot be lost while processing the
+current top classes. Only the original zero-index root stays at
+zero. Induction from the original leading vectors shows that at the
+linear stage the remaining shifts, after absorbing constants, are
+\[
+                 0,\quad c_j(h)n .
+\]
+Each $c_j$ is a nonzero multiaffine vector polynomial in the
+auxiliary variables $h$, independent of the transverse variables.
+Each nonzero monomial coefficient is a multiple of a single
+original $u_i$, since new monomials in \eqref{fresh} use fresh
+variables. At least one competitor survives, by the nonzero
+branches of the last pivot or the initial linear list.
+
+For $D_q$ the entire formal tree can be run on the $R_j(t)$
+before substitution. At every node substitute $t=a+qn$ and
+$h\mapsto qh$, modulo terms constant in $n$. This commutes with
+\eqref{op} and preserves all degrees of formal differences, hence
+all groupings. The last slopes have the form
+$q c_j^\circ(qh)$, independent of $a$, where $c_j^\circ$ is from
+the formal tree. Only their magnitudes can depend on $q$.
+
+\parhead{Fixed approximants}
+Intermediate factors are products of original fields, or their
+conjugates, evaluated at translated spatial inputs and times
+$t(n+\ell(h))$. For a grouped shift their extra spatial translations
+are independent of $n$. Before each pivot is eliminated, replace
+every earlier copy of $F_m$ in that pivot by $F_{m'}$ for a fixed
+sufficiently large $m'$. In the averaged correlation the cost per
+copy, also with absolute values taken before averaging over $h$,
+is at most
+\begin{equation}\label{error}
+             \Pi_0(|F_m-F_{m'}|),\qquad
+                  \Pi_0=\Lambda\ \text{or}\ D_q .
+\end{equation}
+Indeed translate space separately for each $n$, and use invariance
+of the running mean under the fixed integer shift $\ell(h)$.
+The bound holds for every value of the auxiliary variables.
+Choose the accuracy in terms of the current correlation and
+number of copies. After fixing $m'$ the nil complexity of the
+pivot is bounded uniformly in all parameters. The number of new
+variables can now be chosen independently of $m,H,q$. At the
+linear stage replace all such copies outside the distinguished
+root by the same procedure.
+
+These are successive finite choices. To clarify the order for
+$D$, choose the allowable errors first at the step where each
+is needed, using the Cauchy property in the common norm. The
+bounds in the construction are uniform whenever those errors
+are respected. Take $m$ beyond the resulting finitely many
+thresholds. For this $m$ take a sufficiently deep $q$ on which
+the original correlation persists and all the required
+\eqref{error} bounds hold with the allowed slack. This is possible
+by \eqref{means} and Lemma~\ref{local}, since the unshifted errors
+are fields. No condition depends on $H$ because the running mean
+is taken first. The further fixed approximants used below obey
+exactly the same order of choices.
+
+
+\parhead{Removing the time parts of the lines}
+On the stationary arrays the remaining competitors are uniformly
+nil on their respective lines $L_j=(-c_j(h),1)$, since their
+spatial inputs are fixed there. Lemma~\ref{kill} gives a positive
+lower bound, averaged over $h$, for a box of the root $R_m$
+(the origin value of its stationary array) with fixed repetitions
+of these lines. Every finite choice of laws on those lines works.
+The laws of the auxiliary differences are bounded by fixed
+multiples of uniform on $[{\pm}H]$. By nonnegativity we may now
+take $h$ uniform on $[{\pm}H]^a$, where $a$ denotes the total
+number of auxiliary variables. Use a dummy variable if necessary.
+
+Replace one copy of a line $L=(-c,1)$ as follows. Fix the laws on
+the other directions. In \eqref{boxid} take uniform intervals in
+$L$ tending to infinity. By the mean ergodic theorem the resulting
+bound is
+\[
+        \E_{h,\mathrm{others}}\|P_L g_m\|_2^2\ge\delta_1>0 ,
+\]
+where $g_m$ is the iterated difference of $R_m$ in the other
+directions, and $P_L$ denotes invariant projection for that line.
+Since $\langle P_Lg_m,g_m\rangle=\|P_Lg_m\|_2^2$, we may test
+against $g_{m'}$ with another fixed approximant, at cost at most
+$2^{s_1-1}$ times \eqref{error} if the current list has length
+$s_1$. This uses one-boundedness and stationarity for every
+translation. The test $g_{m'}$ is uniformly nil along pure time
+at fixed other increments. Lemma~\ref{kill} gives a positive
+averaged box of $P_L g_m$ with a bounded number of pure time
+directions and arbitrary finite laws. By $L$-invariance these
+directions can be replaced by $(c,0)$. Averaging translates
+contracts this seminorm, so dropping $P_L$ preserves the lower
+bound, by $L^2$ convergence and boundedness. Integrating in the
+other increments gives the desired replacement in the original
+box. The assertion remains valid for every finite choice of the
+other laws, so this can be repeated for each original line.
+The result is a purely horizontal box with repeated slopes
+$c_j(h)$ and fixed positive lower bound on average over $h$.
+
+\parhead{Concatenation}
+Use the uniform progressions $c_j(h)[{\pm}H]$ for the horizontal
+laws. Apply Kravitz--Kuca--Leng \cite[Theorem 1.10]{KKL},
+with their number of variables and degree parameter both $a$
+(to match both index ranges in that statement) and $M=H$.
+It yields a positive box lower bound for fixed repetitions of
+the lists of independent sums
+\begin{equation}\label{concat}
+       \sum_{\alpha\in\{0,1\}^{a}}
+                [h^\alpha]c_j\,[{\pm}H^{1+|\alpha|}] .
+\end{equation}
+For precision, transfer the horizontal stationary system at fixed
+$q,H$ to orbit cubes of side $N$ in $\Z^r$, cutting off by zero.
+Boundary errors divided by $N^r$ vanish as $N\to\infty$ in both
+input and output. The integrated input bound retains a positive
+proportion of orbit cubes, so the finite result gives the asserted
+integrated output bound. The size conditions are a fixed lower
+threshold for $H$ and $H^{a+1}V\le N$, where $V$ bounds the
+coefficients. The threshold, repetition counts and output lower
+bound are independent of $V$. This is essential for $D_q$.
+
+Choose a single nonzero monomial in each sum in \eqref{concat}
+and use convolution contraction to retain only that summand.
+Its coefficient is $d_i u_{j(i)}$, with $d_i\ne0$ independent of
+$H$. If necessary repeat a direction to have at least two. Any
+fixed finite law on $d_i u_{j(i)}\Z$ can now be used. Indeed
+convolving the long progression law with this fixed law changes
+it by $o(1)$ in total variation as $H\to\infty$, and the box for
+the convolution is bounded above by the box for the fixed law.
+Let $H$ tend to infinity with $m,q$ fixed.
+
+All increments are now horizontal, so the box average on the
+stationary system is exactly the time mean of the spatial box on
+$X$. In the $D_q$ case take the good $q$ above also deep enough
+to transfer these bounds to $\Lambda$ by Lemma~\ref{local}.
+This threshold can depend on $m$ but is uniform in all horizontal
+translates, even though the $d_i$ depend on $q$. This proves
+\eqref{horizontalbound}.
+\end{proof}
+
+
+\section{The inverse theorem in a divided lattice}\label{sec:finite}
+
+We continue the proof of Proposition~\ref{detect}. We show how
+\eqref{horizontalbound} alone supplies a correlation on a large
+finite box with constants independent of the final approximant
+and the modulus. This step uses the full joint array in
+Definition~\ref{field}.
+
+\parhead{The finite box}
+Work in a unimodular spatial basis in which $K$ is a coordinate
+subspace, possible because $K_\Z$ is saturated. Put
+\[
+      E=K\times\Q,\qquad E_j=V_j\times\Q,\qquad
+      L_i=\Q(u_{j(i)},0),\qquad k=r+1 .
+\]
+Fix a sufficiently large $m$. Take any sufficiently deep $q=q_h$
+divisible by the $d_i$ in Lemma~\ref{horizontal}. For all $H$ use
+$q u_{j(i)}[{\pm}H]$ as the horizontal progression laws. By
+Lemma~\ref{local}, uniformly over $H$, the dense mean $D_q$ of
+the resulting box is at least $\delta/2$.
+
+Take $L=\lceil C H\rceil$, $I=[{\pm}L]^k$, with $C$ a large fixed
+constant. Use centered representatives modulo a prime $p$ between
+$C' L$ and $2C'L$, with $C'$ a sufficiently large fixed constant.
+Use independent parameters
+$\theta=(x,a,w_0)$ of laws $\mu,\pi_q$ and uniform on $[W]$.
+For $u=(y,w)\in\F_p^k$ put
+\begin{equation}\label{finite}
+       B_m(\theta,u)=
+           \ind_I(u)\,F_m(T^{q y}x,a+q(w_0+w)).
+\end{equation}
+For every large $H$, then sufficiently large $W$, one has
+\begin{equation}\label{start}
+       \E_\theta\boxav_{(L_1,\ldots,L_s)}(B_m)\ge\eta>0 .
+\end{equation}
+Indeed first use independent pairs of draws on
+$(u_{j(i)},0)[{\pm}H]$. For each base point of $I$ away from
+its horizontal boundary by $2H\sum_i\|u_{j(i)}\|_\infty$ all
+vertices are inside. Integrating over the parameters gives the
+dense box in the limit $W\to\infty$, by invariance in $x$ and
+invariance of the Ces\`aro limit under each fixed shift of $w_0$.
+This is an ordinary limit by the nil property at fixed positions.
+The boundary contribution relative to $|I|$ is $O(1/C)$ and the
+base outside $I$ contributes zero. Choose $C$ large compared to
+$1/\delta$ and $C'$ large enough to avoid wrap in these cubes.
+The factor $|I|/p^k$ is bounded below. The progression difference
+laws are each bounded by a constant times uniform measure on
+the reduced line. Apply the domination rule of
+Section~\ref{sec:box} using $s\ge2$. This proves \eqref{start}.
+
+\parhead{A test along $E$}
+A product $g'$ of a bounded number of arbitrarily translated
+copies of $B_{m'}$ or its conjugate, at fixed parameters and fixed
+$m'$, is piecewise a joint nilsequence on each parallel copy of $E$.
+In centered coordinates split the free coordinates at the wrap
+points and at the cutoff endpoints of \eqref{finite}. On each
+resulting rectangle the assertion follows from
+\eqref{fieldarray} by affine substitution. All complexities and
+numbers of rectangles are independent of $q,H,W$ and the translates.
+For one-bounded $u_0$, this implies
+\begin{equation}\label{test}
+              |\langle u_0,g'\rangle|\ge\epsilon
+       \quad\Longrightarrow\quad
+              \boxav_{E^{[b]}}(u_0)\ge c>0
+\end{equation}
+with $b\ge2$ fixed, where brackets denote repetition. To prove it
+use the completion argument of Lemma~\ref{kill} in the free
+coordinates, with increments in a centered cube of side $\tau p$
+in $E_p$. Outside a proportion $O_b(\tau)+o(1)$ of base points
+all vertices are on the same piece without wrap. Include the
+piece label at each noninitial vertex and take the bounded
+completion zero for inconsistent labels. The entire approximation
+is bounded by one also on bad cubes, by the piecewise constant
+construction. Choose $\tau$ sufficiently small for the error,
+and use box Cauchy--Schwarz as in the lemma. Each difference
+distribution is dominated by a fixed multiple of the uniform
+law on $E_p$. This proves \eqref{test}.
+
+\parhead{Enlarging each line}
+Replace a line $L_i$ in \eqref{start} by copies of $E_{j(i)}$.
+Let $P_i$ denote averaging over that line in the finite group.
+Writing $g_m$ for the product of the other differences, the current
+lower bound is for the mean of
+$\|P_i g_m\|_2^2=\langle P_i g_m,g_m\rangle$.
+For the averaged tests in \eqref{finite},
+\[
+       \lim_{W\to\infty}\E_{\theta,u}|B_m-B_{m'}|
+                   =\frac{|I|}{p^k}\,D_q(|F_m-F_{m'}|).
+\]
+The error for $g_m-g_{m'}$ costs at most $2^{s_1-1}$ times this
+amount for a current list of length $s_1$. Thus we may test
+$P_i g_m$ against $g_{m'}$ for a fixed sufficiently good approximant.
+The lower bound on average gives a positive proportion of tests
+with positive correlation in absolute value. For these, use
+\eqref{test} and
+\[
+ \boxav_{E_{j(i)}^{[b]}}(g_m)
+ \ \ge\ \boxav_{E_{j(i)}^{[b]}}(P_i g_m)
+ \ =\ \boxav_{E^{[b]}}(P_i g_m).
+\]
+The inequality uses convexity as in Section~\ref{sec:box}, and
+the equality uses invariance under $L_i$ and
+$E+L_i=E_{j(i)}$. This proves the replacement upon averaging.
+Proceed through the original $s$ lines. Each test index $m'$ is
+chosen after the current bound is fixed, using the common Cauchy
+property. For all sufficiently large $m$, then sufficiently deep
+$q$, Lemma~\ref{local} ensures all the required errors, uniformly
+in $H$ after taking the $W$ limit.
+
+\parhead{Witnesses}
+Apply Hypothesis~\ref{inverse} on the positive proportion of
+parameters for which the final box exceeds half its mean lower
+bound. On the others set one factor equal to zero. Align phases
+in one factor. Fill in unused $j$ with the constant one. Pull back
+the functions periodically to $\Z^k$. We obtain one-bounded
+arrays $W_j^\theta$ which on every coset of $(E_j)_\Z$ are
+joint basic polynomial nilsequences of bounded complexity, and
+\begin{equation}\label{finitecorr}
+ \Re\E_{\theta,(y,w)\in I}
+     F_m(T^{q y}x,a+q(w_0+w))\prod_j W_j^\theta(y,w)\ \ge c>0 .
+\end{equation}
+Indeed the root was zero outside $I$, so passing to uniform
+measure on $I$ only improves the positive bound. Selection can
+be made measurably with a fixed small loss. At the given prime
+use a sufficiently fine finite net chosen from actual admissible
+tuples in the finite-dimensional polydisk and take the first tuple
+achieving the required bound. This works without a measurable
+choice of the underlying nilmanifold representations.
+
+The constant $c$ and the witness complexities in \eqref{finitecorr}
+hold for every sufficiently large $m$, then all sufficiently deep
+$q=q_h$, all sufficiently large $H$ and sufficiently large $W$
+depending on the preceding parameters. In particular we may fix
+$m,q$ and pass to a limit of arbitrarily large boxes.
+
+
+\section{Recovering the prescribed origin}\label{sec:lift}
+
+A direct stationary limit of \eqref{finitecorr} would give
+witnesses for a translate of the root in the time variable.
+An arbitrary phase of the root might have zero probability,
+so conditioning at the desired time origin requires a separate
+argument.
+
+\parhead{Vertical orbit closures}
+Consider a finite tuple of one-bounded arrays on
+$\Z^r\times\Z$ in which, at every horizontal index, each vertical
+sequence is a basic polynomial nilsequence. Write $\tau$ for
+vertical shift by one and $\sigma^h$ for horizontal shifts.
+For every such tuple $\omega$ its vertical orbit closure is
+minimal and uniquely ergodic, with law
+\begin{equation}\label{rho}
+             \rho(\omega)=\lim_{M\to\infty}
+                           \E_{b\in[M]}\delta_{\tau^b\omega}.
+\end{equation}
+Here are details. Any continuous cylinder test on the orbit is a
+continuous observation of finitely many shifted nilsequences on
+their product nilmanifold. By \cite[Theorem B]{Lei} or
+\cite[Theorem B$^*$]{Leim} its averages converge uniformly in
+the starting point of the interval. Every neighborhood of a
+point on that orbit, specified by finitely many entries, is
+visited with positive lower frequency. Indeed on the corresponding
+progression one has Haar distribution with full support on the
+component containing the observed tuple. Approximation by
+cylinder functions gives uniform convergence for all continuous
+tests on the orbit, hence on the closure by continuity at each
+finite length. This gives unique ergodicity. The support of the
+unique law contains the orbit and therefore the closure. Every
+nonempty closed invariant subset supports an invariant probability,
+so the closure is minimal. The map \eqref{rho} is Borel, invariant
+under $\tau$ and equivariant under all $\sigma^h$.
+
+\parhead{Limits over a fixed base}
+For a fixed standard probability base $B$ and compact metric fibre
+$Y$ we take subsequential limits of probability kernels by testing
+against $L^1(B;C(Y))$. This retains the base exactly. To recall
+compactness, take a diagonal subsequence on a countable dense set.
+The limiting positive functional has the same bound by the
+$L^1$ norm of the fibre supremum and is normalized on base
+functions. Apply Radon--Nikodym on the base to a countable dense
+rational subspace of $C(Y)$ containing $1$, then positivity and
+the Riesz representation theorem on each fibre, discarding a
+single null set. This gives a probability kernel. In particular
+bounded tests measurable in the base and continuous in the fibre
+pass to the limit.
+
+\parhead{The first limit}
+Set $z=T^{q y}x$, retain $a$, and use the entire tuple
+$\omega=(R',(W'_j)_j)$, with one witness per original
+competitor, at indices $(h,b)$ given by
+\begin{align*}
+ R_{z,a}(h,b)&=F_m(T^{q h}z,a+qb),\\
+ R'(h,b)&=R_{z,a}(h,w_0+w+b),\\
+ W'_j(h,b)&=W_j^\theta(y+h,w+b).
+\end{align*}
+Here and below the number of witnesses is the number of factors
+in \eqref{finitecorr}. Sample $(y,w)$ uniformly on $I$ independently
+of $\theta$. The base $(z,a)$ always has law $\mu\otimes\pi_q$.
+Take a limit of kernels on this base with $H\to\infty$ and
+$W$ sufficiently large for \eqref{finitecorr} at each $H$,
+using the compact product space of arrays. The limit is stationary
+under
+\[
+        (z,a,\omega)\mapsto(T^{q h}z,a,\sigma^h\omega),
+           \qquad
+        (z,a,\omega)\mapsto(z,a,\tau\omega).
+\]
+Indeed shift the sampled $y$ or $w$ in the box, keeping $\theta$
+fixed. The boundary error tends to zero for every fixed shift,
+first for bounded tests. The expectation of
+\[
+                 J(\omega)=\Re\big(R'(0,0)\prod_j W'_j(0,0)\big)
+\]
+is at least $c$. All required slice properties persist, by
+pointwise compactness on countably many cosets. In particular
+\eqref{rho} applies. Also $R'$ lies in the vertical orbit closure
+of $R_{z,a}$. To see it test the distance to that closure in a
+compatible product metric. It is continuous in $R'$ and measurable
+in the base as an infimum over countably many shifts. Its integral
+is zero at every finite stage.
+
+\parhead{Lifting the origin}
+Pass to the base $(z,a,\rho)$ with $\rho=\rho(\omega)$. Its law
+is invariant under horizontal shifts acting by
+$(T^{q h},\mathrm{id},\sigma^h_*)$. By vertical stationarity,
+\begin{equation}\label{averageJ}
+                  \E\int J\,d\rho=\E J(\omega)\ge c .
+\end{equation}
+For almost every base point there is a tuple in
+$\operatorname{supp}\rho$ with root exactly $R_{z,a}$. Indeed the
+root projection of the support is the orbit closure of $R'$,
+which equals the orbit closure of $R_{z,a}$ by minimality.
+
+Select such a tuple measurably. For instance minimize the sum of
+the distance to $\operatorname{supp}\rho$ and the root distance to
+$R_{z,a}$. It is continuous in the tuple and measurable in the
+base, since support distance is detected by the measures of open
+balls. On any fixed compact set its minimum is measurable by
+a countable dense set. Successively intersect with the first of
+finitely many covering closed balls of diameters tending to zero
+which preserves minimum zero. This constructs a measurable
+selection on the conull set of nonempty fibres.
+
+Make the choice stationary by averaging the joint law of base and
+selected tuple over horizontal F{\o}lner boxes and taking another
+limit of kernels over this same base. The two distance tests still
+have zero mean, since the constraints are equivariant and closed
+in the tuple. Invariance passes to the limit because the shifts
+are continuous on the array coordinate and preserve the base law.
+Every selected tuple in this final law has vertical empirical
+measure $\rho$, by unique ergodicity on its support. Thus the
+correlation in \eqref{averageJ} is retained when the orbit starts
+at the \emph{specified} root. This construction used neither a
+positive mass at that root nor a continuous disintegration there.
+
+\parhead{All translations and all residues}
+Condition on $a$ of positive mass. We now have a standard extension
+of the subaction $h\mapsto T^{q h}$, storing at each point all
+witness arrays with horizontal shift action. Extend to the full
+action as follows. For representatives $c$ of $\Z^r/q\Z^r$,
+including zero, store conditionally independent copies over
+$T^c x$ given $x$. Under translation by $h$ the new coordinate
+$c$ reads the old coordinate $c'$ translated by the subaction
+index $l$ where $h+c=c'+q l$. These maps preserve the conditional
+laws over the translated point, and addition of the carries gives
+the action law. The zero coordinate has the prescribed subaction.
+Join the finitely many extensions for different $a$ independently
+over $X$. Denote the resulting system by $\widetilde X$.
+
+At $t=a+qb$ let $W_j(\tilde x,t)$ read the $j$th selected array
+at $(0,b)$ from the zero copy for residue $a$. Use zero on unused
+residues. This is a field on $V_j$. Indeed, restrict spatial shifts
+to $(V_j)_\Z$ and split them into residue classes modulo $q$.
+On each such class the index $l$ above runs in a coset of
+$(V_j)_\Z$, and the joint sequence in its divided spatial coordinates
+and $b$ has the fixed bound on $(E_j)_\Z$-slices. Use residue
+gluing as in Section~\ref{sec:space}. The complexity after gluing
+may depend on $q$. At spatial index zero, however, the divided
+time sequences are bounded in complexity \emph{independently} of
+$q,m$. By \eqref{averageJ}, bounded convergence and the construction,
+\begin{equation}\label{densepair}
+            \Re D_q\left(F_m\prod_j W_j\right)\ge c
+\end{equation}
+on $\widetilde X$, with $F_m$ pulled back from $X$.
+
+\begin{proof}[Conclusion of Proposition~\ref{detect}]
+We have proved that \eqref{horizontalbound} implies
+\eqref{densepair} with a fixed $c>0$ for all sufficiently large
+$m$, then all sufficiently deep $q=q_h$. First choose $m$ with
+$\|F_m-f\|_{\HH_K}<c/4$. For this $m$, the product in
+\eqref{densepair} has a fixed divided time complexity bound on
+every residue, uniformly in $q$ and in the extension. Choose $q$
+deep enough to pass from $D_q$ to $\Lambda$ at cost less than
+$c/2$ by Lemma~\ref{local}. The product of the conjugate witnesses
+has norm at most one in the common Hilbert space and belongs to
+\eqref{projspace}. Its pairing with $f$ has absolute value at
+least $c/4$. This proves detection and hence Theorem~\ref{comp}.
+\end{proof}
+
+
+\section{Applications}\label{sec:app}
+
+\parhead{Residues and existence}
+All integer-valued polynomials have rational coefficients and
+extend continuously to the profinite integers $\ZZ$ (in several
+variables to the corresponding product). If $D$ clears coefficients
+of the shifts $Q_i$, then $Q_i(a+Dt)$ have integral coefficients
+for every fixed integer $a$, by expansion and integrality of the
+constant term. Apply \cite[Theorem 1.1]{AH} to those correlations
+on each residue class to obtain \eqref{ordinary}, using the gluing
+rule in Section~\ref{sec:space} and
+\cite[Proposition 2.3 and Lemma 2.4]{Leis}. A sequence given on
+the positive half-line as a uniform limit of basic nilsequences
+extends in the same norm to $\Z$, since a finite tuple has the
+same orbit closure on either half-line by minimality. In particular
+the nilsequence part in \eqref{ordinary} is unique. A nonzero
+nilsequence cannot have zero mean square on the positive integers,
+by full support for basic sequences and uniform approximation
+(or by minimality of the joint orbit closure of countably many
+approximants).
+
+\begin{proof}[Proof of Theorem~\ref{main}, integer inputs]
+For integral coefficients, apply Theorem~\ref{comp} to the expansion
+of $|C(t)-\psi(t)|^2$. For $|C|^2$ take the product system with
+conjugate functions in the second copy. Basic time weights are
+fields on every subspace, and uniform approximation suffices for
+$\psi$. For each fixed $q$ the mean $D_q(|e|^2)$ is zero by
+\eqref{ordinary}, since every progression used has positive density
+in the positive integers. Hence $\Lambda(|e|^2)=0$ for every
+ultrafilter $\U$, as required. This argument applies also when
+$P$ takes large negative values.
+
+In the rational case take $D$ as above and $d$ clearing coefficients
+of $P$. On each input class $\bn=\mathbf b+Dd\mathbf m$,
+write $a=P(\mathbf b)\bmod D$ and
+\[
+             P(\mathbf b+Dd\mathbf m)=a+D P_{\mathbf b}(\mathbf m)
+\]
+with $P_{\mathbf b}$ integral and nonconstant. Apply the integral
+case to $C(a+Dt)$, $\psi(a+Dt)$ and $P_{\mathbf b}$. The divided
+input sets remain F{\o}lner and the finitely many classes have
+their natural densities. This proves \eqref{null}. The preliminary
+splitting matters. For instance, $\binom n2\bmod q$ need not be
+determined by $n\bmod q$ for even $q$.
+\end{proof}
+
+\parhead{Prime comparison}
+For a bounded sequence $A$ which is a uniform limit of finite
+linear combinations of polynomial correlations, put
+$W=\prod_{p<z}p$ and
+$U_W=\{a\in[W]:(a,W)=1\}$. The comparison of
+Frantzikinakis--Host--Kra \cite[Proposition 3.6]{FHK} gives
+\begin{equation}\label{prime}
+ \lim_{z\to\infty}\limsup_{M\to\infty}
+ \left|\E_{p\le WM,\ p\ \mathrm{prime}} A(p)
+       -\E_{a\in U_W,\ n\in[M]} A(Wn+a)\right|=0 .
+\end{equation}
+Indeed first use their $L^2$ estimate against a fixed remaining
+function and average over reduced residues. This compares the
+second term with $(WM)^{-1}\sum_{p\le WM}\log(p)A(p)$ up to
+vanishing endpoint errors and errors tending to zero in the
+stated order. The prime number theorem and partial summation
+remove the logarithm. Uniform approximation then suffices. With
+$W$ fixed the upper endpoint $WM$ may be replaced by any $N$
+with $M=\lfloor N/W\rfloor$.
+
+The class in \eqref{prime} is closed under multiplication and
+conjugation by products of systems. It contains all nilsequences
+on the positive integers by \cite[Proposition 2.4]{F}, applied to
+one basic approximant at a time. In particular it contains
+$|e(P(n))|^2$ for $b=1$, since a basic nilsequence composed with
+an integer-valued polynomial is a nilsequence
+\cite[Proposition 2.3]{Leis}. Each fixed progression mean of this
+nonnegative sequence is zero by \eqref{null}, or just by domination
+by its full mean times a fixed constant. This proves the prime
+assertion of Theorem~\ref{main}.
+
+\parhead{The profile of a correlation}
+For $s\in\ZZ$ and any representative $s_j$ modulo $j!$, put
+\begin{equation}\label{profile}
+    \beta(s)=\lim_{j\to\infty}\lim_{M\to\infty}
+                  \E_{w\in[M]} C(s_j+j!w).
+\end{equation}
+The limit exists uniformly in $s$ and defines a continuous function.
+Indeed we may replace $C$ by $\psi$ in the inner limit. For a
+basic sequence, \cite[Theorem B$^*$]{Leim} splits the integers
+into finitely many progressions with Haar distribution on connected
+orbit closures. The distribution is unchanged on further
+subprogressions. To see this, subdivide and apply the theorem
+again. The original Haar law is a positive mixture of the refined
+laws, so none can be supported on a proper lower-dimensional
+submanifold. Thus the progression means are eventually constant
+at every $s$, uniformly in $s$. This proves the assertion for
+basic sequences and gives it by uniform approximation for $\psi$.
+
+Under Hypothesis~\ref{inverse}, one has
+\begin{equation}\label{profint}
+      \lim_{N\to\infty}\E_{\bn\in\Phi_N} C(P(\bn))
+                  =\int_{\ZZ^b}\beta(P(s))\,ds ,
+\end{equation}
+where $ds$ is Haar probability. For integral $P$, apply
+Lemma~\ref{local} to a basic approximant of $\psi$. In the dense
+mean, the progression averages of that approximant are the
+corresponding profile at $P(s)$ whenever the modulus is sufficiently
+divisible. Take uniform limits and use \eqref{null}. For rational
+$P$, split the input into progressions modulo a denominator, and
+apply this argument on each cell. For $b=1$, \eqref{prime} applied
+to $A(n)=C(P(n))$ also gives
+\begin{equation}\label{primeprof}
+        \lim_{N\to\infty}\E_{p\le N,\ p\ \mathrm{prime}} C(P(p))
+                       =\int_{\ZZ^\times}\beta(P(s))\,d^\times s .
+\end{equation}
+Indeed for fixed $W$ use \eqref{profint} with $P(Wn+a)$.
+The distribution of $a+Ws$ with $a\in U_W$ uniform and $s$
+Haar tends weakly to Haar probability on $\ZZ^\times$, as is
+seen on each fixed finite quotient by the Chinese remainder
+theorem.
+
+\begin{proof}[Proof of Corollary~\ref{rec}]
+The profile is nonnegative. We prove $\beta(0)>0$ uniformly
+before taking the outer limit in \eqref{profile}. Write
+$Q_i(t)=\sum_{d=1}^D c_{id}t^d$. There are $R<\infty$ and
+$c>0$ depending only on the density, $D$ and the number of
+polynomials, such that in every commuting system with generators
+$S_{id}$ one has
+\[
+      \max_{1\le l\le R}
+         \mu\left(A\cap\bigcap_i
+                      \left(\prod_d S_{id}^{l^d}\right)^{-1} A\right)
+           \ge c .
+\]
+Indeed the invariant probabilities on the binary full shift over
+the lattice with basis $e_{id}$ and origin density at least $\mu(A)$
+form a compact set. At each probability some $l\ge1$ gives a
+positive cylinder probability for these positions by the polynomial
+recurrence theorem \cite[Theorem A]{BL}. Cylinder probabilities
+are continuous. Compactness and coding the visits to $A$ prove
+the uniform assertion.
+
+Apply this with $S_{id}=T^{(j!m)^d c_{id}}$, well-defined for
+every large $j$ and all $m\ge1$. We have
+$\sum_{l=1}^R C(j!ml)\ge c$. Averaging in $m\le M$ and bounding
+multiplicities by $R$ gives
+$\E_{n\in[RM]}C(j!n)\ge c/R^2$. Thus $\beta(0)>0$.
+The modular zeros give a zero of $P$ in $\ZZ^b$ by compactness.
+By continuity the integral in \eqref{profint} is positive.
+\end{proof}
+
+For one input, the same reasoning with \eqref{primeprof} gives
+positive recurrence along primes whenever $P$ has a profinite
+unit zero. Both positivity statements give the corresponding
+configurations in sets of positive upper Banach density by coding
+their translates on the binary shift and taking a limit of
+empirical measures. In each case a positive mean yields a
+positive lower proportion of parameters with positive correlation.
+
+\begin{thebibliography}{99}
+\bibitem{AH} J. Andreevski and F. Hern\'andez,
+\emph{On the structure of polynomial multicorrelation sequences
+arising from nilpotent actions},
+\href{https://arxiv.org/abs/2610.22076}{arXiv:2610.22076}.
+\bibitem{BL} V. Bergelson and A. Leibman,
+\href{https://people.math.osu.edu/leibman.1/papers/psz.pdf}{\emph{Polynomial
+extensions of van der Waerden's and Szemer\'edi's theorems}}.
+\bibitem{F} N. Frantzikinakis,
+\emph{Multiple correlation sequences and nilsequences},
+\href{https://arxiv.org/abs/1407.0631}{arXiv:1407.0631}.
+\bibitem{FHK} N. Frantzikinakis, B. Host and B. Kra,
+\emph{The polynomial multidimensional Szemer\'edi theorem along shifted primes},
+\href{https://arxiv.org/abs/1009.1484}{arXiv:1009.1484}.
+\bibitem{FK} N. Frantzikinakis and B. Kuca,
+\emph{Ergodic averages for sparse corners},
+\href{https://arxiv.org/abs/2510.27627v4}{arXiv:2510.27627v4}.
+\bibitem{FS} N. Frantzikinakis and D. Sclosa,
+\emph{Multidimensional Szemer\'edi theorem for pairwise independent
+jointly intersective polynomials},
+\href{https://arxiv.org/abs/2610.18657}{arXiv:2610.18657}.
+\bibitem{GT} B. Green and T. Tao,
+\emph{The quantitative behaviour of polynomial orbits on nilmanifolds},
+Ann. of Math. \textbf{175} (2012), 465--540,
+\href{https://arxiv.org/abs/0709.3562}{arXiv:0709.3562}.
+\bibitem{GTe} B. Green and T. Tao,
+\emph{On the quantitative distribution of polynomial nilsequences, erratum},
+\href{https://arxiv.org/abs/1311.6170}{arXiv:1311.6170}.
+\bibitem{KKL} N. Kravitz, B. Kuca and J. Leng,
+\emph{Quantitative concatenation for polynomial box norms},
+\href{https://arxiv.org/abs/2407.08636}{arXiv:2407.08636}.
+\bibitem{Lei} A. Leibman,
+\href{https://people.math.osu.edu/leibman.1/papers/pen.pdf}{\emph{Pointwise
+convergence of ergodic averages for polynomial sequences of translations
+on a nilmanifold}}, Ergodic Theory Dynam. Systems \textbf{25} (2005),
+201--213.
+\bibitem{Leim} A. Leibman,
+\href{https://people.math.osu.edu/leibman.1/papers/mpn.pdf}{\emph{Pointwise
+convergence of ergodic averages for polynomial actions of $\Z^d$
+by translations on a nilmanifold}}.
+\bibitem{Leis} A. Leibman,
+\href{https://people.math.osu.edu/leibman.1/papers/seq.pdf}{\emph{Multiple
+polynomial correlation sequences and nilsequences}}.
+\bibitem{L} J. Leng,
+\emph{Structured extensions and multi-correlation sequences},
+\href{https://arxiv.org/abs/2504.07038}{arXiv:2504.07038}.
+\bibitem{Hex} J. Leng (contributor),
+\emph{An inverse theorem for the directional Gowers norm},
+\href{https://hexagonmath.org/2612.01372v1}{Hexagon 2612.01372v1},
+12 December 2026. PDF titled
+\href{https://hexagonmath.org/pdf/2612.01372v1}{\emph{Directional
+Gowers norms and their inverse problem}}.
+\end{thebibliography}
+\end{document}

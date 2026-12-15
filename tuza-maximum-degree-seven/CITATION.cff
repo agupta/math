@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: >-
+  If you use this manuscript or its verification suite, please cite it using
+  the metadata below.
+title: "Tuza's conjecture for graphs of maximum degree at most seven"
+type: software
+authors:
+  - family-names: Gupta
+    given-names: Anish
+    email: ag2269@cantab.ac.uk
+    orcid: "https://orcid.org/0009-0008-8137-7729"
+repository-code: "https://github.com/agupta/tuza-maximum-degree-seven"
+license: MIT
+identifiers:
+  - type: doi
+    value: "10.48550/arXiv.2608.06538"
+    description: The arXiv preprint this repository accompanies.
+preferred-citation:
+  type: article
+  title: "Tuza's conjecture for graphs of maximum degree at most seven"
+  authors:
+    - family-names: Gupta
+      given-names: Anish
+      orcid: "https://orcid.org/0009-0008-8137-7729"
+  year: 2026
+  month: 8
+  doi: "10.48550/arXiv.2608.06538"
+  url: "https://arxiv.org/abs/2608.06538"
+  notes: "arXiv:2608.06538 [math.CO]"

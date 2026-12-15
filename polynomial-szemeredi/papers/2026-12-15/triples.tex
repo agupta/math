@@ -1,0 +1,1844 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,xcolor}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=1.06in]{geometry}
+\definecolor{deep}{RGB}{11,70,104}
+\usepackage[colorlinks=true,urlcolor=deep,linkcolor=deep,citecolor=deep]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\A}{\mathcal A}
+\newcommand{\hq}{\widehat}
+\newcommand{\qp}{\mathsf P}
+\newcommand{\Ex}{\mathsf E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\fg}{\mathfrak g}
+\newcommand{\fw}{\mathfrak w}
+\newcommand{\fk}{\mathfrak k}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tw}{\operatorname{twr}}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\J}{\mathcal J}
+\newcommand{\M}{\mathcal M}
+\newcommand{\HHH}{\mathscr H}
+\newcommand{\Pp}{\mathcal P}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\fru}{\mathfrak u}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\frh}{\mathfrak h}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Acal}{\mathcal A}
+\newcommand{\BBd}{\mathcal B}
+\newcommand{\htn}{\operatorname{ht}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\yy}{\mathbf y}
+\newcommand{\ttt}{\mathbf t}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\ang}[1]{\left\langle #1\right\rangle}
+\newcommand{\parhead}[1]{\medskip\noindent\textbf{#1.}\ }
+\newcommand{\Bbox}{\mathcal H}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\llist}{\mathcal L}
+\newcommand{\hn}{\mathbf h}
+\newcommand{\ol}{\overline}
+\newcommand{\laa}{\mathscr L}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\tor}{\mathcal T}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ab}{\mathbf a}
+\newcommand{\ee}{\mathrm e}
+\title[A trace bound for polynomial triples]{A trace bound for polynomial triples\\
+and quantitative joint intersectivity}
+\author{Anish Gupta}
+\thanks{Developed with substantial assistance from OpenAI Codex in proof exploration, drafting and internal review. This preprint has not undergone independent peer review.}
+\date{Preprint, 15 December 2026}
+\begin{document}
+\begin{abstract}
+We give a fixed-height density bound for all jointly intersective
+triples of vector polynomials, in any fixed numbers of coordinates
+and parameters. This includes corners with any intersective
+polynomial side length. A pair of positions can read an
+arbitrary common label on the quotient by their difference space.
+Our uniformity estimate retains one copy of each such direction
+and removes all repetitions. The key is a family of operators
+with a common modulation across many translates. A bounded
+trace moment converts cancellation on each slice to uniformity
+in the sum of the directions. In the model count we use one
+random variable per pair to preserve its common label, while
+the three label distributions can be regularized separately.
+\end{abstract}
+\maketitle
+
+\section{Polynomial triples}
+
+Write $[N]=\{1,\ldots,N\}$. Let $Q_0=0,Q_1,Q_2$ be distinct
+integer-valued polynomial maps $\Z^m\to\Z^D$. They are
+\emph{jointly intersective} if for every positive integer $u$
+some $\yy\in\Z^m$ has $u\mid Q_i(\yy)$ coordinatewise for all $i$.
+
+\begin{theorem}\label{main}
+Suppose the list is jointly intersective. For constants $c,C>0$
+depending only on the list, and all sufficiently large $N$,
+any $A\subseteq[N]^D$ with
+\[
+           |A|/N^D>C\exp\big(-(\log^{(4)}N)^c\big)
+\]
+contains three distinct points $x+Q_i(\yy)$ with $\yy\in\N^m$.
+Here $\N$ consists of the positive integers and the logarithm
+is iterated four times.
+\end{theorem}
+
+The divisibility condition is necessary even for qualitative
+recurrence, by taking one residue class. The theorem concerns
+existence in a box. It makes no assertion about the frequency
+of parameters on every long interval. See Bergelson, Leibman
+and Lesigne \cite{BLL} and Frantzikinakis and Sclosa
+\cite{FS} for the joint intersectivity problem and results on
+multiple recurrence for commuting transformations.
+
+For example take
+\[
+     (x_1,x_2),\quad (x_1+P(y),x_2),\quad(x_1,x_2+P(y)).
+\]
+The result applies to
+$P(y)=((y^2-13)(y^2-17)(y^2-221))^2$.
+At an odd prime away from $13,17$ one of $13,17,221$
+is a nonzero square modulo the prime. At $13$ use $17$,
+at $17$ use $13$, and at $2$ use $17\equiv1\bmod8$.
+Lifting and the Chinese remainder theorem give intersectivity.
+There is no integer root. For polynomial corners Kravitz, Kuca
+and Leng \cite{KKLc} treat a simple integer root, and Shao and
+Wijaya \cite{SW} give a stronger bound for perfect powers.
+Our directions can also change with the degree. In
+\[
+                x,\quad x+(t,t^2),\quad x+(t,t^3)
+\]
+the two moving positions have a vertical difference, although
+each moves in both coordinates.
+
+\subsection*{Why a trace?}
+For $i\ne j$ let $H_{ij}$ at first denote the span of the
+nonconstant coefficients of $Q_i-Q_j$. A function of
+$x\bmod H_{ij}$ can be moved from position $i$ to $j$.
+There is no uniformity estimate in the full group alone.
+On the other hand, estimates with several copies of
+$H_{ij}$ accept arbitrary families of characters along that
+space, with frequency depending on the coset. Those are
+much too numerous for the counting argument.
+
+Our way of removing this extra freedom is to force the
+same operator on a whole family of slices. In the simplest
+finite group picture the two relevant spaces are $H=H_{ij}$
+and $K=H_{jk}$ with $H+K$ the whole group. After taking
+differences and extracting a character, recenter at $j$.
+Write the new base as $t+z$, with $t$ in a complement of
+$K$ inside $H$ and $z\in K$. Up to a factor independent
+of $y$, the weight from $i$ is
+\[
+             \ee\big(\xi(z\bmod H)\cdot(Q_i-Q_j)(y)\big),
+                  \qquad \ee(u)=\exp(2\pi\mathrm i u).
+\]
+Thus the operator $D$ averaging the input at $k$ with this
+modulation is independent of $t$. The phase disappears
+under a bounded number of differences in $y$. This shows
+that $D$ detects only nonuniform inputs on the individual
+slices. The extra information is that $\tr((D^*D)^r)$ is
+bounded at some fixed order, with bounded kernels for the
+corresponding powers in our application. An expansion at a
+middle vertex of the walk then sees a derivative averaged
+over $t$ \emph{before} measuring uniformity. This converts
+all but one of the required directions into full ones.
+
+We prove a local integer version. At each pair the direction
+is actually a flag, recording a different space at each scale.
+Sections~\ref{flags}--\ref{reps} establish the uniformity
+estimate. The mixed inverse theorem in Section~\ref{inverse}
+uses Leng's two-axis result \cite{LengBox}. The recent general
+directional inverse theorem proposed in \cite[Theorem 2.1]{DirHex}
+is qualitative and is not used here. The rest of the
+proof counts using the three common labels and one nilpotent
+model. We use the two-base factorization of \cite{Dirs}
+and the quantitative linear corners theorem \cite{JLL}.
+No bounds for a multidimensional hypergraph removal lemma
+are needed.
+
+\subsection*{Reductions and costs}
+As in \cite[\S1]{Dirs}, clear denominators by restricting to
+one residue class of parameters. Indeed, among roots modulo
+$n!$ one class modulo a fixed clearing denominator recurs
+for arbitrarily large $n$. Substitution on that class, with
+nonnegative representatives, gives integer coefficients and
+keeps joint intersectivity. There is a common zero over
+$\ol\Q$ by the Nullstellensatz, since otherwise the component
+ideal would contain a nonzero integer after denominators are
+cleared. In particular $Q_i-Q_j$ is nonconstant, and its
+constant coefficient lies in $H_{ij}$. The sum of any two
+of the three spaces $H_{ij}$ is the same by subtraction.
+Assume it is $\Q^D$. Otherwise take an integral basis of
+its saturated lattice and extend to a unimodular basis.
+In these coordinates the original box is in a box of side
+$O_Q(N)$, and one slice along the sum has density at least
+a fixed multiple of the old density in the enlarged box.
+The restricted output coordinates still satisfy all the
+hypotheses.
+
+For a small parameter $\delta$ use
+\[
+      E_i(\delta)=\exp^{(i)}\big((\log(2/\delta))^C\big)
+\]
+for upper bounds whose constants $C$ may increase in
+terms of the fixed data. Take $\exp^{(0)}(t)=t$.
+It suffices to obtain recurrence at density $\delta$ for
+$N\ge E_4(\delta)$. Before Section~\ref{inverse} we will
+use only power bounds.
+
+
+\section{Flags and transfers}\label{flags}
+
+Let $d$ be the maximum degree. For a vector polynomial $Q$
+write $H(Q)$ for the nested flag
+\[
+    H(Q)_l=\Span_{\Q}\{[\yy^\alpha]Q:|\alpha|\ge l\},
+                          \qquad 1\le l\le d .
+\]
+The new meaning of $H_{ij}$ is $H(Q_i-Q_j)$.
+Sum, equality and inclusion of flags are levelwise. Put
+$G=H_{01}+H_{02}=H_{01}+H_{12}=H_{02}+H_{12}$.
+For positive integers $P,T$, $\bb\in\{0,\ldots,P-1\}^m$,
+write
+\[
+ R_l=P^{l-1}T^l,\qquad
+ D_i(\ttt)=\frac{Q_i(\bb+P\ttt)-Q_i(\bb)}P .
+\]
+Constants can be absorbed in translations of the inputs.
+Use uniform probability on any finite quotient $X$ of $\Z^D$.
+For complex functions bounded by one consider
+\begin{equation}\label{count}
+      \mathcal L(F)=\E_{x\in X,\ \ttt\in I}
+                      \prod_i F_i(x+D_i(\ttt)).
+\end{equation}
+Here $I$ is a product of integer intervals in $[-C_0T,C_0T]^m$
+of lengths at least $T/A$, restricted to a single vector
+residue modulo $M$, with $C_0$ fixed and $A,M\ge1$.
+A condition modulo a divisor of $M$ is allowed by selecting
+a class of large absolute count. For flags $V_i\subseteq G$
+assume
+\begin{equation}\label{slow}
+  \|F_i(\cdot+u)-F_i\|_\infty\le A|u|_\infty/R_l
+     \qquad (u\in M(V_{i,l}\cap\Z^D)).
+\end{equation}
+Initially $A=M=1$ and $V_i=0$. Set $U_{ij}=V_i+V_j+H_{ij}$.
+
+\parhead{Directions}
+For each fixed flag $H$, choose a basis $v_a$ of
+$H_1\cap\Z^D$ adapted to all the saturated lattices
+$H_l\cap\Z^D$. Thus $v_a$ has a level $l_a$, and $l_a\ge l$
+indexes a basis of the latter lattice. A direction $H$
+with mesh $w$ and relative width $\rho$ means the law of
+\[
+         \sum_a w n_a v_a,\qquad
+       |n_a|\le \lfloor \rho R_{l_a}/w\rfloor
+\]
+with independent uniform integer coordinates, pushed to $X$.
+A line at level $l$ uses its span at levels $1,\ldots,l$
+and zero above. One may use any fixed integral generator
+on a line, passing to a fixed multiple of the mesh when
+comparing to a primitive generator.
+
+For a list $\mathcal B=(\mu_1,\ldots,\mu_b)$ of directions
+use the box average
+\begin{equation}\label{box}
+ [F]_{\mathcal B}=\E_{x,\hn}\Delta_{\hn} F(x),\qquad
+ \Delta_{\hn} F(x)=\prod_{\omega\in\{0,1\}^b}
+          \cc^{|\omega|} F(x+\omega\cdot\hn),
+\end{equation}
+where $\cc$ denotes conjugation and $h_i$ is the
+difference of independent draws from $\mu_i$.
+An empty derivative is the function itself. A nonempty
+box average is nonnegative. In any one direction $\mu$
+it averages $\|E_\mu v\|_2^2$ where $v$ is a derivative
+in the other directions and $E_\mu v(x)=\E_{a\sim\mu}v(x+a)$.
+Thus appending a direction gives at least the square of
+the old average, and dropping a convolution factor in any
+direction can only increase it. The $2^b$-th root is a
+seminorm by the box Cauchy--Schwarz inequality, also seen
+by fixing a base and using independent pairs of summands
+in each direction, then taking an $L^{2^b}$ norm in the base.
+
+A direction $H$ can be replaced by $H'\subseteq H$ at a
+multiple mesh and smaller width $\rho'$ with loss at most
+$O(\rho'/\rho)$ in the box average. Indeed the new shifts
+translate the old law by this amount in total variation,
+by writing each new basis vector of level $l$ in old
+vectors of levels at least $l$. Convolve by the new law,
+then drop the old one. The same argument compares a
+convolution of two directions with their sum flag at
+sufficiently divisible mesh. Split each vector of level
+$l$ in the sum into fixed rational combinations of level
+$\ge l$ in the two bases, clearing those denominators.
+All radii used below can be assumed large in mesh units.
+
+
+\parhead{Quantitative convention}
+Let $0<\eta\le1/2$ and $\theta=\eta/(2A)$.
+A power lower bound means $c\theta^C$, a power cost its
+reciprocal, with fixed constants. Write $\gg_*1$ for such
+a lower bound and $\ll_*1$ for a power cost. A list of
+flags \emph{controls} position $i$ if, whenever
+\begin{equation}\label{threshold}
+           T\ge (CPM/\theta)^C,\qquad
+                     |\mathcal L(F)|\ge\eta ,
+\end{equation}
+one has $[F_i]_{\mathcal B}\gg_*1$ for this list at fixed
+widths $\gg_*1$ and some meshes from a prescribed family
+of $\ll_*1$ possibilities each at most $(CPM/\theta)^C$.
+The family may depend on $P,M,\theta$ and the fixed data,
+never on the functions. Fixed data throughout the proof
+include the original polynomials, flags, $C_0$ and dimensions.
+The list length is fixed. By the comparisons above one can
+take a common mesh within each list and a common smaller
+width. A bounded number of such comparisons and products
+of the families still satisfy the convention. When a
+positive power proportion of a set of parameters gives
+control, one choice of meshes works on a power proportion
+by pigeonholing. These rules also apply to estimates with
+regularity and count parameters replaced by power costs
+and power lower bounds, by using fixed bounds for them.
+
+\begin{theorem}[One copy of each pair]\label{mixed}
+For \eqref{count} with three positions, at each $i$ the
+list
+\[
+                    U_{ij},\ U_{ik},\ G^{[s]},
+                  \qquad\{i,j,k\}=\{0,1,2\},
+\]
+controls $i$ for some fixed $s\ge1$. Bracketed exponents
+denote repetition.
+\end{theorem}
+
+\subsection*{Two tools from the flag argument}
+We give the precise modifications of \cite[\S\S7--8]{Dirs}
+needed here. All estimates are valid on $X$ by extending
+the functions periodically to arbitrarily large cubes of
+side divisible by the exponent of $X$. Averages of periodic
+functions there agree with their averages on $X$, and the
+boundary errors at all fixed shifts tend to zero.
+
+\begin{lemma}\label{first}
+For any fixed number of positions put all $V_i$ inside
+a fixed flag $K$ containing every $H_{ij}$. Choose $i$
+minimizing $(\dim V_{i,d},\ldots,\dim V_{i,1})$
+lexicographically. Unless $V_i=V_j\supseteq H_{ij}$ for
+some $j\ne i$, there is a controlling list at $i$ of lines
+$L\subseteq K$ with $L\not\subseteq V_i$, provided there
+are at least two positions.
+\end{lemma}
+\begin{proof}
+Compare $Q_j$ with $Q_i$ in descending homogeneous degrees
+$l$. While $V_{j,l}=V_{i,l}$ and the degree-$l$ difference
+has all coefficients there, make the parts agree. Otherwise
+stop if a coefficient already lies outside $V_{i,l}$.
+In the remaining case some integral $v\in V_{j,l}$ lies
+outside $V_{i,l}$ by minimality, since the flags agreed
+above this level. Add $v y_1^l$ to $Q_j$ and stop.
+Thus all changes are in the allowed slow spaces. Failure
+to stop would give the excluded pair. On a subbox of
+sides comparable to $c\theta T$ retaining the large
+count the changes can be made at cost $O(c\theta A)$
+after translating the inputs to compensate at one
+parameter. Indeed the displacement of each change from
+its anchored value is in the level-$l$ lattice of
+\eqref{slow}, of size $O(c\theta R_l)$. Take $c$ small.
+
+Group identical modified shifts up to constants among
+the other positions. Slice the subbox along a fixed
+generic integral direction scaled by $M$, so all leading
+differences survive and those against $i$ at degree $l$
+stay outside $V_{i,l}$. Discarding boundary lines of
+length less than $c'\eta c\theta T/M$ loses at most
+$\eta/4$ for small $c'$, by a boundary strip count.
+Choose a remaining line of large count. For its length
+$L_0\gg_* T/M$ the leading directions against $i$
+are $P^{l-1}M^l v$ with $v$ fixed of level $l$ outside
+$V_{i,l}$. Apply Kravitz, Kuca and Leng
+\cite[Theorem 1.6]{KKL} as in \cite[\S8]{Dirs}.
+The coefficient bounds $O(P^{d-1}T^d)$ are allowed by
+taking the ambient cubes arbitrarily large. The resulting
+lines have physical radii $P^{l-1}M^l L_0^l\gg_* R_l$,
+with bounded multiplicities. The vectors and meshes are
+fixed before selection of the line. This gives the claim.
+\end{proof}
+
+\parhead{Transfer rule}
+Suppose $(\mathcal B,L)$ controls $i$ where $L$ is a flag.
+In the problem with $V_i$ enlarged to $V_i+L$, suppose
+$\mathcal D$ controls $j\ne i$. Then
+$(\mathcal B,\mathcal D)$ controls $j$ in the original
+problem. This rule itself needs no strict enlargement.
+
+Here are the details, also fixing the version of interchange
+used later. Put
+\[
+ d_0(x)=\E_{\ttt\in I}\prod_{\nu\ne i}
+       F_\nu(x+D_\nu(\ttt)-D_i(\ttt)),\qquad
+ d=E_\mu^* E_\mu d_0
+\]
+where $\mu$ is the $V_i$ direction with mesh $M$ and width
+$c\theta$. Then $\|E_\mu d_0\|_2\ge\eta/2$ by moving the
+average onto $F_i$. Replacing $F_i$ by $\ol d$ gives
+the count $\|E_\mu d_0\|_2^2$. By interval overlap $d$
+satisfies \eqref{slow} with power cost, since a vector
+of level $l$ uses basis vectors of levels at least $l$.
+Control gives $[d]_{\mathcal B,L}\gg_*1$. Thus
+\begin{equation}\label{exchange}
+ \left|\E_{x,\hn}\Delta_{\hn} d(x)u_{\hn}(x)\right|\gg_*1,
+ \qquad u_{\hn}=\ol{E_L^* E_L\Delta_{\hn}d},
+\end{equation}
+where the increments are those of $\mathcal B$.
+The $u_{\hn}$ have slow flag $V_i+L$ at power cost
+by interval overlap and the product rule, on mesh $M'$
+divisible by $M$, the mesh of $L$ and the fixed splitting
+denominators. One may take their product. If necessary
+refine the parameter residues accordingly.
+
+For any bounded family satisfying the left side of
+\eqref{exchange}, write
+\[
+ d(x)=\E_{a,\ttt} g_{a,\ttt}(x),\quad
+ g_{a,\ttt}(x)=\prod_{\nu\ne i}
+   F_\nu(x+a+D_\nu(\ttt)-D_i(\ttt)),
+\]
+with $a$ the difference of two draws from $\mu$.
+Open just the all-ones corner of $\Delta_{\hn}d$.
+Each other corner omits at least one $h_l$.
+Successive Cauchy--Schwarz inequalities in their complements,
+at fixed $x,a,\ttt$, and Jensen give
+\[
+ \E_{x,a,\ttt,\hn,\hn'}
+ \prod_{\omega\in\{0,1\}^b}\cc^{|\omega|}
+ \left(u_{\hn^\omega}(x)\,
+   \cc^b g_{a,\ttt}\Big(x+\sum_l h_l^\omega\Big)\right)\gg_*1 .
+\]
+Here $b$ is the length of $\mathcal B$, and $h_l^\omega$
+is $h_l$ on ones and its independent copy $h_l'$ on zeros.
+For $b=0$ take the absolute value and simply open $d$.
+This is the interchange of \cite[Lemma 3.5]{HS}.
+Set $x=x'+D_i(\ttt)-a-\sum_l h'_l$. Thus on a power
+proportion of $a,\hn,\hn'$ we have a large count with
+a product of fixed translates of $u$ and their conjugates
+at $i$, and at $\nu\ne i$ the input
+$\cc^b\Delta_{\hn-\hn'}F_\nu$. For the stated choice of
+$u$ the new input at $i$ has the enlarged slow flag.
+The other inputs retain their old flags at power cost.
+
+Apply the assumed estimate at $j$ with uniform costs.
+Select common meshes on a power proportion. We obtain
+\[
+           \E_{\hn,\hn'}[\Delta_{\hn-\hn'} F_j]_{\mathcal D}
+                                                         \gg_*1
+\]
+by nonnegativity. This gives the asserted control, since
+the differences of differences add only a convolution in
+each old direction, which can be dropped.
+
+\begin{lemma}[Full flag]\label{full}
+Suppose every pair has $H_{ij}=K$. With all $V_i\subseteq K$,
+a bounded number of copies of $K$ controls every position.
+In this lemma the meshes can be fixed in terms of $P,M$
+and the structural data alone.
+\end{lemma}
+\begin{proof}
+Induct on the number of positions plus the sum of the
+codimensions of the $V_{i,l}$ in $K_l$. If $V_i=K$,
+the $L^2$ lower bound at $i$ and \eqref{slow} give the
+one-direction claim. If only one position remains with
+$V_i\ne K$, average a small $K$ shift in the base and
+remove it at all the other positions by \eqref{slow},
+giving the same bound at that position.
+
+Otherwise select a minimizing $i$ as in Lemma~\ref{first}.
+It has $V_i\ne K$. The excluded pair cannot occur.
+Transfer each initial line from $i$ to another position
+$j$ with $V_j\ne K$ and transfer one of the resulting
+$K$ directions back. Both transfers use the induction
+hypothesis since each enlargement is strict. This
+replaces that line by copies of $K$. After all lines
+are processed, one more transfer gives the same result
+at any other position. This is a finite induction,
+and no choice of mesh here depends on the input functions
+or on the count threshold.
+\end{proof}
+
+
+\section{A moment on the lattice generated by the walk}\label{lattice}
+
+Let $R$ be a fixed integer vector polynomial with flag $K=H(R)$.
+On one residue box as above put
+\[
+  r(\ttt)=\frac{R(\bb+P\ttt)-R(\bb+P\ttt_*)}P,\qquad
+             \ttt_*\in I .
+\]
+Write $\ttt=\ttt_0+M n$ with $\ttt_0\in\{0,\ldots,M-1\}^m$.
+Let $r_\alpha$ be the nonconstant ordinary monomial
+coefficients in $n$ and let $L$ be their integral span.
+In particular $r(\ttt)\in L$. Use the adapted basis $v_a$
+of $K$ from Section~\ref{flags}.
+
+\begin{lemma}\label{walk}
+There is a fixed integer $c_1\ge1$ for which
+$W=c_1(PM)^d$ satisfies $W(K_1\cap\Z^D)\subseteq L$.
+For a character $\xi$ of $L$ put
+\[
+       S(\xi)=\E_{\ttt\in I}\ee(\xi(r(\ttt))) .
+\]
+There are fixed $c_2>0,C>0$ such that for $T\ge(CPM A)^C$
+and $|S(\xi)|\ge u\ge T^{-c_2}$ there is a positive integer
+$q\le(CA/u)^C$ and a real linear form $\tau$ on $K_1$
+satisfying
+\begin{equation}\label{small}
+        q\xi=\tau\bmod1\ \text{on }L,\qquad
+        |\tau(v_a)|\le(CA/u)^C/R_{l_a}.
+\end{equation}
+Choose multiples $B_a$ of $W$ in $[R_{l_a},2R_{l_a}]$,
+write $L_0=\sum_a\Z B_a v_a$ and let $\tor=L/L_0$.
+For some fixed integer $r_0$ one has
+\begin{equation}\label{trace}
+              \sum_{\xi\in\hq\tor}|S(\xi)|^{2r_0}\ll A^C .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $b'=\bb+P\ttt_0$. Undo the affine substitution to obtain,
+for $|\alpha|>0$,
+\[
+        [\yy^\alpha]R
+         =P\sum_{\nu\ge\alpha}
+               \binom{\nu}{\alpha}
+               \frac{(-b')^{\nu-\alpha}}{(PM)^{|\nu|}}r_\nu .
+\]
+Every $v_a$ is a fixed rational combination of the left
+sides with $|\alpha|\ge l_a$. This proves the lattice
+claim. The $r_\nu$ have coordinates bounded by $(CPM)^C$.
+
+Lift $\xi$ to a real linear form $\widetilde\xi$.
+The polynomial Weyl estimate on a box gives an integer
+$q\le(CA/u)^C$ with
+\[
+       q\widetilde\xi(r_\nu)=m_\nu+e_\nu,\qquad
+       m_\nu\in\Z,\qquad |e_\nu|\le(CA/u)^C(M/T)^{|\nu|}.
+\]
+One may use the circle case of \cite[Theorem 4]{Leng},
+as in \cite[\S2]{Dirs}. Indeed side lengths in $n$ are
+$\gg T/(AM)$ and the initial translations are $O(T/M)$.
+Undoing the translations and converting from the binomial
+basis only costs powers of $A/u$ and a fixed denominator,
+absorbed into $q$. Take $c_2$ small and the threshold
+on $T$ large so the short-side exception does not occur.
+
+The rational relations among the $r_\nu$ have an integral
+spanning list of height $(CPM)^C$ by minors.
+Pairing any such relation with the $m_\nu$ gives an integer
+of modulus less than $1$ by the error bounds, after the
+same choices of constants. Hence the $e_\nu$ come from
+a linear form $\tau$ on $K_1$, congruent to $q\xi$ on
+all of $L$. Substitution in the coefficient formula gives
+\[
+        |\tau([\yy^\alpha]R)|\ll (CA/u)^C/R_{|\alpha|},
+\]
+since $|b'|_\infty\le PM$ and $M\le T$. This gives
+\eqref{small}.
+
+For a character of $\tor$, $\tau$ takes integer values
+of size $O((CA/u)^C)$ on the period vectors $B_a v_a$.
+These values determine the real form. For a given $q$
+the kernel of multiplication by $q$ on $\hq\tor$ has
+size at most $q^{\dim K_1}$. Therefore the number of
+characters with $|S(\xi)|\ge u$ is at most $(CA/u)^C$.
+Sum on dyadic levels above $T^{-c_2}$ and use
+$|\tor|\le\prod_a B_a\le T^{O(1)}$ below that cutoff.
+A sufficiently large fixed $r_0$ proves \eqref{trace}.
+\end{proof}
+
+The use of $L$ in this proof removes a potentially large
+index. Estimating the same moment on a larger group can
+count all characters trivial on the walk.
+
+\parhead{Adding slow directions}
+At an input with flag $V$ one can add independent shifts
+\[
+             P^{l_a-1} v_a s_a^{l_a},
+       \qquad 1\le s_a\le c\theta T,\quad M\mid s_a ,
+\]
+one for each adapted basis vector of $V$. This costs at
+most $O(c\theta A)$ in the count by \eqref{slow}.
+The shifts have the required polynomial form, by adjoining
+variables to the unscaled polynomial and zeros to $\bb$.
+Their signs can be chosen arbitrarily.
+
+\begin{lemma}[Two inputs]\label{two}
+For the two-position count, one copy of $U_{ij}$
+controls position $i$.
+\end{lemma}
+\begin{proof}
+Add the slow directions at both inputs with $c$ small.
+After recentering at $i$ the displacement of $j$ is
+of the form in Lemma~\ref{walk} up to a translation,
+with $K=U_{ij}$ and $A$ increased to a power cost.
+Fourier expansion on $X$ and Cauchy--Schwarz imply
+that a power fraction of the squared Fourier mass of
+$F_i$ in absolute units is on frequencies with
+$|S|\ge c'\eta$. Indeed the other frequencies contribute
+at most $c'\eta$ by Parseval, and the whole count is at
+least $\eta/2$ in modulus. Here $S$ uses the restriction
+of a frequency to $L$.
+
+Choose one $q\ll_*1$ from Lemma~\ref{walk} carrying a
+power amount of mass. On the $K$ direction of mesh $qW$
+and width a sufficiently small fixed power of $\theta$,
+all these frequencies have phases within $1/10$ of zero
+by \eqref{small}, applied to the shift divided by $q$.
+The averaging multiplier thus has modulus bounded below,
+and Parseval gives the one-direction claim. The possible
+$q$ give exactly the allowed type of mesh family.
+\end{proof}
+
+
+\section{A common operator on many slices}\label{operator}
+
+Let $H,K$ be fixed flags with $H+K=G$. Let $r(\ttt)$
+be the anchored walk of Lemma~\ref{walk} with flag $K$,
+and let $q(\ttt)$ be any real vector polynomial of bounded
+degree. In this section $q$ is a phase parameter. Let
+$Z$ consist of the representatives of $\tor=L/L_0$ in
+the half-open box $0\le z_a<B_a$ in the adapted basis.
+A useful observation is that a shift in $L$ with
+coordinates of size at most $\epsilon R_{l_a}$
+wraps across the box on at most
+$O(\epsilon+W/T)$ of its points. Indeed $Z$ is a disjoint
+union of identical rectangular grids, one for each
+residue of $L$ modulo $W(K_1\cap\Z^D)$.
+
+For an arbitrary family of covectors $\xi_z$ consider
+on $\tor$ the operator
+\begin{equation}\label{operatorD}
+        D f(z)=\E_{\ttt\in I}
+          \ee\big(\xi_z\cdot q(\ttt)\big) f(z+r(\ttt)).
+\end{equation}
+It is a contraction on both $L^2$ and $L^\infty$, as is
+its adjoint, by domination by translation averages.
+The following two assertions are uniform in the covectors.
+
+\begin{lemma}\label{anti}
+For a $1$-bounded $f$, if $\|Df\|_2\gg_*1$, then
+$[f]_{K^{[s]}}\gg_*1$ for some fixed $s$. Here the
+directions are on $\tor$, with mesh divisible by $W$
+and width bounded below by a power. The mesh and width
+can be fixed for any given power lower bound.
+\end{lemma}
+\begin{proof}
+Let $b$ exceed the degree of $q$, with $b\ge1$.
+Shift the parameter by the sum of $b$ independent
+vectors in $M[\,\lfloor\epsilon T/M\rfloor\,]^m$,
+where $\epsilon$ is a sufficiently small power of
+$\theta$. This changes the average at each $z$ by
+$O_b(A\epsilon)$ by interval overlap. For fixed $z,\ttt$
+apply the box Cauchy--Schwarz inequality in the $b$
+shifts and use Jensen on $z,\ttt$, starting from
+$\E_z|Df(z)|\ge\|Df\|_2^2$. The phase cancels by the
+$b$-fold difference. Thus
+\[
+ \E_{z,\ttt,h^0,h^1}
+       \prod_{\omega\in\{0,1\}^b}\cc^{|\omega|}
+       f\left(z+r\left(\ttt+\sum_l h_l^{\omega_l}\right)\right)
+                                                          \gg_*1 .
+\]
+For each two distinct vertices the two parameter forms
+are jointly surjective over $\Q$, since they differ in
+some pair of shifts. Before substituting $\bb,P$ the
+polynomials are $R(\yy+\sum_l u_l^{\omega_l})$,
+with zero added residues in $\bb$. The parameter maps
+are homogeneous linear, so the span of coefficients of
+each difference at every degree $l$ equals that of the
+degree-$l$ part of $R$. This follows by composing with
+a linear section setting one parameter form to zero.
+In particular every pair has flag $K$.
+
+To apply Lemma~\ref{full}, extend $f$ periodically in
+the ambient integer group using identical copies on
+each coset of $L$. More precisely extend $L_0$ by a
+complementary lattice from an extension of the adapted
+basis, forming an ambient period lattice of full rank.
+In this finite quotient the image of $L$ is $\tor$.
+Choose a representative for each of its cosets and
+put the same copy of $f$ there. All shifts in the
+displayed average lie in $L$ because the residues are
+fixed. The anchor can be absorbed by translations.
+Lemma~\ref{full} gives the claim on this ambient group.
+Pass to a mesh also divisible by $W$ and a smaller
+width by the direction comparison. Now the output
+shifts are in $L$ too, so the same bound holds on
+$\tor$.
+\end{proof}
+
+\begin{lemma}\label{rows}
+Set $S=D^*D$ and $r_1=r_0+1$ with $r_0$ from
+Lemma~\ref{walk}. The rows $B_w(z)$ of $S^{r_1}$,
+as kernels relative to probability measure, are bounded
+by a power cost. For any two such rows, translated
+arbitrarily and optionally conjugated, write $B,B'$
+for the resulting functions. If $|a|\le1$ and
+\[
+                  |\E_z a(z) B(z) B'(z)|\gg_*1,
+\]
+then $[a]_{K^{[2s]}}\gg_*1$ with the same uniformity
+of direction choices as in Lemma~\ref{anti}.
+\end{lemma}
+\begin{proof}
+All entries of $S^{r_0}$ are dominated in modulus by
+the corresponding unmodulated walk, whose probability
+kernel is bounded by \eqref{trace} by Fourier inversion.
+The columns of $S^{r_1}=D^*(D S^{r_0})$ are therefore
+$D^*$ of functions bounded by a power cost. Rows are
+conjugate columns. Thus a power correlation of a bounded
+function with one row implies a power lower bound on
+its box average by Lemma~\ref{anti}. Translation and
+conjugation preserve that conclusion.
+
+Normalize the two rows to be bounded by one.
+For a test $v$ write $[v]_{K^{[s]}}=\E_z v(z)\dd v(z)$,
+with $\dd v$ the product over nonzero cube vertices
+averaged over the increments. Correlation against $B$
+first gives a large box average for $a B'$. Expand it
+to obtain large correlation of $a\,\dd(aB')$ against
+$B'$. Apply the one-row result again and expand.
+This gives a large correlation of $a$ against a product
+of two dual cubes with independent increments. Their
+widths and meshes can be taken appropriate to the two
+successive lower bounds.
+
+Translate the base by minus the sum of all $2s$
+increments. Every noncentral factor now omits at least
+one increment. Cauchy--Schwarz in their complements
+bounds the $2^{2s}$-th power of the correlation by the
+box average of $a$ with increments that are differences
+of the old increments. Drop the extra convolutions and
+pass to common widths and meshes. This proves the result.
+\end{proof}
+
+
+\begin{prop}[Averaging across the slices]\label{slices}
+Take $t$ uniform on an $H$ direction of width $\gg_*1$
+and mesh fixed in the data, or selected from a prescribed
+family of $\ll_*1$ meshes of size at most $(CPM/\theta)^C$.
+For each $x_0\in X$
+let $D_{x_0}$ be an operator \eqref{operatorD} on the
+same $\tor$, allowed to vary in the modulation but
+independent of $t$. Write
+\[
+         f_{x_0,t}(z)=F(x_0+t+z),\qquad z\in Z
+\]
+using the specified representatives, with $|F|\le1$.
+If
+\[
+               \E_{x_0,t}\|D_{x_0} f_{x_0,t}\|_2^2\gg_*1 ,
+\]
+then $[F]_{K,G^{[2s]}}\gg_*1$ on $X$ with admissible
+meshes and widths.
+\end{prop}
+
+\begin{proof}
+For fixed $x_0$ put $S=D_{x_0}^*D_{x_0}$. Jensen on
+the spectral measures, including the averages over
+$x_0,t$, gives
+\[
+        \E_{x_0,t}\|S^{r_1}f_{x_0,t}\|_2^2\gg_*1 .
+\]
+Indeed the spectral measures have mass at most one and
+can be padded at zero, and the moment used is $2r_1$.
+Open the square at a common middle vertex $w$. With
+$z,h$ in $\tor$ this gives
+\begin{equation}\label{middle}
+ \E_{x_0,w,h,z} B_w(z)\ol{B_w(z+h)}
+             \underbrace{\E_t\Delta_h f_{x_0,t}(z)}_{a_{x_0,h}(z)}
+                                                    \gg_*1 .
+\end{equation}
+This is where the independence of the rows from $t$
+is used. They are power bounded, so by
+Lemma~\ref{rows} on a power proportion and nonnegativity
+elsewhere,
+\[
+      \E_{x_0,h}[a_{x_0,h}]_{K^{[2s]}}\gg_*1 .
+\]
+
+We need small physical representatives for $h$. Expand
+the last box with independent $t_\omega$ at the vertices.
+For fixed increments and $t_\omega$ the integrand is
+$V(z)\ol{V(z+h)}$ where
+\[
+ V(z)=\prod_\omega\cc^{|\omega|}
+              f_{x_0,t_\omega}(z+\omega\cdot\hn).
+\]
+Its average over $z,h$ is a squared mean. Replacing $h$
+by the difference of two independent draws from any
+small $K$ direction increases this average by Jensen.
+Shrink the other $K$ directions as well, using multiples
+of $W$, so that the fraction of $z$ at which any of
+the vertices wraps is smaller than half the last lower
+bound. The observation about $Z$ allows power widths,
+by increasing the original threshold for $T$ if necessary.
+On the unwrapped vertices use subtraction and addition
+in $\Z^D$. Thus after moving $z$ into the uniform $x_0$,
+\begin{equation}\label{averaged}
+       \E_h\big[E_t\Delta_h F\big]_{K^{[2s]}}\gg_*1
+\end{equation}
+on $X$, where $E_t$ averages translations by $t$.
+
+The averaged derivative is uniformly slowly varying
+in $H$ on the mesh of $t$, with power cost, by interval
+overlap. Convolve each of the $2s$ directions with an
+$H$ direction on that mesh and sufficiently small power
+width. The change in \eqref{averaged} is smaller than
+half the lower bound by the product rule. Pass to small
+$G=H+K$ directions by the splitting comparison. Finally
+drop $E_t$ by convexity of the box seminorm and translation
+invariance. The remaining $h$ average supplies exactly
+one direction $K$, proving the proposition.
+\end{proof}
+
+
+\section{Eliminating a repeated direction}\label{reps}
+
+We give the local character extraction explicitly.
+In the next argument one can lift $X$ to a period cube
+of arbitrarily large side whenever tiles are used. The
+box averages of the original periodic inputs are unchanged,
+so all conclusions descend.
+
+\begin{lemma}\label{tile}
+Suppose $|v|\le1$ and $[v]_{H,H}\gg_*1$ on $X$
+with the same mesh $w$ and width $\rho\gg_*1$.
+On a sufficiently large period cube one can choose a
+$1$-bounded $u$ with $\E_x v(x)u(x)\gg_*1$ real,
+having the following property. For each $x$ there is
+a covector $\xi_x$ such that
+\begin{equation}\label{tileproperty}
+   u(x+a)=u(x)\ee(\xi_x\cdot a),\qquad
+                   \xi_{x+a}=\xi_x
+\end{equation}
+simultaneously for shifts $a$ on the $H$ grid of mesh
+$w$ and width $\epsilon$, outside a set of $x$ of
+proportion $O(\epsilon/\rho)$. The property is available
+at arbitrarily small fixed power widths $\epsilon$ by
+taking the original size threshold large enough.
+The same tiling works for all $v$ with the given bounds.
+\end{lemma}
+\begin{proof}
+Complete the adapted basis of $H$ to a unimodular basis.
+Fix the complementary coordinates and the residues
+modulo $w$ in the others. Tile each remaining axis by
+intervals of length $\lceil C_* \rho R_{l_a}/w\rceil$
+in grid units, with $C_*\ge1$ a sufficiently large
+power cost. Take the lifted period a common multiple
+so that the intervals divide without remainder.
+The fraction of bases where a cube of the given widths
+could cross a boundary is $O(1/C_*)$. Discard such
+crossings at a loss smaller than half the bound.
+
+On each tile use zero extension to the product of cyclic
+groups with lengths ten times the interval lengths.
+The sum over cubes wholly in the tile is its box sum
+in this product, with the same difference laws and
+a fixed change of base normalization. Bound each
+difference law by a power cost times uniform measure,
+one at a time. This comparison is valid after summing
+the other increment and base as an absolute square.
+There is thus a power lower bound on the mean over tiles
+of the fourth powers of the ordinary $U^2$ norms. On
+each tile take a largest Fourier coefficient, whose
+modulus is at least the square of the norm by Parseval.
+Choose the corresponding character and constant phase
+to make the correlation real nonnegative. These define
+$u$ by restriction on each tile and give the claim.
+The character in grid units has a linear lift in the
+physical coordinates. Removing the $\epsilon$-boundary
+gives \eqref{tileproperty} by the interval count.
+\end{proof}
+
+\begin{lemma}\label{rep}
+In a three-position problem suppose
+$(\mathcal B,H,H)$ controls $i$, where $H=U_{ij}$.
+Then $(\mathcal B,H,G^{[a]})$ controls $i$ for a
+bounded positive $a$.
+\end{lemma}
+\begin{proof}
+Use the smoothed dual and self-pairing of Section~\ref{flags}.
+We have $[d]_{\mathcal B,H,H}\gg_*1$. On a power
+proportion of increments $\hn$ from $\mathcal B$,
+$[\Delta_{\hn}d]_{H,H}\gg_*1$. Apply Lemma~\ref{tile}
+to these derivatives, taking $u_{\hn}=0$ otherwise,
+to obtain the left side of \eqref{exchange}.
+Interchange as there. For a power proportion of choices
+it remains to bound a large count with input $u$ at $i$,
+$A_1$ at $j$ and $F$ at $k$. Here $A_1,F$ are derivatives
+of the original inputs, up to conjugation. In particular
+they satisfy their original slow conditions at power cost.
+The product $u$ of a bounded number of translated tile
+functions has property \eqref{tileproperty} by summing
+the signed covectors and taking a union of exceptional
+sets. The exceptional proportion at width $\epsilon$
+is at most a power cost times $\epsilon$.
+
+We claim a power lower bound for $[F]_{K,G^{[2s]}}$
+where $K=U_{jk}$. Add the slow directions at $j,k$
+as in Section~\ref{lattice} and recenter at $j$,
+writing its coordinate as $x$. For the extra polynomials
+$B_j,B_k$ from these additions the new shifts at $i,k$
+relative to $j$ are
+\[
+      D_i-D_j-B_j,\qquad D_k-D_j+B_k-B_j .
+\]
+The first has flag contained in $H$ and the second
+has flag exactly $K$, referring to the polynomials
+before scaling. The extra variables are independent.
+Use a mesh multiple of $M$ and of the tile mesh $w$.
+Refine to one residue and one subbox of side lengths
+comparable to $\epsilon' T$ retaining the large count.
+Here $\epsilon'$ is a sufficiently small power, below
+the previous relative side lengths. Anchor both
+displacements at a parameter of this subbox by translating
+$u,F$. Call the anchored displacements $q(\ttt),r(\ttt)$.
+They lie on the common mesh in the respective flags,
+of widths $O(\epsilon')$. Indeed the differences in
+each homogeneous piece of degree $l$ belong to the
+level-$l$ lattice and have size $O(\epsilon'R_l)$
+as in Lemma~\ref{first}. Use the new parameters $A,M$
+for the walk of Section~\ref{lattice}. The size and
+mesh conventions are preserved.
+
+Average independent translations of $x$, writing
+$x=x_0+t+z$ with $x_0$ uniform on $X$, $z$ uniform
+on the representatives $Z$ for this walk, and $t$
+on an $H$ direction of the common mesh and width
+$\epsilon'$. By \eqref{tileproperty},
+\[
+       u(x+q(\ttt))=u(x)
+          \ee\big(\xi_{x_0+z}\cdot q(\ttt)\big)
+\]
+except for a proportion bounded by a power cost times
+$\epsilon'$ in $x_0$. Also $F(x+r(\ttt))$ is
+$f_{x_0,t}(z+r(\ttt))$ as in Proposition~\ref{slices},
+except on a proportion $O(\epsilon'+W/T)$ in $z$ due
+to wrap. These errors can be made less than half the
+count. In this choice, the tile boundary constant and
+the count lower bound were both fixed \emph{before}
+the refinement with $\epsilon'$. The resulting $W/T$
+is small by the original size threshold.
+
+Absorb $u(x)$ into $A_1(x)$ and use Cauchy--Schwarz.
+This gives exactly the hypothesis of
+Proposition~\ref{slices}, with modulation independent
+of $t$. Since $H+K=G$, the proposition proves the claim.
+Averaging the resulting derivative estimates and
+dropping extra convolutions as after \eqref{exchange}
+shows that
+\[
+                 (\mathcal B,K,G^{[2s]})
+                            \quad\text{controls }k .
+\]
+All the choices above from the mesh families can be
+made common on a power proportion. In particular the
+walk lattice itself can vary with the residue, since
+the multiple $W$ used for the output depends on the
+structural data and $P,M$ alone.
+
+Transfer from $k$ back to $i$ along $K$. For this rule
+we need control at $i$ when $V_k$ is enlarged to $K$.
+Now the $k$ input varies slowly in both $V_j$ and
+$H_{jk}$. On a small parameter subbox fix its displacement
+relative to $j$ at one value, at a cost smaller than
+half the count by \eqref{slow}. Merge it into $j$ by
+multiplication, retaining the slow flag $V_j$ at power
+cost. Lemma~\ref{two} gives control at $i$ by $U_{ij}=H$.
+This proves the lemma, even if the last enlargement did
+not change $V_k$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{mixed}]
+Induct on the sum over $i,l$ of the codimensions of
+$V_{i,l}$ in $G_l$. If $U_{ij}=V_i=V_j$, slow variation
+and the $L^2$ lower bound give the conclusion at these
+two inputs by appending directions. At $k$ merge $i,j$
+as in the last paragraph and apply Lemma~\ref{two},
+again appending directions. This includes the base case.
+
+Otherwise take $i$ minimizing the flag dimensions and
+the initial list of Lemma~\ref{first}. Among the other
+positions choose $j$ so that $U_{jk}\ne V_j$.
+This is possible, as otherwise they would merge.
+For each initial line $L$ transfer to $j$ along $L$
+using the induction hypothesis. The new directions are
+\[
+                   U_{ij}+L,\quad U_{jk},\quad G^{[b]} .
+\]
+Transfer along $U_{jk}$ back to $i$, again using strict
+enlargement. This replaces $U_{jk}$ in the display by
+$U_{ij}+U_{jk}=G$, $U_{ik}$ and some full directions
+$G$. Shrink $U_{ij}+L$ to $U_{ij}$. After processing
+the initial list, the only directions at $i$ are
+$U_{ij},U_{ik}$ and $G$, with possible repetitions.
+Lemma~\ref{rep} removes all extra copies of each proper
+flag, adding only copies of $G$. One may append any
+missing direction.
+
+Finally $U_{ik}\ne V_i$, since otherwise $V_k\subseteq V_i$
+and minimality forces equality and a merge. Transfer
+from $i$ to $j$ along $U_{ik}$. The retained $U_{ij}$
+is accompanied by $U_{ij}+U_{ik}=G$, $U_{jk}$ and full
+directions. Interchanging $j,k$ finishes the proof.
+All orders are bounded by the finite induction. The
+strict decreases involve only the original three
+polynomials and a bounded tree of flag choices.
+\end{proof}
+
+
+\section{From a mixed norm to two labels}\label{inverse}
+
+On a finite vector space $V$ over a large prime field
+write $\|f\|_{H,J,V^{[s]}}$ for the $2^{s+2}$-th root
+of the box average using the uniform measures of the
+indicated subspaces. A full list of length $a$ gives
+the ordinary $U^a$ norm. We require an inverse theorem
+when $H+J=V$, including when the subspaces overlap.
+
+\begin{prop}\label{invthm}
+Fix the dimension and $s\ge1$. If $H+J=V$,
+$|f|\le1$ and $\|f\|_{H,J,V^{[s]}}\ge\delta$, then,
+provided $p\ge E_1(\delta)$, there are $1$-bounded
+functions $u,v$ on the indicated quotients and a
+$1$-bounded nilsequence $\psi$ such that
+\[
+ \left|\E_x f(x)u(x\bmod H)v(x\bmod J)\psi(x)\right|
+                                    \ge 1/E_1(\delta).
+\]
+The sequence is polynomial and periodic modulo its
+lattice in the coordinates of $V$, with bounded degree
+and with dimension, complexity and test Lipschitz norm
+at most $E_1(\delta)$.
+\end{prop}
+
+\subsection*{Nilsequence conventions and estimates}
+We use the conventions of \cite[\S2]{Dirs} and
+\cite[\S4]{Proj}. The test on a connected simply connected
+nilpotent group modulo a lattice is evaluated on a
+polynomial sequence adapted to a rational degree
+filtration. All degrees and numbers of variables are
+bounded. A periodic model means $g(n+p e_i)\Gamma
+=g(n)\Gamma$ for all integer $n$ and coordinates $i$.
+It can be pulled back by any affine map of prime-field
+vector spaces by taking an integral lift. Complexity
+refers to the rational Mal'cev basis and filtration, and
+includes the Lipschitz and supremum bounds of the test.
+The coefficients of the polynomial orbit are unrestricted.
+Coordinate projections have Lipschitz constant one in
+a product basis ordered by filtration layers with each
+component's order preserved, by projection of the chains
+in the right-invariant metrics.
+
+Here are the estimates used below, with dependencies to
+distinguish dimension from complexity.
+\begin{enumerate}
+\item An ordinary nilsequence in $l$ variables of complexity
+$R\ge2$ and dimension $n$, multiplied by a smooth cutoff
+$\phi(x/p)$ supported strictly inside $(0,1)^l$ with
+Lipschitz norm $\le R$, can be used on $[p]^l$ as a
+periodic model. Its new dimension is $O(1+n)$ and the
+cost in complexity is at most $R^{(1+n)^C}$, allowing
+a fixed factor in the exponent. The degree remains
+bounded. This is the periodization in the proof of
+\cite[Lemma 4.1]{Proj}, following Manners \cite{Man}.
+With $g_0$ the old orbit, in the group of polynomial maps
+acted on by shifts use $(g_0(-p\,\cdot),x/p)$ and evaluate
+$(Q,t)$ at $Q(-\{t\})$ with the cutoff $\phi(\{t\})$.
+Right multiplication by the lattice changes this by
+an integer evaluation of a lattice-valued polynomial.
+The cutoff removes the seams. The same argument works
+for Lipschitz cutoffs vanishing on a neighborhood of
+the boundary.
+\item If a real $1$-bounded function on $\F_p^l$ has
+$U^a$ norm at least $\epsilon$, $a\ge2$, it correlates
+by at least $1/E_1(\epsilon)$ with a real $1$-bounded
+periodic model of dimension at most $E_0(\epsilon)$
+and complexity at most $E_1(\epsilon)$, by
+\cite[Lemma 4.1]{Proj} using \cite{LSS}.
+\item For a periodic model $\psi$ of dimension $n$ and
+complexity $R$, assume a correlation
+\begin{equation}\label{nilCS}
+ \left|\E_x f(x)\psi(x)\prod_{i=1}^b u_i(x)\right|
+                   \ge\epsilon,
+\end{equation}
+where the functions are $1$-bounded and $u_i$ is invariant
+by $H_i$. Then
+\[
+        \|f\|_{H_1,\ldots,H_b,V^{[a-b]}}
+                  \ge(\epsilon/R)^{(1+n)^C}
+\]
+for a fixed $a\ge b$ strictly exceeding the degree,
+again allowing a fixed factor in the exponent.
+To see this, take an $a$-cube with those directions.
+On the nilmanifold the initial corner of a polynomial
+cube is determined by the others with Lipschitz cost
+$R^{(1+n)^C}$ by \cite[Lemma 6.1]{Proj}.
+Partition the nilmanifold into at most
+$(R/\epsilon)^{(1+n)^C}$ Borel sets of diameter small
+enough to determine the initial test up to $\epsilon/2$.
+Such a cover follows by subdividing a Mal'cev box with
+the coordinate estimates of \cite[\S2]{Dirs}.
+On each tuple of noninitial cells use the value at one
+compatible cube, or zero if there is none. Thus one
+product of bounded factors at the other corners has a
+correlation of the indicated size. Translate the base by
+minus the sum of the increments. Every noninitial factor
+omits at least one increment, and so does each $u_i$.
+Cauchy--Schwarz gives the assertion. In particular, if
+$f$ is pulled back by a surjective linear map $\pi$ and
+$\pi H_i$ is the whole target for every $i$, the norm
+in this bound is precisely the ordinary $U^a$ on that
+target.
+\end{enumerate}
+
+We will use a consequence of (2). Given a function with
+values in the complex unit disk, or in the probability
+simplex on $b$ labels, there is a periodic model with
+values in the same convex set approximating it in $U^a$
+to error $\epsilon$ in every real coordinate. Degrees
+are bounded in terms of $a$ and the input dimension.
+Dimension, complexity and Lipschitz constant are
+$\le b^{O(1)} E_1(\epsilon)$, taking $b=2$ in the disk
+case. Indeed start with a constant in the set.
+If one error exceeds $\epsilon$, apply (2) to half the
+error, and add to that coordinate a signed multiple of
+its witness of size $\kappa\ge1/E_1(\epsilon)$, no larger
+than its correlation with the error. Project back to the
+convex set in Euclidean metric. Squared error drops by
+at least $\kappa^2$, so there are at most $O(\kappa^{-2})$
+updates for a uniform choice of $\kappa$. The product
+of the witness spaces gives the desired model, with
+Lipschitz bounds adding since projection is a contraction.
+The model takes values in the set everywhere on its
+nilmanifold. Use a constant when the domain is a point.
+
+\subsection*{The two coordinate blocks}
+First let the domain be $\F_p^l\times\F_p^l$ with the
+two whole coordinate blocks as $H,J$. We claim a stronger
+dimension bound $E_0(\delta)$ in this case.
+Use a fixed finite Lipschitz partition of unity on
+$(\R/\Z)^{2l}$ supported in translates of small boxes
+strictly inside $(0,1/3)^{2l}$. Apply it at $x/p$.
+By the triangle inequality one cut-off function times
+$f$ retains norm $\gg\delta$. After an integral translation
+with room for rounding it is supported on $[T]^{2l}$,
+$T=\lfloor p/3\rfloor$. Encode each block by
+\[
+          x\longmapsto \sum_{\nu=1}^l(8T)^{\nu-1}x_\nu
+              \quad\text{in }[N],\qquad N=(8T)^l,
+\]
+and extend by zero to $[N]^2$, obtaining $f_0$.
+All supported cubes correspond bijectively. Indeed each
+two-face equation holds in integers in the original
+digits by $2T<p$, and after encoding there are no carries
+in such equations. The conditions that the first two
+increments are axial are preserved as well.
+
+Consequently the norm of $f_0$ in
+\cite[Theorem 1.12, Definition 2.20, Proposition 4.1]{LengBox}, with two
+axis directions and $s$ full directions, is $\gg\delta$.
+Here are normalization details. A block of size $p^l$ and
+$[N]$ have comparable size. The image lies in $[N/4]$
+in each coordinate. With zero extension in a padded
+group of side comparable to $N$, each supported
+increment has every free coordinate of size $\le N/4$.
+The law of a difference from $[N]$ there is bounded below
+by a fixed multiple of $1/N$. One may compare these
+weights one direction at a time, since after summing
+any other direction and the base one has a nonnegative
+square average. In the cyclic convention with uniform
+increments the same cube correspondence holds directly.
+
+The cited theorem is stated for circle-valued inputs.
+Round $f_0$ independently at each point of $[N]^2$ to
+a random point on the unit circle of that expectation.
+A proportion $\gg\delta$ of the outcomes still have norm
+$\gg\delta$ by convexity and boundedness. For any such
+outcome the theorem gives a correlation of size
+$1/E_1(\delta)$ with the product of two $1$-bounded
+one-coordinate functions and a nilsequence of bounded
+degree, dimension at most $E_0(\delta)$ and complexity
+at most $E_1(\delta)$. Normalize the test to be
+$1$-bounded, absorbing the cost.
+
+We justify removing the random error uniformly over these
+tests. Embed the square by translation well inside
+$[p']^2$ for a prime $10N\le p'\le20N$. Extend half the
+rounding error by zero. Multiply the nilsequence by a
+fixed cutoff equal to one on the translated square and
+supported away from the seams, and use (1). The two
+coordinate functions extend separately. Thus a correlation
+of half the required size with the rounding error would
+force a mixed norm of the error at least $1/E_1(\delta)$,
+by (3) with a fixed sufficiently large order. The expected
+box average at this order is $O(1/p')$. Indeed a cube
+with distinct vertices has expectation zero, and each
+collision of vertices has probability at most $1/p'$.
+By Markov's inequality the exceptional probability is
+smaller than the good proportion when $p\ge E_1(\delta)$
+with a large enough exponent. Therefore the required
+correlation holds for $f_0$ itself with the same type
+of bounds.
+
+Undo the encoding. The volume ratio costs a fixed factor,
+the coordinate functions become arbitrary functions of
+the respective blocks, and the nilsequence is pulled
+back by integral linear forms. Apply (1) with the original
+cutoff and undo the translation. This proves the
+two-block claim.
+
+\subsection*{Removing overlap}
+Write $O=H\cap J$ and choose
+$V=B\oplus C\oplus O$ with $H=B\oplus O$, $J=C\oplus O$.
+Lift through $H\times J\to V$ by addition, padding the
+two blocks by ignored coordinates to the same positive
+dimension. The lifted norm is exactly the original one
+because each base and each increment pushes to the required
+uniform measure. Apply the preceding claim and freeze
+the padding coordinates. Writing $b\in B,c\in C$ and
+$t,v\in O$, with $t$ in the $J$ block and $v$ in the $H$ block,
+the resulting large correlation has integrand
+\[
+         f(b,c,t+v) u(c,t) w(b,v)\psi(b,c,t,v).
+\]
+If $O=0$ this suffices. Otherwise remove $u$ by
+Cauchy--Schwarz. With independent $b',v'$ this gives
+\begin{multline}\label{overlap}
+ \E_{b,b',c,t,v,v'} f(b,c,t+v)\ol{f(b',c,t+v')}
+           w(b,v)\ol{w(b',v')}\\
+      {}\cdot\psi(b,c,t,v)\ol{\psi(b',c,t,v')}
+                         \ \ge\ 1/E_1(\delta).
+\end{multline}
+For each $b'$ replace $w(b',\cdot)$ in the conjugated
+factor by its disk-valued model at precision $1/E_1(\delta)$
+with a sufficiently large exponent. This costs less than
+half the lower bound. Indeed at fixed $b,b',c$ the forms
+\[
+                       v',\quad v,\quad t+v,\quad t+v'
+\]
+on $O^3$ are pairwise jointly surjective. Apply (3) to
+the error at $v'$ with the kernels of the other forms.
+The two old nilsequence factors together still have
+dimension $O(E_0(\delta))$, so the required precision is
+of the stated size. The new disk model has dimension
+and complexity at most $E_1(\delta)$.
+
+Now fix $b'$, $o'=t+v'$ and $v$ retaining a large
+absolute correlation. In the remaining variables
+$b,c,o=t+v$, the two arbitrary factors besides $f$
+are $\ol{f(b',c,o')}$ and $w(b,v)$. These depend only
+on $c$ and $b$ respectively. Everything else is a
+bounded periodic nilsequence on $V$, by affine
+substitution. This proves Proposition~\ref{invthm}.
+\hfill$\square$
+
+
+\section{What a failed count detects on a grid}\label{grids}
+
+For an unordered pair $e=ij$ fix an integral linear
+quotient $\pi_e:\Z^D\to\Z^{d_e}$ with kernel
+$H_{ij,1}\cap\Z^D$, where $H_{ij,1}$ denotes level one.
+Take the quotient surjective by using saturated bases.
+For all large primes the kernels retain their dimensions
+and any two sum to the whole space. Moreover,
+\begin{equation}\label{equal}
+                  \pi_e Q_i(\yy)=\pi_e Q_j(\yy)
+\end{equation}
+identically, by the common algebraic zero.
+In any grid use its own integer coordinates. A witness
+at $i$ will be a bounded real part of
+\begin{equation}\label{witness}
+             u(\pi_{ij} x)v(\pi_{ik}x)\psi(x),
+\end{equation}
+where $u,v$ are arbitrary complex functions bounded by
+one, $\psi$ is a $1$-bounded nilsequence of bounded
+degree, and a constant phase may be included. This form
+persists under any subdivision into integer grids with
+a common scalar step in all coordinates, because
+$\pi_e(a+w x)=\pi_e a+w\pi_e x$.
+
+Write $\Bbox=\prod_{l=1}^D[H_l]$, $H\le H_l\le2H$.
+For a step $p\ge1$ (now an arbitrary integer) and
+an integer $q\ge1$ let $P=pq$. Choose $\bb$ as above
+with $P\mid Q_i(\bb)$ for all $i$. Use
+\[
+        S_i(\ttt)=Q_i(\bb+P\ttt)/p,\qquad
+        \mathcal C(u)=\E_{x\in\Bbox,\ \ttt\in[T]^m}
+                      \prod_{i=0}^2 (u_i\ind_\Bbox)(x+S_i(\ttt)).
+\]
+In particular all shifts are multiples of $q$. All
+constants below depend only on the original polynomials.
+
+\begin{prop}\label{witnessprop}
+Suppose $P^dT^{2d}\le H$, $T\ge P^C E_1(\eta)$ and
+$|\mathcal C(u)|\ge\eta$ with real $1$-bounded inputs.
+For any specified position $i$ there is a partition of
+$\Bbox$ into grids of step $qW$ and sides between
+$L$ and $2L$, with $W\le(CP/\eta)^C$,
+$L=\lfloor T/W\rfloor$. On grids of total proportion
+at least $1/E_1(\eta)$ there is a real witness $w$
+as in \eqref{witness} of dimension and complexity at
+most $E_1(\eta)$ with
+\[
+                         \E_{\rm grid} u_i w\ge1/E_1(\eta).
+\]
+\end{prop}
+\begin{proof}
+Split into residues modulo $q$ and use their own units,
+as in \cite[\S9]{Dirs}. Classes of total proportion
+$\gg\eta$ have normalized count of modulus $\gg\eta$,
+with shifts $Q_i(\bb+P\ttt)/P$. Embed each box by zero
+extension into a torus of side $16\lceil H/q\rceil$.
+There is no wrap since $S_0=0$ and the new shifts
+are $O_Q(P^{d-1}T^d)\ll_Q H/(qT^d)$.
+Remove the constants by translations and apply
+Theorem~\ref{mixed} with zero slow flags. The box
+bounds are translation invariant. Shrink all directions
+to level one only, keeping their first spaces. We
+obtain a power lower bound for the box average with
+directions $H_{ij,1},H_{ik,1},(\Q^D)^{[s]}$, common
+mesh $W$ and common power width $\rho$. By the mesh
+family bound one $W$ works on a power proportion of
+the classes. Take $\rho$ sufficiently small compared
+with the power lower bound, using the comparison from
+Section~\ref{flags}.
+
+Inside each class partition into residues modulo $W$,
+then intervals of lengths in $[L,2L]$ in each coordinate
+in the resulting units. The hypotheses ensure enough
+points. The cube diameter in the latter units is
+$O_Q(\rho L)$, and removing cubes crossing cell
+boundaries costs $O_Q(\rho)$. For each cell extend by
+zero into a vector space over a prime of size between
+$20L$ and $40L$. All the remaining sums on supported
+cubes with the original laws are the same on this
+space. Indeed increments are small and the side is
+more than twice the support diameter in each coordinate.
+A direction on an $r$-dimensional space now has difference
+law bounded by $O_Q(\rho^{-r})$ times uniform measure on
+its reduction, by the adapted basis and $L\gg1/\rho$.
+Replace the laws one by one as in Lemma~\ref{tile},
+summing another direction as an absolute square.
+The new base size is comparable to the cell volume.
+Thus a power proportion of cells have a power lower
+bound for the mixed norm in Proposition~\ref{invthm}.
+
+Apply that proposition, taking $E_1(\eta)$ in the
+hypothesis large enough for the prime size condition.
+The two quotient functions pull back to arbitrary functions
+of the integer projections in cell coordinates, by
+reduction modulo the prime. Restrict the orbit to the
+cell and rotate the correlation to the real axis.
+This proves the claim.
+\end{proof}
+
+
+\section{A lower bound independent of the model}\label{model}
+
+We first record the needed change to the linear template
+method of \cite[\S\S3--6]{Dirs}. For a positive fixed
+degree $s$ let $v(x)=(x^\alpha)_{1\le|\alpha|\le s}$
+and take the rational subspace
+\[
+              V=\Span_\Q\{(v(x+Q_i(\yy)))_{i=0}^2:
+                                   x\in\Z^D,\ \yy\in\Z^m\}.
+\]
+It contains the diagonal by interpolation and the common
+algebraic zero. Its pair projections can be proper.
+
+\begin{lemma}\label{corner}
+Let $U\le(\Q^b)^3$ be any fixed rational space containing
+the diagonal and let $R$ be a polynomial not identically
+zero on $U$. For $L\ge E_1(\delta)$ any subset of
+$[L]^b$ of density $\delta$ or greater has a tuple in
+$U$ on which $R$ is nonzero. Constants can depend on
+$U$ and the degree of $R$.
+\end{lemma}
+\begin{proof}
+Parametrize $U$ without redundancy by
+$(x,x+A h,x+B h)$ for fixed integer matrices and
+$h\in\Q^a$, taking a rational complement to the diagonal.
+By the corners theorem of Jaber, Liu, Lovett, Ostuni
+and Sawhney \cite{JLL}, a square of side $J\le E_1(\delta)$
+at density $\delta/4$ forces a corner of nonzero signed
+difference. For the interval version embed the square
+into a cyclic group of side $4J$, where the two differences
+must agree in integers.
+
+Choose $x$ uniform in $[L]^b$ and $h$ uniform in
+$[\lfloor c\delta L/J\rfloor]^a$. The expected density
+of the set in the sampled grid
+\[
+             x+u A h+v B h,\qquad (u,v)\in[J]^2
+\]
+is at least $\delta/2$ by the boundary estimate, taking
+$c>0$ small. With probability at least $\delta/4$ the
+density reaches $\delta/4$. For each potential corner
+$(u,v),(u+t,v),(u,v+t)$, $t\ne0$, the map
+\[
+                (x,h)\longmapsto(x+u A h+v B h,t h)
+\]
+is invertible over $\Q$. Thus the probability that
+this tuple is a zero of $R$ is $O_R(J/(\delta L))$
+by the polynomial zero bound. A union bound over
+$O(J^3)$ choices costs less than $\delta/4$ by taking
+$L\ge E_1(\delta)$ with large exponent. This also
+works for $a=0$.
+\end{proof}
+
+Here is a useful version of the model count. Use a
+nilmanifold $Y$ and a degree-$s$ polynomial orbit $g(x)$
+in $Y$, writing $g$ for its value modulo the lattice.
+Suppose $\Phi:Y^3\to[0,1]$ is Lipschitz and there are
+jointly measurable $f_\tau:Y\to[0,1]$ on a probability
+space of seeds $\tau$ with
+\begin{align}
+  \Phi(z,z,z)&=\E_\tau f_\tau(z),\label{diag}\\
+  \Phi(z_0,z_1,z_2)&\ge
+               \E_\tau\prod_{i=0}^2 f_\tau(z_i).\label{lower}
+\end{align}
+Individual $f_\tau$ need not be continuous.
+
+\begin{lemma}\label{seedscale}
+If $\E_{x\in\Bbox}\Phi(g(x),g(x),g(x))\ge\xi>0$, there is
+$\lambda=\lambda(\xi)>0$ with reciprocal at most $E_1(\xi)$
+such that for any $B\ge2$ bounding the dimension, complexity,
+Lipschitz norm and $\xi^{-1},\lambda^{-1}$, the following holds.
+Put $G_B=B^{B^C}$. For $H\ge(Bp)^{G_B}$ there are
+$q,T$ satisfying
+\begin{equation}\label{scales}
+    q\le(Bp)^{G_B},\qquad T\ge H^{1/G_B}/(Bp)^{G_B},
+                       \qquad (pq)^dT^{2d}\le H
+\end{equation}
+such that, for the shifts above,
+\[
+ \E_{x\in\Bbox,\ \ttt\in[T]^m}
+   \Phi\big((g(x+S_i(\ttt)))_{i=0}^2\big)
+   \prod_i\ind_\Bbox(x+S_i(\ttt))\ge\lambda .
+\]
+The constants depend on the fixed list and $s$.
+\end{lemma}
+
+\begin{proof}
+We specify the changes to the proof of the scale theorem
+of \cite[\S\S4--6]{Dirs}, in particular the role of
+the pair hypothesis there.
+
+For the dimension-free Haar lower bound, let $W\le K^3$
+be a connected rational group generated at Lie algebra
+level by diagonal vectors and coordinatewise linear images
+of $V$, with projections $K$. Use a lattice $\Lambda$
+in $K$ with the corresponding intersection lattice in $W$.
+In the proof of \cite[Theorem 4.2]{Dirs} the only use of
+pair surjectivity is to find a generic solution in a
+fixed enlarged linear system. To recall the construction,
+take $V_r$ spanned by all tuples of coordinatewise tensor
+products of $r$ elements of $V$, for $1\le r\le s$
+where the step is at most $s$. The enlarged system is
+the direct sum of $\dim V_r$ copies of each $V_r$.
+It contains the diagonal. Genericity says the blocks
+for each $r$ span $V_r$, a single nonvanishing polynomial
+condition. Lemma~\ref{corner} now gives the required
+grid with side $\le E_1(\xi)$.
+
+Indeed for each block take an independent linear map
+from the tensor space to $\log K$ sending $V_r$
+coordinatewise into $\log W$. At each grid point
+exponentiate the sum of the mapped blocks and a common
+constant vector in $\log K$. For a generic triple the
+linear parameter map onto $\log W$ is surjective, since
+every bracket in the generators with $r$ nondiagonal
+entries is induced by such a tensor map. The admissible
+map spaces are rational. Taking independent $\sqrt2$
+times integers from growing intervals as coordinates
+in rational bases therefore samples Haar on $W$ for
+each generic triple, and on $K$ for each single point,
+by the horizontal character criterion. For any continuous
+$0\le f\le1$ of mean $\ge\xi$ on $K/\Lambda$, with
+probability at least $\xi/4$ a fraction at least $\xi/4$
+of the finite grid has values $\ge\xi/4$ for large
+sampling intervals. Summing over the at most
+$E_1(\xi)$ generic triples and passing to the limit gives
+\[
+        \int_{W/(W\cap\Lambda^3)}
+                    \prod_i f(z_i)\,dz\ \ge\ 1/E_1(\xi).
+\]
+For measurable $f$ use continuous $[0,1]$ approximation
+in $L^1$ and apply the bound at $\xi/2$. Each marginal
+is Haar, so the product integral passes to the limit.
+
+In the two-base factorization of \cite[\S\S5--6]{Dirs}
+start with the single orbit $g(X+Z)$, using the long
+base $X$ and a shorter movable base $Z$. The stopped
+algebra lemma there uses only the diagonal inclusion
+in $V$ and the expansion in the monomials $v$.
+Consequently in each of the resulting base boxes the
+three samples have Haar model on precisely a group
+$W$ of the preceding kind, followed at all positions by
+the same map $\iota:K/\Lambda\to Y$ of the form
+$z\mapsto\varepsilon z c\Gamma$. The construction of
+the scales, rational residues, and smooth approximation
+is independent of the test once the complexity and
+the required precision have been fixed. In the freezing
+and equidistribution estimates use the two tests
+$\Phi\circ\iota^3$ and $z\mapsto\Phi(\iota z,\iota z,\iota z)$
+in place of the product test and the single marginal.
+They have the same allowed Lipschitz costs. This gives
+\eqref{scales} and Haar approximation to both averages,
+including the translation and support errors, to any
+chosen precision $O(\lambda)$ by increasing $C$.
+
+In boxes of total proportion at least $\xi/4$, the Haar
+mean of the diagonal test is at least $\xi/4$, for small
+enough error. In each such box a proportion at least
+$\xi/8$ of the seeds have mean of $f_\tau\circ\iota$
+at least $\xi/8$, by \eqref{diag}. Apply the Haar lower
+bound just proved and \eqref{lower}. This gives a
+positive lower bound of reciprocal at most $E_1(\xi)$
+after averaging the boxes. Fix $\lambda$ smaller than
+a quarter of this bound before choosing the precision.
+This proves the lemma.
+\end{proof}
+
+
+\section{Keeping the common labels}\label{common}
+
+We describe the models in grid coordinates. At position
+$i$ take $b_i$ obtained from a constant in $[0,1]$ by
+at most $E_1(\delta)$ operations
+\[
+              b_i\longmapsto [b_i+\kappa w]_0^1 ,
+        \qquad [t]_0^1=\min(1,\max(0,t)),\qquad |\kappa|\le1 ,
+\]
+where $w$ has the form \eqref{witness} with real part
+taken, bounded degree and costs $\le E_1(\delta)$.
+Allow also an update by a scalar Lipschitz function
+of $b_i$ with Lipschitz constant at most one and values
+in $[0,1]$. We only use such scalar maps as replacements
+of $b_i$. Degrees and the exponent constants implicit
+in these assumptions are fixed for the following proposition.
+
+\begin{prop}\label{modelcount}
+Suppose $\E_{x\in\Bbox}\prod_i b_i(x)\ge\xi$ with
+$\xi=c_0\delta^4$ for a fixed $c_0>0$. There is
+$\lambda_0>0$ with reciprocal at most $E_1(\delta)$,
+depending only on $\xi$, the polynomials and the
+degree bound, such that for some $B\le E_2(\delta)$
+the following holds. For $H\ge (Bp)^{G_B}$ there are
+$q,T$ as in \eqref{scales} with
+\[
+                              \mathcal C(b)\ge\lambda_0 .
+\]
+\end{prop}
+
+\begin{proof}
+Fix the prospective degree bounds in the order indicated
+below. Let $\lambda$ be the lower bound in
+Lemma~\ref{seedscale} at density $\xi/2$ and the resulting
+fixed degree. All approximation errors will be smaller
+than $\min(\lambda,\xi)/10$ each.
+
+\parhead{Finite labels}
+For each edge $e=ij$ record jointly the values of all
+functions of $\pi_e x$ in the two models at its endpoints.
+Round the complex entries in the closed disk with a net
+of mesh $\ge1/E_1(\delta)$ chosen sufficiently fine.
+There are at most $E_1(\delta)$ entries, with each error
+occurring additively in its model by clipping and the
+product rule. Thus the errors in both the diagonal mean
+and any count are as small as required. This gives
+one label $a_e(\pi_e x)$ in an alphabet $\mathcal A_e$
+of size at most $E_2(\delta)$, since only $E_1(\delta)$
+entries of precision $1/E_1(\delta)$ are recorded.
+By \eqref{equal} the same label is used by both
+endpoints at every actual tuple, in grid coordinates too.
+
+For each fixed assignment of labels the models are
+$[0,1]$-valued tests $B_i^{a_e,a_{e'}}$ on a single
+product nilmanifold with common orbit $g_0(x)$.
+Only edges $e,e'$ incident to $i$ occur. Dimensions,
+complexity and Lipschitz bounds are at most $E_1(\delta)$,
+since the original orbits are fixed across label choices
+and the Lipschitz costs add. The degree bound so far is
+just that of the witnesses.
+
+\parhead{Approximating the label probabilities}
+Choose a prime $r$ of size comparable to $H$, large
+enough that the values of each $\pi_e$ on $\Bbox$ reduce
+injectively as a set of values modulo $r$. On its finite
+quotient space $\F_r^{d_e}$ record the label as a vector
+of point probabilities $p_e$ and extend by arbitrary
+point probabilities elsewhere. Approximate it by a
+simplex-valued periodic model $P_e$ from
+Section~\ref{inverse}, with coordinate errors at most
+$\epsilon$ in $U^a$, where $1/\epsilon\le E_2(\delta)$
+is chosen sufficiently large. Here $a$ is a fixed
+order determined by the \emph{old} nilsequence degree
+as follows.
+
+For a fixed parameter $\ttt$ sum over assignments
+$\ab=(a_e)_e$ of the three labels. For an arbitrary
+orientation selecting one endpoint $i(e)$ of each edge,
+the contribution for a given assignment before replacement
+has integrand on the valid bases
+\[
+ \left(\prod_i B_i^{a_e,a_{e'}}(g_0(x+S_i))\right)
+ \left(\prod_e p_e^{a_e}(\pi_e(x+S_{i(e)}))\right),
+\]
+where the incident edges in the first product vary with
+$i$. The valid bases are a rectangle in $\Bbox$.
+This formula works also on the diagonal by taking all
+shifts zero.
+
+Replace the three probabilities by $P_e$ one at a time.
+For each individual replacement and assignment, view the
+base in $\F_r^D$ after translating the box away from the
+seams. The nilsequence in the first parentheses, cut off
+to the valid rectangle, can be approximated in $L^1$
+to any needed accuracy $\sigma$, $1/\sigma\le E_2(\delta)$,
+by a periodic model of dimension $\le E_1(\delta)$
+and complexity $\le E_2(\delta)$. Indeed use Lipschitz
+ramps on the rectangle in units of $r$, of width
+$c\sigma$, and periodize by (1) of
+Section~\ref{inverse}. The boundary loss is
+$O_D(c\sigma+1/r)$ and the volume normalization changes
+by a fixed factor. The periodization cost has the claimed
+size since $(E_2(\delta))^{(E_1(\delta))^C}\le E_2(\delta)$
+with increased exponent. Its degree is bounded in terms
+of the original degree and $D$. This fixes $a$ by (3)
+of that section with two further factors.
+
+For the error at edge $e$, those two factors are the
+other probabilities, whether approximated or original.
+They are invariant under the respective kernels.
+Each of those kernels maps onto the target of $\pi_e$.
+Thus (3) makes the error as small as required by choosing
+$1/\epsilon\le E_2(\delta)$ large enough. In detail take
+$\sigma$ smaller than a fixed multiple of $\min(\lambda,\xi)$
+divided by the product of the three alphabet sizes, and
+choose $\epsilon$ below the threshold in (3) for this
+precision. Both choices have the stated costs. This
+argument is uniform in the shifts. It controls the
+diagonal and every count after summing assignments.
+The new probability models have dimension and complexity
+at most $E_2(\delta)$ by the convex approximation of
+Section~\ref{inverse}. Their degree depends only on $a$
+and $D$, so the combined degree used in choosing
+$\lambda$ is fixed without reference to precision.
+
+\parhead{Coupling the labels}
+Use a common product orbit $g(x)$ including $g_0(x)$
+and the new probability orbits pulled back by $\pi_e$.
+At a model point $z$, read the three probability vectors.
+For each edge choose a uniform seed $\tau_e\in[0,1]$,
+independently across edges. In a fixed order of its
+alphabet, use consecutive intervals of lengths given
+by its probabilities to choose the label $a_e(\tau_e,z)$.
+At all arguments use the \emph{same} seed for each edge.
+Write $b_i^\tau(z)$ for the test $B_i$ at the two
+incident labels so chosen. Define
+\[
+       f_\tau(z)=\prod_i b_i^\tau(z),\qquad
+       \Phi(z_0,z_1,z_2)=\E_\tau\prod_i b_i^\tau(z_i).
+\]
+These satisfy \eqref{diag} and \eqref{lower} since every
+factor belongs to $[0,1]$. The joint test $\Phi$ is
+Lipschitz with cost $\le E_2(\delta)$. Indeed changing
+a probability vector changes the chosen label on a
+set of seeds of measure at most the sum of changes in
+the cumulative endpoints, at most the alphabet size
+times the $\ell^1$ change. Use a union bound at the
+three points and the old Lipschitz estimates otherwise.
+
+On the actual sampled orbit the two ends of an edge
+have identical probability vectors by \eqref{equal}.
+Their labels therefore agree, and integration over the
+three seeds gives exactly the replaced count. The
+same is true on the diagonal. There is no need to
+retain any such equality approximately during the
+factorization, since \eqref{lower} holds everywhere.
+The replaced diagonal mean is at least $\xi/2$.
+Apply Lemma~\ref{seedscale} with the stated bound on
+$B$ and undo the errors. This proves the proposition
+with $\lambda_0=\lambda/2$.
+\end{proof}
+
+
+\section{The iteration}
+
+Let $f=\ind_A$ have density at least $\delta$, where
+$0<\delta\le1/2$, and suppose there are no three distinct
+points of the required form. Partition into grids with
+side lengths in $[H,2H]$ in their own units and scalar
+step $p$, where $H,p$ may vary between grids. Begin
+with the original box and three zero models. Maintain
+the global error
+\[
+                \sum_{i=0}^2 \E_{[N]^D}(f-b_i)^2 ,
+\]
+initially at most three. At each stage work on every
+cell where the average of $f$ is at least $\delta/2$.
+These cells have total proportion at least $\delta/2$.
+Within one such cell write $\E$ for its normalized mean.
+
+Put $\kappa=\delta/1000$. If
+$\E f\ind_{\{b_i<\kappa\}}\ge\delta/12$ for some $i$,
+replace $b_i$ there by $\max(b_i,2\kappa)$.
+Where $f=1$ the change can only help, and at the indicated
+points it reduces squared error by at least $\kappa$.
+The cost where $f=0$ is at most $4\kappa^2$ in total.
+This is a decrease of at least a constant times $\delta^2$.
+Otherwise
+\[
+                  \E\prod_i b_i\ge\kappa^3\delta/4 .
+\]
+Use Proposition~\ref{modelcount} with this value of $\xi$.
+The count for $f$ in the chosen cell is $O_Q(1/T)$,
+since a nonzero term requires a collision and each
+collision is contained in a nonzero polynomial zero set
+in $[T]^m$. Each shifted point here represents the
+original point $a+px+Q_i(\bb+pq\ttt)$ if the grid is
+$a+p\Bbox$. Thus, for sufficiently large $T$, a telescoping
+difference has modulus at least $\eta=\lambda_0/6$
+with one input $f-b_i$.
+
+Proposition~\ref{witnessprop} gives a subdivision and
+real witnesses on a total relative proportion at least
+$\tau$, with correlations at least $\tau$,
+$1/\tau\le E_1(\delta)$. Use the subdivision for all
+three models. Restrict the old models everywhere and
+on successful subcells replace $b_i$ by
+$[b_i+\tau w]_0^1$. This decreases squared error by
+at least $\tau^2$ there. The decrease on the original
+cell is at least $\tau^3$. This use of an energy
+increment on changing grids is related to
+\cite[\S\S5--6]{SW}.
+
+There is a uniform decrease $\ge 1/E_1(\delta)$
+globally, and hence fewer than $J\le E_1(\delta)$
+rounds. There is no dependence loop in this choice.
+The witness degree is fixed by the flag and inverse
+theorems. The lower bound $\lambda_0$ uses only this
+degree, $\delta$ and the fixed system. It determines
+the precision, number and complexity of the witness
+updates and hence the model assumptions. Finally the
+size threshold can use all these bounds.
+
+For completeness $B\le E_2(\delta)$ works uniformly
+in Proposition~\ref{modelcount}. For
+$G'=B^{B^{C'}}\le E_3(\delta)$ with $C'$ sufficiently
+large, \eqref{scales} and Proposition~\ref{witnessprop}
+show that each step is possible for $H\ge(Bp)^{G'}$
+and gives
+\[
+           p'\le(Bp)^{G'},\qquad
+                    H'\ge H^{1/G'}/(Bp)^{G'}.
+\]
+In fact $p'=pqW$, $H'\ge\lfloor T/W\rfloor$ in a
+subdivision, with $W\le(Cpq/\eta)^C$.
+Enlarging $C'$ ensures also the lower thresholds for
+$T$ and for the prime used to regularize labels.
+Unchanged cells satisfy the same bounds.
+Writing $u=\log(Bp),v=\log H$ gives
+$u'\le 2G'u$, $v'\ge v/G'-G'u$. Starting at
+$(\log B,\log N)$, iteration gives $v\ge G'u$ for
+all $J$ stages if
+\[
+                 \log N\ge(4G')^{3J+3}\log B .
+\]
+Indeed multiply the lower recurrence by the successive
+powers of $G'$ and use $u_i\le(2G')^i\log B$.
+The right side has size at most $E_3(\delta)$.
+For $N\ge E_4(\delta)$ the iteration would therefore
+make a nonnegative error negative. This proves
+Theorem~\ref{main}.
+\hfill$\square$
+
+\begin{thebibliography}{99}
+\bibitem{Dirs} \emph{Directions at different scales and quantitative
+polynomial recurrence}, companion manuscript, \texttt{directions.pdf}.
+\bibitem{Proj} \emph{The true complexity of projected polynomial
+averages}, companion manuscript, \texttt{quotients.pdf}.
+\bibitem{KKLc} N. Kravitz, B. Kuca and J. Leng,
+\emph{Corners with polynomial side length},
+\href{https://arxiv.org/abs/2407.08637}{arXiv:2407.08637}.
+\bibitem{LengBox} J. Leng,
+\emph{Structured extensions and multi-correlation sequences},
+\href{https://arxiv.org/abs/2504.07038}{arXiv:2504.07038}.
+\bibitem{DirHex} J. Leng (contributor),
+\emph{An inverse theorem for the directional Gowers norm},
+\href{https://hexagonmath.org/2612.01372v1}{Hexagon 2612.01372v1},
+12 December 2026.
+\bibitem{JLL} M. Jaber, Y. P. Liu, S. Lovett, A. Ostuni and M. Sawhney,
+\emph{Quasipolynomial bounds for the corners theorem},
+\href{https://arxiv.org/abs/2504.07006}{arXiv:2504.07006}.
+\bibitem{BLL} V. Bergelson, A. Leibman and E. Lesigne,
+\emph{Intersective polynomials and the polynomial Szemer\'edi theorem},
+\href{https://arxiv.org/abs/0710.4862}{arXiv:0710.4862}.
+\bibitem{FS} N. Frantzikinakis and D. Sclosa,
+\emph{Multidimensional Szemer\'edi theorem for pairwise
+independent jointly intersective polynomials},
+\href{https://arxiv.org/abs/2610.18657}{arXiv:2610.18657}.
+\bibitem{HS} D. He and X. Shao,
+\emph{On the multidimensional polynomial Szemer\'edi theorem},
+\href{https://arxiv.org/abs/2611.17136}{arXiv:2611.17136}.
+\bibitem{KKL} N. Kravitz, B. Kuca and J. Leng,
+\emph{Quantitative concatenation for polynomial box norms},
+\href{https://arxiv.org/abs/2407.08636}{arXiv:2407.08636}.
+\bibitem{Man} F. Manners,
+\emph{Periodic nilsequences and inverse theorems on cyclic groups},
+\href{https://arxiv.org/abs/1404.7742}{arXiv:1404.7742}.
+\bibitem{Leng} J. Leng,
+\emph{Efficient equidistribution of nilsequences},
+\href{https://arxiv.org/abs/2312.10772}{arXiv:2312.10772}.
+\bibitem{LSS} J. Leng, A. Sah and M. Sawhney,
+\emph{Quasipolynomial bounds on the inverse theorem for the Gowers
+$U^{s+1}[N]$-norm},
+\href{https://arxiv.org/abs/2402.17994}{arXiv:2402.17994}.
+\bibitem{SW} X. Shao and L. Wijaya,
+\emph{Quantitative bounds for corners with a perfect-power difference},
+\href{https://arxiv.org/abs/2612.12147}{arXiv:2612.12147}.
+\end{thebibliography}
+\end{document}

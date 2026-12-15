@@ -3,7 +3,36 @@
 **Author:** Anish Gupta (Independent researcher, New York, NY, USA)  
 **ORCID:** [`0009-0008-8137-7729`](https://orcid.org/0009-0008-8137-7729)  
 **Contact:** `ag2269@cantab.ac.uk`  
-**Zenodo Releases (December 14, 2026):**
+
+## December 15, 2026 · New and revised preprints
+
+| Manuscript | Scope |
+| --- | --- |
+| [One-radius growth gaps](gromov-growth-gap/gromov-growth-gap.pdf) · [proofs](gromov-growth-gap/) | Log-squared gap for general groups and stretched-exponential gaps under additional hypotheses. Lean 4.36.0. |
+| [A trace bound for polynomial triples](polynomial-szemeredi/papers/2026-12-15/triples.pdf) | Quantitative joint intersectivity for triples. |
+| [Directions at different scales](polynomial-szemeredi/papers/2026-12-15/directions.pdf) | Revised version. [Earlier archived text](polynomial-szemeredi/papers/directions.pdf). |
+| [Sampling a corner at polynomial times](polynomial-szemeredi/papers/2026-12-15/sampling.pdf) | **Conditional** on a directional inverse estimate. |
+| [Resampling polynomial correlations](polynomial-szemeredi/papers/2026-12-15/anchored.pdf) | **Conditional** on a directional inverse estimate. |
+
+The four [recurrence manuscripts](polynomial-szemeredi/papers/2026-12-15/) are AI-assisted preprints undergoing review. The earlier Lean suite does not certify them.
+
+## Research projects
+
+| Project | Original snapshot |
+| --- | --- |
+| [Quasipolynomial structure of approximate groups](effective-approximate-groups/) | [9bd0b9c3](https://github.com/agupta/effective-approximate-groups/tree/9bd0b9c3c6b8d57fdb0c41245e0a76aa0a320671) |
+| [Speyer positivity and tropical face numbers](speyer-g-positivity/) | [ff86d9d1](https://github.com/agupta/speyer-g-positivity/tree/ff86d9d143c4331cc13af0acbfe1a3448f15efbf) |
+| [Gold Partition and poset balance](gold-partition-conjecture/) | [dd1d4461](https://github.com/agupta/gold-partition-conjecture/tree/dd1d44610be8cc2576cfeac333e45267ff349cda) |
+| [Tuza’s conjecture for maximum degree seven](tuza-maximum-degree-seven/) | [bf8415fa](https://github.com/agupta/tuza-maximum-degree-seven/tree/bf8415fac44f4eeed6c0f7a2273b843d689b065e) |
+| [Uniform forests of complete graphs](uniform-forests-complete-graphs/) | [59438763](https://github.com/agupta/uniform-forests-complete-graphs/tree/59438763dede8393762731990c0d7a6b4ad348fd) |
+| [Random minimum spanning trees](random-mst-correlations/) | [01d926a8](https://github.com/agupta/random-mst-correlations/tree/01d926a80afe4a05446ae1196e7bf8a7709fde6d) |
+| [Bounded prime gaps (exploratory, target 236 remains open in this project)](prime-gap-236-ultra/) | [e4752de1](https://github.com/agupta/prime-gap-236-ultra/tree/e4752de1ced459ab0dee87f42b7bea6d0445c6b5) |
+
+Run project commands from the linked directory. Original tags and releases remain in the source repositories. Each imported project retains its own licensing terms. The prime-gap snapshot carries no new license.
+
+## December 14, 2026 · Archived collection
+
+
 
 | Deposit | Scope | Zenodo DOI |
 | :--- | :--- | :--- |
@@ -12,15 +41,11 @@
 | **3** | *What polynomial progressions see: Polarization and true complexity* (`polarized`) | [`10.5281/zenodo.25208353`](https://doi.org/10.5281/zenodo.25208353) |
 | **4** | Complete 21-Preprint & Lean 4 Verification Archive (all 3 tracks) | [`10.5281/zenodo.25208411`](https://doi.org/10.5281/zenodo.25208411) |
 
-This repository collects 21 mathematical preprints together with AI-conducted proof audits (`AUDIT.md`, run by Claude Opus 5.5 — **not human peer review**) and companion Lean 4 (`v4.28.0`) formalizations across three tracks:
+This deposit collects 21 mathematical preprints together with AI-conducted proof audits (`AUDIT.md`, run by Claude Opus 5.5 — **not human peer review**) and companion Lean 4 (`v4.28.0`) formalizations across three tracks:
 
 1. **[`gal-singer-flag-spheres/`](gal-singer-flag-spheres/)** — Gal's conjecture, the Charney–Davis conjecture, characteristic-two and $\ell^2$ Singer vanishing, link/equator $\gamma$-monotonicity, and weighted Atiyah/Singer problems for flag spheres and right-angled Coxeter/Artin groups.
 2. **[`polynomial-szemeredi/`](polynomial-szemeredi/)** — Quantitative bounds for the general multidimensional polynomial Szemerédi theorem (Bergelson–Leibman–Lesigne) over $\mathbb{Z}$, and polarized complexity resolving open questions on algebraic vs. true / Weyl vs. Host–Kra complexity.
 3. **[`yang-mills-lattice/`](yang-mills-lattice/)** — Structural, gauge-fixing, conditional-independence, weak-coupling no-go, and transfer-spectrum theorems in four-dimensional $\mathrm{SU}(2)$ Wilson lattice gauge theory. *(Explicitly does **not** prove or claim the Yang–Mills mass gap.)*
-
-### Companion Repositories
-- [`agupta/speyer-g-positivity`](https://github.com/agupta/speyer-g-positivity) — Proof and Lean 4 formalization of Speyer's $g$-polynomial positivity and tropical $f$-vector conjectures for all matroids.
-- [`agupta/effective-approximate-groups`](https://github.com/agupta/effective-approximate-groups) — Effective Breuillard–Green–Tao theorem and Lean 4 formalization.
 
 ---
 
@@ -71,7 +96,7 @@ This repository collects 21 mathematical preprints together with AI-conducted pr
 
 ## Lean 4 Verification Standards
 
-Every Lean 4 suite in this repository (`gal-singer-flag-spheres/lean/`, `polynomial-szemeredi/lean/`, `yang-mills-lattice/lean/`, merged onto `main`) follows the same verification standard as [`agupta/speyer-g-positivity`](https://github.com/agupta/speyer-g-positivity):
+Each Lean 4 suite in the December 14 collection (`gal-singer-flag-spheres/lean/`, `polynomial-szemeredi/lean/`, `yang-mills-lattice/lean/`, merged onto `main`) follows the same verification standard as [`agupta/speyer-g-positivity`](https://github.com/agupta/speyer-g-positivity):
 
 - **Toolchain:** `leanprover/lean4:v4.28.0` with `mathlib` pinned to `rev = "v4.28.0"`.
 - **Zero warnings / zero escapes:** `warningAsError = true` in `lakefile.toml`, zero occurrences of `sorry`, `admit`, or custom `axiom`s verified by `scripts/release.sh` and `#print axioms` in `Checks.lean` (every checked theorem depends only on standard Lean axioms `propext`, `Classical.choice`, `Quot.sound`).
@@ -91,7 +116,7 @@ sha256sum -c CHECKSUMS.sha256
 
 These manuscripts, their `AUDIT.md` proof audits (performed by Claude Opus 5.5), and their Lean 4 formalizations were developed by Anish Gupta with substantial assistance from frontier AI research and coding systems for proof exploration, drafting, automated auditing, and formalization. No manuscript here has yet undergone human peer review; readers should inspect the manuscripts, `AUDIT.md` / `FORMALIZATION.md` scope tables, and Lean 4 proofs directly.
 
-## License
+## License for the December 14 collection
 
 - **Manuscripts, PDFs, and audit documents:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - **Lean 4 formalizations and scripts:** [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0)

@@ -1,0 +1,12 @@
+name = "bgt"
+version = "0.1.0"
+defaultTargets = ["EffectiveBGT"]
+
+[[lean_lib]]
+name = "EffectiveBGT"
+globs = ["EffectiveBGT.+"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"

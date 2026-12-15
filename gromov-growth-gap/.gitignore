@@ -1,0 +1,35 @@
+# TeX and BibTeX build products
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.dvi
+*.ps
+*.run.xml
+*.bcf
+*.nav
+*.snm
+*.vrb
+*.xdv
+*.pdfsync
+*.synctex(busy)
+*.pdf
+!gromov-growth-gap.pdf
+arxiv.tar.gz
+gromov-growth-gap-*.zip
+/paper/build/
+/lean/.lake/
+__pycache__/
+*.pyc
+# Editor and OS files
+*~
+*.swp
+.DS_Store

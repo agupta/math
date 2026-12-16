@@ -6,13 +6,13 @@
 
 How much algebraic structure can one recover from a single finite set? These two papers study what happens when a set grows slowly under multiplication. The principal results have Lean 4 proofs over Mathlib.
 
-### Quasipolynomial bounds for approximate groups
+### The quantitative structure of approximate groups
 
 For a $K$-approximate group $A$, the fourth power $A^4$ contains a coset nilprogression of polylogarithmic rank and logarithmic step. Quasipolynomially many translates suffice to cover $A$.
 
-The paper also gives a limit on how far this bound can improve. For every $n$, some $2^n$-approximate group meets at least $n!$ cosets of every finite-by-nilpotent subgroup.
+The paper also gives a limit on how far this bound can improve. For every $n \ge 1$, some $(2^n+1)$-approximate group meets at least $n!$ cosets of every finite-by-nilpotent subgroup.
 
-[Paper](effective-approximate-groups/effective-approximate-groups.pdf) · [Structure theorem in Lean](effective-approximate-groups/lean/EffectiveBGT/StepQuasipolyStatement.lean) · [Lower bound in Lean](effective-approximate-groups/lean/EffectiveBGT/LatticeObstructionStatement.lean) · [Proofs and build instructions](effective-approximate-groups/) · [Zenodo](https://doi.org/10.5281/zenodo.25217882)
+[Paper](effective-approximate-groups/effective-approximate-groups.pdf) · [arXiv:2612.19666](https://arxiv.org/abs/2612.19666) · [Structure theorem in Lean](effective-approximate-groups/lean/EffectiveBGT/StepQuasipolyStatement.lean) · [Lower bound in Lean](effective-approximate-groups/lean/EffectiveBGT/LatticeObstructionStatement.lean) · [Proofs and build instructions](effective-approximate-groups/) · [Zenodo](https://doi.org/10.5281/zenodo.25110209)
 
 ### A growth gap from one ball
 
